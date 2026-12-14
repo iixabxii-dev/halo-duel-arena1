@@ -957,7 +957,7 @@
     id: "fld_spore", name: "Spore Burst", faction: "Flood", cardType: "Spell", subType: "Normal",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/c/cf/H3_Voi_Infested.jpg",
-    desc: "Destroy 1 face-up opponent monster with ATK ≤ 1800, then Special Summon 1 Infection Form Token if able."
+    desc: "Destroy 1 face-up opponent monster with ATK ≤ 1800, OR destroy 1 face-up Continuous Spell your opponent controls (prefer Halo Array). Then Special Summon 1 Infection Form Token if able."
   },
   fld_infested_hc: {
     id: "fld_infested_hc", name: "Infested High Charity", faction: "Flood", cardType: "Spell", subType: "Field",
@@ -1135,7 +1135,7 @@
     id: "fld_biomass", name: "Flood Biomass", faction: "Flood", cardType: "Spell", subType: "Continuous",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
-    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK."
+    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK. Ignition (1/TURN): destroy 1 face-up Continuous Spell your opponent controls (biomass shorts hardlight / Array lattices)."
   },
   fld_bloom: {
     id: "fld_bloom", name: "Outbreak Bloom", faction: "Flood", cardType: "Trap", subType: "Normal",
@@ -1291,8 +1291,9 @@
   cov_elite_ranger: {
     id: "cov_elite_ranger", name: "Elite Ranger", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
     level: 4, atk: 2050, def: 1600, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
+    noAttackOnSummonTurn: true,
     url: "https://halo.wiki.gallery/images/8/84/H2A-SangheiliRanger.jpg",
-    desc: "Aerial Sangheili Ranger (Lv4). DUAL-WIELD. +400 ATK when attacking Flood. Ignition: destroy 1 face-up Continuous Spell (prefer Array). Below Spec Ops / Ultra / Zealot on the Elite ladder."
+    desc: "Aerial Sangheili Ranger (Lv4 jetpack/EVA). Cannot attack the turn it is Normal Summoned or Set (jetpack deployment / EVA settle). DUAL-WIELD. +400 ATK when attacking Flood. Ignition: destroy 1 face-up Continuous Spell (prefer Array). Below Spec Ops (2100) / Ultra / Zealot on the Elite ladder — ATK under Spec Ops, and the summon-turn attack lock keeps it from outracing Spec Ops/Ultra as a beatstick."
   },
   cov_elite_ultra: {
     id: "cov_elite_ultra", name: "Elite Ultra", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
@@ -1469,8 +1470,8 @@
   Flood: [
     {
       id: "fld_swarm", short: "SWM", icon: "🦠", name: "Infection Swarm",
-      desc: "Carrier/Tokens engine, Jenkins' Helmet Cam & infection tools",
-      cards: ["fld_jenkins", "fld_jenkins", "fld_jenkins", "fld_spore", "fld_infestation", "fld_spore_ambush", "neu_skull_famine", "neu_skull_blackeye", "fld_captive", "fld_swarmer"]
+      desc: "Carrier/Tokens engine, Spore (Array corrosion), EMP & infection tools",
+      cards: ["fld_jenkins", "fld_jenkins", "fld_jenkins", "fld_spore", "fld_infestation", "fld_spore_ambush", "neu_skull_famine", "neu_emp", "fld_captive", "fld_swarmer"]
     },
     {
       id: "fld_pure", short: "PUR", icon: "🧬", name: "Pure Forms",
@@ -1527,5 +1528,5 @@
   Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
   Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
 };
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A8' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A9' };
 });

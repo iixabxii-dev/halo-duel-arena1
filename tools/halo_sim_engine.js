@@ -596,7 +596,31 @@
         return true;
       }
     }
-    if (["fld_spore", "sen_containment", "sen_pulse", "unsc_mac", "neu_legendary"].includes(d.id)) {
+    if (d.id === "fld_spore") {
+      // Prefer Array/Continuous, else ATK≤1800 monster (approx via destroy top threat if ≤1800)
+      const stSlots = state[opp(side)].st;
+      let si = stSlots.findIndex(st => st && st.id === "sen_array");
+      if (si < 0) si = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
+      if (si >= 0) {
+        const gone = stSlots[si];
+        stSlots[si] = null;
+        state[opp(side)].gy.push(gone);
+        did = true;
+      } else {
+        const oppM = mons(state, opp(side)).filter(m => !m.faceDown && (defOf(db, m).atk || 0) <= 1800)
+          .sort((a, b) => {
+            const score = (m) => (m.id === "sen_spark" ? 10000 : 0) + (defOf(db, m).atk || 0);
+            return score(b) - score(a);
+          });
+        if (oppM.length) {
+          const idx = state[opp(side)].monsters.findIndex(m => m && m.uid === oppM[0].uid);
+          destroyMon(state, opp(side), idx, db, {});
+          did = true;
+        }
+      }
+      if (did) spawnTokens(state, side, db, 1);
+    }
+    if (["sen_containment", "sen_pulse", "unsc_mac", "neu_legendary"].includes(d.id)) {
       const oppM = mons(state, opp(side)).slice().sort((a, b) => {
         const score = (m) => (m.id === "sen_spark" ? 10000 : 0) + (m.id === "sen_enforcer" ? 500 : 0) + (defOf(db, m).atk || 0);
         return score(b) - score(a);
@@ -822,6 +846,11 @@
     if (state.gameOver) return;
     if (state.bpEndedTurn === state.turn) return;
     if (atkMon.summonTurn === state.turn && state.turn === 1) return; // no attack T1 handled outside
+    {
+      const aDefGate = defOf(db, atkMon);
+      // Elite Ranger: cannot attack the turn it is Normal Summoned (jetpack/EVA settle)
+      if ((aDefGate.noAttackOnSummonTurn || atkMon.id === "cov_elite_ranger") && atkMon.summonTurn === state.turn) return;
+    }
     if (atkMon.attacksThisTurn >= 1) return;
     atkMon.attacksThisTurn++;
     // Battle traps on declaration (defending side)
@@ -1129,14 +1158,17 @@
     }
 
     // Non-Sentinel: generic AI
-    // Prefer Delta Halo field vs Flood (playField overwrites), else any empty-field play
+    // Prefer Delta Halo field vs Flood; Flood prefers Infested High Charity vs Sentinel
     {
       const preferDelta = factionOf(state, side) === "Covenant" && (
         factionOf(state, opp(side)) === "Flood" || mons(state, opp(side)).some(m => hasTag(db, m, "Flood"))
       );
+      const preferInfested = factionOf(state, side) === "Flood" && factionOf(state, opp(side)) === "Sentinel";
       let fi = preferDelta ? state[side].hand.findIndex(c => c.id === "cov_delta_halo") : -1;
-      if (fi >= 0 && (!state.field || state.field.id !== "cov_delta_halo")) playField(state, db, side, fi);
-      else if (!state.field) {
+      if (fi < 0 && preferInfested) fi = state[side].hand.findIndex(c => c.id === "fld_infested_hc");
+      if (fi >= 0 && (!state.field || (preferDelta && state.field.id !== "cov_delta_halo") || (preferInfested && state.field.id !== "fld_infested_hc"))) {
+        playField(state, db, side, fi);
+      } else if (!state.field) {
         fi = state[side].hand.findIndex(c => defOf(db, c) && defOf(db, c).subType === "Field");
         if (fi >= 0) playField(state, db, side, fi);
       }
@@ -1201,6 +1233,30 @@
       } else if (vsFlood) {
         const i = state[side].hand.findIndex(c => c.id === "cov_glassing");
         if (i >= 0 && trySimpleSpell(state, db, side, i, { glassingPurge: true })) spells++;
+      }
+    }
+    // Flood: prioritize EMP / Spore / Overload vs Array; Biomass ignition shorts Continuous
+    if (factionOf(state, side) === "Flood") {
+      const stSlots = state[opp(side)].st;
+      const oppHasCont = stSlots.some(st => st && !st.faceDown && (st.id === "sen_array" || defOf(db, st).subType === "Continuous"));
+      if (oppHasCont) {
+        for (const id of ["neu_emp", "fld_spore", "neu_plasma_overload"]) {
+          const i = state[side].hand.findIndex(c => c.id === id);
+          if (i >= 0 && trySimpleSpell(state, db, side, i)) spells++;
+        }
+        const bio = state[side].st.find(st => st && !st.faceDown && st.id === "fld_biomass" && st.ignitionUsedTurn !== state.turn);
+        if (bio) {
+          let oi = stSlots.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+          if (oi < 0) oi = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
+          if (oi >= 0) {
+            const gone = stSlots[oi];
+            stSlots[oi] = null;
+            state[opp(side)].gy.push(gone);
+            bio.ignitionUsedTurn = state.turn;
+            state.telemetry.played.fld_biomass = (state.telemetry.played.fld_biomass || 0) + 1;
+            log(state, "Biomass short " + gone.id);
+          }
+        }
       }
     }
     // UNSC: prioritize EMP / Archer / Boom vs Array / Spark
@@ -1318,7 +1374,8 @@
           const val = pm.pos === "DEF" ? st.def : st.atk;
           return myAtk > val;
         }).sort((a, b) => {
-          const score = (m) => (m.id === "sen_spark" ? 5000 : 0) + (m.id === "sen_enforcer" ? 800 : 0) + (defOf(db, m).atk || 0);
+          const floodVsSen = factionOf(state, side) === "Flood" && factionOf(state, opp(side)) === "Sentinel";
+          const score = (m) => (m.id === "sen_spark" ? (floodVsSen ? 12000 : 5000) : 0) + (m.id === "sen_enforcer" ? (floodVsSen ? 2000 : 800) : 0) + (defOf(db, m).atk || 0);
           return score(b) - score(a);
         });
         if (killable.length) battle(state, db, side, attacker, killable[0]);

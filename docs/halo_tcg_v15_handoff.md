@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Feature branch **`cursor/restore-1c-pack-seats-34c1`** (PR #9) is **`v1.5-2A8`**: Covenant pack/effect tune on top of 2A7 pack-seat restore. Soft-spot balance (`v1.5-2A6`) is on main via PR #8. No ATK/DEF/rule changes to Honor Guard / Spec Ops / Elite ladder / Flood / UNSC stats / Sentinel Forerunner purity. Do **not** merge unless Abraham asks.
+> **Status (repo):** Feature branch **`cursor/restore-1c-pack-seats-34c1`** (PR #9) is **`v1.5-2A9`**: Ranger L4 drawback compliance + Flood vs Sen Array tech on top of 2A8. Soft-spot balance (`v1.5-2A6`) is on main via PR #8. No Flood/UNSC/Sentinel ATK/DEF or Array rule changes; Honor Guard 2550 / Spec Ops 2100 / Elite ladder intact. Do **not** merge unless Abraham asks.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
@@ -162,16 +162,25 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
   * Elite Ranger → **Lv4** 2050/1600, `vsFloodBonus`, Ignition pops 1 face-up Continuous (prefer Array); AI same-turn ignition after summon.
   * Overcharged EMP → destroys **opponent** face-up Equips only, then 1 opponent Continuous (no self-strip of Wraith/Ghost when answering Array).
   * Cov AI holds Glassing/Overload for face-up Continuous; still allows Glassing orbital GY purge vs Flood; prefers Delta field vs Flood; EMP not fired for own-only Equips.
-* **1000/matchup vs 2A7 (seed 42):**
+
+### Ranger drawback + Flood vs Sen (`v1.5-2A9`, PR #9 — do not merge yet)
+* **Elite Ranger L4 1900-cap compliance:** keeps Lv4 **2050/1600**, `vsFloodBonus`, Continuous ignition. Drawback: **cannot attack the turn it is Normal Summoned/Set** (jetpack/EVA settle). Ladder note: ATK stays under Spec Ops (2100) / Ultra / Zealot / Honor Guard; summon-turn attack lock further prevents it from outracing Spec Ops/Ultra as an immediate beatstick. Named bosses remain above Honor Guard.
+* **Flood vs Sen (was 41.3%):**
+  * **Spore Burst:** may destroy 1 face-up Continuous (prefer Array) instead of an ATK≤1800 monster, then SS Infection Token.
+  * **Flood Biomass:** Ignition 1/TURN destroy 1 face-up opponent Continuous (prefer Array).
+  * **Infection Swarm pack:** `neu_skull_blackeye` → `neu_emp` (Black Eye remains in Ambush + Cov chaos).
+  * Flood AI: EMP/Spore/Overload + Biomass ignition vs Array; prefer Infested High Charity field vs Sentinel; prioritize Spark/Enforcer in battle.
+  * Kept: Fragile Biomass / banish-on-leave / Hive-Mind Collapse; Gravemind 3500/3500; no Flood ATK/DEF; no Sentinel nerfs; Index +4 / Maw +1 / Array rules unchanged.
+* **1000/matchup vs 2A8 (seed 42):**
 
   | | UNSC | Cov | Flood | Sen |
   |---|---:|---:|---:|---:|
-  | **UNSC** | 49.9 | 46.8 | 46.2 | 48.3 |
-  | **Cov** | 52.0 | 51.8 | **46.8** | **46.8** |
-  | **Flood** | 54.2 | 49.8 | 51.3 | 41.3 |
-  | **Sen** | 50.6 | 51.3 | 56.6 | 51.4 |
+  | **UNSC** | 49.9 | 47.4 | 46.2 | 48.3 |
+  | **Cov** | 50.8 | 51.0 | **49.6** | **46.5** |
+  | **Flood** | **53.5** | 48.3 | 49.6 | **51.4** |
+  | **Sen** | 50.6 | 51.4 | 47.2 | 51.4 |
 
-  Array alt-win **26.0%**, avg fire **T12.4**, earliest **T7**, P1 WR **53.3%**. Headless Chrome diagnostics: **PASS ✓**, empty issues.
+  Array alt-win **24.4%**, avg fire **T12.7**, earliest **T7**, P1 WR **53.5%**. Headless Chrome: **PASS ✓**, empty issues.
 
 ### Phase 2 polish (optional, later)
 1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.
