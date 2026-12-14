@@ -24,6 +24,7 @@ function arg(name, def) {
 
 const games = Number(arg("--games", "40"));
 const seed = Number(arg("--seed", "42"));
+const deckSize = Number(arg("--deckSize", "60"));
 const outPath = arg("--out", path.join(__dirname, "balance_results.json"));
 
 /** Reported-only proposals — Honor Guard 2550 & Spec Ops 2100 stay as Abraham set them. */
@@ -48,8 +49,8 @@ const ARCHIVE_AB_TOGGLES = [
 function openingReport() {
   const rows = [];
   for (const fac of Object.keys(data.FACTION_CORES)) {
-    for (const trio of engine.packTrios(data.FACTION_PACKS, fac)) {
-      const deck = engine.assemble60(data.FACTION_CORES, data.FACTION_PACKS, fac, trio).main;
+    for (const trio of engine.packPicks(data, fac, deckSize)) {
+      const deck = engine.assembleDeck(data.FACTION_CORES, data.FACTION_PACKS, fac, trio, data, deckSize).main;
       const first = engine.analyzeOpening(data.CARD_DB, deck, 5);
       const second = engine.analyzeOpening(data.CARD_DB, deck, 6);
       // By T3 approximate: hand 5+2 draws going 1st = 7 cards seen; going 2nd = 8
@@ -61,10 +62,11 @@ function openingReport() {
   return rows;
 }
 
-console.log(`Running baseline (${games}/matchup)…`);
+console.log(`Running baseline (${games}/matchup, deckSize=${deckSize})…`);
 const baseline = engine.runBatch(data, {
   gamesPerMatchup: games,
   seed,
+  deckSize,
   patchesOn: false,
   patches: [],
   recordLogs: 20
@@ -106,8 +108,9 @@ const out = {
   meta: {
     gamesPerMatchup: games,
     seed,
+    deckSize,
     badge: data.badgeHint,
-    note: "v1.5-2A6 soft-spot pass: UNSC anti-Array tech; Array T7 floor + Spark/Ark Index sequencing; first player draws on T1. UNSC/Covenant proposed nerfs still report-only.",
+    note: "v1.5-2B2: Red vs Blue Neutral pack (UNSC/Cov/Flood); selectable 40/50/60 decks; light Sen/Flood & Cov/Sen AI band fixes (Flood holds EMP/biomass until Array≥6; Sen Lockdown priority vs Flood). No ATK/DEF changes.",
     v13eTargets
   },
   guardrails: guard,
@@ -136,6 +139,8 @@ for (const a of factions) {
 }
 console.log("\nArray alt-win rate:", baseline.arrayAltWinRate, "avgTurn:", baseline.arrayAvgTurn, "earliest:", baseline.arrayEarliestFire);
 console.log("First-player WR:", baseline.firstPlayerWR);
+console.log("Deck-out rate:", baseline.deckOutRate, "stalemate:", baseline.stalemateDrawRate);
+console.log("RvB impact:", JSON.stringify(baseline.rvbImpact));
 console.log("Sentinel win breakdown:", JSON.stringify(baseline.sentinelWinBreakdown));
 console.log("Sentinel opening arrayAccess 1st/2nd:", openSum.Sentinel?.arrayAccess1?.toFixed(3), openSum.Sentinel?.arrayAccess2?.toFixed(3));
 console.log("Sentinel T3 arrayAccess 1st/2nd:", openSum.Sentinel?.arrayAccessT3_1?.toFixed(3), openSum.Sentinel?.arrayAccessT3_2?.toFixed(3));

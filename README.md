@@ -8,10 +8,12 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Version
 
-Current build: **v1.5-2B1 PASS** (Famine duration + stalemate DRAW, Respawn in all cores, GY viewer).
+Current build: **v1.5-2B3 PASS** (Array fire hardening + counter LOCK UI on top of 2B2). Do not merge until owner OK.
 
 ## Changelog
 
+- **v1.5-2B3** — Array alt-win hardening: centralized `tryFireHaloArray` rechecks early-20 holds as soon as turn ≥7 (Standby + turn boundaries + mid-turn advances); on-card/HUD counter with LOCK until Turn 7; mandatory Array victory modal; regression diags for human+AI tick/Index/early-hold/destroy. No ATK/DEF or Array rule changes. Headless Chrome PASS.
+- **v1.5-2B2** — Red vs Blue Neutral 10-card pack (UNSC/Covenant/Flood only; Sentinel stays Forerunner-pure); deck size picker 60 Standard / 50 & 40 Quick Play; AI matches player size; Flood Legacy `neu_emp`→`neu_armor_lock` + Flood holds EMP/biomass until Array ≥8 vs Sen + softer Spark snipe + Sen Lockdown priority vs Flood. 1000@60 + 500@40/50 matrices in handoff. Diagnostics PASS (empty).
 - **v1.5-2B1** — Skull: Famine self-destructs on controller's 3rd Standby (turn counter); 10-turn idle stalemate → DRAW; Respawn exactly 1× in each faction core (`maxCopies: 1`, removed from Flood pack); clickable GY viewer with art + inspect. Core swaps: UNSC `unsc_drop`→Respawn, Cov `cov_firebomb`→Respawn, Flood 1×`fld_floodgate`→Respawn, Sen `sen_pulse`→Respawn. 1000/matchup vs 2A9 in handoff. Diagnostics PASS (empty).
 - **v1.5-2A9** — Elite Ranger keeps Lv4 2050/1600 with jetpack/EVA **cannot-attack-on-summon-turn** drawback (still below Spec Ops); Flood Spore/Biomass Continuous answers + EMP in Infection Swarm; Flood AI prioritizes Array pops. 1000/matchup: Flood vs Sen **51.4%** (was 41.3); Flood vs UNSC **53.5**; Cov vs Flood/Sen **49.6/46.5**. Diagnostics PASS (empty).
 - **v1.5-2A8** — Covenant pack/effect tune: Elite Ranger restored (Lv4, vsFlood + Continuous ignition), EMP opp-Equips-only + seats in Vehicles/Support/Chaos, AI holds Glassing for Array (Flood purge still allowed). 1000/matchup: Cov vs Flood/Sen **46.8/46.8** (was 44.4/44.3). Diagnostics PASS (empty).

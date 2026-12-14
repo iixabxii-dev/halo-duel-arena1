@@ -36,6 +36,8 @@ const CARD_DB = extractConst('CARD_DB');
 const FACTION_CORES = extractConst('FACTION_CORES');
 const FACTION_PACKS = extractConst('FACTION_PACKS');
 const AI_DIFFICULTIES = extractConst('AI_DIFFICULTIES');
+const DECK_SIZE_PRESETS = extractConst('DECK_SIZE_PRESETS');
+const RVB_PACK = extractConst('RVB_PACK');
 const badge = (html.match(/v1\.5-[A-Z0-9]+/) || ['unknown'])[0];
 const out = `/* Auto-extracted from index.html — do not hand-edit. Regen: node tools/extract_for_sim.mjs */
 (function (root, factory) {
@@ -46,7 +48,14 @@ const out = `/* Auto-extracted from index.html — do not hand-edit. Regen: node
   const FACTION_CORES = ${FACTION_CORES};
   const FACTION_PACKS = ${FACTION_PACKS};
   const AI_DIFFICULTIES = ${AI_DIFFICULTIES};
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: '${badge}' };
+  const DECK_SIZE_PRESETS = ${DECK_SIZE_PRESETS};
+  const RVB_PACK = ${RVB_PACK};
+  function getFactionPackList(faction) {
+    const base = (FACTION_PACKS[faction] || []).slice();
+    if (faction !== "Sentinel" && !base.some(p => p.id === "neu_rvb")) base.push(RVB_PACK);
+    return base;
+  }
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, DECK_SIZE_PRESETS, RVB_PACK, getFactionPackList, extractedFrom: 'index.html', badgeHint: '${badge}' };
 });
 `;
 fs.writeFileSync(path.join(__dirname, 'halo_card_snapshot.js'), out);

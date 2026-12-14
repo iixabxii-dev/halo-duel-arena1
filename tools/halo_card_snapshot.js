@@ -1368,6 +1368,81 @@
     url: "https://halo.wiki.gallery/images/d/d8/H5G_Sanghelios_Concept_1.jpg",
     desc: "FIELD: Elite monsters gain +300 ATK/DEF."
   },
+
+  // --- PASS 2B2: RED VS BLUE BOOSTER (Neutral; UNSC/Cov/Flood only) ---
+  neu_rvb_puma: {
+    id: "neu_rvb_puma", name: "Looks More Like a Puma", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral", "RvB"],
+    url: "https://halo.wiki.gallery/images/5/5b/HW2_Blitz_Warthog.png",
+    desc: "Add 1 Warthog or other VEHICLE EQUIP from your Deck or GY to your hand; you may immediately equip it to 1 face-up monster you control. That monster gains +300 ATK until the End Phase.",
+    quote: "\"I think it looks more like a puma.\""
+  },
+  neu_rvb_worst_throw: {
+    id: "neu_rvb_worst_throw", name: "Worst Throw Ever. Of All Time.", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral", "RvB"],
+    url: "https://halo.wiki.gallery/images/c/c4/H3_Medal_Splatter_Spree.png",
+    desc: "Target 1 Set card on the field; destroy it. If it was a Trap, it cannot be activated in response. You take 300 damage.",
+    quote: "\"That was the worst throw ever. Of all time.\""
+  },
+  neu_rvb_church_rifle: {
+    id: "neu_rvb_church_rifle", name: "Church's Sniper Rifle", faction: "Neutral", cardType: "Spell", subType: "Equip",
+    tags: ["Neutral", "RvB", "Equip", "Weapon", "Curse"],
+    curseEquip: true, equipToOpponent: true,
+    url: "https://halo.wiki.gallery/images/5/53/SRS99D_Sniper_Rifle.png",
+    desc: "CURSE EQUIP: Equip only to an opponent's face-up monster. It cannot declare attacks. During each of its controller's Standby Phases, they may pay 500 LP to destroy this card."
+  },
+  neu_rvb_church: {
+    id: "neu_rvb_church", name: "Church – Alpha Ghost", faction: "Neutral", cardType: "Monster", subType: "Simulation / Effect",
+    level: 3, atk: 0, def: 0, tags: ["Neutral", "RvB", "Blue"],
+    cannotDestroyByBattle: true,
+    url: "https://halo.wiki.gallery/images/9/9d/HW2-BlitzODSTs.jpg", crop: "crop-portrait",
+    desc: "Cannot be destroyed by battle. 1/TURN (Main Phase): Target 1 face-up opponent monster; take control of it until the End Phase, then send this card to the GY.",
+    quote: "\"I am a motherfucking ghost!\""
+  },
+  neu_rvb_caboose: {
+    id: "neu_rvb_caboose", name: "Caboose – Friendly Fire", faction: "Neutral", cardType: "Monster", subType: "Simulation / Effect",
+    level: 4, atk: 1900, def: 1000, tags: ["Neutral", "RvB", "Blue"],
+    url: "https://halo.wiki.gallery/images/b/b8/H3ODST_Stacker.jpg", crop: "crop-portrait",
+    desc: "If this card destroys an opponent's monster by battle: you must also destroy 1 other face-up monster you control (if any).",
+    quote: "\"My name is Michael J. Caboose, and I hate turtles.\""
+  },
+  neu_rvb_tucker_sword: {
+    id: "neu_rvb_tucker_sword", name: "Tucker's Energy Sword", faction: "Neutral", cardType: "Spell", subType: "Equip",
+    tags: ["Neutral", "RvB", "Equip", "Weapon"], piercing: true, returnFromGyStandby: true,
+    url: "https://halo.wiki.gallery/images/2/26/H2-EnergySword.jpg", crop: "crop-blitz-framed",
+    desc: "WEAPON EQUIP: +500 ATK and PIERCING. If this card is sent to the GY while equipped: return it to your hand during your next Standby Phase.",
+    quote: "\"Bow chicka bow wow.\""
+  },
+  neu_rvb_sheila: {
+    id: "neu_rvb_sheila", name: "Sheila (M808V Tank)", faction: "Neutral", cardType: "Spell", subType: "Equip",
+    tags: ["Neutral", "RvB", "Equip", "Vehicle"], minEquipLevel: 4, oncePerDuelDestroy: true,
+    url: "https://halo.wiki.gallery/images/f/f0/HW2_Blitz_Scorpion.png",
+    desc: "VEHICLE EQUIP (Lv4+ only): +500 ATK. BAIL OUT. ONCE PER DUEL Ignition: Destroy 1 face-up monster on the field; if you control Caboose – Friendly Fire, you must target one of your own monsters if able.",
+    quote: "\"Please state the nature of the medical emergency.\""
+  },
+  neu_rvb_tex: {
+    id: "neu_rvb_tex", name: "Agent Texas (Tex)", faction: "Neutral", cardType: "Monster", subType: "Freelancer / Effect",
+    level: 6, atk: 2450, def: 2000, tags: ["Neutral", "RvB", "Blue", "Freelancer"],
+    multiAttackAll: true, trapImmuneInBP: true,
+    url: "https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg", crop: "crop-portrait",
+    desc: "1 Tribute. Can attack each opponent monster once each. After doing so, she loses 500 ATK until the end of your next turn. Cannot be targeted by Traps during the Battle Phase. (Below Master Chief.)",
+    quote: "\"I always finish the mission.\""
+  },
+  neu_rvb_why_here: {
+    id: "neu_rvb_why_here", name: "Why Are We Here?", faction: "Neutral", cardType: "Trap", subType: "Continuous",
+    tags: ["Neutral", "RvB"],
+    url: "https://halo.wiki.gallery/images/2/2a/HTMCC-HCE-BloodGulch-Warthogs.png",
+    desc: "CONTINUOUS TRAP: Activate only during your opponent's Battle Phase. Neither player can declare attacks until your next End Phase, then destroy this card.",
+    quote: "\"Why are we here?\""
+  },
+  neu_rvb_grifball: {
+    id: "neu_rvb_grifball", name: "Grifball", faction: "Neutral", cardType: "Spell", subType: "Equip",
+    tags: ["Neutral", "RvB", "Equip"], tauntEquip: true, grifball: true,
+    url: "https://halo.wiki.gallery/images/e/eb/HINF_Medal_Killtacular.png",
+    desc: "Equip to 1 face-up monster you control: it is treated as named Grif, gains +400 ATK, and opponent's monsters must attack it if able. If it inflicts direct battle damage: destroy the equipped monster and inflict 1200 damage. If the equipped monster is destroyed by battle, your opponent may equip this card to 1 of their face-up monsters.",
+    quote: "\"Best game since Grifball!\""
+  },
+
 };
   const FACTION_CORES = {
   UNSC: {
@@ -1385,7 +1460,13 @@
       "unsc_mac","unsc_amber","unsc_autumn","neu_respawn","unsc_warthog","unsc_flamer","unsc_sniper",
       "neu_bubble","unsc_bomb","unsc_bloodgulch","unsc_bloodgulch"
     ],
-    extra: ["unsc_chief_cortana"]
+    extra: ["unsc_chief_cortana"],
+    quick: [
+      "unsc_marines","unsc_marines","unsc_odst","unsc_odst","unsc_rifleman","unsc_army",
+      "unsc_johnson","unsc_cortana","unsc_fred","unsc_chief",
+      "unsc_luck","unsc_pelican","unsc_mac","neu_respawn","unsc_warthog","unsc_flamer",
+      "neu_bubble","unsc_bomb","unsc_bloodgulch","unsc_bloodgulch"
+    ]
   },
   Covenant: {
     name: "Covenant Armada", faction: "Covenant",
@@ -1399,18 +1480,36 @@
       "cov_beam_rifle","cov_spiker","cov_brute_shot",
       "cov_lockout","cov_sanghelios","cov_delta_halo","neu_bubble"
     ],
-    extra: ["cov_arbiter_rtas"]
+    extra: ["cov_arbiter_rtas"],
+    quick: [
+      "cov_grunts","cov_grunts","cov_jackal","cov_blue_elite","cov_blue_elite","cov_red_elite",
+      "cov_brute","cov_honorguard","cov_rtas","cov_arbiter",
+      "cov_schism","cov_phantom","neu_respawn","cov_sword","cov_carbine","cov_beam_rifle",
+      "cov_lockout","cov_delta_halo","cov_sanghelios","neu_bubble"
+    ]
   },
   Flood: {
     name: "Flood Infestation", faction: "Flood",
     main: ["fld_infection", "fld_infection", "fld_infection", "fld_human_combat", "fld_human_combat", "fld_human_combat", "fld_elite_combat", "fld_elite_combat", "fld_elite_combat", "fld_carrier", "fld_carrier", "fld_carrier", "fld_stalker", "fld_stalker", "fld_ranged", "fld_ranged", "fld_tank", "fld_tank", "fld_proto_keyes", "fld_gravemind", "fld_library", "fld_library", "fld_monument", "fld_monument", "fld_floodgate", "neu_respawn", "fld_spore_ambush", "fld_spore_ambush", "neu_bubble", "neu_bubble"],
-    extra: []
+    extra: [],
+    quick: [
+      "fld_infection","fld_infection","fld_human_combat","fld_human_combat","fld_elite_combat","fld_elite_combat",
+      "fld_carrier","fld_carrier","fld_stalker","fld_ranged","fld_tank","fld_gravemind",
+      "fld_library","fld_monument","fld_floodgate","neu_respawn",
+      "fld_spore_ambush","fld_spore_ambush","neu_bubble","neu_bubble"
+    ]
   },
   Sentinel: {
     name: "Halo Array (Forerunner)", faction: "Sentinel",
     // v1.5 defense pass: 1 Enforcer / 1 Valhalla in core (pack headroom); Mythic + Respawn (Neutral) fill seats
     main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher", "neu_skull_mythic", "neu_respawn"],
-    extra: []
+    extra: [],
+    quick: [
+      "sen_spark","sen_spark","sen_aggressor","sen_aggressor","sen_enforcer",
+      "sen_array","sen_array","sen_ark","sen_index","sen_index","sen_quarantine","sen_maw",
+      "sen_delta","sen_valhalla","sen_protector","sen_monitor_ward",
+      "neu_bubble","neu_hardlight","sen_beam","neu_respawn"
+    ]
   }
 };
   const FACTION_PACKS = {
@@ -1492,7 +1591,7 @@
     {
       id: "fld_legacy", short: "LEG", icon: "🏚", name: "Infestation Legacy",
       desc: "Juggernaut, Infested High Charity, Spore Burst & Infestation",
-      cards: ["fld_juggernaut", "fld_juggernaut", "fld_infested_hc", "fld_spore", "fld_infestation", "neu_emp", "neu_plasma_overload", "neu_from_grave", "fld_biomass", "fld_biomass"]
+      cards: ["fld_juggernaut", "fld_juggernaut", "fld_infested_hc", "fld_spore", "fld_infestation", "neu_armor_lock", "neu_plasma_overload", "neu_from_grave", "fld_biomass", "fld_biomass"]
     }
   ],
   Sentinel: [
@@ -1529,5 +1628,21 @@
   Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
   Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
 };
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2B1' };
+  const DECK_SIZE_PRESETS = {
+  60: { label: "Standard (60)", packs: 3, coreKey: "main", coreLen: 30 },
+  50: { label: "Quick Play (50)", packs: 2, coreKey: "main", coreLen: 30 },
+  40: { label: "Quick Play (40)", packs: 2, coreKey: "quick", coreLen: 20 }
+};
+  const RVB_PACK = {
+  id: "neu_rvb", short: "RVB", icon: "🔴", name: "Red vs Blue",
+  desc: "Blood Gulch classics — Neutral draftable by UNSC / Covenant / Flood (not Sentinel)",
+  neutral: true,
+  cards: ["neu_rvb_puma","neu_rvb_worst_throw","neu_rvb_church_rifle","neu_rvb_church","neu_rvb_caboose","neu_rvb_tucker_sword","neu_rvb_sheila","neu_rvb_tex","neu_rvb_why_here","neu_rvb_grifball"]
+};
+  function getFactionPackList(faction) {
+    const base = (FACTION_PACKS[faction] || []).slice();
+    if (faction !== "Sentinel" && !base.some(p => p.id === "neu_rvb")) base.push(RVB_PACK);
+    return base;
+  }
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, DECK_SIZE_PRESETS, RVB_PACK, getFactionPackList, extractedFrom: 'index.html', badgeHint: 'v1.5-2B2' };
 });
