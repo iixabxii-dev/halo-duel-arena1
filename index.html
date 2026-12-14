@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1B-3]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1C-1a]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -538,13 +538,13 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 1B-3 • ELITE LADDER + LIVE ART</span>
+      <span class="tag">PASS 1C-1a • ALPHA-NINE &amp; ORDERS</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-1B3 CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-1C1A CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -644,7 +644,7 @@
           <img id="insp-img" class="card-img" referrerpolicy="no-referrer" loading="lazy" alt="">
         </div>
         <div id="insp-name">Hover or click any card</div>
-        <div id="insp-meta">Halo TCG v1.5 — Pass 1B-3</div>
+        <div id="insp-meta">Halo TCG v1.5 — Pass 1C-1a</div>
         <div id="insp-art-tools" class="art-tools" hidden>
           <div class="art-tools-label">Card Art Override</div>
           <div class="art-tools-row">
@@ -790,6 +790,8 @@ const ASSETS = {
     default: "https://www.halopedia.org/images/3/3e/HCEA_Installation04Menu_Concept_1.jpg",
     unsc_autumn: "https://www.halopedia.org/images/a/af/Reach-Concept-Autumn-Depart.jpg",
     unsc_kizingo: "https://www.halopedia.org/images/1/1b/H3ODST-KizingoBoulevardScorpionFires.png",
+    unsc_reach: "https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg",
+    unsc_mombasa: "https://www.halopedia.org/images/9/9d/HW2-BlitzODSTs.jpg",
     cov_highcharity: "https://www.halopedia.org/images/8/87/H2_HighCharity_Concept_1.jpg"
   },
   emblems: {
@@ -1284,7 +1286,144 @@ const CARD_DB = {
     tags: ["Covenant"],
     url: "https://www.halopedia.org/images/b/b1/H2_Zanzibar_Overview.png",
     desc: "When an opponent's monster declares an attack: NEGATE the attack and your strongest face-up monster gains +300 permanent ATK."
-  }
+  },
+  // --- PASS 1C-1a: ALPHA-NINE, KEYES COMMAND & ORDERS ---
+  unsc_buck: {
+    id: "unsc_buck", name: "Gunnery Sgt. Edward Buck", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
+    level: 4, atk: 1900, def: 1400, tags: ["UNSC", "Human", "ODST", "AlphaNine"],
+    url: "https://www.halopedia.org/images/9/9d/HW2-BlitzODSTs.jpg",
+    altUrls: ["https://www.halopedia.org/images/8/89/H3ODST_DropPod_Concept_2.jpg"], crop: "crop-portrait",
+    desc: "Alpha-Nine squad lead. All other face-up ODST monsters you control gain +300 ATK.",
+    quote: "\"Welcome to Alpha-Nine.\""
+  },
+  unsc_rookie: {
+    id: "unsc_rookie", name: "The Rookie", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
+    level: 3, atk: 1400, def: 1500, tags: ["UNSC", "Human", "ODST", "AlphaNine"], scavenger: true,
+    url: "https://www.halopedia.org/images/8/89/H3ODST_DropPod_Concept_2.jpg", crop: "crop-portrait",
+    desc: "SCAVENGER: Can pick up dropped WEAPON EQUIPS from fallen allies. Quiet, deadly, and always listening.",
+    quote: "\"...\""
+  },
+  unsc_romeo: {
+    id: "unsc_romeo", name: "Romeo", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
+    level: 4, atk: 1700, def: 1100, tags: ["UNSC", "Human", "ODST", "AlphaNine"],
+    url: "https://www.halopedia.org/images/9/9c/HTMCC-HR_Jun%26Sniper.png", crop: "crop-portrait",
+    desc: "1/TURN IGNITION: Deal 400 sniper BURN damage to your opponent.",
+    quote: "\"One shot, one kill — mostly.\""
+  },
+  unsc_mickey: {
+    id: "unsc_mickey", name: "Mickey", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
+    level: 4, atk: 1600, def: 1600, tags: ["UNSC", "Human", "ODST", "AlphaNine"],
+    url: "https://www.halopedia.org/images/6/6b/HW2_Blitz_Pelican_Transport.png", crop: "crop-portrait",
+    desc: "1/TURN IGNITION: Destroy 1 Set Spell/Trap your opponent controls.",
+    quote: "\"I can fly anything.\""
+  },
+  unsc_dutch: {
+    id: "unsc_dutch", name: "Dutch", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
+    level: 4, atk: 1500, def: 2100, tags: ["UNSC", "Human", "ODST", "AlphaNine"],
+    url: "https://www.halopedia.org/images/d/d7/The_Squad.jpg", crop: "crop-portrait",
+    desc: "Heavy ordnance specialist. 1/TURN: The first time this card would be destroyed by battle each turn, it is not destroyed.",
+    quote: "\"I got your back, Rook.\""
+  },
+  unsc_jacob_keyes: {
+    id: "unsc_jacob_keyes", name: "Captain Jacob Keyes", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
+    level: 4, atk: 1600, def: 1900, tags: ["UNSC", "Human", "Keyes"],
+    url: "https://www.halopedia.org/images/e/e1/H2_In_Amber_Clad.jpg", crop: "crop-portrait",
+    desc: "When Normal Summoned: Add 1 UNSC Spell/Trap from your Deck to your hand. All other face-up UNSC monsters you control gain +300 DEF.",
+    quote: "\"Protocol is for those who need orders.\""
+  },
+  unsc_miranda_keyes: {
+    id: "unsc_miranda_keyes", name: "Commander Miranda Keyes", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
+    level: 5, atk: 1750, def: 1850, tags: ["UNSC", "Human", "Keyes"],
+    url: "https://www.halopedia.org/images/a/af/Reach-Concept-Autumn-Depart.jpg", crop: "crop-portrait",
+    desc: "1 Tribute. When Summoned: Add 1 UNSC Trap from your Deck to your hand. Other face-up ODST monsters you control gain +200 ATK.",
+    quote: "\"I'm giving the orders now.\""
+  },
+  unsc_chips: {
+    id: "unsc_chips", name: "PFC Chips Dubbo", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
+    level: 4, atk: 1700, def: 1200, tags: ["UNSC", "Human"], scavenger: true,
+    url: "https://www.halopedia.org/images/9/97/HW2_Blitz_Marines.png", crop: "crop-portrait",
+    desc: "SCAVENGER: Can pick up dropped WEAPON EQUIPS from fallen allies. Aussie marine with a knack for battlefield salvage.",
+    quote: "\"Beauty, mate!\""
+  },
+  unsc_reach: {
+    id: "unsc_reach", name: "Planet Reach – Fall of the Fortress", faction: "UNSC", cardType: "Spell", subType: "Field",
+    tags: ["UNSC", "Field"],
+    url: "https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg",
+    desc: "Field Spell: All UNSC monsters gain +200 ATK/DEF. 1/TURN, draw 1 card when a VEHICLE EQUIP you control is destroyed."
+  },
+  unsc_mombasa: {
+    id: "unsc_mombasa", name: "Planet Earth – New Mombasa", faction: "UNSC", cardType: "Spell", subType: "Field",
+    tags: ["UNSC", "Field"],
+    url: "https://www.halopedia.org/images/9/9d/HW2-BlitzODSTs.jpg",
+    desc: "Field Spell: Face-up ODST and Human monsters you control gain +400 ATK. Opponent monsters equipped with a Vehicle lose 300 ATK."
+  },
+  unsc_armory: {
+    id: "unsc_armory", name: "UNSC Armory", faction: "UNSC", cardType: "Spell", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/5/5b/HW2_Blitz_Warthog.png",
+    desc: "Add 1 WEAPON EQUIP or VEHICLE EQUIP from your Deck or GY to your hand."
+  },
+  unsc_warthog_run: {
+    id: "unsc_warthog_run", name: "Warthog Run", faction: "UNSC", cardType: "Spell", subType: "Quick-Play",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/5/5b/HW2_Blitz_Warthog.png",
+    desc: "QUICK-PLAY: Target 1 face-up monster you control equipped with a VEHICLE EQUIP; it cannot be destroyed by battle or card effects this turn. Draw 1 card during the End Phase."
+  },
+  unsc_objective_survive: {
+    id: "unsc_objective_survive", name: "Objective: Survive", faction: "UNSC", cardType: "Spell", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/3/3e/HCEA_Installation04Menu_Concept_1.jpg",
+    desc: "Until the End Phase, face-up UNSC monsters you control cannot be destroyed by battle. If you control a Spartan: draw 1 card."
+  },
+  unsc_boom_headshot: {
+    id: "unsc_boom_headshot", name: "Boom, Headshot", faction: "UNSC", cardType: "Spell", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/4/41/H3_Guardian_SniperTowerOverlook.jpg",
+    desc: "Destroy 1 face-up opponent monster with DEF ≤ 1600, then deal 400 BURN damage."
+  },
+  unsc_tip_spear: {
+    id: "unsc_tip_spear", name: "Tip of the Spear", faction: "UNSC", cardType: "Spell", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg",
+    desc: "Special Summon 1 Lv ≤ 6 Spartan from your hand. It gains +500 ATK this turn."
+  },
+  unsc_archer: {
+    id: "unsc_archer", name: "Archer Missile Salvo", faction: "UNSC", cardType: "Spell", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    desc: "Deal 300 BURN damage for each face-up UNSC monster you control (max 1500). You may also destroy 1 Spell/Trap your opponent controls."
+  },
+  unsc_wake_me: {
+    id: "unsc_wake_me", name: "Wake Me, When You Need Me", faction: "UNSC", cardType: "Trap", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/0/08/H3_-_Concept_-_Master_chief.jpg", crop: "crop-portrait",
+    desc: "When a UNSC monster you control is destroyed: Special Summon 1 Spartan monster from your GY."
+  },
+  unsc_im_ready: {
+    id: "unsc_im_ready", name: "I'm Ready! How 'Bout You?!", faction: "UNSC", cardType: "Trap", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/7/75/HW2_Blitz_Sergeant_Johnson.jpg", crop: "crop-portrait",
+    desc: "When an opponent's monster declares an attack: NEGATE the attack, and if that monster's ATK is ≤ 2000, destroy it."
+  },
+  unsc_send_bang: {
+    id: "unsc_send_bang", name: "Send Me Out... With a Bang", faction: "UNSC", cardType: "Trap", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    desc: "When a UNSC monster you control is destroyed by battle: Destroy the opposing monster that battled it, then deal 500 BURN damage."
+  },
+  unsc_dont_promise: {
+    id: "unsc_dont_promise", name: "Don't Make a Girl a Promise...", faction: "UNSC", cardType: "Trap", subType: "Counter",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/f/fb/H2A_-_Cortana.png", crop: "crop-watermark-trim",
+    desc: "COUNTER: When your opponent activates a Spell Card: NEGATE the activation, and if you do, destroy that card."
+  },
+  unsc_winter: {
+    id: "unsc_winter", name: "Winter Contingency", faction: "UNSC", cardType: "Trap", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://www.halopedia.org/images/a/af/Reach-Concept-Autumn-Depart.jpg",
+    desc: "When you take battle damage: Special Summon 1 Lv ≤ 4 UNSC monster from your Deck, then end the Battle Phase."
+  },
+
 };
 
 /* STRICTLY FACTION-SPECIFIC 30-CARD CORES + 4×10-CARD PACKS = 60 CARDS */
@@ -1331,23 +1470,23 @@ const FACTION_PACKS = {
   UNSC: [
     {
       id: "unsc_vehicles", short: "VEH", icon: "🚙", name: "Vehicles Pack",
-      desc: "Mechanized Armor, Foehammer/Forge recovery & Bail Out",
-      cards: ["unsc_foehammer","unsc_foehammer","unsc_forge","unsc_forge","unsc_warthog","unsc_warthog","unsc_scorpion","unsc_scorpion","unsc_kizingo","unsc_kizingo"]
+      desc: "Armor, Reach/Mombasa Fields, Warthog Run, Armory & Archer Salvo",
+      cards: ["unsc_foehammer","unsc_forge","unsc_warthog","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","unsc_armory","unsc_archer"]
     },
     {
       id: "unsc_weapons", short: "WPN", icon: "🔫", name: "Weapons Pack",
-      desc: "Spartan-III Recon, Flamethrowers, Snipers & Frags",
-      cards: ["unsc_recon","unsc_recon","unsc_recon","unsc_odst","unsc_flamer","unsc_flamer","unsc_sniper","unsc_sniper","unsc_frag","unsc_frag"]
+      desc: "Alpha-Nine ODSTs, Recon, Flamer, Sniper, Frags & Boom Headshot",
+      cards: ["unsc_buck","unsc_rookie","unsc_romeo","unsc_mickey","unsc_dutch","unsc_recon","unsc_flamer","unsc_sniper","unsc_frag","unsc_boom_headshot"]
     },
     {
       id: "unsc_command", short: "CMD", icon: "★", name: "Command Pack",
-      desc: "Noble Team (Carter, Kat, Jun, Emile, Jorge, Six), Master Chief, Cortana Fusion & MIA",
-      cards: ["unsc_carter","unsc_kat","unsc_jun","unsc_emile","unsc_jorge","unsc_noble_six","unsc_chief","unsc_cortana","unsc_luck","unsc_mia"]
+      desc: "Noble Team, Keyes Command, Chips Dubbo & Tip of the Spear",
+      cards: ["unsc_carter","unsc_kat","unsc_jun","unsc_emile","unsc_jorge","unsc_noble_six","unsc_jacob_keyes","unsc_miranda_keyes","unsc_chips","unsc_tip_spear"]
     },
     {
       id: "unsc_support", short: "SUP", icon: "🛡", name: "Support Pack",
-      desc: "ODST Drops, Draw Power, MAC Strike & Ambush Traps",
-      cards: ["unsc_stacker","unsc_foehammer","unsc_drop","unsc_desperate","unsc_amber","unsc_mac","neu_bubble","unsc_bomb","unsc_bomb","unsc_bloodgulch"]
+      desc: "Survive Orders, Alpha-Nine Traps, Winter Contingency & Bomb",
+      cards: ["unsc_stacker","unsc_drop","unsc_desperate","unsc_objective_survive","unsc_wake_me","unsc_im_ready","unsc_send_bang","unsc_dont_promise","unsc_winter","unsc_bomb"]
     }
   ],
   Covenant: [
@@ -1910,6 +2049,9 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
     if (d.id === "unsc_forge" && oppMon && (hasTag(oppMon, "Elite") || hasTag(oppMon, "Brute"))) atk += 300;
     if ((hasTag(mon, "Human") || hasTag(mon, "Spartan")) && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "unsc_johnson")) atk += 300;
     if (hasTag(mon, "Spartan") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "unsc_carter")) { atk += 300; def += 300; }
+    if (hasTag(mon, "ODST") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "unsc_buck")) atk += 300;
+    if (hasTag(mon, "ODST") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "unsc_miranda_keyes")) atk += 200;
+    if (hasTag(mon, "UNSC") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "unsc_jacob_keyes")) def += 300;
     if (d.id === "cov_brute_minor" && (state[side].gy || []).some(c => getCardDef(c).cardType === "Monster" && hasTag(c, "Brute"))) atk += 400;
     if (hasTag(mon, "Brute") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "cov_brute_chieftain")) atk += 300;
     if (d.id === "cov_drones" && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && hasTag(m, "Covenant"))) atk += 300;
@@ -1917,9 +2059,14 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
 
     if (state.field) {
       if (state.field.id === "unsc_autumn" && hasTag(mon, "UNSC")) { atk += 200; def += 200; }
+      if (state.field.id === "unsc_reach" && hasTag(mon, "UNSC")) { atk += 200; def += 200; }
+      if (state.field.id === "unsc_mombasa" && (hasTag(mon, "ODST") || hasTag(mon, "Human"))) atk += 400;
+      if (state.field.id === "unsc_mombasa" && hasVehicle && mon.owner !== side) {}
       if (state.field.id === "unsc_kizingo" && hasVehicle) { atk += 400; def += 400; piercing = true; }
       if (state.field.id === "cov_highcharity" && hasTag(mon, "Covenant")) atk += 300;
     }
+    // New Mombasa debuff applies to opponent vehicles when evaluating their monsters
+    if (state && state.field && state.field.id === "unsc_mombasa" && state.fieldOwner !== side && hasVehicle) atk -= 300;
 
     for (const { st } of eqs) {
       if (st.id === "unsc_warthog") atk += 400;
@@ -2101,7 +2248,32 @@ function dealDamage(targetSide, amount, reason = "", isKey = false) {
   state[targetSide].lp = Math.max(0, state[targetSide].lp - amount);
   logMsg(`${targetSide === "player" ? "Player" : "AI"} took ${amount} damage (${reason || "Battle"}) → LP: ${state[targetSide].lp}`,
     { cls: "battle", tag: isKey ? "DAMAGE" : "", tagCls: "lt-wipe", isKey: isKey || amount >= 1500 });
+  if (/battle/i.test(reason || "") || reason === "" || reason === "Battle" || reason === "Direct Attack" || reason === "Piercing") {
+    maybeWinterContingency(targetSide, amount);
+  }
   if (state[targetSide].lp <= 0) endGame(oppSide(targetSide), `${targetSide === "player" ? "Player" : "AI"}'s LP dropped to 0!`);
+}
+
+function maybeWinterContingency(targetSide, amount) {
+  if (!state || state.gameOver || amount <= 0 || state.phase !== "BP") return;
+  const s = getSide(targetSide);
+  const idx = s.st.findIndex(st => st && st.id === "unsc_winter" && (!st.faceDown || st.setTurn < state.turn));
+  if (idx === -1) return;
+  const slot = firstEmptySlot(s.monsters);
+  const pool = s.deck.filter(c => getCardDef(c).cardType === "Monster" && hasTag(c, "UNSC") && (getCardDef(c).level || 0) <= 4);
+  if (slot === -1 || pool.length === 0) return;
+  destroyST(targetSide, idx, false);
+  const picked = pool.sort((a, b) => getCardDef(b).atk - getCardDef(a).atk)[0];
+  const di = s.deck.findIndex(c => c.uid === picked.uid);
+  if (di !== -1) {
+    const sp = s.deck.splice(di, 1)[0]; shuffle(s.deck);
+    sp.pos = "ATK"; sp.faceDown = false; sp.summonTurn = state.turn;
+    s.monsters[slot] = sp;
+    state.phase = "MP2";
+    logMsg(`Winter Contingency → Special Summoned ${getCardDef(sp).name} from Deck and ended the Battle Phase!`, { cls: targetSide, tag: "WINTER", tagCls: "lt-info", isKey: true });
+    pushActionCallout("WINTER CONTINGENCY", getCardDef(sp).name + " Deployed!", "Battle Phase ended.", "info");
+    renderAll();
+  }
 }
 
 function updateBackdrop() {
@@ -2214,6 +2386,7 @@ function endPlayerTurn() { if (!state || state.gameOver || state.active !== "pla
 
 function endTurn(side) {
   if (!state || state.gameOver) return;
+  resolveEndPhaseDraws(side);
   for (const s of ["player", "ai"]) {
     for (let i = 0; i < 5; i++) {
       const m = state[s].monsters[i];
@@ -2257,6 +2430,11 @@ function destroyST(side, idx, byEffect = true, causeName = "") {
   if (wasVehicle && state.field && state.field.id === "unsc_kizingo" && state.fieldDrawUsedTurn[side] !== state.turn) {
     state.fieldDrawUsedTurn[side] = state.turn;
     logMsg(`Kizingo Boulevard triggered on Vehicle Equip destruction → ${side === "player" ? "You" : "AI"} draw 1 card!`, { cls: side, tag: "DRAW", tagCls: "lt-info", isKey: true });
+    drawCard(side, 1, true);
+  }
+  if (wasVehicle && state.field && state.field.id === "unsc_reach" && state.fieldOwner === side && state.fieldDrawUsedTurn[side] !== state.turn) {
+    state.fieldDrawUsedTurn[side] = state.turn;
+    logMsg(`Planet Reach triggered on Vehicle Equip destruction → ${side === "player" ? "You" : "AI"} draw 1 card!`, { cls: side, tag: "DRAW", tagCls: "lt-info", isKey: true });
     drawCard(side, 1, true);
   }
 }
@@ -2381,7 +2559,11 @@ async function tryDestroyMonster(side, idx, opts = {}) {
   const d = getCardDef(m);
 
   if (m.tempProtectedTurn === state.turn) {
-    logMsg(`Luck protected ${d.name} → Destruction negated!`, { cls: side, tag: "PROTECTED", tagCls: "lt-info", isKey: true });
+    logMsg(`Protection effect saved ${d.name} → Destruction negated!`, { cls: side, tag: "PROTECTED", tagCls: "lt-info", isKey: true });
+    return false;
+  }
+  if (opts.byBattle && state.objectiveSurviveTurn === state.turn && state.objectiveSurviveSide === side && hasTag(m, "UNSC")) {
+    logMsg(`Objective: Survive prevented battle destruction of ${d.name}!`, { cls: side, tag: "SURVIVE", tagCls: "lt-info", isKey: true });
     return false;
   }
   if (opts.byBattle && m.id === "unsc_recon" && getEquipsForMonster(side, m.uid).some(e => hasTag(e.st, "Weapon")) && m.battleProtectUsedTurn !== state.turn) {
@@ -2394,6 +2576,13 @@ async function tryDestroyMonster(side, idx, opts = {}) {
     const msg = `Jackal Shield raised its point-defense gauntlet (1/turn) → ${opts.cause || "Battle"} could not destroy it.`;
     logMsg(msg, { cls: side, tag: "PROTECTED", tagCls: "lt-info", isKey: true });
     pushActionCallout("SHIELD UP", "Jackal Shield Holds!", msg, "info");
+    return false;
+  }
+  if (opts.byBattle && m.id === "unsc_dutch" && m.battleProtectUsedTurn !== state.turn) {
+    m.battleProtectUsedTurn = state.turn;
+    const msg = `Dutch (1/turn) braced behind heavy cover → ${opts.cause || "Battle"} could not destroy him.`;
+    logMsg(msg, { cls: side, tag: "ALPHA-NINE", tagCls: "lt-info", isKey: true });
+    pushActionCallout("DUTCH", "Heavy Cover Holds!", msg, "info");
     return false;
   }
   if (opts.byBattle && m.id === "unsc_noble_six" && m.battleProtectUsedTurn !== state.turn) {
@@ -2446,7 +2635,44 @@ async function tryDestroyMonster(side, idx, opts = {}) {
   }
   await sendMonsterOffField(side, idx, opts.banish ? "banish" : "gy", !!opts.byBattle, opts.cause);
   if (opts.byBattle && m.id === "unsc_emile" && opts.battlerUid) await resolveEmileRetaliation(side, opts.battlerUid);
+  await resolveUNSCDestructionTraps(side, m, !!opts.byBattle, opts.battlerUid || null);
   return true;
+}
+
+async function resolveUNSCDestructionTraps(side, destroyedMon, byBattle, battlerUid) {
+  if (!state || state.gameOver || !destroyedMon || !hasTag(destroyedMon, "UNSC")) return;
+  const s = getSide(side);
+  // Wake Me, When You Need Me
+  const wakeIdx = s.st.findIndex(st => st && st.id === "unsc_wake_me" && (!st.faceDown || st.setTurn < state.turn));
+  if (wakeIdx !== -1) {
+    const gySpartans = s.gy.filter(c => getCardDef(c).cardType === "Monster" && hasTag(c, "Spartan"));
+    const slot = firstEmptySlot(s.monsters);
+    if (gySpartans.length > 0 && slot !== -1) {
+      destroyST(side, wakeIdx, false);
+      const picked = gySpartans.sort((a, b) => getCardDef(b).atk - getCardDef(a).atk)[0];
+      const gi = s.gy.findIndex(c => c.uid === picked.uid);
+      if (gi !== -1) {
+        const sp = s.gy.splice(gi, 1)[0];
+        sp.pos = "ATK"; sp.faceDown = false; sp.summonTurn = state.turn;
+        s.monsters[slot] = sp;
+        logMsg(`Wake Me, When You Need Me → Special Summoned ${getCardDef(sp).name} from GY!`, { cls: side, tag: "WAKE ME", tagCls: "lt-mia", isKey: true });
+        pushActionCallout("WAKE ME", getCardDef(sp).name + " Returns!", "Spartan Special Summoned from GY.", "mia");
+      }
+    }
+  }
+  // Send Me Out... With a Bang
+  if (byBattle && battlerUid) {
+    const bangIdx = s.st.findIndex(st => st && st.id === "unsc_send_bang" && (!st.faceDown || st.setTurn < state.turn));
+    if (bangIdx !== -1) {
+      const foeSide = oppSide(side);
+      const fi = state[foeSide].monsters.findIndex(x => x && x.uid === battlerUid);
+      destroyST(side, bangIdx, false);
+      if (fi !== -1) await tryDestroyMonster(foeSide, fi, { byBattle: false, cause: "Send Me Out... With a Bang" });
+      dealDamage(foeSide, 500, "Send Me Out... With a Bang", true);
+      logMsg(`Send Me Out... With a Bang → Destroyed the battling monster + 500 burn!`, { cls: side, tag: "BANG", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("WITH A BANG", "Final Stand!", "Battler destroyed + 500 burn.", "wipe");
+    }
+  }
 }
 
 async function resolveEmileRetaliation(side, battlerUid) {
@@ -2489,6 +2715,32 @@ function triggerOnSummonEffects(side, mon, wasTribute) {
     if (gyVeh !== -1) {
       const recovered = s.gy.splice(gyVeh, 1)[0]; s.hand.push(recovered);
       logMsg(`Sgt. John Forge Tribute Summon → Recovered ${getCardDef(recovered).name} from GY to hand!`, { cls: side, tag: "RECOVERY", tagCls: "lt-info", isKey: true });
+    }
+  } else if (mon.id === "unsc_jacob_keyes" && !wasTribute) {
+    const pool = s.deck.filter(c => ["Spell", "Trap"].includes(getCardDef(c).cardType) && hasTag(c, "UNSC"));
+    if (pool.length > 0) {
+      const take = (picked) => {
+        const i = s.deck.findIndex(c => c.uid === picked.uid);
+        if (i !== -1) { s.hand.push(s.deck.splice(i, 1)[0]); shuffle(s.deck); }
+        logMsg(`Captain Jacob Keyes Normal Summon → Searched ${side === "player" ? getCardDef(picked).name : "a UNSC Spell/Trap"}!`, { cls: side, tag: "ORDERS", tagCls: "lt-info", isKey: true });
+        pushActionCallout("KEYES", "Captain's Orders!", "Searched 1 UNSC Spell/Trap from Deck.", "info");
+        renderAll();
+      };
+      if (side === "player") pickCardFromList("Jacob Keyes — Search UNSC Spell/Trap", pool, take, true);
+      else take(pool[0]);
+    }
+  } else if (mon.id === "unsc_miranda_keyes") {
+    const pool = s.deck.filter(c => getCardDef(c).cardType === "Trap" && hasTag(c, "UNSC"));
+    if (pool.length > 0) {
+      const take = (picked) => {
+        const i = s.deck.findIndex(c => c.uid === picked.uid);
+        if (i !== -1) { s.hand.push(s.deck.splice(i, 1)[0]); shuffle(s.deck); }
+        logMsg(`Commander Miranda Keyes Summon → Searched ${side === "player" ? getCardDef(picked).name : "a UNSC Trap"}!`, { cls: side, tag: "ORDERS", tagCls: "lt-info", isKey: true });
+        pushActionCallout("MIRANDA", "Commander Keyes!", "Searched 1 UNSC Trap from Deck.", "info");
+        renderAll();
+      };
+      if (side === "player") pickCardFromList("Miranda Keyes — Search UNSC Trap", pool, take, true);
+      else take(pool[0]);
     }
   } else if (mon.id === "cov_tartarus") {
     const isCovWeapon = c => getCardDef(c).subType === "Equip" && hasTag(c, "Weapon") && hasTag(c, "Covenant");
@@ -2642,7 +2894,9 @@ const IGNITION_LABELS = {
   unsc_kat: "★ Kat Ignition: Destroy Opp Equip/Field",
   unsc_jun: "★ Jun Ignition: 400 Sniper Burn",
   unsc_jorge: "★ Jorge Ignition: Tribute → Banish",
-  cov_truth: "★ Truth Ignition: Search Covenant S/T"
+  cov_truth: "★ Truth Ignition: Search Covenant S/T",
+  unsc_romeo: "★ Romeo Ignition: 400 Sniper Burn",
+  unsc_mickey: "★ Mickey Ignition: Pop Set S/T"
 };
 
 function getTruthTargets(side) {
@@ -2679,6 +2933,8 @@ function canActivateIgnition(side, mon) {
   if (mon.id === "cov_arbiter_rtas") return state[opp].st.some(Boolean) || state[opp].monsters.some(m => m && getCardDef(m).isToken);
   if (mon.id === "unsc_kat") return getKatTargets(side).length > 0;
   if (mon.id === "unsc_jun") return true;
+  if (mon.id === "unsc_romeo") return true;
+  if (mon.id === "unsc_mickey") return state[opp].st.some(st => st && st.faceDown);
   if (mon.id === "unsc_jorge") return getJorgeTargets(side).length > 0;
   if (mon.id === "cov_truth") return getTruthTargets(side).length > 0;
   return false;
@@ -2766,6 +3022,22 @@ async function activateMonsterIgnition(side, monUid) {
     pushActionCallout("IGNITION", "Jun-A266 Sniper Shot!", "400 burn damage straight to LP.", "wipe");
     dealDamage(opp, 400, "Jun-A266 Sniper Ignition", true);
     renderAll();
+  } else if (mon.id === "unsc_romeo") {
+    mon.ignitionUsedTurn = state.turn;
+    const msg = `Romeo (Ignition) took the shot → ${opp === "ai" ? "AI" : "Player"} takes 400 sniper burn.`;
+    logMsg(msg, { cls: side, tag: "ALPHA-NINE", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("HEADSHOT", "Romeo!", "400 sniper burn damage.", "wipe");
+    dealDamage(opp, 400, "Romeo Sniper Ignition", true);
+    renderAll();
+  } else if (mon.id === "unsc_mickey") {
+    const sets = state[opp].st.map((st, i) => ({ st, i })).filter(x => x.st && x.st.faceDown);
+    if (sets.length === 0) return;
+    mon.ignitionUsedTurn = state.turn;
+    destroyST(opp, sets[0].i, true, "Mickey");
+    const msg = `Mickey (Ignition) cracked open a Set Spell/Trap → destroyed face-down backrow.`;
+    logMsg(msg, { cls: side, tag: "ALPHA-NINE", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("SABOTAGE", "Mickey!", msg, "wipe");
+    renderAll();
   } else if (mon.id === "unsc_jorge") {
     const targets = getJorgeTargets(side);
     if (targets.length === 0) return;
@@ -2841,6 +3113,28 @@ function openEquipIgnitionPopover(e, st) {
   showPopover(e, getCardDef(st).name, [{ label: "★ Wraith Mortar: 300 Burn", fn: () => activateEquipIgnition("player", st.uid) }]);
 }
 
+function tryNegateOpponentSpell(activatorSide, card) {
+  const defSide = oppSide(activatorSide);
+  const s = getSide(defSide);
+  const idx = s.st.findIndex(st => st && st.faceDown && st.id === "unsc_dont_promise" && st.setTurn < state.turn);
+  if (idx === -1) return false;
+  const trap = s.st[idx];
+  destroyST(defSide, idx, false);
+  logMsg(`${defSide === "player" ? "You" : "AI"} sprung Counter Trap: Don't Make a Girl a Promise... → NEGATED ${getCardDef(card).name}!`, { cls: defSide, tag: "COUNTER", tagCls: "lt-trap", isKey: true });
+  pushActionCallout("COUNTER", "Don't Make a Girl a Promise...", `Negated ${getCardDef(card).name}!`, "trap");
+  // Destroy the negated spell (remove from hand/field without resolving)
+  const act = getSide(activatorSide);
+  const hi = act.hand.findIndex(c => c && c.uid === card.uid);
+  if (hi !== -1) act.gy.push(act.hand.splice(hi, 1)[0]);
+  else {
+    const si = act.st.findIndex(c => c && c.uid === card.uid);
+    if (si !== -1) { act.st[si] = null; act.gy.push(card); }
+    else act.gy.push(card);
+  }
+  renderAll();
+  return true;
+}
+
 async function activateSpell(side, cardUid, fromZone = "hand") {
   const s = getSide(side), opp = oppSide(side);
   const src = fromZone === "hand" ? s.hand : s.st;
@@ -2851,6 +3145,8 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     if (fromZone === "hand") { const i = s.hand.findIndex(c => c.uid === cardUid); if (i !== -1) s.hand.splice(i, 1); }
     else { const i = s.st.findIndex(c => c && c.uid === cardUid); if (i !== -1) s.st[i] = null; }
   };
+
+  if (d.cardType === "Spell" && tryNegateOpponentSpell(side, card)) return;
 
   if (d.subType === "Field") {
     removeCard();
@@ -3062,13 +3358,115 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     } else if (targets.length > 0) {
       const picked = targets[0];
       if (tryActiveCamoNegate(opp, picked, side, card, { consumeAlreadyRemoved: true })) {
-        // spell already removed above; ensure GY
         if (!s.gy.some(c => c && c.uid === card.uid)) s.gy.push(card);
       } else {
         const ti = state[opp].monsters.findIndex(m => m && m.uid === picked.uid);
         if (ti !== -1) await tryDestroyMonster(opp, ti, { byBattle: false, banish: true, cause: `Type-3 Brute Firebomb (${side === "player" ? "You" : "AI"})` });
       }
     }
+    renderAll(); return;
+  }
+
+  // --- PASS 1C-1a UNSC ORDERS ---
+  if (d.id === "unsc_armory") {
+    const pool = [...s.deck, ...s.gy].filter(c => getCardDef(c).subType === "Equip" && (hasTag(c, "Weapon") || hasTag(c, "Vehicle")));
+    if (pool.length === 0) return;
+    removeCard(); s.gy.push(card);
+    const take = (picked) => {
+      let i = s.deck.findIndex(c => c.uid === picked.uid);
+      if (i !== -1) { s.hand.push(s.deck.splice(i, 1)[0]); shuffle(s.deck); }
+      else { i = s.gy.findIndex(c => c.uid === picked.uid); if (i !== -1) s.hand.push(s.gy.splice(i, 1)[0]); }
+      logMsg(`UNSC Armory → Reloaded ${side === "player" ? getCardDef(picked).name : "an Equip"} to hand.`, { cls: side, tag: "ARMORY", tagCls: "lt-info", isKey: true });
+      pushActionCallout("ARMORY", "Gear Up!", "Weapon/Vehicle Equip added to hand.", "info");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("UNSC Armory — Add Weapon/Vehicle Equip", pool, take, true);
+    else take(pool.find(c => hasTag(c, "Weapon")) || pool[0]);
+    return;
+  }
+
+  if (d.id === "unsc_warthog_run") {
+    const targets = activeMonsters(side).filter(m => !m.faceDown && getEquipsForMonster(side, m.uid).some(e => hasTag(e.st, "Vehicle")));
+    if (targets.length === 0) { if (side === "player") showToast("Need a Vehicle-equipped monster."); return; }
+    const buff = (picked) => {
+      removeCard(); s.gy.push(card);
+      picked.tempProtectedTurn = state.turn;
+      state.warthogRunDrawSide = side;
+      state.warthogRunDrawTurn = state.turn;
+      logMsg(`Warthog Run protected ${getCardDef(picked).name} this turn → End Phase draw armed.`, { cls: side, tag: "WARTHOG RUN", tagCls: "lt-bail", isKey: true });
+      pushActionCallout("WARTHOG RUN", getCardDef(picked).name + " Protected!", "Battle/effect destruction blocked this turn; draw at End Phase.", "bail");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Warthog Run — Protect Vehicle Driver", targets, buff, false);
+    else buff(targets.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0]);
+    return;
+  }
+
+  if (d.id === "unsc_objective_survive") {
+    removeCard(); s.gy.push(card);
+    state.objectiveSurviveTurn = state.turn;
+    state.objectiveSurviveSide = side;
+    const hasSpartan = activeMonsters(side).some(m => !m.faceDown && hasTag(m, "Spartan"));
+    if (hasSpartan) drawCard(side, 1, true);
+    logMsg(`Objective: Survive → Your UNSC monsters cannot be destroyed by battle this turn${hasSpartan ? " + drew 1" : ""}.`, { cls: side, tag: "ORDERS", tagCls: "lt-info", isKey: true });
+    pushActionCallout("SURVIVE", "Hold the Line!", "UNSC monsters are battle-indestructible this turn.", "info");
+    renderAll(); return;
+  }
+
+  if (d.id === "unsc_boom_headshot") {
+    const targets = activeMonsters(opp).filter(m => !m.faceDown && getEffectiveStats(m, opp).def <= 1600);
+    if (targets.length === 0) return;
+    const pop = async (picked) => {
+      if (canUseActiveCamo(picked)) {
+        removeCard();
+        tryActiveCamoNegate(opp, picked, side, card, { consumeAlreadyRemoved: true, gyCard: card });
+        if (!s.gy.some(c => c && c.uid === card.uid)) s.gy.push(card);
+        renderAll(); return;
+      }
+      removeCard(); s.gy.push(card);
+      const ti = state[opp].monsters.findIndex(m => m && m.uid === picked.uid);
+      if (ti !== -1) await tryDestroyMonster(opp, ti, { byBattle: false, cause: "Boom, Headshot" });
+      dealDamage(opp, 400, "Boom, Headshot", true);
+      logMsg(`Boom, Headshot → Destroyed ${getCardDef(picked).name} + 400 burn!`, { cls: side, tag: "HEADSHOT", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("HEADSHOT", "Boom!", `${getCardDef(picked).name} eliminated + 400 burn.`, "wipe");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Boom, Headshot — Destroy DEF≤1600", targets, pop, false);
+    else await pop(targets[0]);
+    return;
+  }
+
+  if (d.id === "unsc_tip_spear") {
+    const slot = firstEmptySlot(s.monsters);
+    const mons = s.hand.filter(c => c.uid !== cardUid && getCardDef(c).cardType === "Monster" && hasTag(c, "Spartan") && (getCardDef(c).level || 0) <= 6);
+    if (slot === -1 || mons.length === 0) return;
+    removeCard(); s.gy.push(card);
+    const drop = (picked) => {
+      const hi = s.hand.findIndex(c => c.uid === picked.uid);
+      if (hi !== -1) {
+        const sp = s.hand.splice(hi, 1)[0];
+        sp.pos = "ATK"; sp.faceDown = false; sp.summonTurn = state.turn; sp.tempAtkMod += 500;
+        s.monsters[slot] = sp;
+        logMsg(`Tip of the Spear → Special Summoned ${getCardDef(sp).name} with +500 ATK this turn!`, { cls: side, tag: "SPEAR", tagCls: "lt-info", isKey: true });
+        pushActionCallout("TIP OF THE SPEAR", getCardDef(sp).name + " Deployed!", "+500 ATK this turn.", "info");
+      }
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Tip of the Spear — SS Spartan ≤ Lv6", mons, drop, true);
+    else drop(mons.sort((a, b) => getCardDef(b).atk - getCardDef(a).atk)[0]);
+    return;
+  }
+
+  if (d.id === "unsc_archer") {
+    const n = Math.min(5, activeMonsters(side).filter(m => !m.faceDown && hasTag(m, "UNSC")).length);
+    if (n === 0 && !state[opp].st.some(Boolean)) return;
+    removeCard(); s.gy.push(card);
+    const burn = n * 300;
+    if (burn > 0) dealDamage(opp, burn, "Archer Missile Salvo", true);
+    const stIdx = state[opp].st.findIndex(Boolean);
+    if (stIdx !== -1) destroyST(opp, stIdx, true, "Archer Missile Salvo");
+    logMsg(`Archer Missile Salvo → ${burn} burn${stIdx !== -1 ? " + popped 1 backrow" : ""}.`, { cls: side, tag: "SALVO", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("ARCHER SALVO", "Missiles Away!", `${burn} burn damage` + (stIdx !== -1 ? " and backrow destroyed." : "."), "wipe");
     renderAll(); return;
   }
 }
@@ -3107,7 +3505,7 @@ function getEligibleAttackResponses(defSide, attacker) {
   const list = [];
   s.st.forEach((st, i) => {
     if (!st || !st.faceDown || st.setTurn >= state.turn) return;
-    if (["neu_bubble", "cov_zanzibar"].includes(st.id)) list.push({ st, i });
+    if (["neu_bubble", "cov_zanzibar", "unsc_im_ready"].includes(st.id)) list.push({ st, i });
     else if (["unsc_bloodgulch", "cov_lockout"].includes(st.id) && !isBattleTrapImmune(attacker)) list.push({ st, i });
     else if (st.id === "unsc_bomb" && atkVal >= 2000 && !isBattleTrapImmune(attacker)) list.push({ st, i });
   });
@@ -3137,6 +3535,13 @@ async function resolveAttackResponse(defSide, respIdx, attackerSide, attackerUid
   if (st.id === "unsc_bloodgulch") { if (attIdx !== -1) await tryDestroyMonster(attackerSide, attIdx, { byBattle: false, cause: d.name }); return "negated"; }
   if (st.id === "cov_lockout") { if (attIdx !== -1) await tryDestroyMonster(attackerSide, attIdx, { byBattle: false, cause: d.name }); dealDamage(attackerSide, 400, "Lockout Ambush", true); return "negated"; }
   if (st.id === "unsc_bomb") { if (attIdx !== -1) await tryDestroyMonster(attackerSide, attIdx, { byBattle: false, cause: d.name }); dealDamage(attackerSide, 800, "Giving the Covenant Back Their Bomb", true); return "negated"; }
+  if (st.id === "unsc_im_ready") {
+    if (attIdx !== -1) {
+      const atk = getEffectiveStats(state[attackerSide].monsters[attIdx], attackerSide).atk;
+      if (atk <= 2000) await tryDestroyMonster(attackerSide, attIdx, { byBattle: false, cause: d.name });
+    }
+    return "negated";
+  }
   if (st.id === "cov_zanzibar") {
     const best = activeMonsters(defSide).filter(m => !m.faceDown).sort((a, b) => getEffectiveStats(b, defSide).atk - getEffectiveStats(a, defSide).atk)[0];
     if (best) best.permAtkMod += 300;
@@ -3238,6 +3643,14 @@ async function declareAttack(attSide, attackerUid, targetUid, onComplete = null)
   }
 }
 
+function resolveEndPhaseDraws(side) {
+  if (state && state.warthogRunDrawTurn === state.turn && state.warthogRunDrawSide === side) {
+    state.warthogRunDrawTurn = -1;
+    drawCard(side, 1, true);
+    logMsg(`Warthog Run End Phase → ${side === "player" ? "You" : "AI"} drew 1 card.`, { cls: side, tag: "WARTHOG RUN", tagCls: "lt-info", isKey: true });
+  }
+}
+
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
 async function runAITurn(myMatchId) {
@@ -3257,7 +3670,7 @@ async function runAITurn(myMatchId) {
         const d = getCardDef(c);
         if (d.cardType !== "Spell") return false;
         if (d.subType === "Field") return true;
-        if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing"].includes(d.id)) return true;
+        if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive"].includes(d.id)) return true;
         if (d.id === "cov_twoscarabs" && firstEmptySlot(ai.monsters) !== -1) return true;
         if (d.id === "unsc_mac" && countMonsters("player") >= (state.difficulty === "Legendary" ? 1 : 2)) return true;
         return false;
@@ -3299,6 +3712,8 @@ async function runAITurn(myMatchId) {
         if (d.subType === "Equip" && firstEmptySlot(ai.st) !== -1 && activeMonsters("ai").some(m => canEquipToMonster("ai", c, m))) return true;
         if (d.id === "unsc_luck" && (canFuse("ai", "unsc_luck") || activeMonsters("ai").some(m => !m.faceDown && (hasTag(m, "Human") || hasTag(m, "Spartan"))))) return true;
         if (d.id === "cov_schism" && (canFuse("ai", "cov_schism") || activeMonsters("ai").some(m => !m.faceDown && hasTag(m, "Covenant")))) return true;
+        if (d.id === "unsc_warthog_run" && activeMonsters("ai").some(m => !m.faceDown && getEquipsForMonster("ai", m.uid).some(e => hasTag(e.st, "Vehicle")))) return true;
+        if (d.id === "unsc_tip_spear" && firstEmptySlot(ai.monsters) !== -1 && ai.hand.some(h => h.uid !== c.uid && getCardDef(h).cardType === "Monster" && hasTag(h, "Spartan") && (getCardDef(h).level || 0) <= 6)) return true;
         return false;
       });
       if (!sp) break;
@@ -3639,7 +4054,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-1B3 PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-1C1A PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -3870,25 +4285,38 @@ function runSelfCheck() {
   const testSvg = generateCardSVG(CARD_DB.unsc_warthog, "diag_1");
   if (!testSvg || !testSvg.startsWith("<svg")) issues.push("Invalid SVG fallback");
 
+  // Pass 1C-1a Alpha-Nine & Orders
+  const C1A = ["unsc_buck","unsc_rookie","unsc_romeo","unsc_mickey","unsc_dutch","unsc_jacob_keyes","unsc_miranda_keyes","unsc_chips","unsc_reach","unsc_mombasa","unsc_armory","unsc_warthog_run","unsc_objective_survive","unsc_boom_headshot","unsc_tip_spear","unsc_archer","unsc_wake_me","unsc_im_ready","unsc_send_bang","unsc_dont_promise","unsc_winter"];
+  const unscPackCards = (FACTION_PACKS.UNSC || []).flatMap(p => p.cards);
+  C1A.forEach(id => {
+    if (!CARD_DB[id]) issues.push("Missing 1C-1a card " + id);
+    else if (CARD_DB[id].faction !== "UNSC") issues.push(id + " must be UNSC");
+    if (!unscPackCards.includes(id)) issues.push(id + " missing from UNSC packs");
+  });
+  if (CARD_DB.unsc_miranda_keyes && CARD_DB.unsc_miranda_keyes.atk >= CARD_DB.unsc_chief.atk) issues.push("Miranda must not outclass Master Chief");
+  if (CARD_DB.unsc_buck && CARD_DB.unsc_buck.atk >= CARD_DB.unsc_chief.atk) issues.push("Buck must not outclass Master Chief");
+  ["unsc_romeo","unsc_mickey"].forEach(id => { if (!IGNITION_LABELS[id]) issues.push("Missing Ignition for " + id); });
+  if (Object.values(CARD_DB).some(d => /Tell 'Em to Make It Count/i.test(d.name))) issues.push("Held-back Tell Em present");
+
   lastDiagIssues = issues;
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-1B3 PASS ✓";
-    badge.title = "Pass 1B-3 verified: Covenant deck preview side-fix, Elite power ladder (Blue < Red < Spec Ops ACTIVE CAMO < Zealot < Honor Guard < bosses), Noble Six below Master Chief with LONE WOLF, live art overrides in localStorage, plus all earlier 1B-2b rules.";
+    badge.textContent = "v1.5-1C1A PASS ✓";
+    badge.title = "Pass 1C-1a verified: Alpha-Nine (Buck/Rookie/Romeo/Mickey/Dutch), Keyes command, Chips Dubbo, Reach/Mombasa fields, Armory/Warthog Run/Survive/Headshot/Spear/Archer, and UNSC order traps — plus all 1B-3 rules.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-1B3 WARN";
+    badge.textContent = "v1.5-1C1A WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1B3 self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• UNSC &amp; Covenant 30-card Cores + 8×10-card Faction Packs verified<br>• All 8 possible 60-card 3-pack combinations verified (60 cards exact, max 3 copies/card)<br>• Deck preview correctly keys Player vs AI factions (Covenant preview fixed)<br>• Elite ladder: Blue &lt; Red &lt; Spec Ops (ACTIVE CAMO) &lt; Zealot &lt; Honor Guard &lt; bosses<br>• Noble Six sits below Master Chief with LONE WOLF battle survival<br>• Live art overrides persist via localStorage (per-card + reset-all)<br>• Prior Pass 1B-2a / 1B-2b Noble Team, Brutes, Wraith, Dual-Wield &amp; AI tiers retained</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1C1A self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• Prior 1B-3 Elite ladder, Noble Six, preview fix &amp; live art retained<br>• Alpha-Nine ODSTs + Keyes command wired into UNSC packs<br>• Reach/Mombasa Fields, Armory, Warthog Run, Survive, Headshot, Spear, Archer<br>• Wake Me / I'm Ready / With a Bang / Don't Make a Promise / Winter Contingency<br>• Tell 'Em to Make It Count remains held back</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-1B3 System Diagnostics", html, false);
+  openUiModal("v1.5-1C1A System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
