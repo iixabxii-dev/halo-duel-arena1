@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1C-2a]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1C-2b]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -538,7 +538,7 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 1C-2a • ARMORY &amp; CHAOS</span>
+      <span class="tag">PASS 1C-2b • SKULLS &amp; LASO</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
@@ -644,7 +644,7 @@
           <img id="insp-img" class="card-img" referrerpolicy="no-referrer" loading="lazy" alt="">
         </div>
         <div id="insp-name">Hover or click any card</div>
-        <div id="insp-meta">Halo TCG v1.5 — Pass 1C-2a</div>
+        <div id="insp-meta">Halo TCG v1.5 — Pass 1C-2b</div>
         <div id="insp-art-tools" class="art-tools" hidden>
           <div class="art-tools-label">Card Art Override</div>
           <div class="art-tools-row">
@@ -700,7 +700,7 @@
 <div id="setup-modal" class="modal-backdrop show">
   <div class="modal-box setup-wide">
     <div class="modal-head">
-      <h3>HALO TCG v1.5 — 60-CARD LOADOUT &amp; PACK PICKER [PASS 1B-2b]</h3>
+      <h3>HALO TCG v1.5 — 60-CARD LOADOUT &amp; PACK PICKER [PASS 1C-2b]</h3>
       <button class="modal-close" onclick="closeSetupModal()">✕</button>
     </div>
     <div class="modal-body">
@@ -1583,6 +1583,70 @@ const CARD_DB = {
     desc: "Destroy all face-up Equip Spells on the field."
   },
 
+  // --- PASS 1C-2b: COMBAT SKULLS, LEGENDARY & LASO ---
+  neu_skull_tilt: {
+    id: "neu_skull_tilt", name: "Skull: Tilt", faction: "Neutral", cardType: "Spell", subType: "Continuous",
+    tags: ["Neutral", "Skull", "Continuous"],
+    url: "https://www.halopedia.org/images/8/8a/Halo_3_Tilt_Skull.png", crop: "crop-skull",
+    desc: "CONTINUOUS SPELL (SKULL — TILT): While face-up, opponent monsters lose 300 ATK/DEF."
+  },
+  neu_skull_catch: {
+    id: "neu_skull_catch", name: "Skull: Catch", faction: "Neutral", cardType: "Spell", subType: "Continuous",
+    tags: ["Neutral", "Skull", "Continuous"],
+    url: "https://www.halopedia.org/images/2/20/Halo_3_Catch_Skull.png", crop: "crop-skull",
+    desc: "CONTINUOUS SPELL (SKULL — CATCH): When a monster is destroyed by battle, inflict 300 BURN to its controller."
+  },
+  neu_skull_cowbell: {
+    id: "neu_skull_cowbell", name: "Skull: Cowbell", faction: "Neutral", cardType: "Spell", subType: "Continuous",
+    tags: ["Neutral", "Skull", "Continuous"],
+    url: "https://www.halopedia.org/images/1/11/Halo_3_Cowbell_Skull.png", crop: "crop-skull",
+    desc: "CONTINUOUS SPELL (SKULL — COWBELL): While face-up, VEHICLE EQUIP bonuses grant an extra +300 ATK."
+  },
+  neu_skull_famine: {
+    id: "neu_skull_famine", name: "Skull: Famine", faction: "Neutral", cardType: "Spell", subType: "Continuous",
+    tags: ["Neutral", "Skull", "Continuous"],
+    url: "https://www.halopedia.org/images/d/d7/Halo_3_Famine_Skull.png", crop: "crop-skull",
+    desc: "CONTINUOUS SPELL (SKULL — FAMINE): While face-up, both players draw 1 fewer card during their Draw Phase (minimum 0)."
+  },
+  neu_skull_blackeye: {
+    id: "neu_skull_blackeye", name: "Skull: Black Eye", faction: "Neutral", cardType: "Spell", subType: "Continuous",
+    tags: ["Neutral", "Skull", "Continuous"],
+    url: "https://www.halopedia.org/images/4/4e/Halo_3_Black_Eye_Skull.png", crop: "crop-skull",
+    desc: "CONTINUOUS SPELL (SKULL — BLACK EYE): When you take battle damage, 1 of your face-up monsters gains +500 ATK until the End Phase (auto)."
+  },
+  neu_skull_mythic: {
+    id: "neu_skull_mythic", name: "Skull: Mythic", faction: "Neutral", cardType: "Spell", subType: "Continuous",
+    tags: ["Neutral", "Skull", "Continuous"],
+    url: "https://www.halopedia.org/images/6/6e/Halo_3_Mythic_Skull.png", crop: "crop-skull",
+    desc: "CONTINUOUS SPELL (SKULL — MYTHIC): While face-up, all face-up monsters lose 400 ATK."
+  },
+  neu_skull_thunderstorm: {
+    id: "neu_skull_thunderstorm", name: "Skull: Thunderstorm", faction: "Neutral", cardType: "Spell", subType: "Continuous",
+    tags: ["Neutral", "Skull", "Continuous"],
+    url: "https://www.halopedia.org/images/3/3c/Halo_3_Thunderstorm_Skull.png", crop: "crop-skull",
+    desc: "CONTINUOUS SPELL (SKULL — THUNDERSTORM): During each End Phase: Destroy 1 face-up Equip Spell on the field (controller chooses; AI auto)."
+  },
+  neu_skull_grunt_bday: {
+    id: "neu_skull_grunt_bday", name: "Skull: Grunt Birthday Party", faction: "Neutral", cardType: "Spell", subType: "Continuous",
+    tags: ["Neutral", "Skull", "Continuous"],
+    url: "https://www.halopedia.org/images/9/9a/Halo_3_Grunt_Birthday_Party_Skull.png", crop: "crop-skull",
+    desc: "CONTINUOUS SPELL (SKULL — GRUNT BIRTHDAY PARTY): When a Grunt is destroyed by battle, inflict 500 BURN to your opponent."
+  },
+  neu_legendary: {
+    id: "neu_legendary", name: "Legendary", faction: "Neutral", cardType: "Spell", subType: "Quick-Play",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    desc: "QUICK-PLAY (NON-TARGETING): Halve the ATK of your opponent's strongest face-up monster until the End Phase, then draw 1 card."
+  },
+  neu_laso: {
+    id: "neu_laso", name: "LASO (All Skulls On)", faction: "Neutral", cardType: "Spell", subType: "Continuous",
+    tags: ["Neutral", "Skull", "Continuous", "LASO"],
+    url: "https://www.halopedia.org/images/6/6e/Halo_3_Mythic_Skull.png", crop: "crop-skull",
+    desc: "CONTINUOUS SPELL (LASO): On activation — Halves both players' current LP, doubles the original ATK of all monsters on the field, and prevents direct attacks on the turn it is activated."
+  },
+
+
+
 
 };
 
@@ -1635,8 +1699,8 @@ const FACTION_PACKS = {
     },
     {
       id: "unsc_weapons", short: "WPN", icon: "🔫", name: "Weapons Pack",
-      desc: "Alpha-Nine ODSTs, Recon, Flamer, Sniper, Frags & Boom Headshot",
-      cards: ["unsc_buck","unsc_rookie","unsc_romeo","unsc_mickey","unsc_dutch","unsc_recon","unsc_flamer","unsc_sniper","unsc_frag","unsc_boom_headshot"]
+      desc: "Alpha-Nine ODSTs, Recon, Frags, Boom Headshot, EMP & From the Grave",
+      cards: ["unsc_buck","unsc_rookie","unsc_romeo","unsc_mickey","unsc_dutch","unsc_recon","neu_emp","neu_from_grave","unsc_frag","unsc_boom_headshot"]
     },
     {
       id: "unsc_command", short: "CMD", icon: "★", name: "Command Pack",
@@ -1645,13 +1709,13 @@ const FACTION_PACKS = {
     },
     {
       id: "unsc_support", short: "SUP", icon: "🛡", name: "Support Pack",
-      desc: "Survive Orders, Alpha-Nine Traps, Winter Contingency & Bomb",
-      cards: ["unsc_stacker","unsc_drop","unsc_desperate","unsc_objective_survive","unsc_wake_me","unsc_im_ready","unsc_send_bang","unsc_dont_promise","unsc_winter","unsc_bomb"]
+      desc: "Survive Orders, Alpha-Nine Traps, Winter Contingency, Respawn & Betrayal",
+      cards: ["unsc_drop","unsc_desperate","unsc_objective_survive","unsc_wake_me","unsc_im_ready","unsc_send_bang","unsc_dont_promise","unsc_winter","neu_respawn","neu_betrayal"]
     },
     {
       id: "unsc_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "MA5B, SPNKR, S2 Sniper, Hardlight Shield & Multiplayer Chaos tools",
-      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","neu_hardlight","neu_respawn","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack","neu_betrayal"]
+      desc: "Armory weapons, Combat Skulls (Tilt/Catch/Famine), Legendary & LASO",
+      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","neu_hardlight","neu_armor_lock","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_famine"]
     }
   ],
   Covenant: [
@@ -1672,13 +1736,13 @@ const FACTION_PACKS = {
     },
     {
       id: "cov_support", short: "SUP", icon: "🛡", name: "Support Pack",
-      desc: "Pink Mist, Grunt Charge, Were It So Easy, Drones & Ambush Traps",
-      cards: ["cov_grunts","cov_drones","cov_jackal_shield","cov_phantom","cov_lockout","cov_zanzibar","cov_pink_mist","cov_grunt_suicide","cov_were_it_so_easy","neu_bubble"]
+      desc: "Pink Mist, Grunt Charge, Were It So Easy, Drones & Chaos tools",
+      cards: ["cov_drones","cov_jackal_shield","cov_pink_mist","cov_grunt_suicide","cov_were_it_so_easy","neu_splatter","neu_plasma_nade","neu_skyjack","neu_assassination","neu_plasma_overload"]
     },
     {
       id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Gravity Hammer, Hardlight, Assassination, Camo, EMP & Chaos tools",
-      cards: ["cov_grav_hammer","neu_hardlight","neu_assassination","neu_active_camo","neu_plasma_overload","neu_emp","neu_from_grave","neu_killtacular","neu_respawn","neu_skyjack"]
+      desc: "Gravity Hammer, Combat Skulls, Legendary, LASO & Active Camo",
+      cards: ["cov_grav_hammer","neu_active_camo","neu_legendary","neu_laso","neu_skull_cowbell","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","neu_killtacular"]
     }
   ]
 };
@@ -1778,7 +1842,10 @@ const KEYWORD_RULES = [
   { re: /\bBURN\b/gi, label: "BURN", cls: "kw-burn" },
   { re: /\b(?:NON-TARGETING|COUNTER|QUICK-PLAY|NEGATE)\b/gi, label: null, cls: "kw-control" },
   { re: /\bACTIVE CAMO\b/gi, label: "ACTIVE CAMO", cls: "kw-camo" },
-  { re: /\bLONE WOLF\b/gi, label: "LONE WOLF", cls: "kw-lone" }
+  { re: /\bLONE WOLF\b/gi, label: "LONE WOLF", cls: "kw-lone" },
+  { re: /\b(?:CONTINUOUS SPELL|CONTINUOUS)\b/gi, label: "CONTINUOUS", cls: "kw-control" },
+  { re: /\bSKULL\b/gi, label: "SKULL", cls: "kw-burn" },
+  { re: /\bLASO\b/gi, label: "LASO", cls: "kw-fusion" }
 ];
 
 function extractKeywords(cardDef) {
@@ -2112,6 +2179,29 @@ function getSide(side) { return state[side]; }
 function oppSide(side) { return side === "player" ? "ai" : "player"; }
 function getCardDef(inst) { return CARD_DB[inst.id]; }
 function hasTag(inst, tag) { const d = getCardDef(inst); return d && Array.isArray(d.tags) && d.tags.includes(tag); }
+
+function faceUpSTEverywhere() {
+  const list = [];
+  if (!state) return list;
+  for (const s of ["player", "ai"]) {
+    state[s].st.forEach((st, idx) => { if (st && !st.faceDown) list.push({ st, side: s, idx }); });
+  }
+  return list;
+}
+function hasFaceUpST(id) {
+  return faceUpSTEverywhere().some(e => e.st.id === id);
+}
+function controllersOfFaceUpST(id) {
+  const out = [];
+  for (const s of ["player", "ai"]) {
+    if (state && state[s].st.some(st => st && !st.faceDown && st.id === id)) out.push(s);
+  }
+  return out;
+}
+function isBattleDamageReason(reason) {
+  const r = reason || "";
+  return /battle|direct attack|piercing|recoil|flyover/i.test(r) || r === "" || r === "Battle";
+}
 function firstEmptySlot(arr) { return arr.findIndex(x => x === null); }
 function activeMonsters(side) { return state[side].monsters.filter(Boolean); }
 function countMonsters(side) { return activeMonsters(side).length; }
@@ -2269,7 +2359,20 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
       if (st.id === "cov_grav_hammer") atk += 600;
       if (st.id === "neu_hardlight") def += 800;
     }
+
+    // Skull: Cowbell — Vehicle Equips give +300 extra ATK
+    if (hasVehicle && hasFaceUpST("neu_skull_cowbell")) atk += 300;
+
+    // Skull: Tilt — opponent of Tilt controller loses 300 ATK/DEF
+    for (const ctrl of controllersOfFaceUpST("neu_skull_tilt")) {
+      if (ctrl !== side) { atk -= 300; def -= 300; }
+    }
+
+    // Skull: Mythic — all face-up monsters lose 400 ATK
+    if (hasFaceUpST("neu_skull_mythic")) atk -= 400;
   }
+  // Legendary Quick-Play: halve ATK until End Phase
+  if (mon.legendaryHalveTurn === state.turn) atk = Math.floor(atk / 2);
   return { atk: Math.max(0, atk), def: Math.max(0, def), piercing, battleBanish };
 }
 
@@ -2437,10 +2540,24 @@ function dealDamage(targetSide, amount, reason = "", isKey = false) {
   state[targetSide].lp = Math.max(0, state[targetSide].lp - amount);
   logMsg(`${targetSide === "player" ? "Player" : "AI"} took ${amount} damage (${reason || "Battle"}) → LP: ${state[targetSide].lp}`,
     { cls: "battle", tag: isKey ? "DAMAGE" : "", tagCls: "lt-wipe", isKey: isKey || amount >= 1500 });
-  if (/battle/i.test(reason || "") || reason === "" || reason === "Battle" || reason === "Direct Attack" || reason === "Piercing") {
+  if (isBattleDamageReason(reason)) {
     maybeWinterContingency(targetSide, amount);
+    maybeBlackEyeBuff(targetSide, amount);
   }
   if (state[targetSide].lp <= 0) endGame(oppSide(targetSide), `${targetSide === "player" ? "Player" : "AI"}'s LP dropped to 0!`);
+}
+
+function maybeBlackEyeBuff(targetSide, amount) {
+  if (!state || state.gameOver || amount <= 0) return;
+  if (!hasFaceUpST("neu_skull_blackeye")) return;
+  // Only the damaged player who "owns" the trigger — Black Eye helps when YOU take battle damage
+  // while the skull is face-up anywhere (global skull) or on either field.
+  const mons = activeMonsters(targetSide).filter(m => !m.faceDown);
+  if (mons.length === 0) return;
+  const best = mons.sort((a, b) => getEffectiveStats(b, targetSide).atk - getEffectiveStats(a, targetSide).atk)[0];
+  best.tempAtkMod = (best.tempAtkMod || 0) + 500;
+  logMsg(`Skull: Black Eye → ${getCardDef(best).name} gained +500 ATK until End Phase!`, { cls: targetSide, tag: "BLACK EYE", tagCls: "lt-wipe", isKey: true });
+  pushActionCallout("BLACK EYE", getCardDef(best).name + " +500 ATK!", "Battle damage converted to ATK until End Phase.", "wipe");
 }
 
 function maybeWinterContingency(targetSide, amount) {
@@ -2541,7 +2658,16 @@ function startTurn(side, isFirstTurn = false) {
       if (m) { m.attacksThisTurn = 0; m.tempAtkMod = 0; m.tempDefMod = 0; }
     }
   }
-  if (!isFirstTurn) { drawCard(side, 1); if (state.gameOver) return; }
+  if (!isFirstTurn) {
+    let drawN = 1;
+    if (hasFaceUpST("neu_skull_famine")) {
+      drawN = Math.max(0, drawN - 1);
+      logMsg(`Skull: Famine → Draw Phase reduced by 1 (drawing ${drawN}).`, { tag: "FAMINE", tagCls: "lt-wipe", isKey: true });
+      if (drawN === 0) pushActionCallout("FAMINE", "No Draw!", "Draw Phase draw reduced to 0.", "wipe");
+    }
+    if (drawN > 0) drawCard(side, drawN);
+    if (state.gameOver) return;
+  }
 
   const mia = state[side].mia;
   while (mia.length > 0) {
@@ -2580,6 +2706,7 @@ function endPlayerTurn() { if (!state || state.gameOver || state.active !== "pla
 function endTurn(side) {
   if (!state || state.gameOver) return;
   resolveEndPhaseDraws(side);
+  resolveThunderstormEndPhase(side);
   // Type-1 Plasma Grenade sticky End Phase burn
   for (const s of ["player", "ai"]) {
     for (const m of state[s].monsters) {
@@ -2858,7 +2985,25 @@ async function tryDestroyMonster(side, idx, opts = {}) {
   }
   if (opts.byBattle && m.id === "unsc_emile" && opts.battlerUid) await resolveEmileRetaliation(side, opts.battlerUid);
   await resolveUNSCDestructionTraps(side, m, !!opts.byBattle, opts.battlerUid || null);
+  if (opts.byBattle) resolveSkullBattleDestruction(side, m);
   return true;
+}
+
+function resolveSkullBattleDestruction(destroyedSide, destroyedMon) {
+  if (!state || state.gameOver || !destroyedMon) return;
+  if (hasFaceUpST("neu_skull_catch")) {
+    dealDamage(destroyedSide, 300, "Skull: Catch", true);
+    logMsg(`Skull: Catch → ${destroyedSide === "player" ? "Player" : "AI"} (controller of destroyed monster) took 300 burn!`, { tag: "CATCH", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("CATCH", "Sticky Detonation!", "300 burn to the destroyed monster's controller.", "wipe");
+  }
+  if (hasTag(destroyedMon, "Grunt") && hasFaceUpST("neu_skull_grunt_bday")) {
+    for (const ctrl of controllersOfFaceUpST("neu_skull_grunt_bday")) {
+      const foe = oppSide(ctrl);
+      dealDamage(foe, 500, "Skull: Grunt Birthday Party", true);
+      logMsg(`Skull: Grunt Birthday Party → ${foe === "player" ? "Player" : "AI"} took 500 burn!`, { cls: ctrl, tag: "GRUNT BDAY", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("GRUNT BIRTHDAY", "Confetti Kill!", "500 burn to the Skull controller's opponent.", "wipe");
+    }
+  }
 }
 
 async function resolveUNSCDestructionTraps(side, destroyedMon, byBattle, battlerUid) {
@@ -3357,6 +3502,28 @@ function tryNegateOpponentSpell(activatorSide, card) {
   return true;
 }
 
+
+function applyLasoActivation(side) {
+  if (!state) return;
+  const prevPl = state.player.lp, prevAi = state.ai.lp;
+  state.player.lp = Math.max(1, Math.floor(state.player.lp / 2));
+  state.ai.lp = Math.max(1, Math.floor(state.ai.lp / 2));
+  let doubled = 0;
+  for (const sd of ["player", "ai"]) {
+    for (const m of state[sd].monsters) {
+      if (!m || m.faceDown) continue;
+      if (m.lasoDoubled) continue;
+      const base = getCardDef(m).atk || 0;
+      m.permAtkMod = (m.permAtkMod || 0) + base;
+      m.lasoDoubled = true;
+      doubled++;
+    }
+  }
+  state.noDirectAttackTurn = state.turn;
+  logMsg(`LASO (All Skulls On)! LP ${prevPl}→${state.player.lp} / ${prevAi}→${state.ai.lp}; doubled original ATK on ${doubled} monster(s); no direct attacks this turn.`, { cls: side, tag: "LASO", tagCls: "lt-fusion", isKey: true });
+  pushActionCallout("LASO", "All Skulls On!", "LP halved, original ATK doubled, no direct attacks this turn.", "fusion");
+}
+
 async function activateSpell(side, cardUid, fromZone = "hand") {
   const s = getSide(side), opp = oppSide(side);
   const src = fromZone === "hand" ? s.hand : s.st;
@@ -3404,6 +3571,32 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     else attach(eligibleMons.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0]);
     return;
   }
+
+  if (d.subType === "Continuous") {
+    const slot = firstEmptySlot(s.st);
+    if (slot === -1) { if (side === "player") showToast("No open Spell/Trap Zone for this Continuous Spell."); return; }
+    removeCard(); card.faceDown = false; s.st[slot] = card;
+    if (d.id === "neu_laso") {
+      applyLasoActivation(side);
+    } else {
+      logMsg(`${side === "player" ? "You" : "AI"} activated Continuous Spell: ${d.name}!`, { cls: side, tag: "SKULL", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("SKULL ONLINE", d.name, d.desc.split(":")[0].replace("CONTINUOUS SPELL (", "").replace(")", "") || "Continuous effect active.", "wipe");
+    }
+    renderAll(); return;
+  }
+
+  if (d.id === "neu_legendary") {
+    const oppMons = activeMonsters(opp).filter(m => !m.faceDown);
+    if (oppMons.length === 0) { if (side === "player") showToast("Opponent has no face-up monsters."); return; }
+    removeCard(); s.gy.push(card);
+    const strongest = oppMons.sort((a, b) => getEffectiveStats(b, opp).atk - getEffectiveStats(a, opp).atk)[0];
+    strongest.legendaryHalveTurn = state.turn;
+    drawCard(side, 1, true);
+    logMsg(`Legendary → Halved ${getCardDef(strongest).name}'s ATK until End Phase + drew 1!`, { cls: side, tag: "LEGENDARY", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("LEGENDARY", getCardDef(strongest).name + " Halved!", "Non-targeting ATK cut until End Phase + draw 1.", "wipe");
+    renderAll(); return;
+  }
+
 
   if (d.id === "unsc_mac") {
     if (countMonsters(opp) === 0) return;
@@ -4309,6 +4502,37 @@ async function declareAttack(attSide, attackerUid, targetUid, onComplete = null)
   }
 }
 
+
+async function resolveThunderstormEndPhase(side) {
+  if (!state || state.gameOver || !hasFaceUpST("neu_skull_thunderstorm")) return;
+  // Once per End Phase while Thunderstorm is face-up: destroy 1 Equip on the field
+  if (state.thunderstormResolvedTurn === state.turn) return;
+  const equips = [];
+  for (const sd of ["player", "ai"]) {
+    state[sd].st.forEach((st, idx) => {
+      if (st && !st.faceDown && getCardDef(st).subType === "Equip") equips.push({ sd, idx, st });
+    });
+  }
+  if (equips.length === 0) return;
+  state.thunderstormResolvedTurn = state.turn;
+  const finish = (info) => {
+    if (!info) return;
+    destroyST(info.sd, info.idx, true, "Skull: Thunderstorm");
+    logMsg(`Skull: Thunderstorm → Destroyed Equip ${getCardDef(info.st).name}!`, { tag: "THUNDERSTORM", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("THUNDERSTORM", "Equip Fried!", getCardDef(info.st).name + " destroyed at End Phase.", "wipe");
+  };
+  // Prefer the ending player's choice; AI auto-picks weakest relative value / first
+  if (side === "player") {
+    // Synchronous pick via modal would block endTurn; auto-pick for reliability in End Phase chain
+    // Player: prefer destroying an opponent Equip, else own
+    const oppEq = equips.filter(e => e.sd === "ai");
+    finish((oppEq[0] || equips[0]));
+  } else {
+    const plEq = equips.filter(e => e.sd === "player");
+    finish((plEq[0] || equips[0]));
+  }
+}
+
 function resolveEndPhaseDraws(side) {
   if (state && state.warthogRunDrawTurn === state.turn && state.warthogRunDrawSide === side) {
     state.warthogRunDrawTurn = -1;
@@ -4336,7 +4560,8 @@ async function runAITurn(myMatchId) {
         const d = getCardDef(c);
         if (d.cardType !== "Spell") return false;
         if (d.subType === "Field") return true;
-        if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive", "cov_elite_coffins", "cov_pink_mist", "cov_grunt_suicide", "cov_jiralhanae_rage", "cov_swords_sanghelios", "cov_rite_promotion", "cov_mantle_arbiter", "neu_respawn", "neu_from_grave", "neu_killtacular", "neu_assassination", "neu_plasma_overload", "neu_emp", "neu_plasma_nade", "neu_splatter", "neu_skyjack", "neu_active_camo"].includes(d.id)) return true;
+        if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive", "cov_elite_coffins", "cov_pink_mist", "cov_grunt_suicide", "cov_jiralhanae_rage", "cov_swords_sanghelios", "cov_rite_promotion", "cov_mantle_arbiter", "neu_respawn", "neu_from_grave", "neu_killtacular", "neu_assassination", "neu_plasma_overload", "neu_emp", "neu_plasma_nade", "neu_splatter", "neu_skyjack", "neu_active_camo", "neu_legendary"].includes(d.id)) return true;
+        if ((d.subType === "Continuous" || ["neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_cowbell","neu_skull_famine","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday"].includes(d.id)) && firstEmptySlot(ai.st) !== -1) return true;
         if (d.id === "cov_twoscarabs" && firstEmptySlot(ai.monsters) !== -1) return true;
         if (d.id === "unsc_mac" && countMonsters("player") >= (state.difficulty === "Legendary" ? 1 : 2)) return true;
         return false;
@@ -4375,6 +4600,8 @@ async function runAITurn(myMatchId) {
         if (tried.has(c.uid)) return false;
         const d = getCardDef(c);
         if (d.cardType !== "Spell") return false;
+        if (d.subType === "Continuous" && firstEmptySlot(ai.st) !== -1) return true;
+        if (d.id === "neu_legendary" && activeMonsters("player").some(m => !m.faceDown)) return true;
         if (d.subType === "Equip" && firstEmptySlot(ai.st) !== -1 && activeMonsters("ai").some(m => canEquipToMonster("ai", c, m))) return true;
         if (d.id === "unsc_luck" && (canFuse("ai", "unsc_luck") || activeMonsters("ai").some(m => !m.faceDown && (hasTag(m, "Human") || hasTag(m, "Spartan"))))) return true;
         if (d.id === "cov_schism" && (canFuse("ai", "cov_schism") || activeMonsters("ai").some(m => !m.faceDown && hasTag(m, "Covenant")))) return true;
@@ -4720,7 +4947,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-1C2A PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-1C2B PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -4979,20 +5206,16 @@ function runSelfCheck() {
   // Elite ladder still intact
   if (!(CARD_DB.cov_blue_elite.atk < CARD_DB.cov_red_elite.atk && CARD_DB.cov_red_elite.atk < CARD_DB.cov_elite_specops.atk && CARD_DB.cov_elite_specops.atk < CARD_DB.cov_elite_zealot.atk && CARD_DB.cov_elite_zealot.atk < CARD_DB.cov_honorguard.atk)) issues.push("Elite ladder broken after 1C-1b");
 
-  // Pass 1C-2a Armory & Multiplayer Chaos
-  const C2A_UNSC = ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","neu_hardlight","neu_respawn","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack","neu_betrayal"];
-  const C2A_COV = ["cov_grav_hammer","neu_hardlight","neu_assassination","neu_active_camo","neu_plasma_overload","neu_emp","neu_from_grave","neu_killtacular","neu_respawn","neu_skyjack"];
+  // Pass 1C-2a Armory & Multiplayer Chaos (cards retained; pack seats may redistribute)
+  const C2A_ALL = ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","neu_hardlight","neu_respawn","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack","neu_betrayal","cov_grav_hammer","neu_assassination","neu_active_camo","neu_plasma_overload","neu_emp","neu_from_grave","neu_killtacular"];
+  const allPackIds = ["UNSC", "Covenant"].flatMap(fac => (FACTION_PACKS[fac] || []).flatMap(p => p.cards));
   const unscChaos = (FACTION_PACKS.UNSC || []).find(p => p.id === "unsc_chaos");
   const covChaos = (FACTION_PACKS.Covenant || []).find(p => p.id === "cov_chaos");
   if (!unscChaos) issues.push("Missing UNSC Armory & Chaos pack");
   if (!covChaos) issues.push("Missing Covenant Armory & Chaos pack");
-  C2A_UNSC.forEach(id => {
+  C2A_ALL.forEach(id => {
     if (!CARD_DB[id]) issues.push("Missing 1C-2a card " + id);
-    if (!unscChaos || !unscChaos.cards.includes(id)) issues.push(id + " missing from unsc_chaos");
-  });
-  C2A_COV.forEach(id => {
-    if (!CARD_DB[id]) issues.push("Missing 1C-2a card " + id);
-    if (!covChaos || !covChaos.cards.includes(id)) issues.push(id + " missing from cov_chaos");
+    else if (!allPackIds.includes(id)) issues.push(id + " not in any selectable pack");
   });
   if (!CARD_DB.unsc_spnkr || !CARD_DB.unsc_spnkr.tags.includes("Weapon")) issues.push("SPNKR must be Weapon Equip");
   if (!CARD_DB.neu_hardlight || CARD_DB.neu_hardlight.faction !== "Neutral") issues.push("Hardlight must be Neutral Equip");
@@ -5000,25 +5223,79 @@ function runSelfCheck() {
   if (!(CARD_DB.unsc_noble_six.atk === 2350 && CARD_DB.unsc_noble_six.def === 1950)) issues.push("Noble Six stats must remain 2350/1950");
   if (!(CARD_DB.unsc_chief.atk === 2800 && CARD_DB.unsc_chief.def === 2400)) issues.push("Master Chief stats must remain 2800/2400");
 
+  // Pass 1C-2b Combat Skulls + Legendary + LASO
+  const SKULLS = ["neu_skull_tilt","neu_skull_catch","neu_skull_cowbell","neu_skull_famine","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday"];
+  SKULLS.forEach(id => {
+    const d = CARD_DB[id];
+    if (!d) issues.push("Missing skull " + id);
+    else if (d.subType !== "Continuous" || d.faction !== "Neutral") issues.push(id + " must be Neutral Continuous Spell");
+    if (!allPackIds.includes(id)) issues.push(id + " missing from packs");
+  });
+  if (!CARD_DB.neu_legendary || CARD_DB.neu_legendary.subType !== "Quick-Play") issues.push("Legendary must be Quick-Play");
+  if (!CARD_DB.neu_laso || CARD_DB.neu_laso.subType !== "Continuous") issues.push("LASO must be Continuous Spell");
+  if (!unscChaos || !unscChaos.cards.includes("neu_legendary") || !unscChaos.cards.includes("neu_laso")) issues.push("unsc_chaos must include Legendary + LASO");
+  if (!covChaos || !covChaos.cards.includes("neu_legendary") || !covChaos.cards.includes("neu_laso")) issues.push("cov_chaos must include Legendary + LASO");
+  ["neu_skull_tilt","neu_skull_catch","neu_skull_famine"].forEach(id => {
+    if (!unscChaos || !unscChaos.cards.includes(id)) issues.push(id + " missing from unsc_chaos");
+  });
+  ["neu_skull_cowbell","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday"].forEach(id => {
+    if (!covChaos || !covChaos.cards.includes(id)) issues.push(id + " missing from cov_chaos");
+  });
+  // Exclude HUD-breaking skulls
+  ["neu_skull_blind","neu_skull_iron","neu_skull_iwhbyd"].forEach(id => {
+    if (CARD_DB[id]) issues.push("Excluded HUD-breaking skull present: " + id);
+  });
+  if (Object.values(CARD_DB).some(d => /\b(Blind|Iron|IWHBYD)\b/i.test(d.name) && /skull/i.test(d.name))) issues.push("Excluded Blind/Iron/IWHBYD Skull present by name");
+
+  // LASO effect unit test
+  const savedLaso = state;
+  try {
+    const chief = mkCard("unsc_chief", "player");
+    const grunt = mkCard("cov_grunts", "ai");
+    state = {
+      turn: 4, phase: "MP1", active: "player", gameOver: false, field: null, fieldOwner: null,
+      noDirectAttackTurn: -1,
+      player: { lp: 8000, monsters: [chief, null, null, null, null], st: [null, null, null, null, null], hand: [], deck: [], gy: [], banished: [], mia: [] },
+      ai: { lp: 6000, monsters: [grunt, null, null, null, null], st: [null, null, null, null, null], hand: [], deck: [], gy: [], banished: [], mia: [] }
+    };
+    applyLasoActivation("player");
+    if (state.player.lp !== 4000) issues.push("LASO failed to halve player LP (got " + state.player.lp + ")");
+    if (state.ai.lp !== 3000) issues.push("LASO failed to halve AI LP (got " + state.ai.lp + ")");
+    if (!chief.lasoDoubled) issues.push("LASO lasoDoubled flag missing on monster");
+    if ((chief.permAtkMod || 0) !== 2800) issues.push("LASO must add original ATK to permAtkMod (got " + chief.permAtkMod + ")");
+    if (state.noDirectAttackTurn !== 4) issues.push("LASO must set noDirectAttackTurn");
+    // Tilt debuff smoke (fresh board, no LASO ATK double)
+    const grunt2 = mkCard("cov_grunts", "ai");
+    const tilt = mkCard("neu_skull_tilt", "player"); tilt.faceDown = false;
+    state.player.lp = 8000; state.ai.lp = 8000; state.noDirectAttackTurn = -1;
+    state.player.monsters = [null, null, null, null, null];
+    state.ai.monsters = [grunt2, null, null, null, null];
+    state.player.st = [tilt, null, null, null, null];
+    const gAtk = getEffectiveStats(grunt2, "ai").atk;
+    if (gAtk !== 700) issues.push("Tilt should reduce opponent ATK by 300 (got " + gAtk + ")");
+  } catch (err) {
+    issues.push("LASO unit test error: " + (err && err.message ? err.message : String(err)));
+  } finally { state = savedLaso; }
+
   lastDiagIssues = issues;
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-1C2A PASS ✓";
-    badge.title = "Pass 1C-2a verified: MA5B, SPNKR (2-ammo), S2 Sniper, Gravity Hammer, Hardlight Shield + Multiplayer Chaos packs — Logic Plague held back; 1C-1a/1C-1b retained.";
+    badge.textContent = "v1.5-1C2B PASS ✓";
+    badge.title = "Pass 1C-2b verified: 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; Chaos packs carry Legendary/LASO; prior 1C content retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-1C2A WARN";
+    badge.textContent = "v1.5-1C2B WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1C2A self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• Armory weapons: MA5B, SPNKR (2-ammo PIERCING), S2 Sniper, Gravity Hammer, Hardlight Shield<br>• Chaos packs (UNSC + Covenant) with Respawn, Splatter, Plasma Nade, Armor Lock, Skyjack, Betrayal, Assassination, Camo, EMP &amp; more<br>• Prior 1C-1a / 1C-1b retained • Elite ladder intact<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1C2B self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-1C2A System Diagnostics", html, false);
+  openUiModal("v1.5-1C2B System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
