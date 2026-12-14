@@ -2,6 +2,9 @@
 /**
  * Headless balance batch for Halo TCG.
  * Usage: node tools/run_balance_batch.mjs [--games 40] [--seed 42] [--out /tmp/balance.json]
+ *
+ * NOTE: Proposed UNSC/Covenant stat patches are REPORTED ONLY (not applied to index.html).
+ * Flood/Sentinel follow Abraham's locked v1.4 archive — do not A/B-nerf those here.
  */
 import fs from "fs";
 import path from "path";
@@ -23,23 +26,21 @@ const games = Number(arg("--games", "40"));
 const seed = Number(arg("--seed", "42"));
 const outPath = arg("--out", path.join(__dirname, "balance_results.json"));
 
-const PROPOSED_PATCHES = [
-  { id: "fld_gravemind", atk: 2800, def: 2600, reason: "Boss above 2800 ace ceiling (was 3200/2800)" },
-  { id: "cov_scarab", atk: 2800, def: 2500, reason: "Boss ATK to Chief/Arbiter ceiling (was 3000)" },
-  { id: "cov_scarab_token", atk: 2600, def: 2000, reason: "Two Scarabs token shared 3000 ATK ceiling breach + extreme impact delta" },
-  { id: "cov_red_elite", atk: 1900, reason: "Lv4 drawback-free ATK >1900 (was 1950)" },
-  { id: "cov_elite_specops", atk: 1900, reason: "Lv4 2100 with Dual-Wield+Camo — treat keywords as the drawback, snap ATK to cap" },
-  { id: "cov_honorguard", atk: 2450, reason: "1-tribute band 2100-2450 (was 2550)" },
-  { id: "fld_carrier", atk: 1200, def: 1500, reason: "Carrier token engine over-indexed in Flood matchups" },
-  { id: "fld_juggernaut", atk: 2550, reason: "Flood boss curve soft trim (was 2700)" },
-  { id: "sen_aggressor", atk: 1450, def: 1100, reason: "Sentinel monster density/atk too low in sims (faction WR collapse)" },
-  { id: "sen_protector", atk: 1800, def: 1800, reason: "Buff Sentinel midcurve toward parity" },
-  { id: "sen_major", atk: 2100, def: 1800, reason: "Buff Sentinel 1-tribute into band" },
-  { id: "sen_enforcer", atk: 2350, def: 2400, reason: "Slight trim vs Flood bonus while keeping identity (was 2400/2500)" },
-  { id: "sen_spark", atk: 2700, def: 2300, reason: "Slight Sentinel ace buff (still ≤2800)" },
-  { id: "sen_array", note: "rules", reason: "Propose: Array counters advance at controller's Standby (alt-win currently ~0% before LP races)" },
-  { id: "sen_pack_density", note: "packs", reason: "Propose: swap 2 Neutral skull seats in sen_chaos / sen_protocol_pack for Aggressor/Watcher to cut 38% brick rate" },
-  { id: "cov_elite_specops_note", note: "guardrail", reason: "Lv4 2100 — keywords Dual-Wield/Camo; snap to 1900 or add explicit drawback text" }
+/** Reported-only proposals — Honor Guard 2550 & Spec Ops 2100 stay as Abraham set them. */
+const REPORTED_ONLY_PATCHES = [
+  { id: "cov_honorguard", atk: 2550, proposedAtk: 2450, applied: false, reason: "Prior proposal: 1-tribute band 2100-2450 — KEEP 2550 per Abraham" },
+  { id: "cov_elite_specops", atk: 2100, proposedAtk: 1900, applied: false, reason: "Prior proposal: Lv4 cap snap — KEEP 2100 per Abraham" },
+  { id: "cov_scarab", atk: 3000, proposedAtk: 2800, applied: false, reason: "Prior proposal: boss ceiling — KEEP unchanged per Abraham" },
+  { id: "cov_scarab_token", atk: 3000, proposedAtk: 2600, applied: false, reason: "Prior proposal — KEEP unchanged" },
+  { id: "cov_red_elite", atk: 1950, proposedAtk: 1900, applied: false, reason: "Prior Lv4 1900-cap proposal — report only" },
+];
+
+/** Optional A/B toggles within archive rules (not applied unless --ab). */
+const ARCHIVE_AB_TOGGLES = [
+  { id: "sen_index", note: "rules", reason: "If Array fires too early: Index +3 instead of +4" },
+  { id: "sen_maw", note: "rules", reason: "If Array fires too early: Maw +1 instead of +2" },
+  { id: "fld_carrier", note: "tokens", reason: "If Flood swarm overperforms: Carrier SS 1 token instead of 2" },
+  { id: "sen_spark", note: "protection", reason: "If Spark too sticky with Safeguard+Lure: drop Monitor Safeguard copies in accel pack" },
 ];
 
 function openingReport() {
@@ -49,103 +50,89 @@ function openingReport() {
       const deck = engine.assemble60(data.FACTION_CORES, data.FACTION_PACKS, fac, trio).main;
       const first = engine.analyzeOpening(data.CARD_DB, deck, 5);
       const second = engine.analyzeOpening(data.CARD_DB, deck, 6);
-      rows.push({ faction: fac, packs: trio, first, second });
+      // By T3 approximate: hand 5+2 draws going 1st = 7 cards seen; going 2nd = 8
+      const t3first = engine.analyzeOpening(data.CARD_DB, deck, 7);
+      const t3second = engine.analyzeOpening(data.CARD_DB, deck, 8);
+      rows.push({ faction: fac, packs: trio, first, second, t3first, t3second });
     }
   }
   return rows;
 }
 
-console.log("Running baseline…");
+console.log(`Running baseline (${games}/matchup)…`);
 const baseline = engine.runBatch(data, {
   gamesPerMatchup: games,
   seed,
   patchesOn: false,
   patches: [],
-  recordLogs: 30
-});
-
-console.log("Running patched A/B…");
-const patched = engine.runBatch(data, {
-  gamesPerMatchup: games,
-  seed: seed + 10000,
-  patchesOn: true,
-  patches: PROPOSED_PATCHES.filter(p => p.atk != null || p.def != null || p.extraAtk),
-  recordLogs: 10
+  recordLogs: 20
 });
 
 const guard = engine.guardrailAudit(data.CARD_DB, data.FACTION_CORES, data.FACTION_PACKS);
 const openings = openingReport();
 
-// summarize openings
 const openSum = {};
-for (const fac of Object.keys(data.FACTION_CORES)) {
-  const subset = openings.filter(o => o.faction === fac);
-  openSum[fac] = {
-    avgBrickFirst: avg(subset.map(o => o.first.brickRate)),
-    avgStarterFirst: avg(subset.map(o => o.first.turn1StarterOdds)),
-    avgEquipFloodFirst: avg(subset.map(o => o.first.equipFloodRisk)),
-    avgMonsterShare: avg(subset.map(o => o.first.monsterShare)),
-    avgSpellShare: avg(subset.map(o => o.first.spellShare)),
-    avgTrapShare: avg(subset.map(o => o.first.trapShare))
-  };
+for (const row of openings) {
+  const fac = row.faction;
+  if (!openSum[fac]) openSum[fac] = { n: 0, brick1: 0, brick2: 0, arrayAccess1: 0, arrayAccess2: 0, arrayAccessT3_1: 0, arrayAccessT3_2: 0, arrayOnly1: 0, arrayOnly2: 0 };
+  const s = openSum[fac];
+  s.n++;
+  s.brick1 += row.first.brickRate;
+  s.brick2 += row.second.brickRate;
+  s.arrayAccess1 += row.first.arrayAccessOdds || 0;
+  s.arrayAccess2 += row.second.arrayAccessOdds || 0;
+  s.arrayAccessT3_1 += row.t3first.arrayAccessOdds || 0;
+  s.arrayAccessT3_2 += row.t3second.arrayAccessOdds || 0;
+  s.arrayOnly1 += row.first.arrayInHandOdds || 0;
+  s.arrayOnly2 += row.second.arrayInHandOdds || 0;
+}
+for (const fac of Object.keys(openSum)) {
+  const s = openSum[fac];
+  const n = s.n || 1;
+  for (const k of Object.keys(s)) if (k !== "n") s[k] = s[k] / n;
 }
 
-function avg(a) { return a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0; }
-
-function matrixTable(m) {
-  const facs = Object.keys(m);
-  const lines = [];
-  for (const pf of facs) {
-    for (const af of facs) {
-      const c = m[pf][af];
-      lines.push({ pl: pf, ai: af, winRate: +c.winRate.toFixed(4), avgTurns: +c.avgTurns.toFixed(2), games: c.games, inBand: c.winRate >= 0.46 && c.winRate <= 0.54 });
-    }
-  }
-  return lines;
-}
-
-const report = {
-  meta: {
-    badge: data.badgeHint,
-    gamesPerMatchup: games,
-    seed,
-    totalBaseline: baseline.totalGames,
-    totalPatched: patched.totalGames,
-    caveat: "Sim AI is a sync Normal-tier approximation of index.html runAITurn (summon/equip/field/removal/battle/Array/Flood tokens). Full ignition/trap timing/BAIL OUT/camo stacks are simplified — use for relative balance, not absolute prediction."
-  },
-  baseline: {
-    firstPlayerWR: baseline.firstPlayerWR,
-    avgTurns: baseline.avgTurns,
-    t1BrickRate: baseline.t1BrickRate,
-    arrayAltWinRate: baseline.arrayAltWinRate,
-    arrayAvgTurn: baseline.arrayAvgTurn,
-    floodStats: baseline.floodStats,
-    matrix: matrixTable(baseline.winMatrix),
-    impactTop: baseline.impactTop.slice(0, 15),
-    impactBottom: baseline.impactBottom.slice(0, 15)
-  },
-  patched: {
-    firstPlayerWR: patched.firstPlayerWR,
-    avgTurns: patched.avgTurns,
-    t1BrickRate: patched.t1BrickRate,
-    arrayAltWinRate: patched.arrayAltWinRate,
-    matrix: matrixTable(patched.winMatrix),
-    impactTop: patched.impactTop.slice(0, 10)
-  },
-  openings: openSum,
-  guardrails: {
-    hard: guard.issues.filter(i => !String(i.rule).includes("soft") && i.rule !== "type_ratio_monsters" && i.rule !== "type_ratio_spells" && i.rule !== "type_ratio_traps"),
-    ratios: guard.issues.filter(i => String(i.rule).startsWith("type_ratio")).slice(0, 40),
-    soft: guard.issues.filter(i => String(i.rule).includes("soft") || i.rule === "possible_loop")
-  },
-  proposedPatches: PROPOSED_PATCHES,
-  sampleLogs: baseline.logs.slice(0, 5)
+const v13eTargets = {
+  arrayAccessFirst: 0.427,
+  arrayAccessSecond: 0.493,
+  arrayAccessT3First: 0.552,
+  arrayAccessT3Second: 0.607,
+  firingWindow: "turns 7-9 (~51% parity)"
 };
 
-fs.writeFileSync(outPath, JSON.stringify(report, null, 2));
+const out = {
+  meta: {
+    gamesPerMatchup: games,
+    seed,
+    badge: data.badgeHint,
+    note: "Flood/Sentinel rebuilt to v1.4 archive. UNSC/Covenant proposed nerfs reported only (not applied).",
+    v13eTargets
+  },
+  guardrails: guard,
+  openingSummary: openSum,
+  openingsSample: openings.filter(r => r.faction === "Sentinel").slice(0, 5),
+  baseline,
+  reportedOnlyPatches: REPORTED_ONLY_PATCHES,
+  archiveABToggles: ARCHIVE_AB_TOGGLES
+};
+
+fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
 console.log("Wrote", outPath);
-console.log("Baseline firstWR", baseline.firstPlayerWR.toFixed(3), "avgTurns", baseline.avgTurns.toFixed(2));
-console.log("Patched  firstWR", patched.firstPlayerWR.toFixed(3), "avgTurns", patched.avgTurns.toFixed(2));
-const bandBase = report.baseline.matrix.filter(r => r.inBand).length;
-const bandPatch = report.patched.matrix.filter(r => r.inBand).length;
-console.log("Matchups in 46-54 band: baseline", bandBase, "/16 patched", bandPatch, "/16");
+
+// Console matrix
+const factions = ["UNSC", "Covenant", "Flood", "Sentinel"];
+console.log("\n=== Win-rate matrix (row vs col, row win%) ===");
+console.log("        " + factions.map(f => f.slice(0, 7).padStart(8)).join(""));
+for (const a of factions) {
+  let line = a.slice(0, 7).padEnd(8);
+  for (const b of factions) {
+    const cell = baseline.winMatrix?.[a]?.[b];
+    const wr = cell ? (100 * cell.winRate).toFixed(1) : "  —  ";
+    line += String(wr).padStart(8);
+  }
+  console.log(line);
+}
+console.log("\nArray alt-win rate:", baseline.arrayAltWinRate, "avgTurn:", baseline.arrayAvgTurn);
+console.log("Sentinel opening arrayAccess 1st/2nd:", openSum.Sentinel?.arrayAccess1?.toFixed(3), openSum.Sentinel?.arrayAccess2?.toFixed(3));
+console.log("Sentinel T3 arrayAccess 1st/2nd:", openSum.Sentinel?.arrayAccessT3_1?.toFixed(3), openSum.Sentinel?.arrayAccessT3_2?.toFixed(3));
+console.log("v1.3e targets 1st/2nd:", v13eTargets.arrayAccessFirst, v13eTargets.arrayAccessSecond, "T3:", v13eTargets.arrayAccessT3First, v13eTargets.arrayAccessT3Second);

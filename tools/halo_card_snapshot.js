@@ -1,4 +1,4 @@
-/* Auto-extracted from index.html — do not hand-edit. Regen via tools/extract_for_sim.mjs */
+/* Auto-extracted from index.html — do not hand-edit. Regen: node tools/extract_for_sim.mjs */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.HALO_SIM_DATA = factory();
@@ -839,13 +839,291 @@
     desc: "CONTINUOUS SPELL (LASO): On activation — Halves both players' current LP, doubles the original ATK of all monsters on the field, and prevents direct attacks on the turn it is activated."
   },
 
-// --- PHASE 2A: FLOOD, SENTINEL & GAP CARDS ---
+// --- PHASE 2A / v1.4 ARCHIVE: FLOOD + FORERUNNER (SENTINEL) & GAP CARDS ---
 
+  // --- v1.4 ARCHIVE FLOOD + FORERUNNER (Sentinel) ---
+
+  fld_infection_token: {
+    id: "fld_infection_token", name: "Infection Form Token", faction: "Flood", cardType: "Monster", subType: "Flood / Token",
+    level: 1, atk: 0, def: 0, tags: ["Flood", "Infection", "Token"], isToken: true, fragileBiomass: true,
+    url: "https://halo.wiki.gallery/images/9/90/H2A_-_Flood_infection_form_model.jpg",
+    desc: "Token (0/0). FRAGILE BIOMASS: opposing monsters inflict full piercing battle damage against this card."
+  },
+  fld_infection: {
+    id: "fld_infection", name: "Flood Infection Form", faction: "Flood", cardType: "Monster", subType: "Flood / Infection",
+    level: 1, atk: 400, def: 300, tags: ["Flood", "Infection"],
+    url: "https://halo.wiki.gallery/images/9/90/H2A_-_Flood_infection_form_model.jpg",
+    desc: "1/TURN Ignition: Special Summon 1 monster with ATK ≤ 1600 from either GY in Defense Position. That monster is banished when it leaves the field."
+  },
+  fld_human_combat: {
+    id: "fld_human_combat", name: "Human Combat Form", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
+    level: 4, atk: 1550, def: 1200, tags: ["Flood", "Combat"],
+    url: "https://halo.wiki.gallery/images/b/bd/H2_Human_Flood_Combat_Form.png",
+    desc: "Infected human host Combat Form."
+  },
+  fld_elite_combat: {
+    id: "fld_elite_combat", name: "Elite Combat Form", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
+    level: 4, atk: 1600, def: 1400, tags: ["Flood", "Combat", "Elite"],
+    url: "https://halo.wiki.gallery/images/4/46/H3_-_Sangheili_Major_combat_form.jpg",
+    desc: "Infected Sangheili Combat Form."
+  },
+  fld_carrier: {
+    id: "fld_carrier", name: "Flood Carrier Form", faction: "Flood", cardType: "Monster", subType: "Flood / Carrier",
+    level: 3, atk: 1000, def: 1400, tags: ["Flood", "Carrier"],
+    url: "https://halo.wiki.gallery/images/5/5f/Flood_Carrier_Form.png",
+    desc: "When destroyed by battle and sent to the GY: Special Summon 2 Infection Form Tokens (0/0) in Defense Position."
+  },
+  fld_stalker: {
+    id: "fld_stalker", name: "Pure Form — Stalker", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
+    level: 4, atk: 1650, def: 1100, tags: ["Flood", "Pure"], mutate: true,
+    url: "https://halo.wiki.gallery/images/d/d0/HTMCC_Avatar_StalkerForm.png",
+    desc: "MUTATE (1/TURN): Swap this card with a different Pure Form in your Hand or GY (never Deck)."
+  },
+  fld_ranged: {
+    id: "fld_ranged", name: "Pure Form — Ranged", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
+    level: 4, atk: 1750, def: 1300, tags: ["Flood", "Pure"], mutate: true,
+    url: "https://halo.wiki.gallery/images/a/a2/H3_FloodRangedForms.jpg",
+    desc: "1/TURN: Inflict 400 burn. MUTATE: Swap with a different Pure Form in Hand or GY."
+  },
+  fld_tank: {
+    id: "fld_tank", name: "Pure Form — Tank", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
+    level: 6, atk: 2450, def: 2100, tags: ["Flood", "Pure"], piercing: true, mutate: true,
+    url: "https://halo.wiki.gallery/images/1/1a/H3_Flood_Tank_Form_profile.jpg",
+    desc: "1 Tribute. PIERCING. MUTATE: Swap with a different Pure Form in Hand or GY."
+  },
+  fld_proto_keyes: {
+    id: "fld_proto_keyes", name: "Proto-Gravemind", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
+    level: 6, atk: 2200, def: 1800, tags: ["Flood", "Boss"], hiveMindCollapse: true, specialSummonOnly: true,
+    url: "https://halo.wiki.gallery/images/b/b7/HCEV_Keyes_ProtoGravemind_8.png",
+    desc: "Cannot be Normal Summoned. Special Summon from hand by Tributing 1 Flood and banishing 2 Flood from your GY. HIVE-MIND COLLAPSE: If this leaves the field, destroy all your Infection Form Tokens and take 800 damage."
+  },
+  fld_gravemind: {
+    id: "fld_gravemind", name: "The Gravemind", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
+    level: 10, atk: 3500, def: 3500, tags: ["Flood", "Boss"], hiveMindCollapse: true,
+    untargetableByEffects: true, trapImmune: true, apexException: true,
+    url: "https://halo.wiki.gallery/images/6/6f/H2A_Gravemind_Render.jpg",
+    desc: "2 Tributes (or via Monument). Untargetable by card effects; Trap-immune; can be destroyed by battle. 1/TURN: Banish 1 card from your GY; Special Summon 1 Lv ≤ 6 Flood from your GY (banished when it leaves). HIVE-MIND COLLAPSE on leave.",
+    quote: "\"I am a monument to all your sins.\""
+  },
+  fld_juggernaut: {
+    id: "fld_juggernaut", name: "Flood Juggernaut", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
+    level: 8, atk: 2700, def: 2200, tags: ["Flood", "Boss"], piercing: true,
+    url: "https://halo.wiki.gallery/images/f/f9/Flood_Juggernaut_High_Charity.jpg",
+    desc: "2 Tributes. Halo 2 Juggernaut. Inflicts PIERCING battle damage."
+  },
+  fld_rocket: {
+    id: "fld_rocket", name: "Rocket Flood", faction: "Flood", cardType: "Monster", subType: "Flood / Flip",
+    level: 4, atk: 1600, def: 1200, tags: ["Flood", "Flip"],
+    url: "https://halo.wiki.gallery/images/1/1b/H3_FloodCombatForm_Trio.jpg",
+    desc: "FLIP: Destroy the opponent's face-up monster with the highest ATK (non-targeting), then destroy this card and both players take 400 damage."
+  },
+  fld_brute_combat: {
+    id: "fld_brute_combat", name: "Flood Combat Form — Brute", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
+    level: 5, atk: 2200, def: 1500, tags: ["Flood", "Combat", "Brute"], piercing: true,
+    url: "https://halo.wiki.gallery/images/f/f9/Flood_Juggernaut_High_Charity.jpg",
+    desc: "1 Tribute OR free Special Summon from hand if you control a Flood and opponent controls a Lv ≥ 5 monster. PIERCING. If it destroys by battle: mill 1 Flood from your Deck."
+  },
+  fld_library: {
+    id: "fld_library", name: "The Library", faction: "Flood", cardType: "Spell", subType: "Field",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/f/f8/H1_Library_assault.jpg",
+    desc: "FIELD: Flood monsters gain +300 ATK. 1/TURN: If you control 0 Infection Form Tokens, pay 500 LP; Special Summon 1 Infection Form Token in Defense Position."
+  },
+  fld_monument: {
+    id: "fld_monument", name: "A Monument to All Your Sins", faction: "Flood", cardType: "Spell", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/4/49/HTMCC-H2A_AMonumentToAllYourSins.png",
+    desc: "Tribute 1 Proto-Gravemind OR 2 Flood monsters; Special Summon The Gravemind from your Hand, Deck, or GY."
+  },
+  fld_floodgate: {
+    id: "fld_floodgate", name: "Floodgate — Live Infection", faction: "Flood", cardType: "Spell", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
+    desc: "Mill the top 2 cards of your Deck, then add 1 Lv ≤ 4 Flood monster from your Deck or GY to your hand."
+  },
+  fld_dispersal: {
+    id: "fld_dispersal", name: "Flood Dispersal Pod", faction: "Flood", cardType: "Spell", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/2/22/H3_Flood_dispersal_pod_opening.jpg",
+    desc: "Send 1 Lv ≤ 4 Flood from Deck to GY, then Special Summon 1 Lv ≤ 4 Flood from hand or GY. It cannot be Tributed this turn."
+  },
+  fld_infestation: {
+    id: "fld_infestation", name: "Infestation", faction: "Flood", cardType: "Spell", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
+    desc: "Take control of 1 monster in either GY that was destroyed this turn; Special Summon it to your field. It is treated as Flood and is banished when it leaves the field."
+  },
+  fld_spore: {
+    id: "fld_spore", name: "Spore Burst", faction: "Flood", cardType: "Spell", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/c/cf/H3_Voi_Infested.jpg",
+    desc: "Destroy 1 face-up opponent monster with ATK ≤ 1800, then Special Summon 1 Infection Form Token if able."
+  },
+  fld_infested_hc: {
+    id: "fld_infested_hc", name: "Infested High Charity", faction: "Flood", cardType: "Spell", subType: "Field",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/8/82/High_Charity_Infested.jpg",
+    desc: "FIELD: Flood monsters gain +200 ATK. Non-Flood monsters lose 200 ATK."
+  },
+  fld_spore_ambush: {
+    id: "fld_spore_ambush", name: "Spore Cloud Ambush", faction: "Flood", cardType: "Trap", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/4/4c/Halo_Wars_Flood.jpg",
+    desc: "Special Summon 1 Lv ≤ 4 Flood from your GY in Attack Position. It is banished when it leaves the field."
+  },
+  fld_jenkins: {
+    id: "fld_jenkins", name: "Jenkins' Helmet Cam", faction: "Flood", cardType: "Trap", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/b/bd/H2_Human_Flood_Combat_Form.png",
+    desc: "When opponent adds a card from Deck to hand outside Draw Phase, or Sets a card: peek their hand; Special Summon 2 Infection Form Tokens in Defense Position."
+  },
+
+  sen_token: {
+    id: "sen_token", name: "Sentinel Token", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Token",
+    level: 3, atk: 1000, def: 1000, tags: ["Sentinel", "Forerunner", "Token"], isToken: true,
+    url: "https://halo.wiki.gallery/images/2/2b/HCEA_Sentinel.png",
+    desc: "Token. Deployed by Installation 00 — The Ark. Chump blocker / shield wall."
+  },
+  sen_spark: {
+    id: "sen_spark", name: "343 Guilty Spark", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Monitor",
+    level: 4, atk: 1200, def: 1900, tags: ["Sentinel", "Forerunner", "Monitor"],
+    url: "https://halo.wiki.gallery/images/7/71/GuiltySparkAnniversary.png",
+    desc: "1/TURN Ignition: Add Halo Array — Firing Sequence or The Activation Index from Deck to hand, OR advance your active Array +1. \"Protocol dictates action!\"",
+    quote: "\"Protocol dictates action.\""
+  },
+  sen_aggressor: {
+    id: "sen_aggressor", name: "Aggressor Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Sentinel",
+    level: 4, atk: 1650, def: 1700, tags: ["Sentinel", "Forerunner"], banishesFloodByBattle: true, vsFloodBonus: true,
+    url: "https://halo.wiki.gallery/images/2/2b/HCEA_Sentinel.png",
+    desc: "Any Flood monster this card destroys by battle is banished. Gains +400 ATK when attacking Flood."
+  },
+  sen_enforcer: {
+    id: "sen_enforcer", name: "Sentinel Enforcer", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Heavy",
+    level: 6, atk: 2300, def: 2400, tags: ["Sentinel", "Forerunner"], enforcerShield: true, spellDestructionImmune: true,
+    url: "https://halo.wiki.gallery/images/8/83/HMCC-H2A-Enforcer-Render.jpg",
+    desc: "1 Tribute. +400 DEF while you control a Field Spell. Cannot be destroyed by Spell effects. Frontal shield: 1/TURN first battle destruction negated."
+  },
+  sen_constructor: {
+    id: "sen_constructor", name: "Constructor Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Support",
+    level: 2, atk: 600, def: 1600, tags: ["Sentinel", "Forerunner"], healAlly: true,
+    url: "https://halo.wiki.gallery/images/b/bf/H3-SentinelConstructor.png",
+    desc: "1/TURN Ignition: Target 1 other face-up Sentinel; it gains +500 DEF until End Phase, and you gain 400 LP."
+  },
+  sen_protector: {
+    id: "sen_protector", name: "Protector Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Effect",
+    level: 4, atk: 1400, def: 2000, tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/f/f8/Blitz_Protector.png",
+    desc: "1/TURN: the first time another Sentinel you control would be destroyed by battle, it is not. Gains +300 DEF while you control Spark."
+  },
+  sen_major: {
+    id: "sen_major", name: "Sentinel Major", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Effect",
+    level: 5, atk: 1800, def: 2100, tags: ["Sentinel", "Forerunner"], vsFloodBonus: true,
+    url: "https://halo.wiki.gallery/images/2/28/H2-SentinelAggressor-Gold.png",
+    desc: "1 Tribute. +500 DEF vs Flood. Gains +400 ATK when attacking Flood."
+  },
+  sen_watcher: {
+    id: "sen_watcher", name: "Watcher Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Effect",
+    level: 3, atk: 1000, def: 1600, tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/f/ff/H4_Watcher_3D.jpg",
+    desc: "While face-up, opponent's first Trap each turn resolves with effects negated (1/TURN)."
+  },
+  sen_super: {
+    id: "sen_super", name: "Super Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Effect",
+    level: 6, atk: 2000, def: 2300, tags: ["Sentinel", "Forerunner"], vsFloodBonus: true,
+    url: "https://halo.wiki.gallery/images/c/c1/HW_SuperSentinelCloseup.png",
+    desc: "1 Tribute. Heavy chassis. +500 DEF. +400 ATK vs Flood."
+  },
+  sen_array: {
+    id: "sen_array", name: "Halo Array — Firing Sequence", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
+    tags: ["Sentinel", "Forerunner", "Array"],
+    url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
+    desc: "CONTINUOUS: Place 1 Array Counter during each player's Standby Phase while face-up. At 20 counters, you win the Duel immediately."
+  },
+  sen_ark: {
+    id: "sen_ark", name: "Installation 00 — The Ark", faction: "Sentinel", cardType: "Spell", subType: "Field",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
+    desc: "FIELD: Forerunner/Sentinel monsters gain +400 DEF. 1/TURN: Add 1 343 Guilty Spark, The Activation Index, or Aggressor Sentinel from Deck to hand OR Special Summon 1 Sentinel Token."
+  },
+  sen_index: {
+    id: "sen_index", name: "The Activation Index", faction: "Sentinel", cardType: "Spell", subType: "Normal",
+    tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
+    url: "https://halo.wiki.gallery/images/7/73/Miranda_and_the_Index.png",
+    desc: "While you control Halo Array — Firing Sequence: advance YOUR Array +4, draw 1. Banish this card on resolution (anti-recursion)."
+  },
+  sen_quarantine: {
+    id: "sen_quarantine", name: "Quarantine Zone", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/a/a1/HTMCC-H2A_Quarantine_Zone.jpg",
+    desc: "CONTINUOUS: Each player can Special Summon from GY at most once per turn. 1/TURN: the first monster destroyed by battle is banished instead."
+  },
+  sen_maw: {
+    id: "sen_maw", name: "The Maw", faction: "Sentinel", cardType: "Spell", subType: "Quick-Play",
+    tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
+    url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
+    desc: "Quick-Play: Advance YOUR Array +2 OR destroy 1 face-up opponent monster. Banish on resolution. (Delay mode: instead place 1 Delay Counter on opponent's Array if any.)"
+  },
+  sen_delta: {
+    id: "sen_delta", name: "Delta Halo", faction: "Sentinel", cardType: "Spell", subType: "Normal",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
+    desc: "Draw 2 cards, then discard 1."
+  },
+  sen_beam: {
+    id: "sen_beam", name: "Sentinel Beam", faction: "Sentinel", cardType: "Spell", subType: "Equip",
+    tags: ["Sentinel", "Forerunner", "Equip", "Weapon"],
+    url: "https://halo.wiki.gallery/images/a/ae/HINF_Aggressor_Beam.png",
+    desc: "WEAPON EQUIP: +300 ATK / +400 DEF. Extra +600 ATK vs Flood during damage calculation."
+  },
+  sen_lure: {
+    id: "sen_lure", name: "Containment Lure", faction: "Sentinel", cardType: "Spell", subType: "Equip",
+    tags: ["Sentinel", "Forerunner", "Equip"], tauntEquip: true,
+    url: "https://halo.wiki.gallery/images/8/83/HMCC-H2A-Enforcer-Render.jpg",
+    desc: "EQUIP to a Sentinel: opponent's monsters must attack the equipped monster if able (Ring of Magnetism). Equipped monster gains +300 DEF."
+  },
+  sen_monitor_ward: {
+    id: "sen_monitor_ward", name: "Monitor Safeguard", faction: "Sentinel", cardType: "Spell", subType: "Quick-Play",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/7/71/GuiltySparkAnniversary.png",
+    desc: "Quick-Play: Target 343 Guilty Spark you control; until End Phase it cannot be targeted or destroyed by card effects."
+  },
+  sen_containment: {
+    id: "sen_containment", name: "Containment Protocol", faction: "Sentinel", cardType: "Spell", subType: "Normal",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/a/aa/ConservationCEA.jpg",
+    desc: "Destroy 1 face-up Flood monster, or destroy 1 face-up monster with ATK ≤ 1900."
+  },
+  sen_protocol: {
+    id: "sen_protocol", name: "Protocol Dictates Action", faction: "Sentinel", cardType: "Trap", subType: "Counter",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/7/73/H2A_SpecOpsVsSentinel.png",
+    desc: "COUNTER: When opponent Normal/Special Summons: negate and destroy if Flood OR Lv ≥ 6. If you control Spark, also advance your Array +1."
+  },
+  sen_valhalla: {
+    id: "sen_valhalla", name: "Valhalla — Orbital Defense", faction: "Sentinel", cardType: "Trap", subType: "Normal",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/a/a6/H2_-_Quarantine_Zone_door_1.png",
+    desc: "When an opponent's monster declares an attack: negate the attack and end the Battle Phase."
+  },
+  sen_sandtrap: {
+    id: "sen_sandtrap", name: "Sandtrap — Elephant Siege", faction: "Sentinel", cardType: "Trap", subType: "Normal",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/8/82/H3_Elephant_Battle.jpg",
+    desc: "When an opponent's monster declares an attack: destroy the attacking monster."
+  },
+  sen_guardian: {
+    id: "sen_guardian", name: "Guardian — Forest Ambush", faction: "Sentinel", cardType: "Trap", subType: "Normal",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/d/d5/Origins_H3_Sentinels.png",
+    desc: "When an opponent's monster declares an attack: that monster loses half its ATK (non-targeting), then draw 1."
+  },
+
+  // Draft/legacy Flood & Sentinel cards retained for pack flexibility
   fld_swarmer: {
     id: "fld_swarmer", name: "Flood Swarmer Pod", faction: "Flood", cardType: "Monster", subType: "Flood / Infection",
-    level: 2, atk: 1000, def: 600, tags: ["Flood", "Infection"],
+    level: 2, atk: 900, def: 500, tags: ["Flood", "Infection"],
     url: "https://halo.wiki.gallery/images/d/dd/HW_FloodSwarm_Render.jpg",
-    desc: "Immature Flood pod. If sent to GY by battle: Special Summon 1 Infection Form Token if able."
+    desc: "Immature Flood pod. If destroyed by battle: Special Summon 1 Infection Form Token if able."
   },
   fld_captive: {
     id: "fld_captive", name: "Flood Captive Host", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
@@ -857,223 +1135,33 @@
     id: "fld_biomass", name: "Flood Biomass", faction: "Flood", cardType: "Spell", subType: "Continuous",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
-    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK. If this card is sent to GY: Special Summon 1 Infection Form Token."
-  },
-  fld_dispersal: {
-    id: "fld_dispersal", name: "Flood Dispersal Pod", faction: "Flood", cardType: "Spell", subType: "Normal",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/2/22/H3_Flood_dispersal_pod_opening.jpg",
-    desc: "Special Summon up to 2 Infection Form Tokens. You cannot Normal Summon the turn you activate this card."
+    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK."
   },
   fld_bloom: {
     id: "fld_bloom", name: "Outbreak Bloom", faction: "Flood", cardType: "Trap", subType: "Normal",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/4/4c/Halo_Wars_Flood.jpg",
-    desc: "When a Flood monster you control is destroyed: Special Summon 1 Infection Form Token and draw 1 card."
-  },
-  sen_watcher: {
-    id: "sen_watcher", name: "Watcher Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
-    level: 3, atk: 1100, def: 1400, tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/f/ff/H4_Watcher_3D.jpg",
-    desc: "Light Sentinel. While face-up, your opponent's first Trap each turn resolves with its effects negated (1/TURN)."
-  },
-  sen_super: {
-    id: "sen_super", name: "Super Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
-    level: 6, atk: 2200, def: 2000, tags: ["Sentinel"], piercing: true,
-    url: "https://halo.wiki.gallery/images/c/c1/HW_SuperSentinelCloseup.png",
-    desc: "1 Tribute. Heavy Aggressor chassis. +500 ATK vs Flood. Inflicts PIERCING battle damage."
+    desc: "When a Flood monster you control is destroyed: Special Summon 1 Infection Form Token and draw 1."
   },
   sen_assembler: {
     id: "sen_assembler", name: "Assembler Code", faction: "Sentinel", cardType: "Spell", subType: "Normal",
-    tags: ["Sentinel"],
+    tags: ["Sentinel", "Forerunner"],
     url: "https://halo.wiki.gallery/images/d/d5/Origins_H3_Sentinels.png",
     desc: "Special Summon 1 Lv≤4 Sentinel from your Deck in Defense Position, then shuffle."
   },
   sen_pulse: {
     id: "sen_pulse", name: "Suppression Pulse", faction: "Sentinel", cardType: "Spell", subType: "Normal",
-    tags: ["Sentinel"],
+    tags: ["Sentinel", "Forerunner"],
     url: "https://halo.wiki.gallery/images/4/45/H2A_FirinMahLazer.png",
     desc: "All face-up Flood monsters lose 500 ATK until End Phase. Draw 1 card."
   },
   sen_lockdown: {
     id: "sen_lockdown", name: "Facility Lockdown", faction: "Sentinel", cardType: "Trap", subType: "Normal",
-    tags: ["Sentinel"],
+    tags: ["Sentinel", "Forerunner"],
     url: "https://halo.wiki.gallery/images/a/a6/H2_-_Quarantine_Zone_door_1.png",
     desc: "When an opponent's monster declares an attack: negate the attack. If it is Flood, destroy it."
   },
 
-  fld_infection_token: {
-    id: "fld_infection_token", name: "Infection Form (Token)", faction: "Flood", cardType: "Monster", subType: "Flood / Token",
-    level: 1, atk: 500, def: 200, tags: ["Flood", "Infection", "Token"], isToken: true,
-    url: "https://halo.wiki.gallery/images/9/90/H2A_-_Flood_infection_form_model.jpg",
-    desc: "Token. Spawned by Carrier Form. Cannot be Normal Summoned from Deck."
-  },
-  fld_infection: {
-    id: "fld_infection", name: "Infection Form Swarm", faction: "Flood", cardType: "Monster", subType: "Flood / Infection",
-    level: 1, atk: 800, def: 400, tags: ["Flood", "Infection"],
-    url: "https://halo.wiki.gallery/images/9/90/H2A_-_Flood_infection_form_model.jpg",
-    desc: "Swarm parasites. If you control another Flood monster, this card can attack directly for half damage.",
-    quote: "\"We hunger!\""
-  },
-  fld_human_combat: {
-    id: "fld_human_combat", name: "Human Combat Form", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
-    level: 4, atk: 1700, def: 1200, tags: ["Flood", "Combat"],
-    url: "https://halo.wiki.gallery/images/b/bd/H2_Human_Flood_Combat_Form.png",
-    desc: "Infected human host. Gains +200 ATK for each Infection monster you control."
-  },
-  fld_elite_combat: {
-    id: "fld_elite_combat", name: "Elite Combat Form", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
-    level: 5, atk: 2000, def: 1500, tags: ["Flood", "Combat", "Elite"],
-    url: "https://halo.wiki.gallery/images/4/46/H3_-_Sangheili_Major_combat_form.jpg",
-    desc: "1 Tribute. Infected Sangheili host \u2014 stronger Combat Form."
-  },
-  fld_carrier: {
-    id: "fld_carrier", name: "Carrier Form", faction: "Flood", cardType: "Monster", subType: "Flood / Carrier",
-    level: 4, atk: 1400, def: 1600, tags: ["Flood", "Carrier"],
-    url: "https://halo.wiki.gallery/images/5/5f/Flood_Carrier_Form.png",
-    desc: "When destroyed: Special Summon up to 2 Infection Form Tokens to your Monster Zones."
-  },
-  fld_stalker: {
-    id: "fld_stalker", name: "Pure Form \u2014 Stalker", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
-    level: 4, atk: 1600, def: 900, tags: ["Flood", "Pure"],
-    url: "https://halo.wiki.gallery/images/d/d0/HTMCC_Avatar_StalkerForm.png",
-    desc: "Can attack Set monsters with piercing damage."
-  },
-  fld_ranged: {
-    id: "fld_ranged", name: "Pure Form \u2014 Ranged", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
-    level: 5, atk: 1850, def: 1100, tags: ["Flood", "Pure"], piercing: true,
-    url: "https://halo.wiki.gallery/images/a/a2/H3_FloodRangedForms.jpg",
-    desc: "1 Tribute. Inflicts PIERCING battle damage."
-  },
-  fld_tank: {
-    id: "fld_tank", name: "Pure Form \u2014 Tank", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
-    level: 6, atk: 2400, def: 2100, tags: ["Flood", "Pure"], piercing: true,
-    url: "https://halo.wiki.gallery/images/1/1a/H3_Flood_Tank_Form_profile.jpg",
-    desc: "1 Tribute. Heavy Pure Form. Inflicts PIERCING battle damage."
-  },
-  fld_juggernaut: {
-    id: "fld_juggernaut", name: "Flood Juggernaut", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
-    level: 8, atk: 2700, def: 2200, tags: ["Flood", "Boss"], piercing: true,
-    url: "https://halo.wiki.gallery/images/f/f9/Flood_Juggernaut_High_Charity.jpg",
-    desc: "2 Tributes. Halo 2 juggernaut abomination. Inflicts PIERCING battle damage.",
-    quote: "\"This is not your grave... but you are welcome in it.\""
-  },
-  fld_proto_keyes: {
-    id: "fld_proto_keyes", name: "Proto-Gravemind Keyes", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
-    level: 7, atk: 2500, def: 2300, tags: ["Flood", "Boss"],
-    url: "https://halo.wiki.gallery/images/b/b7/HCEV_Keyes_ProtoGravemind_8.png",
-    desc: "1 Tribute. Captured Captain Keyes as Proto-Gravemind. Once per turn: look at top 3 of your Deck; add 1 Flood card, shuffle the rest."
-  },
-  fld_gravemind: {
-    id: "fld_gravemind", name: "The Gravemind", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
-    level: 10, atk: 3200, def: 2800, tags: ["Flood", "Boss"], dualWield: true,
-    url: "https://halo.wiki.gallery/images/6/6f/H2A_Gravemind_Render.jpg",
-    desc: "2 Tributes. Flood hive-mind boss. All other Flood monsters you control gain +400 ATK. 1/TURN: cannot be destroyed by card effects.",
-    quote: "\"I am a monument to all your sins.\""
-  },
-  fld_infestation: {
-    id: "fld_infestation", name: "Infestation", faction: "Flood", cardType: "Spell", subType: "Normal",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
-    desc: "Target 1 monster that was destroyed this turn in either GY: Special Summon it to your field as a Flood Combat Form proxy (+0 ATK, gains Flood tag) if you have a Monster Zone."
-  },
-  fld_library: {
-    id: "fld_library", name: "The Library", faction: "Flood", cardType: "Spell", subType: "Field",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/f/f8/H1_Library_assault.jpg",
-    desc: "FIELD: All Flood monsters gain +300 ATK. Once per turn, when a Flood monster you control is destroyed by battle: draw 1 card."
-  },
-  fld_infested_hc: {
-    id: "fld_infested_hc", name: "Infested High Charity", faction: "Flood", cardType: "Spell", subType: "Field",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/8/82/High_Charity_Infested.jpg",
-    desc: "FIELD: Flood monsters gain +200 ATK. Non-Flood monsters lose 200 ATK."
-  },
-  fld_spore: {
-    id: "fld_spore", name: "Spore Burst", faction: "Flood", cardType: "Spell", subType: "Normal",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/c/cf/H3_Voi_Infested.jpg",
-    desc: "Destroy 1 face-up opponent monster with ATK \u2264 1800. Then, if able, Special Summon 1 Infection Form Token."
-  },
-  fld_monument: {
-    id: "fld_monument", name: "I Am a Monument to All Your Sins", faction: "Flood", cardType: "Trap", subType: "Normal",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/4/49/HTMCC-H2A_AMonumentToAllYourSins.png",
-    desc: "When an opponent's monster declares an attack: negate the attack, and if that monster has ATK \u2264 2200, destroy it."
-  },
-  sen_aggressor: {
-    id: "sen_aggressor", name: "Aggressor Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Swarm",
-    level: 2, atk: 1200, def: 1000, tags: ["Sentinel"], vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/2/2b/HCEA_Sentinel.png",
-    desc: "Forerunner patrol drone. Gains +400 ATK when attacking a Flood monster."
-  },
-  sen_constructor: {
-    id: "sen_constructor", name: "Constructor Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Support",
-    level: 2, atk: 700, def: 1500, tags: ["Sentinel"], healAlly: true,
-    url: "https://halo.wiki.gallery/images/b/bf/H3-SentinelConstructor.png",
-    desc: "1/TURN Ignition: Target 1 other face-up Sentinel you control; it gains +400 DEF until End Phase, and you gain 400 LP."
-  },
-  sen_protector: {
-    id: "sen_protector", name: "Protector Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
-    level: 4, atk: 1600, def: 1700, tags: ["Sentinel"], vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/f/f8/Blitz_Protector.png",
-    desc: "Halo 3 Protector. Gains +400 ATK vs Flood. 1/TURN: the first time another Sentinel you control would be destroyed by battle, it is not."
-  },
-  sen_major: {
-    id: "sen_major", name: "Sentinel Major", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
-    level: 5, atk: 1950, def: 1750, tags: ["Sentinel"], piercing: true, vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/2/28/H2-SentinelAggressor-Gold.png",
-    desc: "1 Tribute. Elite Aggressor. +500 ATK vs Flood. Inflicts PIERCING battle damage."
-  },
-  sen_enforcer: {
-    id: "sen_enforcer", name: "Sentinel Enforcer", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Heavy",
-    level: 7, atk: 2400, def: 2500, tags: ["Sentinel"], enforcerShield: true, vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/8/83/HMCC-H2A-Enforcer-Render.jpg",
-    desc: "1 Tribute. Frontal shield: 1/TURN, the first battle that would destroy this card is negated (crushing claws hold the line). +600 ATK vs Flood."
-  },
-  sen_spark: {
-    id: "sen_spark", name: "343 Guilty Spark", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Boss",
-    level: 8, atk: 2600, def: 2200, tags: ["Sentinel", "Boss", "Monitor"],
-    url: "https://halo.wiki.gallery/images/7/71/GuiltySparkAnniversary.png",
-    desc: "2 Tributes. Installation Monitor. All other Sentinels you control gain +300 ATK. 1/TURN: look at opponent's hand.",
-    quote: "\"Protocol dictates action.\""
-  },
-  sen_beam: {
-    id: "sen_beam", name: "Sentinel Beam", faction: "Sentinel", cardType: "Spell", subType: "Equip",
-    tags: ["Sentinel", "Equip", "Weapon"],
-    url: "https://halo.wiki.gallery/images/a/ae/HINF_Aggressor_Beam.png",
-    desc: "WEAPON EQUIP: +400 ATK. If equipped monster battles a Flood monster, it gains an extra +600 ATK during damage calculation."
-  },
-  sen_containment: {
-    id: "sen_containment", name: "Containment Protocol", faction: "Sentinel", cardType: "Spell", subType: "Normal",
-    tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/a/aa/ConservationCEA.jpg",
-    desc: "Destroy 1 face-up Flood monster on the field, or destroy 1 face-up monster with ATK \u2264 1900."
-  },
-  sen_index: {
-    id: "sen_index", name: "The Index", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
-    tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/7/73/Miranda_and_the_Index.png",
-    desc: "Continuous: Face-up Sentinel monsters you control gain +300 ATK. Once per turn, if a Flood monster is destroyed: draw 1 card."
-  },
-  sen_quarantine: {
-    id: "sen_quarantine", name: "Quarantine Zone", faction: "Sentinel", cardType: "Spell", subType: "Field",
-    tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/a/a1/HTMCC-H2A_Quarantine_Zone.jpg",
-    desc: "FIELD: Sentinel monsters gain +200 ATK/DEF. Flood monsters lose 300 ATK."
-  },
-  sen_protocol: {
-    id: "sen_protocol", name: "Protocol Dictates Action", faction: "Sentinel", cardType: "Trap", subType: "Counter",
-    tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/7/73/H2A_SpecOpsVsSentinel.png",
-    desc: "COUNTER: When your opponent Normal or Special Summons a monster: negate the summon and destroy that monster if it is Flood OR Level \u2265 6."
-  },
-  sen_array: {
-    id: "sen_array", name: "Halo Array Activation", faction: "Sentinel", cardType: "Spell", subType: "Field",
-    tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
-    desc: "FIELD (Alternate Win): At the start of each of your turns, place 1 Array Counter on this card. When it has 20 counters, you win the Duel. Sentinels you control gain +100 ATK per 5 counters."
-  },
   unsc_rifleman: {
     id: "unsc_rifleman", name: "Marine Rifleman", faction: "UNSC", cardType: "Monster", subType: "UNSC / Human",
     level: 2, atk: 1200, def: 1000, tags: ["UNSC", "Human", "Marine"],
@@ -1313,12 +1401,12 @@
   },
   Flood: {
     name: "Flood Infestation", faction: "Flood",
-    main: ["fld_infection","fld_swarmer","fld_human_combat","fld_captive","fld_elite_combat","fld_carrier","fld_stalker","fld_ranged","fld_tank","fld_juggernaut","fld_proto_keyes","fld_gravemind","fld_infestation","fld_spore","fld_biomass","fld_dispersal","fld_library","fld_infested_hc","fld_monument","fld_bloom","neu_bubble","fld_infection","fld_swarmer","fld_human_combat","fld_captive","fld_carrier","fld_spore","fld_infestation","fld_monument","fld_biomass"],
+    main: ["fld_infection", "fld_infection", "fld_infection", "fld_human_combat", "fld_human_combat", "fld_human_combat", "fld_elite_combat", "fld_elite_combat", "fld_elite_combat", "fld_carrier", "fld_carrier", "fld_carrier", "fld_stalker", "fld_stalker", "fld_ranged", "fld_ranged", "fld_tank", "fld_tank", "fld_proto_keyes", "fld_gravemind", "fld_library", "fld_library", "fld_monument", "fld_monument", "fld_floodgate", "fld_floodgate", "fld_spore_ambush", "fld_spore_ambush", "neu_bubble", "neu_bubble"],
     extra: []
   },
   Sentinel: {
-    name: "Sentinel Network", faction: "Sentinel",
-    main: ["sen_aggressor","sen_watcher","sen_constructor","sen_protector","sen_major","sen_super","sen_enforcer","sen_spark","sen_beam","sen_containment","sen_index","sen_quarantine","sen_array","sen_protocol","sen_assembler","sen_pulse","sen_lockdown","neu_bubble","sen_aggressor","sen_watcher","sen_constructor","sen_protector","sen_major","sen_beam","sen_containment","sen_protocol","sen_assembler","sen_pulse","sen_lockdown","sen_index"],
+    name: "Halo Array (Forerunner)", faction: "Sentinel",
+    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher"],
     extra: []
   }
 };
@@ -1380,55 +1468,55 @@
   Flood: [
     {
       id: "fld_swarm", short: "SWM", icon: "🦠", name: "Infection Swarm",
-      desc: "Infection Forms, Combat Forms & Spore Burst",
-      cards: ["fld_infection","fld_swarmer","fld_human_combat","fld_captive","fld_carrier","fld_spore","fld_dispersal","fld_bloom","fld_biomass","fld_infestation"]
+      desc: "Carrier/Tokens engine, Jenkins' Helmet Cam & infection tools",
+      cards: ["fld_jenkins", "fld_jenkins", "fld_jenkins", "fld_spore", "fld_infestation", "fld_spore_ambush", "neu_skull_famine", "neu_skull_blackeye", "fld_captive", "fld_swarmer"]
     },
     {
       id: "fld_pure", short: "PUR", icon: "🧬", name: "Pure Forms",
-      desc: "Stalker, Ranged, Tank Pure Forms & Chaos tools",
-      cards: ["fld_stalker","fld_ranged","fld_tank","fld_elite_combat","fld_juggernaut","fld_proto_keyes","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack"]
+      desc: "Stalker / Ranged / Tank + Dispersal Pod",
+      cards: ["fld_dispersal", "fld_dispersal", "fld_dispersal", "fld_rocket", "fld_rocket", "fld_rocket", "fld_proto_keyes", "neu_splatter", "neu_plasma_nade", "neu_armor_lock"]
     },
     {
-      id: "fld_bosses", short: "BOS", icon: "🧠", name: "Gravemind Ascendant",
-      desc: "Juggernaut, Proto-Keyes, Gravemind & Monument trap",
-      cards: ["fld_juggernaut","fld_proto_keyes","fld_gravemind","fld_monument","fld_tank","fld_elite_combat","fld_library","fld_infested_hc","fld_bloom","fld_ranged"]
+      id: "fld_ambush", short: "AMB", icon: "💀", name: "Ambush Forms",
+      desc: "Rocket Flood, Brute Combat Form & Skull tools",
+      cards: ["fld_brute_combat", "fld_brute_combat", "fld_brute_combat", "neu_skull_famine", "neu_skull_blackeye", "neu_skull_catch", "neu_skull_tilt", "neu_skyjack", "neu_betrayal", "neu_assassination"]
     },
     {
-      id: "fld_fields", short: "FLD", icon: "🏚", name: "Outbreak Fields",
-      desc: "The Library, Infested High Charity & Multiplayer Chaos",
-      cards: ["fld_library","fld_infested_hc","fld_stalker","neu_betrayal","neu_assassination","neu_plasma_overload","neu_emp","neu_from_grave","neu_hardlight","neu_respawn"]
+      id: "fld_apex", short: "APX", icon: "🧠", name: "Apex Gravemind",
+      desc: "Extra Gravemind / Monument / Library pressure",
+      cards: ["fld_gravemind", "fld_monument", "fld_library", "fld_proto_keyes", "fld_tank", "fld_floodgate", "fld_juggernaut", "fld_infested_hc", "fld_ranged", "fld_stalker"]
     },
     {
-      id: "fld_chaos", short: "CHS", icon: "💥", name: "Parasite Chaos",
-      desc: "Combat Skulls, Legendary, LASO & Killtacular",
-      cards: ["neu_legendary","neu_laso","neu_skull_tilt","neu_skull_famine","neu_skull_mythic","neu_skull_cowbell","neu_skull_blackeye","neu_skull_thunderstorm","neu_skull_catch","neu_killtacular"]
+      id: "fld_legacy", short: "LEG", icon: "🏚", name: "Infestation Legacy",
+      desc: "Juggernaut, Infested High Charity, Spore Burst & Infestation",
+      cards: ["fld_juggernaut", "fld_juggernaut", "fld_infested_hc", "fld_spore", "fld_infestation", "neu_emp", "neu_plasma_overload", "neu_from_grave", "neu_respawn", "fld_biomass"]
     }
   ],
   Sentinel: [
     {
-      id: "sen_patrol", short: "PTR", icon: "🔷", name: "Patrol Swarm",
-      desc: "Aggressors, Constructors & Protectors",
-      cards: ["sen_aggressor","sen_watcher","sen_constructor","sen_protector","sen_beam","sen_assembler","sen_pulse","sen_lockdown","sen_containment","sen_protocol"]
+      id: "sen_defense", short: "DEF", icon: "🛡", name: "Sentinel Defense",
+      desc: "Enforcers, Hardlight Shield, Containment Lure & Tokens",
+      cards: ["sen_enforcer", "sen_lure", "neu_hardlight", "neu_hardlight", "sen_protector", "sen_constructor", "sen_major", "sen_super", "sen_watcher", "sen_beam"]
     },
     {
-      id: "sen_heavy", short: "HVY", icon: "🛡", name: "Enforcer Guard",
-      desc: "Majors, Enforcer, Spark & Index",
-      cards: ["sen_major","sen_super","sen_enforcer","sen_spark","sen_index","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_famine","neu_skull_mythic"]
+      id: "sen_accel", short: "ARY", icon: "⭕", name: "Array Acceleration",
+      desc: "Extra Index / Maw / Delta Halo to push the count",
+      cards: ["sen_index", "sen_maw", "sen_delta", "sen_array", "sen_ark", "sen_monitor_ward", "sen_monitor_ward", "sen_quarantine", "sen_containment", "sen_pulse"]
     },
     {
-      id: "sen_array_pack", short: "ARY", icon: "⭕", name: "Array Control",
-      desc: "Halo Array Activation, Quarantine Zone & Monitor tools",
-      cards: ["sen_array","sen_quarantine","sen_spark","sen_super","sen_enforcer","neu_skull_cowbell","neu_skull_blackeye","neu_skull_thunderstorm","neu_hardlight","neu_respawn"]
+      id: "sen_skulls", short: "SKL", icon: "💀", name: "Forerunner Skulls",
+      desc: "Mythic, Thunderstorm, GBP, Legendary & LASO",
+      cards: ["neu_skull_mythic", "neu_skull_thunderstorm", "neu_skull_grunt_bday", "neu_legendary", "neu_laso", "neu_skull_cowbell", "neu_skull_blackeye", "neu_skull_famine", "neu_skull_tilt", "neu_skull_catch"]
     },
     {
-      id: "sen_protocol_pack", short: "PRT", icon: "⚙", name: "Protocol Suite",
-      desc: "Array tools plus Multiplayer Chaos tech",
-      cards: ["sen_quarantine","sen_array","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack","neu_betrayal","neu_assassination","neu_plasma_overload","neu_emp"]
+      id: "sen_fortress", short: "FRT", icon: "🏰", name: "Fortress Protocols",
+      desc: "Valhalla, Sandtrap, Guardian & Bubble Shield",
+      cards: ["sen_valhalla", "sen_sandtrap", "sen_sandtrap", "sen_sandtrap", "sen_guardian", "sen_guardian", "sen_guardian", "neu_bubble", "neu_bubble", "sen_protocol"]
     },
     {
-      id: "sen_chaos", short: "CHS", icon: "💥", name: "Monitor Chaos",
-      desc: "Combat Skulls, Legendary, LASO & From the Grave",
-      cards: ["neu_legendary","neu_laso","neu_skull_tilt","neu_skull_famine","neu_skull_mythic","neu_skull_cowbell","neu_skull_blackeye","neu_skull_thunderstorm","neu_from_grave","neu_respawn"]
+      id: "sen_patrol", short: "PTR", icon: "🔷", name: "Patrol Network",
+      desc: "Constructor, Protector, Major, Watcher, Super, Beam & Containment",
+      cards: ["sen_constructor", "sen_protector", "sen_major", "sen_major", "sen_super", "sen_super", "sen_beam", "sen_containment", "sen_protocol", "sen_assembler"]
     }
   ]
 };
@@ -1438,5 +1526,5 @@
   Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
   Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
 };
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A2' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A3' };
 });

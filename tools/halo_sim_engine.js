@@ -96,7 +96,9 @@
     const traps = deckIds.filter(id => CARD_DB[id] && CARD_DB[id].cardType === "Trap");
     const starters = monsters.filter(id => requiredTributes(CARD_DB[id].level || 4) === 0);
     const bosses = monsters.filter(id => (CARD_DB[id].level || 0) >= 7);
-    const arrayEngine = deckIds.filter(id => id === "sen_array" || id === "sen_spark" || id === "sen_index").length;
+    const arrayAccessIds = ["sen_array", "sen_spark", "sen_ark", "sen_index"];
+    const arrayEngine = deckIds.filter(id => arrayAccessIds.includes(id)).length;
+    const arrayAccessCount = arrayEngine;
     const Km = monsters.length, Ke = equips.length, Ks = starters.length, Kb = bosses.length;
     // brick: no Lv<=4 monster in opening hand
     const brick = 1 - hypAtLeast(N, Ks, handSize, 1);
@@ -150,6 +152,8 @@
       equipFloodRisk: flood,
       arrayEngineCopies: arrayEngine,
       arrayInHandOdds: hypAtLeast(N, counts.sen_array || 0, handSize, 1),
+      arrayAccessOdds: hypAtLeast(N, arrayAccessCount, handSize, 1),
+      arrayAccessByCard: Object.fromEntries(arrayAccessIds.map(id => [id, hypAtLeast(N, counts[id] || 0, handSize, 1)])),
       aceOdds,
       typeCounts: { monsters: Km, spells: spells.length, traps: traps.length, equips: Ke, starters: Ks, bosses: Kb }
     };
@@ -157,12 +161,12 @@
 
   function guardrailAudit(CARD_DB, FACTION_CORES, FACTION_PACKS) {
     const issues = [];
-    const allowedAbove = new Set(["unsc_chief_cortana", "cov_arbiter_rtas"]);
+    const allowedAbove = new Set(["unsc_chief_cortana", "cov_arbiter_rtas", "fld_gravemind"]);
     const FUSION_ONLY_ABOVE = allowedAbove;
     for (const d of Object.values(CARD_DB)) {
       if (d.cardType !== "Monster") continue;
-      if ((d.atk || 0) > 2800 && !FUSION_ONLY_ABOVE.has(d.id)) {
-        issues.push({ rule: "2800_ace_ceiling", id: d.id, name: d.name, atk: d.atk, note: "Only Chief&Cortana / Arbiter&Shipmaster may exceed 2800" });
+      if ((d.atk || 0) > 2800 && !FUSION_ONLY_ABOVE.has(d.id) && !d.apexException) {
+        issues.push({ rule: "2800_ace_ceiling", id: d.id, name: d.name, atk: d.atk, note: "Only Chief&Cortana / Arbiter&Shipmaster / Gravemind(apex) may exceed 2800" });
       }
       if ((d.level || 0) === 4 && (d.atk || 0) > 1900) {
         const drawback = /lose|cannot|must|tribute|discard|destroy|banish|once|1\/turn|drawback/i.test(d.desc || "");
@@ -334,9 +338,16 @@
     state[side].monsters[idx] = null;
     state[side].gy.push(m);
     state.telemetry.destroyed++;
-    if (d.id === "fld_carrier" || d.id === "fld_bloom") {
-      const tokens = d.id === "fld_carrier" ? 2 : 1;
-      spawnTokens(state, side, db, tokens);
+    if (d.id === "fld_carrier" && opts && opts.byBattle) {
+      spawnTokens(state, side, db, 2);
+    }
+    if (d.hiveMindCollapse || d.id === "fld_gravemind" || d.id === "fld_proto_keyes") {
+      for (let i = 0; i < 5; i++) {
+        const t = state[side].monsters[i];
+        if (t && t.id === "fld_infection_token") state[side].monsters[i] = null;
+      }
+      deal(state, side, 800, "hive_mind_collapse");
+      state.telemetry.hiveCollapses = (state.telemetry.hiveCollapses || 0) + 1;
     }
   }
 
@@ -371,17 +382,14 @@
     // simplified auras
     if (hasTag(db, mon, "Spartan") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "unsc_carter")) { atk += 300; def += 300; }
     if (hasTag(db, mon, "Elite") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "cov_honorguard")) atk += 300;
-    if (hasTag(db, mon, "Flood") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "fld_gravemind")) atk += 400;
-    if (hasTag(db, mon, "Sentinel") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "sen_spark")) atk += 300;
+    if (d.id === "sen_enforcer" && state.field) def += 400;
+    if (equipsFor(state, side, mon.uid).some(e => e.st.id === "sen_lure")) def += 300;
+    if (equipsFor(state, side, mon.uid).some(e => e.st.id === "sen_beam")) { atk += 300; def += 400; }
     if (state.field) {
       const f = state.field.id;
       if (f === "fld_library" && hasTag(db, mon, "Flood")) atk += 300;
       if (f === "fld_infested_hc") { if (hasTag(db, mon, "Flood")) atk += 200; else atk -= 200; }
-      if (f === "sen_quarantine") {
-        if (hasTag(db, mon, "Sentinel")) { atk += 200; def += 200; }
-        if (hasTag(db, mon, "Flood")) atk -= 300;
-      }
-      if (f === "sen_array" && hasTag(db, mon, "Sentinel")) atk += Math.floor((state.field.arrayCounters || 0) / 5) * 100;
+      if (f === "sen_ark" && (hasTag(db, mon, "Sentinel") || hasTag(db, mon, "Forerunner"))) def += 400;
       if (f === "cov_sanghelios" && hasTag(db, mon, "Elite")) { atk += 300; def += 300; }
       if (f === "cov_highcharity" && hasTag(db, mon, "Covenant")) atk += 300;
       if ((f === "unsc_autumn" || f === "unsc_reach") && hasTag(db, mon, "UNSC")) { atk += 200; def += 200; }
@@ -438,7 +446,7 @@
     const c = state[side].hand[handIdx];
     if (!c) return false;
     const d = defOf(db, c);
-    if (d.cardType !== "Monster" || d._simDisabled) return false;
+    if (d.cardType !== "Monster" || d._simDisabled || d.specialSummonOnly) return false;
     const cost = requiredTributes(d.level || 4);
     if (cost > countM(state, side)) return false;
     if (cost === 0 && emptySlot(state[side].monsters) === -1) return false;
@@ -473,7 +481,6 @@
     if (state.field) state[state.fieldOwner].gy.push(state.field);
     state[side].hand.splice(handIdx, 1);
     c.faceDown = false;
-    if (c.id === "sen_array") c.arrayCounters = 0;
     state.field = c;
     state.fieldOwner = side;
     state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
@@ -556,7 +563,85 @@
       if (slot === -1) return false;
       state[side].hand.splice(handIdx, 1);
       c.faceDown = false;
+      if (c.id === "sen_array") { c.arrayCounters = 0; c.arrayDelayCounters = 0; }
       state[side].st[slot] = c;
+      state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+      return true;
+    }
+    // Archive Array accelerators
+    if (d.id === "sen_index") {
+      if (!findArray(state, side)) return false;
+      state[side].hand.splice(handIdx, 1);
+      state[side].banished = state[side].banished || [];
+      state[side].banished.push(c);
+      advanceArray(state, side, 4, "index");
+      draw(state, side, 1, db);
+      state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+      state.telemetry.indexPlays = (state.telemetry.indexPlays || 0) + 1;
+      return true;
+    }
+    if (d.id === "sen_maw") {
+      state[side].hand.splice(handIdx, 1);
+      state[side].banished = state[side].banished || [];
+      state[side].banished.push(c);
+      if (findArray(state, side)) advanceArray(state, side, 2, "maw");
+      else if (findArray(state, opp(side))) {
+        const oa = findArray(state, opp(side));
+        oa.arrayDelayCounters = (oa.arrayDelayCounters || 0) + 2;
+      } else {
+        const oppM = mons(state, opp(side)).slice().sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+        if (oppM.length) {
+          const idx = state[opp(side)].monsters.findIndex(m => m && m.uid === oppM[0].uid);
+          destroyMon(state, opp(side), idx, db, {});
+        }
+      }
+      state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+      state.telemetry.mawPlays = (state.telemetry.mawPlays || 0) + 1;
+      return true;
+    }
+    if (d.id === "sen_delta") {
+      state[side].hand.splice(handIdx, 1);
+      state[side].gy.push(c);
+      draw(state, side, 2, db);
+      if (state[side].hand.length) {
+        const disc = state[side].hand.pop();
+        state[side].gy.push(disc);
+      }
+      state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+      return true;
+    }
+    if (d.id === "fld_monument") {
+      const floods = mons(state, side).filter(m => hasTag(db, m, "Flood"));
+      const proto = floods.find(m => m.id === "fld_proto_keyes");
+      if (!proto && floods.length < 2) return false;
+      const spellUid = c.uid;
+      const trib = proto ? [proto] : floods.slice(0, 2);
+      for (const t of trib) {
+        const idx = state[side].monsters.findIndex(m => m && m.uid === t.uid);
+        destroyMon(state, side, idx, db, {});
+      }
+      let host = null;
+      for (const zone of ["hand", "deck", "gy"]) {
+        const zi = state[side][zone].findIndex(c2 => c2.id === "fld_gravemind");
+        if (zi !== -1) { host = state[side][zone].splice(zi, 1)[0]; break; }
+      }
+      const hi = state[side].hand.findIndex(x => x && x.uid === spellUid);
+      if (hi !== -1) state[side].gy.push(state[side].hand.splice(hi, 1)[0]);
+      const slot = emptySlot(state[side].monsters);
+      if (host && slot !== -1) {
+        host.summonTurn = state.turn;
+        state[side].monsters[slot] = host;
+        state.telemetry.bossSummons++;
+      }
+      state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+      return true;
+    }
+    if (d.id === "fld_floodgate") {
+      state[side].hand.splice(handIdx, 1);
+      state[side].gy.push(c);
+      for (let i = 0; i < 2 && state[side].deck.length; i++) state[side].gy.push(state[side].deck.shift());
+      const ix = state[side].deck.findIndex(x => hasTag(db, x, "Flood") && (defOf(db, x).level || 0) <= 4);
+      if (ix >= 0) state[side].hand.push(state[side].deck.splice(ix, 1)[0]);
       state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
       return true;
     }
@@ -588,10 +673,14 @@
       deal(state, opp(side), st.atk, "direct");
       return;
     }
-    const a = effStats(state, db, atkMon, side, true, targetMon);
+    // Taunt: must attack Containment Lure target if present
+    const taunts = mons(state, opp(side)).filter(m => equipsFor(state, opp(side), m.uid).some(e => e.st.id === "sen_lure"));
+    if (taunts.length && !taunts.some(t => t.uid === targetMon.uid)) targetMon = taunts[0];
+    let a = effStats(state, db, atkMon, side, true, targetMon);
     const b = effStats(state, db, targetMon, opp(side), false, atkMon);
     const tPos = targetMon.pos || "ATK";
     const tVal = tPos === "ATK" ? b.atk : b.def;
+    if (targetMon.id === "fld_infection_token" || defOf(db, targetMon).fragileBiomass) a = { ...a, piercing: true };
     const aIdx = state[side].monsters.findIndex(m => m && m.uid === atkMon.uid);
     const tIdx = state[opp(side)].monsters.findIndex(m => m && m.uid === targetMon.uid);
     if (a.atk > tVal) {
@@ -609,13 +698,29 @@
     }
   }
 
-  function tickArray(state, side) {
-    if (!state.field || state.field.id !== "sen_array" || state.fieldOwner !== side) return;
-    state.field.arrayCounters = (state.field.arrayCounters || 0) + 1;
-    if (state.field.arrayCounters >= 20) {
+  function findArray(state, side) {
+    return (state[side].st || []).find(st => st && st.id === "sen_array") || null;
+  }
+  function advanceArray(state, side, amt, reason) {
+    const arr = findArray(state, side);
+    if (!arr || !amt) return;
+    if (amt > 0 && (arr.arrayDelayCounters || 0) > 0) {
+      const abs = Math.min(amt, arr.arrayDelayCounters);
+      arr.arrayDelayCounters -= abs;
+      amt -= abs;
+    }
+    if (amt <= 0) return;
+    arr.arrayCounters = (arr.arrayCounters || 0) + amt;
+    if (arr.arrayCounters >= 20) {
       state.telemetry.arrayWin = true;
       state.telemetry.arrayTurn = state.turn;
       end(state, side, "halo_array");
+    }
+  }
+  function tickArrayStandby(state) {
+    for (const side of ["player", "ai"]) {
+      if (findArray(state, side)) advanceArray(state, side, 1, "standby");
+      if (state.gameOver) return;
     }
   }
 
@@ -626,10 +731,38 @@
     state[side].normalSummonUsed = false;
     for (const m of mons(state, side)) { m.attacksThisTurn = 0; m.tempAtkMod = 0; m.tempDefMod = 0; }
 
-    // fields first
+    // Array continuous first, then fields
+    for (let i = 0; i < state[side].hand.length; i++) {
+      const d = defOf(db, state[side].hand[i]);
+      if (d && d.id === "sen_array") { trySimpleSpell(state, db, side, i); break; }
+    }
     for (let i = 0; i < state[side].hand.length; i++) {
       const d = defOf(db, state[side].hand[i]);
       if (d && d.subType === "Field") { playField(state, db, side, i); break; }
+    }
+    // Spark: search Array/Index if missing, else advance
+    for (const m of mons(state, side)) {
+      if (m.id !== "sen_spark" || m.ignitionUsedTurn === state.turn) continue;
+      m.ignitionUsedTurn = state.turn;
+      if (!findArray(state, side)) {
+        const want = state[side].deck.findIndex(c => c.id === "sen_array") >= 0 ? "sen_array" : "sen_index";
+        const di = state[side].deck.findIndex(c => c.id === want);
+        const di2 = di >= 0 ? di : state[side].deck.findIndex(c => c.id === "sen_array" || c.id === "sen_index");
+        if (di2 >= 0) {
+          state[side].hand.push(state[side].deck.splice(di2, 1)[0]);
+          state.telemetry.sparkSearches = (state.telemetry.sparkSearches || 0) + 1;
+        }
+      } else {
+        advanceArray(state, side, 1, "spark");
+        state.telemetry.sparkAdvances = (state.telemetry.sparkAdvances || 0) + 1;
+      }
+    }
+    // Ark field 1/turn search
+    if (state.field && state.field.id === "sen_ark" && state.fieldOwner === side && state.arkUsedTurn !== state.turn) {
+      const want = ["sen_spark", "sen_index", "sen_aggressor"];
+      const di = state[side].deck.findIndex(c => want.includes(c.id));
+      state.arkUsedTurn = state.turn;
+      if (di >= 0) state[side].hand.push(state[side].deck.splice(di, 1)[0]);
     }
     // removal / value spells
     let spells = 0;
@@ -698,8 +831,6 @@
         if (killable.length) battle(state, db, side, attacker, killable[0]);
       }
     }
-    // end phase array tick for controller (and once more if still alive — mirrors multi-turn pressure)
-    tickArray(state, side);
   }
 
   // Also tick Array for the controller at the start of any turn (optional pacing so alt-win can appear in longer games)
@@ -710,9 +841,9 @@
     const maxTurns = opts.maxTurns || 60;
     // first player already set; they act first without draw on T1
     while (!state.gameOver && state.turn <= maxTurns) {
-      if (state.field && state.field.id === "sen_array" && state.fieldOwner === state.active) {
-        // start-of-turn Array advance for controller (proposed live rule; measured for alt-win telemetry)
-        tickArray(state, state.active);
+      // Standby: Array ticks for BOTH controllers while face-up
+      if (state.turn > 1 || state.active) {
+        tickArrayStandby(state);
         if (state.gameOver) break;
       }
       aiTurn(state, db, state.active);
