@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1C-2b]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1C-2b-ART]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -538,13 +538,13 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 1C-2b • SKULLS &amp; LASO</span>
+      <span class="tag">PASS 1C-2b-ART • CARD ART ACCURACY</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-1C2B CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-1C2B-ART CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -644,7 +644,7 @@
           <img id="insp-img" class="card-img" referrerpolicy="no-referrer" loading="lazy" alt="">
         </div>
         <div id="insp-name">Hover or click any card</div>
-        <div id="insp-meta">Halo TCG v1.5 — Pass 1C-2b</div>
+        <div id="insp-meta">Halo TCG v1.5 — Pass 1C-2b-ART</div>
         <div id="insp-art-tools" class="art-tools" hidden>
           <div class="art-tools-label">Card Art Override</div>
           <div class="art-tools-row">
@@ -700,7 +700,7 @@
 <div id="setup-modal" class="modal-backdrop show">
   <div class="modal-box setup-wide">
     <div class="modal-head">
-      <h3>HALO TCG v1.5 — 60-CARD LOADOUT &amp; PACK PICKER [PASS 1C-2b]</h3>
+      <h3>HALO TCG v1.5 — 60-CARD LOADOUT &amp; PACK PICKER [PASS 1C-2b-ART]</h3>
       <button class="modal-close" onclick="closeSetupModal()">✕</button>
     </div>
     <div class="modal-body">
@@ -787,12 +787,12 @@
    ============================================================================ */
 const ASSETS = {
   backdrops: {
-    default: "https://www.halopedia.org/images/3/3e/HCEA_Installation04Menu_Concept_1.jpg",
-    unsc_autumn: "https://www.halopedia.org/images/a/af/Reach-Concept-Autumn-Depart.jpg",
-    unsc_kizingo: "https://www.halopedia.org/images/1/1b/H3ODST-KizingoBoulevardScorpionFires.png",
-    unsc_reach: "https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg",
-    unsc_mombasa: "https://www.halopedia.org/images/9/9d/HW2-BlitzODSTs.jpg",
-    cov_highcharity: "https://www.halopedia.org/images/8/87/H2_HighCharity_Concept_1.jpg"
+    default: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
+    unsc_autumn: "https://halo.wiki.gallery/images/8/87/H3_Commander_Miranda_Keyes.png",
+    unsc_kizingo: "https://halo.wiki.gallery/images/5/55/H3_Medal_Skyjack.png",
+    unsc_reach: "https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg",
+    unsc_mombasa: "https://halo.wiki.gallery/images/1/14/Halo3_ODST-Buck.jpg",
+    cov_highcharity: "https://halo.wiki.gallery/images/8/87/H2_HighCharity_Concept_1.jpg"
   },
   emblems: {
     UNSC: "https://www.halopedia.org/images/2/21/Merch_UNSC_Logo_White.svg",
@@ -815,7 +815,7 @@ const CARD_DB = {
     id: "unsc_chief_cortana", name: "Master Chief & Cortana", faction: "UNSC", cardType: "Monster", subType: "Fusion",
     level: 10, atk: 3200, def: 2600, tags: ["UNSC", "Spartan", "Fusion"],
     isExtra: true, piercing: true, trapImmune: true, dualWield: true,
-    url: "https://www.halopedia.org/images/d/d2/H2A-John%26Cortana.jpg",
+    url: "https://halo.wiki.gallery/images/d/d2/H2A-John%26Cortana.jpg",
     altUrls: ["https://www.halopedia.org/images/a/ad/H2A-CortanaAndJohn.jpg"], crop: "crop-watermark-trim",
     desc: "FUSION via Luck (Master Chief + Cortana from Hand or Field only). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). TRAP-IMMUNE, PIERCING. 1/TURN Ignition: Destroy 1 opponent Spell/Trap.",
     quote: "\"Don't make a girl a promise if you know you can't keep it.\""
@@ -823,57 +823,57 @@ const CARD_DB = {
   unsc_marines: {
     id: "unsc_marines", name: "UNSC Marine Squad", faction: "UNSC", cardType: "Monster", subType: "Human",
     level: 4, atk: 1650, def: 1300, tags: ["UNSC", "Human"], scavenger: true,
-    url: "https://www.halopedia.org/images/9/97/HW2_Blitz_Marines.png",
+    url: "https://halo.wiki.gallery/images/9/97/HW2_Blitz_Marines.png",
     desc: "SCAVENGER: When an allied monster leaves the field, this unit can pick up its dropped WEAPON EQUIP directly if it has an open Weapon slot.",
     quote: "\"Oorah! Grab that gear!\""
   },
   unsc_odst: {
     id: "unsc_odst", name: "ODST Drop Squad", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
     level: 4, atk: 1800, def: 1400, tags: ["UNSC", "Human", "ODST"],
-    url: "https://www.halopedia.org/images/9/9d/HW2-BlitzODSTs.jpg",
-    altUrls: ["https://www.halopedia.org/images/8/89/H3ODST_DropPod_Concept_2.jpg"],
+    url: "https://halo.wiki.gallery/images/9/9d/HW2-BlitzODSTs.jpg",
+    altUrls: ["https://halo.wiki.gallery/images/9/98/Halo3_ODST-Rookie.jpg"],
     desc: "Elite orbital shock troopers deploying straight into the firefight.",
     quote: "\"Feet first into hell.\""
   },
   unsc_stacker: {
     id: "unsc_stacker", name: "Gunnery Sgt. Stacker", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
     level: 4, atk: 1600, def: 1400, tags: ["UNSC", "Human"], scavenger: true,
-    url: "https://www.halopedia.org/images/d/d7/The_Squad.jpg",
+    url: "https://halo.wiki.gallery/images/b/b8/H3ODST_Stacker.jpg",
     desc: "SCAVENGER: Can pick up dropped WEAPON EQUIPS from fallen allies. Gains +200 ATK for each other face-up UNSC monster you control.",
     quote: "\"We're not giving up this ground!\""
   },
   unsc_recon: {
     id: "unsc_recon", name: "Spartan-III Recon", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
     level: 4, atk: 1850, def: 1300, tags: ["UNSC", "Spartan"],
-    url: "https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg",
+    url: "https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg",
     desc: "1/TURN, cannot be destroyed by battle while equipped with a WEAPON EQUIP.",
     quote: "\"Silent approach, clean extraction.\""
   },
   unsc_foehammer: {
     id: "unsc_foehammer", name: "Foehammer (Echo 419)", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
     level: 4, atk: 1400, def: 1600, tags: ["UNSC", "Human"],
-    url: "https://www.halopedia.org/images/6/6b/HW2_Blitz_Pelican_Transport.png",
+    url: "https://halo.wiki.gallery/images/6/6b/HW2_Blitz_Pelican_Transport.png",
     desc: "When Normal Summoned: Add 1 VEHICLE EQUIP from your GY to your hand — OR Special Summon 1 Lv<=4 Human monster from your hand.",
     quote: "\"You know our motto: we deliver!\""
   },
   unsc_forge: {
     id: "unsc_forge", name: "Sgt. John Forge", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
     level: 5, atk: 2200, def: 1700, tags: ["UNSC", "Human"],
-    url: "https://www.halopedia.org/images/7/75/HW2_Blitz_Sergeant_Johnson.jpg",
+    url: "https://halo.wiki.gallery/images/c/c2/HWDE_Forge_LeaderProfile.jpg",
     desc: "1 Tribute. Gains +300 ATK when battling Elite or Brute monsters. When Tribute Summoned: Add 1 VEHICLE EQUIP from your GY to your hand.",
     quote: "\"Somebody's gotta stay behind and flip the switch.\""
   },
   unsc_johnson: {
     id: "unsc_johnson", name: "Sgt. Avery Johnson", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
     level: 4, atk: 1750, def: 1500, tags: ["UNSC", "Human"],
-    url: "https://www.halopedia.org/images/7/75/HW2_Blitz_Sergeant_Johnson.jpg",
+    url: "https://halo.wiki.gallery/images/7/75/HW2_Blitz_Sergeant_Johnson.jpg",
     desc: "All other face-up Human and Spartan monsters you control gain +300 ATK.",
     quote: "\"Dear humanity, we regret being alien bastards...\""
   },
   unsc_cortana: {
     id: "unsc_cortana", name: "Cortana", faction: "UNSC", cardType: "Monster", subType: "AI / Effect",
     level: 3, atk: 800, def: 1400, tags: ["UNSC", "AI"],
-    url: "https://www.halopedia.org/images/f/fb/H2A_-_Cortana.png", crop: "crop-watermark-trim",
+    url: "https://halo.wiki.gallery/images/f/fb/H2A_-_Cortana.png", crop: "crop-watermark-trim",
     desc: "Discard from hand during Main Phase: Add 1 UNSC Spell from your Deck to your hand. FUSION material for Master Chief & Cortana (Hand or Field only).",
     quote: "\"I am your shield. I am your sword.\""
   },
@@ -881,55 +881,55 @@ const CARD_DB = {
   unsc_carter: {
     id: "unsc_carter", name: "Carter-A259 (Noble One)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
     level: 6, atk: 2350, def: 1900, tags: ["UNSC", "Spartan", "Noble"],
-    url: "https://www.halopedia.org/images/0/08/HTMCC-HR_Visegrad_Carter_1.png",
-    altUrls: ["https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg"], crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/0/08/HTMCC-HR_Visegrad_Carter_1.png",
+    altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
     desc: "1 Tribute. All other face-up Spartan monsters you control gain +300 ATK/DEF. 1/TURN: When another Spartan you control would be destroyed by a card effect, it is not destroyed.",
     quote: "\"Noble Team, we're moving out.\""
   },
   unsc_kat: {
     id: "unsc_kat", name: "Kat-B320 (Noble Two)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
     level: 4, atk: 1600, def: 1800, tags: ["UNSC", "Spartan", "Noble"],
-    url: "https://www.halopedia.org/images/7/74/HTMCC-HR_Visegrad_Kat_1.png",
-    altUrls: ["https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg"], crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/7/74/HTMCC-HR_Visegrad_Kat_1.png",
+    altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
     desc: "1/TURN IGNITION: Destroy 1 face-up Equip Spell or Field Spell your opponent controls (its effect is negated as it leaves the field).",
     quote: "\"Give me a minute with their network.\""
   },
   unsc_jun: {
     id: "unsc_jun", name: "Jun-A266 (Noble Three)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
     level: 4, atk: 1800, def: 1200, tags: ["UNSC", "Spartan", "Noble"],
-    url: "https://www.halopedia.org/images/9/9c/HTMCC-HR_Jun%26Sniper.png",
-    altUrls: ["https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg"], crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/9/9c/HTMCC-HR_Jun%26Sniper.png",
+    altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
     desc: "1/TURN IGNITION: Deal 400 BURN damage to your opponent. During the Battle Phase, this card is UNTARGETABLE by your opponent's Traps.",
     quote: "\"One shot. Make it count.\""
   },
   unsc_emile: {
     id: "unsc_emile", name: "Emile-A239 (Noble Four)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
     level: 5, atk: 2250, def: 1500, tags: ["UNSC", "Spartan", "Noble"], piercing: true,
-    url: "https://www.halopedia.org/images/6/6c/HTMCC-HR_Visegrad_Emile_1.png",
-    altUrls: ["https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg"], crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/6/6c/HTMCC-HR_Visegrad_Emile_1.png",
+    altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
     desc: "1 Tribute. PIERCING. If this card is destroyed by battle: Destroy the opponent's monster that battled it (Kukri Retaliation).",
     quote: "\"Who's next?\""
   },
   unsc_jorge: {
     id: "unsc_jorge", name: "Jorge-052 (Noble Five)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
     level: 6, atk: 2400, def: 2200, tags: ["UNSC", "Spartan", "Noble"],
-    url: "https://www.halopedia.org/images/0/0d/HTMCC-HR_Visegrad_Jorge_2.png",
-    altUrls: ["https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg"], crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/0/0d/HTMCC-HR_Visegrad_Jorge_2.png",
+    altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
     desc: "1 Tribute. 1/TURN, cannot be destroyed by card effects. IGNITION: Tribute this card to BANISH 1 Spell/Trap your opponent controls or 1 face-up Lv<=6 opponent monster.",
     quote: "\"Reach is my home too.\""
   },
   unsc_noble_six: {
     id: "unsc_noble_six", name: "Noble Six (Spartan-B312)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
     level: 6, atk: 2350, def: 1950, tags: ["UNSC", "Spartan", "Noble"], dualWield: true, loneWolf: true,
-    url: "https://www.halopedia.org/images/b/b7/HTMCC-HR_Visegrad_Six_1.png",
-    altUrls: ["https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg"], crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/b/b7/HTMCC-HR_Visegrad_Six_1.png",
+    altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
     desc: "1 Tribute. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Slightly below Master Chief in raw power. LONE WOLF: Once per turn, if this card would be destroyed by battle, it is not destroyed. TRAP-IMMUNE during the Battle Phase: unaffected by your opponent's Traps.",
     quote: "\"Lone Wolf, reporting in.\""
   },
   unsc_chief: {
     id: "unsc_chief", name: "Master Chief (Spartan-117)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
     level: 8, atk: 2800, def: 2400, tags: ["UNSC", "Spartan"], dualWield: true,
-    url: "https://www.halopedia.org/images/0/08/H3_-_Concept_-_Master_chief.jpg", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/0/08/H3_-_Concept_-_Master_chief.jpg", crop: "crop-portrait",
     desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). 1/TURN, cannot be destroyed by card effects. FUSION material for Master Chief & Cortana.",
     quote: "\"I need a weapon.\""
   },
@@ -938,14 +938,14 @@ const CARD_DB = {
   unsc_warthog: {
     id: "unsc_warthog", name: "M12 Warthog", faction: "UNSC", cardType: "Spell", subType: "Equip",
     tags: ["UNSC", "Equip", "Vehicle"],
-    url: "https://www.halopedia.org/images/5/5b/HW2_Blitz_Warthog.png",
+    url: "https://halo.wiki.gallery/images/5/5b/HW2_Blitz_Warthog.png",
     desc: "VEHICLE EQUIP (max 1 Vehicle/monster): +400 ATK and DOUBLE ATTACK vs DEF monsters. BAIL OUT: Absorbs battle or effect destruction so the driver survives.",
     quote: "\"Looks more like a puma.\""
   },
   unsc_scorpion: {
     id: "unsc_scorpion", name: "M808B Scorpion Tank", faction: "UNSC", cardType: "Spell", subType: "Equip",
     tags: ["UNSC", "Equip", "Vehicle"], minEquipLevel: 4,
-    url: "https://www.halopedia.org/images/f/f0/HW2_Blitz_Scorpion.png",
+    url: "https://halo.wiki.gallery/images/f/f0/HW2_Blitz_Scorpion.png",
     altUrls: ["https://www.halopedia.org/images/0/09/HR_Scorpion_HiPoly_Render_1.jpg"],
     desc: "VEHICLE EQUIP (Lv4+ driver only, max 1 Vehicle/monster): +700 ATK, +700 DEF, and PIERCING. BAIL OUT: Absorbs battle or effect destruction so the driver survives.",
     quote: "\"Tank beats everything!\""
@@ -953,7 +953,7 @@ const CARD_DB = {
   unsc_luck: {
     id: "unsc_luck", name: "Luck", faction: "UNSC", cardType: "Spell", subType: "Quick-Play",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/d/d8/HTMCC_H2A_Achievement_Don%27tMakeaGirlaPromise.png",
+    url: "https://halo.wiki.gallery/images/d/d8/HTMCC_H2A_Achievement_Don%27tMakeaGirlaPromise.png",
     altUrls: ["https://www.halopedia.org/images/a/ad/H2A-CortanaAndJohn.jpg"],
     desc: "QUICK-PLAY: FUSION Summon Master Chief & Cortana using Master Chief + Cortana from Hand or Field ONLY — OR target 1 face-up Human/Spartan for +500 ATK & indestructibility this turn.",
     quote: "\"They let me pick. Did I ever tell you that?\""
@@ -961,64 +961,64 @@ const CARD_DB = {
   unsc_desperate: {
     id: "unsc_desperate", name: "We're the Desperate Measures", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/d/d7/The_Squad.jpg",
+    url: "https://halo.wiki.gallery/images/1/1c/H3ODST_DesperateMeasures_Buck.png",
     desc: "If you control 0 Spartans and fewer monsters than your opponent: Special Summon 1 Lv<=4 ODST/Human from Deck in face-up ATK + add 1 WEAPON EQUIP from Deck to hand.",
     quote: "\"We're the desperate measures.\""
   },
   unsc_mac: {
     id: "unsc_mac", name: "MAC Strike", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    url: "https://halo.wiki.gallery/images/0/08/HW2_Blitz_MAC_Blast.png",
     desc: "NON-TARGETING: Destroy all opponent monsters. You cannot attack directly this turn.",
     quote: "\"MAC rounds? In atmosphere?!\""
   },
   unsc_pelican: {
     id: "unsc_pelican", name: "Pelican Reinforcements", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/6/6b/HW2_Blitz_Pelican_Transport.png",
+    url: "https://halo.wiki.gallery/images/6/6b/HW2_Blitz_Pelican_Transport.png",
     altUrls: ["https://www.halopedia.org/images/b/bf/H2A_D77Pelican_HiPoly_Render_10.jpg"],
     desc: "Search 1 Lv<=4 Human/Spartan from your Deck to hand. Draw 1 card if you control an Equip Spell."
   },
   unsc_flamer: {
     id: "unsc_flamer", name: "M7057 Flamethrower", faction: "UNSC", cardType: "Spell", subType: "Equip",
     tags: ["UNSC", "Equip", "Weapon"],
-    url: "https://www.halopedia.org/images/e/e5/Blitz_Hellbringers.png", crop: "crop-blitz-framed",
+    url: "https://halo.wiki.gallery/images/e/e5/Blitz_Hellbringers.png", crop: "crop-blitz-framed",
     desc: "WEAPON EQUIP: +400 ATK and BANISHES monsters destroyed by battle. If this Equip is destroyed and sent to GY: Draw 1 card."
   },
   unsc_sniper: {
     id: "unsc_sniper", name: "Overpowered Pocket Sniper", faction: "UNSC", cardType: "Spell", subType: "Equip",
     tags: ["UNSC", "Equip", "Weapon"],
-    url: "https://www.halopedia.org/images/4/41/H3_Guardian_SniperTowerOverlook.jpg",
+    url: "https://halo.wiki.gallery/images/5/53/SRS99D_Sniper_Rifle.png",
     desc: "WEAPON EQUIP: +300 ATK, plus +700 extra ATK when battling a Lv5+ monster."
   },
   unsc_drop: {
     id: "unsc_drop", name: "Prepare to Drop", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/8/89/H3ODST_DropPod_Concept_2.jpg",
+    url: "https://halo.wiki.gallery/images/8/89/H3ODST_DropPod_Concept_2.jpg",
     desc: "Special Summon 1 Lv<=4 ODST/Human from your hand, then draw 1 card."
   },
   unsc_amber: {
     id: "unsc_amber", name: "In Amber Clad", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/e/e1/H2_In_Amber_Clad.jpg",
+    url: "https://halo.wiki.gallery/images/6/69/In_Amber_Clad.jpg",
     desc: "Draw 2 cards, then discard 1 card from your hand."
   },
   unsc_autumn: {
     id: "unsc_autumn", name: "UNSC Pillar of Autumn", faction: "UNSC", cardType: "Spell", subType: "Field",
     tags: ["UNSC", "Field"],
-    url: "https://www.halopedia.org/images/a/af/Reach-Concept-Autumn-Depart.jpg",
+    url: "https://halo.wiki.gallery/images/a/af/Reach-Concept-Autumn-Depart.jpg",
     desc: "Field Spell: All UNSC monsters gain +200 ATK/DEF. 1/TURN, draw 1 card when a UNSC monster is destroyed by battle."
   },
   unsc_kizingo: {
     id: "unsc_kizingo", name: "Kizingo Boulevard", faction: "UNSC", cardType: "Spell", subType: "Field",
     tags: ["UNSC", "Field"],
-    url: "https://www.halopedia.org/images/1/1b/H3ODST-KizingoBoulevardScorpionFires.png", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/1/1b/H3ODST-KizingoBoulevardScorpionFires.png", crop: "crop-portrait",
     desc: "Field Spell: Monsters equipped with a VEHICLE EQUIP gain +400 ATK/DEF & PIERCING. 1/TURN, draw 1 when a Vehicle Equip is destroyed."
   },
   unsc_frag: {
     id: "unsc_frag", name: "M9 Frag Grenade", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/2/20/Halo_3_Catch_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/b/b0/HCEA_Frag_Grenade.png",
     desc: "Destroy 1 face-up opponent monster with <=1800 ATK."
   },
 
@@ -1026,7 +1026,7 @@ const CARD_DB = {
   unsc_mia: {
     id: "unsc_mia", name: "Spartans Never Die", faction: "UNSC", cardType: "Trap", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/6/6b/Remember_Reach.jpg",
+    url: "https://halo.wiki.gallery/images/6/6b/Remember_Reach.jpg",
     altUrls: ["https://www.halopedia.org/images/2/26/HaloReach-GameCover.jpg"],
     desc: "When a Spartan you control would be destroyed: Move it to your MIA QUEUE instead, draw 1 card, and return it next Standby Phase with +300 permanent ATK.",
     quote: "\"Spartans never die. They're just missing in action.\""
@@ -1034,20 +1034,20 @@ const CARD_DB = {
   neu_bubble: {
     id: "neu_bubble", name: "Bubble Shield", faction: "Neutral", cardType: "Trap", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/2/23/HINF_Concept_ForerunnerTextures.jpg",
+    url: "https://halo.wiki.gallery/images/3/30/H3-BubbleShield.png",
     desc: "When an opponent's monster declares an attack: NEGATE the attack and end the Battle Phase."
   },
   unsc_bomb: {
     id: "unsc_bomb", name: "Giving the Covenant Back Their Bomb", faction: "UNSC", cardType: "Trap", subType: "Counter",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/1/11/Halo_3_Cowbell_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/c/c7/H2A-JohnWithCovenantBomb.jpg",
     desc: "COUNTER Trap: When an opponent's 2000+ ATK monster attacks, destroy it and deal 800 burn damage.",
     quote: "\"Sir. Finishing this fight.\""
   },
   unsc_bloodgulch: {
     id: "unsc_bloodgulch", name: "Blood Gulch Ambush", faction: "UNSC", cardType: "Trap", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/2/2a/HTMCC-HCE-BloodGulch-Warthogs.png",
+    url: "https://halo.wiki.gallery/images/2/2a/HTMCC-HCE-BloodGulch-Warthogs.png",
     desc: "When an opponent's monster declares an attack: Destroy the attacking monster."
   },
 
@@ -1056,74 +1056,74 @@ const CARD_DB = {
     id: "cov_arbiter_rtas", name: "Arbiter & Shipmaster – Sangheili Vanguard", faction: "Covenant", cardType: "Monster", subType: "Fusion",
     level: 10, atk: 3100, def: 2500, tags: ["Covenant", "Elite", "Fusion"],
     isExtra: true, trapImmune: true, battleBanish: true, dualWield: true,
-    url: "https://www.halopedia.org/images/0/04/H2A_Rtas_Concept.jpg",
-    altUrls: ["https://www.halopedia.org/images/f/fc/Blitz_Arbiter.png"], crop: "crop-watermark-trim",
+    url: "https://halo.wiki.gallery/images/0/04/H2A_Rtas_Concept.jpg",
+    altUrls: ["https://halo.wiki.gallery/images/0/05/H2A_-_Inevitable_betrayal.jpg"], crop: "crop-watermark-trim",
     desc: "FUSION via The Great Schism (The Arbiter + Rtas 'Vadum from Hand or Field only). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). TRAP-IMMUNE, BANISHES battle kills. 1/TURN Ignition: Pop 1 opp S/T or Token & deal 500 burn.",
     quote: "\"Then it is an even fight. Burn their mongrel hides!\""
   },
   cov_grunts: {
     id: "cov_grunts", name: "Grunt Squad", faction: "Covenant", cardType: "Monster", subType: "Covenant / Effect",
     level: 2, atk: 1000, def: 800, tags: ["Covenant", "Grunt"], scavenger: true,
-    url: "https://www.halopedia.org/images/7/71/Blitz_Grunts.png", crop: "crop-blitz-framed",
+    url: "https://halo.wiki.gallery/images/7/71/Blitz_Grunts.png", crop: "crop-blitz-framed",
     desc: "SCAVENGER: Can pick up dropped WEAPON EQUIPS from fallen allies. When destroyed by battle: Search 1 Lv<=4 Covenant monster from your Deck to hand.",
     quote: "\"Run away! Wait—grab his sword!\""
   },
   cov_jackal: {
     id: "cov_jackal", name: "Jackal Sniper", faction: "Covenant", cardType: "Monster", subType: "Covenant / Effect",
     level: 4, atk: 1600, def: 900, tags: ["Covenant", "Jackal"],
-    url: "https://www.halopedia.org/images/a/af/H2_JackalShield_SketchIdeas_1.jpg", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/0/09/H3_Jackal_Sniper.jpg", crop: "crop-portrait",
     desc: "Gains +300 ATK when attacking."
   },
   cov_blue_elite: {
     id: "cov_blue_elite", name: "Blue Elite", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
     level: 4, atk: 1800, def: 1400, tags: ["Covenant", "Elite"],
-    url: "https://www.halopedia.org/images/e/e5/H2_Lockout_Battle.jpg",
+    url: "https://halo.wiki.gallery/images/5/54/HW2_Blitz_Blue_Elites.png",
     desc: "Frontline Sangheili Minor — the baseline Elite rank of the Covenant ladder.",
     quote: "\"Wort, wort, wort!\""
   },
   cov_red_elite: {
     id: "cov_red_elite", name: "Red Elite", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
     level: 4, atk: 1950, def: 1600, tags: ["Covenant", "Elite"],
-    url: "https://www.halopedia.org/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
+    url: "https://halo.wiki.gallery/images/2/20/RedEliteHale1.jpg", crop: "crop-blitz-framed",
     desc: "Sangheili Major — slightly stronger than Blue Elite on the Covenant power ladder."
   },
   cov_brute: {
     id: "cov_brute", name: "Brute Captain", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
     level: 4, atk: 1900, def: 1200, tags: ["Covenant", "Brute"],
-    url: "https://www.halopedia.org/images/c/cc/H2A_Brutes_Concept_1.jpg", crop: "crop-watermark-trim",
+    url: "https://halo.wiki.gallery/images/c/cc/H2A_Brutes_Concept_1.jpg", crop: "crop-watermark-trim",
     desc: "Ferocious Jiralhanae shock commander."
   },
   cov_honorguard: {
     id: "cov_honorguard", name: "Honor Guard", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
     level: 6, atk: 2550, def: 2100, tags: ["Covenant", "Elite"], dualWield: true,
-    url: "https://www.halopedia.org/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
+    url: "https://halo.wiki.gallery/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
     desc: "1 Tribute. Strongest standard Elite (just below named characters & bosses). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). All other face-up Elite monsters you control gain +300 ATK. 1/TURN: If this card would be destroyed by battle, it is not destroyed.",
     quote: "\"For the High Council!\""
   },
   cov_hunters: {
     id: "cov_hunters", name: "Hunter Pair", faction: "Covenant", cardType: "Monster", subType: "Covenant / Hunter",
     level: 6, atk: 2400, def: 2300, tags: ["Covenant", "Hunter"], piercing: true,
-    url: "https://www.halopedia.org/images/b/b5/HW2_Blitz_Hunters.png",
+    url: "https://halo.wiki.gallery/images/b/b5/HW2_Blitz_Hunters.png",
     altUrls: ["https://www.halopedia.org/images/9/92/Concept-H2-Hunter.jpg"],
     desc: "1 Tribute. Inflicts PIERCING battle damage."
   },
   cov_rtas: {
     id: "cov_rtas", name: "Shipmaster Rtas 'Vadum", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
     level: 6, atk: 2350, def: 1900, tags: ["Covenant", "Elite"],
-    url: "https://www.halopedia.org/images/0/04/H2A_Rtas_Concept.jpg", crop: "crop-watermark-trim",
+    url: "https://halo.wiki.gallery/images/0/04/H2A_Rtas_Concept.jpg", crop: "crop-watermark-trim",
     desc: "1 Tribute. FUSION material for Arbiter & Shipmaster (Hand or Field only)."
   },
   cov_arbiter: {
     id: "cov_arbiter", name: "The Arbiter", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
     level: 8, atk: 2800, def: 2300, tags: ["Covenant", "Elite"], dualWield: true,
-    url: "https://www.halopedia.org/images/f/fc/Blitz_Arbiter.png", crop: "crop-blitz-framed",
+    url: "https://halo.wiki.gallery/images/f/fc/Blitz_Arbiter.png", crop: "crop-blitz-framed",
     desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). FUSION material for Arbiter & Shipmaster.",
     quote: "\"Were it so easy.\""
   },
   cov_scarab: {
     id: "cov_scarab", name: "Type-47 Scarab", faction: "Covenant", cardType: "Monster", subType: "Covenant / Boss",
     level: 8, atk: 3000, def: 2500, tags: ["Covenant", "Vehicle"], piercing: true,
-    url: "https://www.halopedia.org/images/f/f0/1216050538_Scarab.jpg",
+    url: "https://halo.wiki.gallery/images/f/f0/1216050538_Scarab.jpg",
     altUrls: ["https://www.halopedia.org/images/9/95/Scarab_Walk.jpg"],
     desc: "2 Tributes. Walking fortress boss. Inflicts PIERCING battle damage."
   },
@@ -1131,7 +1131,7 @@ const CARD_DB = {
   cov_elite_specops: {
     id: "cov_elite_specops", name: "Elite Spec Ops", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
     level: 4, atk: 2100, def: 1650, tags: ["Covenant", "Elite"], dualWield: true, activeCamo: true,
-    url: "https://www.halopedia.org/images/2/2a/H2A_SpecOps_Sangheili.png",
+    url: "https://halo.wiki.gallery/images/2/2a/H2A_SpecOps_Sangheili.png",
     altUrls: ["https://www.halopedia.org/images/c/c7/HTMCC-HR_SpecOps_Elite_Portrait.png"], crop: "crop-portrait",
     desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). ACTIVE CAMO: Once per turn, the first opponent's Spell/Trap that would target this card is negated, and that Spell/Trap is destroyed.",
     quote: "\"Leave no trace of them.\""
@@ -1139,30 +1139,30 @@ const CARD_DB = {
   cov_elite_zealot: {
     id: "cov_elite_zealot", name: "Elite Zealot", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
     level: 6, atk: 2450, def: 1900, tags: ["Covenant", "Elite"], dualWield: true, piercing: true,
-    url: "https://www.halopedia.org/images/5/54/HTMCC-HR_Zealot_BXR.png",
-    altUrls: ["https://www.halopedia.org/images/0/00/HR_Sangheili_Zealot_Screenshot.jpg"], crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/5/54/HTMCC-HR_Zealot_BXR.png",
+    altUrls: ["https://halo.wiki.gallery/images/0/00/HR_Sangheili_Zealot_Screenshot.jpg"], crop: "crop-portrait",
     desc: "1 Tribute. Mid-ladder Elite above Spec Ops. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage.",
     quote: "\"For the glory of the Covenant!\""
   },
   cov_jackal_shield: {
     id: "cov_jackal_shield", name: "Jackal Shield", faction: "Covenant", cardType: "Monster", subType: "Covenant / Effect",
     level: 4, atk: 1300, def: 2000, tags: ["Covenant", "Jackal"], scavenger: true,
-    url: "https://www.halopedia.org/images/a/af/H2_JackalShield_SketchIdeas_1.jpg",
+    url: "https://halo.wiki.gallery/images/4/4b/Jackal_Shield_Cover.jpg",
     altUrls: ["https://www.halopedia.org/images/4/44/HINF_Kig-Yar_Raider.png"], crop: "crop-portrait",
     desc: "SCAVENGER: Can pick up dropped WEAPON EQUIPS from fallen allies. 1/TURN: The first time this card would be destroyed by battle each turn, it is not destroyed (Point-Defense Gauntlet)."
   },
   cov_brute_minor: {
     id: "cov_brute_minor", name: "Brute Minor", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
     level: 4, atk: 1750, def: 1100, tags: ["Covenant", "Brute"],
-    url: "https://www.halopedia.org/images/9/93/H2A_Jiralhanae.png",
-    altUrls: ["https://www.halopedia.org/images/c/cc/H2A_Brutes_Concept_1.jpg"], crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/9/93/H2A_Jiralhanae.png",
+    altUrls: ["https://halo.wiki.gallery/images/c/cc/H2A_Brutes_Concept_1.jpg"], crop: "crop-portrait",
     desc: "Gains +400 ATK while another Brute monster is in your GY (Pack Rage).",
     quote: "\"Your blood will stain my blade!\""
   },
   cov_brute_chieftain: {
     id: "cov_brute_chieftain", name: "Brute Chieftain", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
     level: 6, atk: 2400, def: 1800, tags: ["Covenant", "Brute"], piercing: true,
-    url: "https://www.halopedia.org/images/a/a5/RegChieftain.png",
+    url: "https://halo.wiki.gallery/images/a/a5/RegChieftain.png",
     altUrls: ["https://www.halopedia.org/images/2/29/HW2-Blitz-BruteGrenadier.jpg"], crop: "crop-portrait",
     desc: "1 Tribute. PIERCING. All other face-up Brute monsters you control gain +300 ATK.",
     quote: "\"The pack hunts as one!\""
@@ -1170,15 +1170,15 @@ const CARD_DB = {
   cov_tartarus: {
     id: "cov_tartarus", name: "Tartarus – Chieftain of the Brutes", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
     level: 7, atk: 2600, def: 2000, tags: ["Covenant", "Brute"], piercing: true,
-    url: "https://www.halopedia.org/images/0/0d/HTMCC-H2A_Tartarus%26FistOfRukt.png",
-    altUrls: ["https://www.halopedia.org/images/c/cc/H2A_Brutes_Concept_1.jpg"], crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/0/0d/HTMCC-H2A_Tartarus%26FistOfRukt.png",
+    altUrls: ["https://halo.wiki.gallery/images/c/cc/H2A_Brutes_Concept_1.jpg"], crop: "crop-portrait",
     desc: "2 Tributes. PIERCING. When Summoned: Add 1 Covenant WEAPON EQUIP from your Deck or GY to your hand.",
     quote: "\"The Fist of Rukt answers to no Elite.\""
   },
   cov_truth: {
     id: "cov_truth", name: "Prophet of Truth", faction: "Covenant", cardType: "Monster", subType: "Covenant / Prophet",
     level: 5, atk: 1400, def: 2100, tags: ["Covenant", "Prophet"],
-    url: "https://www.halopedia.org/images/b/b5/HTMCC-H2A_Truth_3.png",
+    url: "https://halo.wiki.gallery/images/b/b5/HTMCC-H2A_Truth_3.png",
     altUrls: ["https://www.halopedia.org/images/e/ed/Truth_close.jpg"], crop: "crop-portrait",
     desc: "1 Tribute. 1/TURN IGNITION: Add 1 Covenant Spell or Trap from your Deck to your hand.",
     quote: "\"The Great Journey awaits the faithful.\""
@@ -1186,14 +1186,14 @@ const CARD_DB = {
   cov_drones: {
     id: "cov_drones", name: "Drone Swarm", faction: "Covenant", cardType: "Monster", subType: "Covenant / Effect",
     level: 3, atk: 1200, def: 1000, tags: ["Covenant", "Drone"],
-    url: "https://www.halopedia.org/images/b/bf/HW2_Blitz_Restoration_Drones.png",
+    url: "https://halo.wiki.gallery/images/d/d3/Waypoint_-_Yanme%27e.jpg",
     altUrls: ["https://www.halopedia.org/images/b/b5/H2A-Yanme%27eMinor-Render.png"],
     desc: "Gains +300 ATK while you control another face-up Covenant monster. SWARM FLYOVER: Can attack directly even while your opponent controls monsters, but that direct damage is halved."
   },
   cov_scarab_token: {
     id: "cov_scarab_token", name: "Scarab Token", faction: "Covenant", cardType: "Monster", subType: "Covenant / Token",
     level: 8, atk: 3000, def: 2500, tags: ["Covenant", "Token"], isToken: true, piercing: true,
-    url: "https://www.halopedia.org/images/5/5f/Two_Scarabs.jpg",
+    url: "https://halo.wiki.gallery/images/5/5f/Two_Scarabs.jpg",
     desc: "3000/2500 PIERCING Token deployed by I Count Two Scarabs! Vanishes at End Phase."
   },
 
@@ -1201,25 +1201,25 @@ const CARD_DB = {
   cov_ghost: {
     id: "cov_ghost", name: "Type-32 Ghost", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Vehicle"],
-    url: "https://www.halopedia.org/images/1/1a/HW2_Blitz_Ghost.png",
+    url: "https://halo.wiki.gallery/images/1/1a/HW2_Blitz_Ghost.png",
     desc: "VEHICLE EQUIP (max 1 Vehicle/monster): +300 ATK and DOUBLE ATTACK on monsters. BAIL OUT: Absorbs destruction of the driver."
   },
   cov_banshee: {
     id: "cov_banshee", name: "Type-26 Banshee", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Vehicle"],
-    url: "https://www.halopedia.org/images/6/68/H2A_Banshee_Concept.png", crop: "crop-watermark-trim",
+    url: "https://halo.wiki.gallery/images/6/68/H2A_Banshee_Concept.png", crop: "crop-watermark-trim",
     desc: "VEHICLE EQUIP (max 1 Vehicle/monster): +500 ATK; Lv<=4 non-Vehicle monsters cannot attack the equipped driver. BAIL OUT: Absorbs destruction of the driver."
   },
   cov_chopper: {
     id: "cov_chopper", name: "Type-25 Brute Chopper", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Vehicle"],
-    url: "https://www.halopedia.org/images/0/0e/HW2_Blitz_Chopper.png",
+    url: "https://halo.wiki.gallery/images/0/0e/HW2_Blitz_Chopper.png",
     desc: "VEHICLE EQUIP (max 1 Vehicle/monster): +400 ATK and PIERCING. BAIL OUT: Absorbs destruction of the driver."
   },
   cov_wraith: {
     id: "cov_wraith", name: "Type-26 Wraith", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Vehicle"],
-    url: "https://www.halopedia.org/images/4/4f/HW2_Blitz_Wraith.png",
+    url: "https://halo.wiki.gallery/images/4/4f/HW2_Blitz_Wraith.png",
     altUrls: ["https://www.halopedia.org/images/1/13/HW_Wraith_Render.jpg"],
     desc: "VEHICLE EQUIP (max 1 Vehicle/monster): +700 ATK, +500 DEF and PIERCING. 1/TURN IGNITION: Fire a plasma mortar for 300 BURN damage. BAIL OUT: Absorbs destruction of the driver.",
     quote: "\"Wraith! Get to cover!\""
@@ -1227,50 +1227,50 @@ const CARD_DB = {
   cov_carbine: {
     id: "cov_carbine", name: "Covenant Carbine", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Weapon"],
-    url: "https://www.halopedia.org/images/e/e5/H2_Lockout_Battle.jpg",
+    url: "https://halo.wiki.gallery/images/9/91/Covenant_Carbine_render.png",
     desc: "WEAPON EQUIP: +400 ATK, plus +400 extra ATK when battling a Human or Spartan monster."
   },
   cov_schism: {
     id: "cov_schism", name: "The Great Schism", faction: "Covenant", cardType: "Spell", subType: "Quick-Play",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/e/e5/H2_Lockout_Battle.jpg",
+    url: "https://halo.wiki.gallery/images/d/d0/H2A-Brutes_vs_Elites.jpg",
     desc: "QUICK-PLAY: FUSION Summon Arbiter & Shipmaster using The Arbiter + Rtas 'Vadum from Hand or Field ONLY — OR target Covenant monster gains +500 ATK & BANISHES battle kills this turn."
   },
   cov_twoscarabs: {
     id: "cov_twoscarabs", name: "I Count Two Scarabs!", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/5/5f/Two_Scarabs.jpg",
+    url: "https://halo.wiki.gallery/images/5/5f/Two_Scarabs.jpg",
     desc: "Search Type-47 Scarab or Hunter Pair from Deck — OR Special Summon a 3000/2500 PIERCING Scarab Token until End Phase.",
     quote: "\"I count two Scarabs! Repeat, two Scarabs!\""
   },
   cov_glassing: {
     id: "cov_glassing", name: "Glassing Protocol", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/6/60/HW2_Blitz_Glassing_Beam.png",
+    url: "https://halo.wiki.gallery/images/6/60/HW2_Blitz_Glassing_Beam.png",
     desc: "Destroy 1 opponent S/T (draw 1 if Field Spell) & BANISH up to 3 opponent GY monsters for 200 burn damage each."
   },
   cov_phantom: {
     id: "cov_phantom", name: "Phantom Drop Ship", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/f/f2/HW2-BlitzPhantom.jpg",
+    url: "https://halo.wiki.gallery/images/f/f2/HW2-BlitzPhantom.jpg",
     desc: "Search 1 Lv<=4 Covenant monster from Deck to hand, or Special Summon it if your opponent controls more monsters."
   },
   cov_highcharity: {
     id: "cov_highcharity", name: "High Charity", faction: "Covenant", cardType: "Spell", subType: "Field",
     tags: ["Covenant", "Field"],
-    url: "https://www.halopedia.org/images/8/87/H2_HighCharity_Concept_1.jpg",
+    url: "https://halo.wiki.gallery/images/8/87/H2_HighCharity_Concept_1.jpg",
     desc: "Field Spell: All Covenant monsters gain +300 ATK. 1/TURN, draw 1 card when you summon a Lv6+ Covenant monster."
   },
   cov_firebomb: {
     id: "cov_firebomb", name: "Type-3 Brute Firebomb", faction: "Covenant", cardType: "Spell", subType: "Quick-Play",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/3/3a/HR-CovenantCorvetteCannon.jpg",
+    url: "https://halo.wiki.gallery/images/e/e8/Firebomb_Halo_3.jpg",
     desc: "QUICK-PLAY: BANISH 1 face-up opponent monster with <=1800 DEF — OR destroy all Tokens for 300 burn damage each."
   },
   cov_sword: {
     id: "cov_sword", name: "Energy Sword", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Weapon"],
-    url: "https://www.halopedia.org/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
+    url: "https://halo.wiki.gallery/images/2/26/H2-EnergySword.jpg", crop: "crop-blitz-framed",
     desc: "WEAPON EQUIP: +500 ATK and PIERCING."
   },
 
@@ -1278,204 +1278,204 @@ const CARD_DB = {
   cov_lockout: {
     id: "cov_lockout", name: "Lockout Ambush", faction: "Covenant", cardType: "Trap", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/0/03/H2_Lockout_Overview.png",
+    url: "https://halo.wiki.gallery/images/0/03/H2_Lockout_Overview.png",
     desc: "When an opponent's monster declares an attack: Destroy the attacking monster and deal 400 burn damage."
   },
   cov_zanzibar: {
     id: "cov_zanzibar", name: "Zanzibar Defense Grid", faction: "Covenant", cardType: "Trap", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/b/b1/H2_Zanzibar_Overview.png",
+    url: "https://halo.wiki.gallery/images/b/b1/H2_Zanzibar_Overview.png",
     desc: "When an opponent's monster declares an attack: NEGATE the attack and your strongest face-up monster gains +300 permanent ATK."
   },
   // --- PASS 1C-1a: ALPHA-NINE, KEYES COMMAND & ORDERS ---
   unsc_buck: {
     id: "unsc_buck", name: "Gunnery Sgt. Edward Buck", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
     level: 4, atk: 1900, def: 1400, tags: ["UNSC", "Human", "ODST", "AlphaNine"],
-    url: "https://www.halopedia.org/images/9/9d/HW2-BlitzODSTs.jpg",
-    altUrls: ["https://www.halopedia.org/images/8/89/H3ODST_DropPod_Concept_2.jpg"], crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/1/14/Halo3_ODST-Buck.jpg",
+    altUrls: ["https://halo.wiki.gallery/images/9/98/Halo3_ODST-Rookie.jpg"], crop: "crop-portrait",
     desc: "Alpha-Nine squad lead. All other face-up ODST monsters you control gain +300 ATK.",
     quote: "\"Welcome to Alpha-Nine.\""
   },
   unsc_rookie: {
     id: "unsc_rookie", name: "The Rookie", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
     level: 3, atk: 1400, def: 1500, tags: ["UNSC", "Human", "ODST", "AlphaNine"], scavenger: true,
-    url: "https://www.halopedia.org/images/8/89/H3ODST_DropPod_Concept_2.jpg", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/9/98/Halo3_ODST-Rookie.jpg", crop: "crop-portrait",
     desc: "SCAVENGER: Can pick up dropped WEAPON EQUIPS from fallen allies. Quiet, deadly, and always listening.",
     quote: "\"...\""
   },
   unsc_romeo: {
     id: "unsc_romeo", name: "Romeo", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
     level: 4, atk: 1700, def: 1100, tags: ["UNSC", "Human", "ODST", "AlphaNine"],
-    url: "https://www.halopedia.org/images/9/9c/HTMCC-HR_Jun%26Sniper.png", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/4/46/H3ODST_Romeo_Art.jpg", crop: "crop-portrait",
     desc: "1/TURN IGNITION: Deal 400 sniper BURN damage to your opponent.",
     quote: "\"One shot, one kill — mostly.\""
   },
   unsc_mickey: {
     id: "unsc_mickey", name: "Mickey", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
     level: 4, atk: 1600, def: 1600, tags: ["UNSC", "Human", "ODST", "AlphaNine"],
-    url: "https://www.halopedia.org/images/6/6b/HW2_Blitz_Pelican_Transport.png", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/d/da/Halo3_ODST-Mickey.jpg", crop: "crop-portrait",
     desc: "1/TURN IGNITION: Destroy 1 Set Spell/Trap your opponent controls.",
     quote: "\"I can fly anything.\""
   },
   unsc_dutch: {
     id: "unsc_dutch", name: "Dutch", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
     level: 4, atk: 1500, def: 2100, tags: ["UNSC", "Human", "ODST", "AlphaNine"],
-    url: "https://www.halopedia.org/images/d/d7/The_Squad.jpg", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/2/2f/Halo3_ODST-Dutch.jpg", crop: "crop-portrait",
     desc: "Heavy ordnance specialist. 1/TURN: The first time this card would be destroyed by battle each turn, it is not destroyed.",
     quote: "\"I got your back, Rook.\""
   },
   unsc_jacob_keyes: {
     id: "unsc_jacob_keyes", name: "Captain Jacob Keyes", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
     level: 4, atk: 1600, def: 1900, tags: ["UNSC", "Human", "Keyes"],
-    url: "https://www.halopedia.org/images/e/e1/H2_In_Amber_Clad.jpg", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/a/a3/Captain_Jacob_Keyes.png", crop: "crop-portrait",
     desc: "When Normal Summoned: Add 1 UNSC Spell/Trap from your Deck to your hand. All other face-up UNSC monsters you control gain +300 DEF.",
     quote: "\"Protocol is for those who need orders.\""
   },
   unsc_miranda_keyes: {
     id: "unsc_miranda_keyes", name: "Commander Miranda Keyes", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
     level: 5, atk: 1750, def: 1850, tags: ["UNSC", "Human", "Keyes"],
-    url: "https://www.halopedia.org/images/a/af/Reach-Concept-Autumn-Depart.jpg", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/8/87/H3_Commander_Miranda_Keyes.png", crop: "crop-portrait",
     desc: "1 Tribute. When Summoned: Add 1 UNSC Trap from your Deck to your hand. Other face-up ODST monsters you control gain +200 ATK.",
     quote: "\"I'm giving the orders now.\""
   },
   unsc_chips: {
     id: "unsc_chips", name: "PFC Chips Dubbo", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
     level: 4, atk: 1700, def: 1200, tags: ["UNSC", "Human"], scavenger: true,
-    url: "https://www.halopedia.org/images/9/97/HW2_Blitz_Marines.png", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/2/2f/HCE_ChipsDubbo.jpg", crop: "crop-portrait",
     desc: "SCAVENGER: Can pick up dropped WEAPON EQUIPS from fallen allies. Aussie marine with a knack for battlefield salvage.",
     quote: "\"Beauty, mate!\""
   },
   unsc_reach: {
     id: "unsc_reach", name: "Planet Reach – Fall of the Fortress", faction: "UNSC", cardType: "Spell", subType: "Field",
     tags: ["UNSC", "Field"],
-    url: "https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg",
+    url: "https://halo.wiki.gallery/images/0/09/HR_NobleTeam_Concept_2.jpg",
     desc: "Field Spell: All UNSC monsters gain +200 ATK/DEF. 1/TURN, draw 1 card when a VEHICLE EQUIP you control is destroyed."
   },
   unsc_mombasa: {
     id: "unsc_mombasa", name: "Planet Earth – New Mombasa", faction: "UNSC", cardType: "Spell", subType: "Field",
     tags: ["UNSC", "Field"],
-    url: "https://www.halopedia.org/images/9/9d/HW2-BlitzODSTs.jpg",
+    url: "https://halo.wiki.gallery/images/b/bc/Mean_Streets_of_New_Mombasa.jpg",
     desc: "Field Spell: Face-up ODST and Human monsters you control gain +400 ATK. Opponent monsters equipped with a Vehicle lose 300 ATK."
   },
   unsc_armory: {
     id: "unsc_armory", name: "UNSC Armory", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/5/5b/HW2_Blitz_Warthog.png",
+    url: "https://halo.wiki.gallery/images/9/9f/HW2-Armory_Render.jpg",
     desc: "Add 1 WEAPON EQUIP or VEHICLE EQUIP from your Deck or GY to your hand."
   },
   unsc_warthog_run: {
     id: "unsc_warthog_run", name: "Warthog Run", faction: "UNSC", cardType: "Spell", subType: "Quick-Play",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/5/5b/HW2_Blitz_Warthog.png",
+    url: "https://halo.wiki.gallery/images/5/5b/HW2_Blitz_Warthog.png",
     desc: "QUICK-PLAY: Target 1 face-up monster you control equipped with a VEHICLE EQUIP; it cannot be destroyed by battle or card effects this turn. Draw 1 card during the End Phase."
   },
   unsc_objective_survive: {
     id: "unsc_objective_survive", name: "Objective: Survive", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/3/3e/HCEA_Installation04Menu_Concept_1.jpg",
+    url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
     desc: "Until the End Phase, face-up UNSC monsters you control cannot be destroyed by battle. If you control a Spartan: draw 1 card."
   },
   unsc_boom_headshot: {
     id: "unsc_boom_headshot", name: "Boom, Headshot", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/4/41/H3_Guardian_SniperTowerOverlook.jpg",
+    url: "https://halo.wiki.gallery/images/7/75/Headshot%21.png",
     desc: "Destroy 1 face-up opponent monster with DEF ≤ 1600, then deal 400 BURN damage."
   },
   unsc_tip_spear: {
     id: "unsc_tip_spear", name: "Tip of the Spear", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg",
+    url: "https://halo.wiki.gallery/images/a/a8/HR_TipOfTheSpear_Concept.jpg",
     desc: "Special Summon 1 Lv ≤ 6 Spartan from your hand. It gains +500 ATK this turn."
   },
   unsc_archer: {
     id: "unsc_archer", name: "Archer Missile Salvo", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    url: "https://halo.wiki.gallery/images/5/53/FoR_-_Archer_missile.jpg",
     desc: "Deal 300 BURN damage for each face-up UNSC monster you control (max 1500). You may also destroy 1 Spell/Trap your opponent controls."
   },
   unsc_wake_me: {
     id: "unsc_wake_me", name: "Wake Me, When You Need Me", faction: "UNSC", cardType: "Trap", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/0/08/H3_-_Concept_-_Master_chief.jpg", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/b/bb/MasterChiefExitCryoPod.jpg", crop: "crop-portrait",
     desc: "When a UNSC monster you control is destroyed: Special Summon 1 Spartan monster from your GY."
   },
   unsc_im_ready: {
     id: "unsc_im_ready", name: "I'm Ready! How 'Bout You?!", faction: "UNSC", cardType: "Trap", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/7/75/HW2_Blitz_Sergeant_Johnson.jpg", crop: "crop-portrait",
+    url: "https://halo.wiki.gallery/images/6/60/Sgt_Avery_Junior_Johnson.png", crop: "crop-portrait",
     desc: "When an opponent's monster declares an attack: NEGATE the attack, and if that monster's ATK is ≤ 2000, destroy it."
   },
   unsc_send_bang: {
     id: "unsc_send_bang", name: "Send Me Out... With a Bang", faction: "UNSC", cardType: "Trap", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    url: "https://halo.wiki.gallery/images/9/95/HINF_OutWithABang_Screenshot.jpg",
     desc: "When a UNSC monster you control is destroyed by battle: Destroy the opposing monster that battled it, then deal 500 BURN damage."
   },
   unsc_dont_promise: {
     id: "unsc_dont_promise", name: "Don't Make a Girl a Promise...", faction: "UNSC", cardType: "Trap", subType: "Counter",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/f/fb/H2A_-_Cortana.png", crop: "crop-watermark-trim",
+    url: "https://halo.wiki.gallery/images/d/d8/HTMCC_H2A_Achievement_Don%27tMakeaGirlaPromise.png", crop: "crop-watermark-trim",
     desc: "COUNTER: When your opponent activates a Spell Card: NEGATE the activation, and if you do, destroy that card."
   },
   unsc_winter: {
     id: "unsc_winter", name: "Winter Contingency", faction: "UNSC", cardType: "Trap", subType: "Normal",
     tags: ["UNSC"],
-    url: "https://www.halopedia.org/images/a/af/Reach-Concept-Autumn-Depart.jpg",
+    url: "https://halo.wiki.gallery/images/7/7b/HINF_Event_Winter_Contingency_Banner.jpg",
     desc: "When you take battle damage: Special Summon 1 Lv ≤ 4 UNSC monster from your Deck, then end the Battle Phase."
   },
   // --- PASS 1C-1b: REMAINING COVENANT SPELLS & TRAPS ---
   cov_elite_coffins: {
     id: "cov_elite_coffins", name: "Elite Coffins", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/2/2a/H2A_SpecOps_Sangheili.png",
+    url: "https://halo.wiki.gallery/images/c/c0/H4-DeadSangheiliStorm.png",
     desc: "Special Summon 1 Lv ≤ 4 Elite monster from your Deck in face-up Attack Position."
   },
   cov_rite_promotion: {
     id: "cov_rite_promotion", name: "Rite of Promotion", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/5/54/HTMCC-HR_Zealot_BXR.png",
+    url: "https://halo.wiki.gallery/images/0/00/HR_Sangheili_Zealot_Screenshot.jpg",
     desc: "Tribute 1 face-up Elite you control; Special Summon 1 Elite from your Deck whose Level is exactly 1 or 2 higher than the Tributed monster."
   },
   cov_mantle_arbiter: {
     id: "cov_mantle_arbiter", name: "Mantle of the Arbiter", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/f/fc/Blitz_Arbiter.png", crop: "crop-blitz-framed",
+    url: "https://halo.wiki.gallery/images/4/44/H2A_-_Arbiter_armor.jpg", crop: "crop-blitz-framed",
     desc: "Tribute 1 face-up Elite you control; Special Summon The Arbiter from your hand, Deck, or GY."
   },
   cov_pink_mist: {
     id: "cov_pink_mist", name: "Fear the Pink Mist", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/3/3a/HR-CovenantCorvetteCannon.jpg",
+    url: "https://halo.wiki.gallery/images/0/05/Needle_Kill%21.png",
     desc: "Destroy 1 face-up opponent monster with DEF ≤ 1500, then deal 300 BURN damage."
   },
   cov_grunt_suicide: {
     id: "cov_grunt_suicide", name: "Grunt Suicide Charge", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/9/97/HW2_Blitz_Marines.png",
+    url: "https://halo.wiki.gallery/images/3/3a/HReach_Suicide_Grunt.jpg",
     desc: "Tribute 1 face-up Grunt you control; destroy 1 face-up opponent monster with ATK ≤ 2000, then deal 400 BURN damage."
   },
   cov_jiralhanae_rage: {
     id: "cov_jiralhanae_rage", name: "Jiralhanae Rage", faction: "Covenant", cardType: "Spell", subType: "Quick-Play",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/9/93/H2A_Jiralhanae.png",
+    url: "https://halo.wiki.gallery/images/8/8a/H3_Raging_Brute_chieftain.jpg",
     desc: "QUICK-PLAY: Target 1 face-up Brute you control; it gains +800 ATK this turn."
   },
   cov_swords_sanghelios: {
     id: "cov_swords_sanghelios", name: "Swords of Sanghelios", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
+    url: "https://halo.wiki.gallery/images/7/73/Swords_of_Sanghelios_symbol.png", crop: "crop-blitz-framed",
     desc: "Target 1 face-up Elite you control; it gains +500 ATK this turn, and if it does not have DUAL-WIELD, it can equip a 2nd Weapon Equip this turn as if it had DUAL-WIELD."
   },
   cov_were_it_so_easy: {
     id: "cov_were_it_so_easy", name: "Were It So Easy.", faction: "Covenant", cardType: "Trap", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/f/fc/Blitz_Arbiter.png", crop: "crop-blitz-framed",
+    url: "https://halo.wiki.gallery/images/2/24/H2A_Terminals_-_Arbiter_kneeling.png", crop: "crop-blitz-framed",
     desc: "When an opponent's monster declares an attack while you control a face-up Elite: NEGATE the attack, and if you do, destroy the attacking monster."
   },
   cov_needler: {
     id: "cov_needler", name: "Needler Supercombine", faction: "Covenant", cardType: "Trap", subType: "Normal",
     tags: ["Covenant"],
-    url: "https://www.halopedia.org/images/a/af/H2_JackalShield_SketchIdeas_1.jpg",
+    url: "https://halo.wiki.gallery/images/0/06/Needler_Halo_3.png",
     desc: "When an opponent's monster declares an attack: Destroy the attacking monster if its ATK is ≤ 2000, then deal 300 BURN damage."
   },
 
@@ -1483,103 +1483,103 @@ const CARD_DB = {
   unsc_ma5b: {
     id: "unsc_ma5b", name: "MA5B Assault Rifle", faction: "UNSC", cardType: "Spell", subType: "Equip",
     tags: ["UNSC", "Equip", "Weapon"],
-    url: "https://www.halopedia.org/images/4/41/H3_Guardian_SniperTowerOverlook.jpg",
+    url: "https://halo.wiki.gallery/images/b/b2/HCEA_Assault_Rifle.png",
     desc: "WEAPON EQUIP: +350 ATK."
   },
   unsc_spnkr: {
     id: "unsc_spnkr", name: "M41 SPNKR Rocket Launcher", faction: "UNSC", cardType: "Spell", subType: "Equip",
     tags: ["UNSC", "Equip", "Weapon"],
-    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    url: "https://halo.wiki.gallery/images/d/d5/Reach_Rocket_Launcher_Cropped.png",
     desc: "WEAPON EQUIP: +800 ATK and PIERCING. AMMO 2: After the equipped monster declares an attack, reduce ammo by 1; at 0, destroy this Equip."
   },
   unsc_s2_sniper: {
     id: "unsc_s2_sniper", name: "S2 AM Sniper Rifle", faction: "UNSC", cardType: "Spell", subType: "Equip",
     tags: ["UNSC", "Equip", "Weapon"],
-    url: "https://www.halopedia.org/images/4/41/H3_Guardian_SniperTowerOverlook.jpg",
+    url: "https://halo.wiki.gallery/images/5/53/H3-SRS99D-S2AM-Profile.png",
     desc: "WEAPON EQUIP: +400 ATK, plus +600 extra ATK when battling a Lv5+ monster."
   },
   cov_grav_hammer: {
     id: "cov_grav_hammer", name: "Type-2 Gravity Hammer", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Weapon"],
-    url: "https://www.halopedia.org/images/9/93/H2A_Jiralhanae.png",
+    url: "https://halo.wiki.gallery/images/4/4c/H3ODST_War_Chieftain_with_Gravity_Hammer.jpg",
     desc: "WEAPON EQUIP: +600 ATK. When the equipped monster declares an attack: Destroy 1 Set Spell/Trap your opponent controls (if any)."
   },
   neu_hardlight: {
     id: "neu_hardlight", name: "Forerunner Hardlight Shield", faction: "Neutral", cardType: "Spell", subType: "Equip",
     tags: ["Neutral", "Equip", "Shield"],
-    url: "https://www.halopedia.org/images/2/23/HINF_Concept_ForerunnerTextures.jpg",
+    url: "https://halo.wiki.gallery/images/7/7f/H4_-_Loadout_icon_-_Hardlight_Shield.png",
     desc: "SHIELD EQUIP: +0 ATK / +800 DEF. 1/TURN: The equipped monster cannot be destroyed by battle."
   },
   neu_respawn: {
     id: "neu_respawn", name: "Respawn", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/8/89/H3ODST_DropPod_Concept_2.jpg",
+    url: "https://halo.wiki.gallery/images/9/90/HumanSpawn.jpg",
     desc: "Special Summon 1 monster from your GY that was destroyed this turn (or any monster from your GY)."
   },
   neu_splatter: {
     id: "neu_splatter", name: "Splatter Spree!", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/1/1b/H3ODST-KizingoBoulevardScorpionFires.png",
+    url: "https://halo.wiki.gallery/images/c/c4/H3_Medal_Splatter_Spree.png",
     desc: "Target 1 face-up monster you control equipped with a VEHICLE EQUIP: this Battle Phase it can attack all opponent monsters once each. Draw 2 cards."
   },
   neu_plasma_nade: {
     id: "neu_plasma_nade", name: "Type-1 Plasma Grenade", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/3/3a/HR-CovenantCorvetteCannon.jpg",
+    url: "https://halo.wiki.gallery/images/4/45/HCEA_Plasma_Grenade.png",
     desc: "STICKY: Target 1 face-up opponent monster; during the End Phase, that side takes 500 BURN damage."
   },
   neu_armor_lock: {
     id: "neu_armor_lock", name: "Armor Lock", faction: "Neutral", cardType: "Trap", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/2/23/HINF_Concept_ForerunnerTextures.jpg",
+    url: "https://halo.wiki.gallery/images/e/e0/Armor_Lock_Device.jpg",
     desc: "When an opponent's monster declares an attack: NEGATE the attack, protect the attack target from destruction this turn, and destroy the attacker's VEHICLE EQUIP if any."
   },
   neu_skyjack: {
     id: "neu_skyjack", name: "Skyjack!", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/1/1b/H3ODST-KizingoBoulevardScorpionFires.png",
+    url: "https://halo.wiki.gallery/images/5/55/H3_Medal_Skyjack.png",
     desc: "Steal 1 VEHICLE EQUIP your opponent controls and equip it to 1 face-up monster you control that can receive it."
   },
   neu_assassination: {
     id: "neu_assassination", name: "Assassination", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/2/2a/H2A_SpecOps_Sangheili.png",
+    url: "https://halo.wiki.gallery/images/1/1c/H5G-Elite-Assassination.png",
     desc: "Destroy 1 face-down Defense Position monster OR 1 face-up monster with ATK ≤ 1500 your opponent controls."
   },
   neu_betrayal: {
     id: "neu_betrayal", name: "Betrayal!", faction: "Neutral", cardType: "Trap", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/f/fc/Blitz_Arbiter.png",
+    url: "https://halo.wiki.gallery/images/0/05/H2A_-_Inevitable_betrayal.jpg",
     desc: "When an opponent's monster declares an attack while they control 2+ monsters: NEGATE that attack and force the attacker to battle 1 of their other monsters instead."
   },
   neu_from_grave: {
     id: "neu_from_grave", name: "From the Grave", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/6/6b/Remember_Reach.jpg",
+    url: "https://halo.wiki.gallery/images/5/5b/H5G_Medal_From_the_Grave.png",
     desc: "Add 1 monster from your GY to your hand."
   },
   neu_killtacular: {
     id: "neu_killtacular", name: "Killtacular!", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    url: "https://halo.wiki.gallery/images/e/eb/HINF_Medal_Killtacular.png",
     desc: "If you destroyed 3 or more monsters this turn: Draw 2 cards and deal 800 BURN damage to your opponent."
   },
   neu_active_camo: {
     id: "neu_active_camo", name: "Active Camouflage", faction: "Neutral", cardType: "Spell", subType: "Quick-Play",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/2/2a/H2A_SpecOps_Sangheili.png",
+    url: "https://halo.wiki.gallery/images/e/e1/HReach_Active_Camouflage.jpg",
     desc: "QUICK-PLAY: Target 1 face-up monster you control; it gains ACTIVE CAMO for the rest of this turn (1/turn negate first opposing targeting Spell/Trap)."
   },
   neu_plasma_overload: {
     id: "neu_plasma_overload", name: "Plasma Pistol Overload", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/a/af/H2_JackalShield_SketchIdeas_1.jpg",
+    url: "https://halo.wiki.gallery/images/c/c7/HO-Plasma_Pistol.png",
     desc: "Destroy 1 face-up Equip Spell on the field, OR deal 600 BURN damage to your opponent."
   },
   neu_emp: {
     id: "neu_emp", name: "Overcharged EMP", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/2/23/HINF_Concept_ForerunnerTextures.jpg",
+    url: "https://halo.wiki.gallery/images/c/cd/EMP_Pulse.jpg",
     desc: "Destroy all face-up Equip Spells on the field."
   },
 
@@ -1587,61 +1587,61 @@ const CARD_DB = {
   neu_skull_tilt: {
     id: "neu_skull_tilt", name: "Skull: Tilt", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous"],
-    url: "https://www.halopedia.org/images/8/8a/Halo_3_Tilt_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/e/e0/Halo_3_Tilt_Skull.png", crop: "crop-skull",
     desc: "CONTINUOUS SPELL (SKULL — TILT): While face-up, opponent monsters lose 300 ATK/DEF."
   },
   neu_skull_catch: {
     id: "neu_skull_catch", name: "Skull: Catch", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous"],
-    url: "https://www.halopedia.org/images/2/20/Halo_3_Catch_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/b/b0/Halo_3_Catch_Skull.png", crop: "crop-skull",
     desc: "CONTINUOUS SPELL (SKULL — CATCH): When a monster is destroyed by battle, inflict 300 BURN to its controller."
   },
   neu_skull_cowbell: {
     id: "neu_skull_cowbell", name: "Skull: Cowbell", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous"],
-    url: "https://www.halopedia.org/images/1/11/Halo_3_Cowbell_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/1/11/Halo_3_Cowbell_Skull.png", crop: "crop-skull",
     desc: "CONTINUOUS SPELL (SKULL — COWBELL): While face-up, VEHICLE EQUIP bonuses grant an extra +300 ATK."
   },
   neu_skull_famine: {
     id: "neu_skull_famine", name: "Skull: Famine", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous"],
-    url: "https://www.halopedia.org/images/d/d7/Halo_3_Famine_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/c/c1/Halo_3_Famine_Skull.png", crop: "crop-skull",
     desc: "CONTINUOUS SPELL (SKULL — FAMINE): While face-up, both players draw 1 fewer card during their Draw Phase (minimum 0)."
   },
   neu_skull_blackeye: {
     id: "neu_skull_blackeye", name: "Skull: Black Eye", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous"],
-    url: "https://www.halopedia.org/images/4/4e/Halo_3_Black_Eye_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/4/49/Halo_3_Black_Eye_Skull.png", crop: "crop-skull",
     desc: "CONTINUOUS SPELL (SKULL — BLACK EYE): When you take battle damage, 1 of your face-up monsters gains +500 ATK until the End Phase (auto)."
   },
   neu_skull_mythic: {
     id: "neu_skull_mythic", name: "Skull: Mythic", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous"],
-    url: "https://www.halopedia.org/images/6/6e/Halo_3_Mythic_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/f/fa/Halo_3_Mythic_Skull.png", crop: "crop-skull",
     desc: "CONTINUOUS SPELL (SKULL — MYTHIC): While face-up, all face-up monsters lose 400 ATK."
   },
   neu_skull_thunderstorm: {
     id: "neu_skull_thunderstorm", name: "Skull: Thunderstorm", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous"],
-    url: "https://www.halopedia.org/images/3/3c/Halo_3_Thunderstorm_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/c/c4/Halo_3_Thunderstorm_Skull.png", crop: "crop-skull",
     desc: "CONTINUOUS SPELL (SKULL — THUNDERSTORM): During each End Phase: Destroy 1 face-up Equip Spell on the field (controller chooses; AI auto)."
   },
   neu_skull_grunt_bday: {
     id: "neu_skull_grunt_bday", name: "Skull: Grunt Birthday Party", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous"],
-    url: "https://www.halopedia.org/images/9/9a/Halo_3_Grunt_Birthday_Party_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/f/f8/Halo_3_Grunt_Birthday_Party_Skull.png", crop: "crop-skull",
     desc: "CONTINUOUS SPELL (SKULL — GRUNT BIRTHDAY PARTY): When a Grunt is destroyed by battle, inflict 500 BURN to your opponent."
   },
   neu_legendary: {
     id: "neu_legendary", name: "Legendary", faction: "Neutral", cardType: "Spell", subType: "Quick-Play",
     tags: ["Neutral"],
-    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    url: "https://halo.wiki.gallery/images/a/a8/Halo_3_-_Legendary_Symbol.png",
     desc: "QUICK-PLAY (NON-TARGETING): Halve the ATK of your opponent's strongest face-up monster until the End Phase, then draw 1 card."
   },
   neu_laso: {
     id: "neu_laso", name: "LASO (All Skulls On)", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous", "LASO"],
-    url: "https://www.halopedia.org/images/6/6e/Halo_3_Mythic_Skull.png", crop: "crop-skull",
+    url: "https://halo.wiki.gallery/images/4/4f/MCC_-_Mythic_-_LASO_symbol.png",
     desc: "CONTINUOUS SPELL (LASO): On activation — Halves both players' current LP, doubles the original ATK of all monsters on the field, and prevents direct attacks on the turn it is activated."
   },
 
@@ -4947,7 +4947,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-1C2B PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-1C2B-ART PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -5182,6 +5182,15 @@ function runSelfCheck() {
   const testSvg = generateCardSVG(CARD_DB.unsc_warthog, "diag_1");
   if (!testSvg || !testSvg.startsWith("<svg")) issues.push("Invalid SVG fallback");
 
+  // Pass 1C-2b-ART: every card has a default image URL; overrides still win (checked above)
+  Object.values(CARD_DB).forEach(d => {
+    if (!d.url || !/^https?:\/\//i.test(d.url)) issues.push("Missing default art URL for " + d.id);
+  });
+  if (/Sergeant_Johnson|Blitz_Sergeant_Johnson/i.test(CARD_DB.unsc_forge.url)) issues.push("Forge still using Johnson art");
+  if (/Jun%26Sniper|Jun&Sniper/i.test(CARD_DB.unsc_romeo.url)) issues.push("Romeo still using Jun art");
+  if (/Catch_Skull|Cowbell_Skull/i.test(CARD_DB.unsc_frag.url)) issues.push("Frag Grenade still using Skull art");
+  if (/HW2_Blitz_Marines/i.test(CARD_DB.cov_grunt_suicide.url)) issues.push("Grunt Suicide still using Marines art");
+
   // Pass 1C-1a Alpha-Nine & Orders
   const C1A = ["unsc_buck","unsc_rookie","unsc_romeo","unsc_mickey","unsc_dutch","unsc_jacob_keyes","unsc_miranda_keyes","unsc_chips","unsc_reach","unsc_mombasa","unsc_armory","unsc_warthog_run","unsc_objective_survive","unsc_boom_headshot","unsc_tip_spear","unsc_archer","unsc_wake_me","unsc_im_ready","unsc_send_bang","unsc_dont_promise","unsc_winter"];
   const unscPackCards = (FACTION_PACKS.UNSC || []).flatMap(p => p.cards);
@@ -5281,21 +5290,21 @@ function runSelfCheck() {
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-1C2B PASS ✓";
-    badge.title = "Pass 1C-2b verified: 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; Chaos packs carry Legendary/LASO; prior 1C content retained.";
+    badge.textContent = "v1.5-1C2B-ART PASS ✓";
+    badge.title = "Pass 1C-2b-ART verified: card art accuracy (Halopedia CDN defaults; localStorage overrides win) + 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; prior 1C content retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-1C2B WARN";
+    badge.textContent = "v1.5-1C2B-ART WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1C2B self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1C2B-ART self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• Card art accuracy pass: Halopedia CDN defaults; live localStorage overrides still win<br>• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-1C2B System Diagnostics", html, false);
+  openUiModal("v1.5-1C2B-ART System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
