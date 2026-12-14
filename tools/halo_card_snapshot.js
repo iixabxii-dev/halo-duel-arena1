@@ -85,7 +85,7 @@
     level: 4, atk: 1600, def: 1800, tags: ["UNSC", "Spartan", "Noble"],
     url: "https://halo.wiki.gallery/images/7/74/HTMCC-HR_Visegrad_Kat_1.png",
     altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
-    desc: "1/TURN IGNITION: Destroy 1 face-up Equip Spell or Field Spell your opponent controls (its effect is negated as it leaves the field).",
+    desc: "1/TURN IGNITION: Destroy 1 face-up Equip, Field, or Continuous Spell your opponent controls (network hack — answers Halo Array / Forerunner Continuous stalls).",
     quote: "\"Give me a minute with their network.\""
   },
   unsc_jun: {
@@ -122,9 +122,9 @@
   },
   unsc_chief: {
     id: "unsc_chief", name: "Master Chief (Spartan-117)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 8, atk: 2800, def: 2400, tags: ["UNSC", "Spartan"], dualWield: true,
+    level: 8, atk: 2800, def: 2400, tags: ["UNSC", "Spartan"], dualWield: true, vsFloodBonus: true, banishesFloodByBattle: true,
     url: "https://halo.wiki.gallery/images/0/08/H3_-_Concept_-_Master_chief.jpg", crop: "crop-portrait",
-    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). 1/TURN, cannot be destroyed by card effects. FUSION material for Master Chief & Cortana.",
+    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). 1/TURN, cannot be destroyed by card effects. +400 ATK when attacking Flood; Flood destroyed by this card's battle are banished (Spartan Flood purge). FUSION material for Master Chief & Cortana.",
     quote: "\"I need a weapon.\""
   },
 
@@ -573,7 +573,7 @@
     id: "unsc_boom_headshot", name: "Boom, Headshot", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
     url: "https://halo.wiki.gallery/images/7/75/Headshot%21.png",
-    desc: "Destroy 1 face-up opponent monster with DEF ≤ 1600, then deal 400 BURN damage."
+    desc: "Destroy 1 face-up opponent monster with DEF ≤ 1600, OR 1 face-up Sentinel/Forerunner with DEF ≤ 2000 (Monitor-hunting headshot — hits 343 Guilty Spark), then deal 400 BURN damage."
   },
   unsc_tip_spear: {
     id: "unsc_tip_spear", name: "Tip of the Spear", faction: "UNSC", cardType: "Spell", subType: "Normal",
@@ -585,7 +585,7 @@
     id: "unsc_archer", name: "Archer Missile Salvo", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
     url: "https://halo.wiki.gallery/images/5/53/FoR_-_Archer_missile.jpg",
-    desc: "Deal 300 BURN damage for each face-up UNSC monster you control (max 1500). You may also destroy 1 Spell/Trap your opponent controls."
+    desc: "Deal 300 BURN damage for each face-up UNSC monster you control (max 1500). You may also destroy 1 Spell/Trap your opponent controls (prefer face-up Continuous — orbital answer to Array)."
   },
   unsc_wake_me: {
     id: "unsc_wake_me", name: "Wake Me, When You Need Me", faction: "UNSC", cardType: "Trap", subType: "Normal",
@@ -774,7 +774,7 @@
     id: "neu_emp", name: "Overcharged EMP", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
     url: "https://halo.wiki.gallery/images/c/cd/EMP_Pulse.jpg",
-    desc: "Destroy all face-up Equip Spells on the field."
+    desc: "Destroy all face-up Equip Spells on the field. Then destroy 1 face-up Continuous Spell your opponent controls (EMP scramble vs hardlight / Array constructs)."
   },
 
   // --- PASS 1C-2b: COMBAT SKULLS, LEGENDARY & LASO ---
@@ -1037,13 +1037,13 @@
     id: "sen_array", name: "Halo Array — Firing Sequence", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
     tags: ["Sentinel", "Forerunner", "Array"],
     url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
-    desc: "CONTINUOUS: Place 1 Array Counter during each player's Standby Phase while face-up. At 20 counters, you win the Duel immediately."
+    desc: "CONTINUOUS: Place 1 Array Counter during each player's Standby Phase while face-up. At 20 counters, you win the Duel immediately (Installation cannot fire before turn 7)."
   },
   sen_ark: {
     id: "sen_ark", name: "Installation 00 — The Ark", faction: "Sentinel", cardType: "Spell", subType: "Field",
     tags: ["Sentinel", "Forerunner"],
     url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
-    desc: "FIELD: Forerunner/Sentinel monsters gain +400 DEF. 1/TURN: Add 1 343 Guilty Spark, The Activation Index, or Aggressor Sentinel from Deck to hand OR Special Summon 1 Sentinel Token."
+    desc: "FIELD: Forerunner/Sentinel monsters gain +400 DEF. 1/TURN: Add 1 Halo Array — Firing Sequence (if you control none), 343 Guilty Spark, The Activation Index, or Aggressor Sentinel from Deck to hand OR Special Summon 1 Sentinel Token."
   },
   sen_index: {
     id: "sen_index", name: "The Activation Index", faction: "Sentinel", cardType: "Spell", subType: "Normal",
@@ -1200,21 +1200,21 @@
   },
   unsc_fred: {
     id: "unsc_fred", name: "Fred-104", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 6, atk: 2400, def: 2050, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true,
+    level: 6, atk: 2400, def: 2050, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/7/74/Fred-104_ThePackage.jpg",
-    desc: "1 Tribute. Blue Team leader under Chief. DUAL-WIELD. Must remain below Master Chief (2800/2400)."
+    desc: "1 Tribute. Blue Team leader under Chief. DUAL-WIELD. +400 ATK when attacking Flood. Must remain below Master Chief (2800/2400)."
   },
   unsc_kelly: {
     id: "unsc_kelly", name: "Kelly-087", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 6, atk: 2350, def: 1750, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true,
+    level: 6, atk: 2350, def: 1750, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/0/00/Kelly-087_ThePackage.jpg",
-    desc: "1 Tribute. Fastest Spartan. DUAL-WIELD. Can attack twice if she destroys a monster by battle (once per turn). Below Master Chief."
+    desc: "1 Tribute. Fastest Spartan. DUAL-WIELD. Can attack twice if she destroys a monster by battle (once per turn). +400 ATK when attacking Flood. Below Master Chief."
   },
   unsc_linda: {
     id: "unsc_linda", name: "Linda-058", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 6, atk: 2300, def: 1900, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, piercing: true,
+    level: 6, atk: 2300, def: 1900, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, piercing: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/8/86/H5G-Linda%26ARC920.png",
-    desc: "1 Tribute. Blue Team sniper. DUAL-WIELD + PIERCING. Below Master Chief."
+    desc: "1 Tribute. Blue Team sniper. DUAL-WIELD + PIERCING. +400 ATK when attacking Flood. Below Master Chief."
   },
   unsc_br55: {
     id: "unsc_br55", name: "BR55 Battle Rifle", faction: "UNSC", cardType: "Spell", subType: "Equip",
@@ -1238,7 +1238,7 @@
     id: "unsc_spartan_laser", name: "Spartan Laser", faction: "UNSC", cardType: "Spell", subType: "Equip",
     tags: ["UNSC", "Equip", "Weapon"], piercing: true, minEquipLevel: 4,
     url: "https://halo.wiki.gallery/images/3/3a/Halo_Reach_-_Model_8_SP_Laser.png",
-    desc: "WEAPON EQUIP (Lv4+): +900 ATK and PIERCING."
+    desc: "WEAPON EQUIP (Lv4+): +900 ATK and PIERCING. When this card is equipped: you may destroy 1 face-up Continuous Spell your opponent controls (Sentinel-hunting charge vs Array hardlight)."
   },
   unsc_falcon: {
     id: "unsc_falcon", name: "UH-144 Falcon", faction: "UNSC", cardType: "Spell", subType: "Equip",
@@ -1415,8 +1415,8 @@
   UNSC: [
     {
       id: "unsc_vehicles", short: "VEH", icon: "🚙", name: "Vehicles Pack",
-      desc: "Armor, Reach/Mombasa, Warthog Run, Armory, Archer & Desperate Measures",
-      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","unsc_armory","unsc_archer"]
+      desc: "Armor, Reach/Mombasa, Warthog Run, Overcharged EMP, Archer & Desperate Measures",
+      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","neu_emp","unsc_archer"]
     },
     {
       id: "unsc_weapons", short: "WPN", icon: "🔫", name: "Weapons Pack",
@@ -1435,8 +1435,8 @@
     },
     {
       id: "unsc_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Magnum, Spartan Laser, Combat Skulls, Legendary & LASO",
-      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_m6d","unsc_spartan_laser","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_famine"]
+      desc: "Magnum, Spartan Laser, Overcharged EMP, Combat Skulls, Legendary & LASO",
+      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_m6d","unsc_spartan_laser","neu_emp","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch"]
     }
   ],
   Covenant: [
@@ -1453,12 +1453,12 @@
     {
       id: "cov_command", short: "CMD", icon: "★", name: "Command Pack",
       desc: "Prophets, Chieftain, Mantle, Glassing Protocol & Sanghelios rites",
-      cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_jiralhanae_rage"]
+      cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_delta_halo"]
     },
     {
       id: "cov_support", short: "SUP", icon: "🛡", name: "Support Pack",
-      desc: "Drones, Engineer, Skirmisher, Ranger, Stalker & finishers",
-      cards: ["cov_drones","cov_skirmisher","cov_engineer","cov_drone_leader","cov_grunt_heavy","cov_brute_stalker","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","cov_were_it_so_easy"]
+      desc: "Drones, Engineer, Skirmisher, Ranger, Stalker, EMP & finishers",
+      cards: ["cov_drones","cov_skirmisher","cov_engineer","cov_drone_leader","cov_grunt_heavy","cov_brute_stalker","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","neu_emp"]
     },
     {
       id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
@@ -1501,7 +1501,7 @@
     },
     {
       id: "sen_accel", short: "ARY", icon: "⭕", name: "Array Acceleration",
-      desc: "Extra Index / Maw / Delta (Array copy trimmed from pack for fire-window)",
+      desc: "Extra Index / Maw / Ark (Array core×2; fire speed via Spark/Ark→Index + T7 floor)",
       cards: ["sen_index", "sen_maw", "sen_delta", "sen_ark", "sen_monitor_ward", "sen_quarantine", "sen_containment", "sen_pulse", "sen_lockdown", "sen_assembler"]
     },
     {
@@ -1527,5 +1527,5 @@
   Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
   Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
 };
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A5' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A6' };
 });

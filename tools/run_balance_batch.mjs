@@ -40,7 +40,9 @@ const ARCHIVE_AB_TOGGLES = [
   { id: "sen_index", note: "rules", applied: false, reason: "Index +4 restored for 9–12 fire window; AI plays as soon as Array is up" },
   { id: "sen_maw", note: "rules", applied: true, reason: "APPLIED: Maw advance +1 (was +2); AI plays as soon as Array is up" },
   { id: "fld_carrier", note: "tokens", applied: false, reason: "If Flood swarm overperforms: Carrier SS 1 token instead of 2" },
-  { id: "sen_spark", note: "protection", applied: true, reason: "APPLIED: Accel Safeguard x1; no Array in accel; Hardlight→Enforcer; trap cap 1" },
+  { id: "sen_spark", note: "protection", applied: true, reason: "APPLIED: Accel Safeguard x1; Hardlight→Enforcer; trap cap 1; Spark prefers Index search when Array up; 3rd Array restored to accel" },
+  { id: "first_player_t1_draw", note: "rules", applied: true, reason: "APPLIED v1.5-2A6: first player draws 1 on turn 1; BP still blocked on turn 1" },
+  { id: "unsc_anti_array", note: "effects", applied: true, reason: "APPLIED: Kat→Continuous; EMP→Continuous; Laser on-equip Continuous; Boom hits Forerunner DEF≤2000; EMP in UNSC Armory pack" },
 ];
 
 function openingReport() {
@@ -105,7 +107,7 @@ const out = {
     gamesPerMatchup: games,
     seed,
     badge: data.badgeHint,
-    note: "Flood/Sentinel rebuilt to v1.4 archive. UNSC/Covenant proposed nerfs reported only (not applied).",
+    note: "v1.5-2A6 soft-spot pass: UNSC anti-Array tech; Array T7 floor + Spark/Ark Index sequencing; first player draws on T1. UNSC/Covenant proposed nerfs still report-only.",
     v13eTargets
   },
   guardrails: guard,

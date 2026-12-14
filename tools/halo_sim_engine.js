@@ -514,6 +514,18 @@
     c.faceDown = false;
     state[side].st[slot] = c;
     state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+    // Spartan Laser on-equip: destroy 1 face-up Continuous (prefer Array)
+    if (c.id === "unsc_spartan_laser") {
+      const stSlots = state[opp(side)].st;
+      let si = stSlots.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+      if (si < 0) si = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
+      if (si >= 0) {
+        const gone = stSlots[si];
+        stSlots[si] = null;
+        state[opp(side)].gy.push(gone);
+        log(state, `${side} Spartan Laser cut ${gone.id}`);
+      }
+    }
     return true;
   }
 
@@ -530,8 +542,31 @@
       const stSlots = state[opp(side)].st;
       let si = stSlots.findIndex(st => st && st.id === "sen_array");
       if (si < 0) si = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
-      if (si < 0) si = stSlots.findIndex(Boolean);
-      if (si >= 0) {
+      if (si < 0 && d.id !== "neu_emp") si = stSlots.findIndex(Boolean);
+      if (d.id === "neu_emp") {
+        // Wipe face-up Equips everywhere, then 1 Continuous on opponent
+        const equipHits = [];
+        for (const sd of ["player", "ai"]) {
+          state[sd].st.forEach((st, idx) => {
+            if (st && !st.faceDown && defOf(db, st).subType === "Equip") equipHits.push({ sd, idx });
+          });
+        }
+        if (equipHits.length || si >= 0) {
+          for (const h of equipHits.sort((a, b) => b.idx - a.idx)) {
+            const gone = state[h.sd].st[h.idx];
+            state[h.sd].st[h.idx] = null;
+            state[h.sd].gy.push(gone);
+          }
+          si = stSlots.findIndex(st => st && st.id === "sen_array");
+          if (si < 0) si = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
+          if (si >= 0) {
+            const gone = stSlots[si];
+            stSlots[si] = null;
+            state[opp(side)].gy.push(gone);
+          }
+          did = true;
+        }
+      } else if (si >= 0) {
         const gone = stSlots[si];
         stSlots[si] = null;
         state[opp(side)].gy.push(gone);
@@ -602,10 +637,40 @@
         did = true;
       }
     }
-    // burn stubs
-    if (["unsc_archer", "cov_firebomb", "unsc_frag"].includes(d.id)) {
-      deal(state, opp(side), d.id === "unsc_archer" ? 800 : 500, d.id);
+    // burn stubs + Archer backrow prefer Continuous/Array
+    if (d.id === "unsc_archer") {
+      deal(state, opp(side), 800, d.id);
+      const stSlots = state[opp(side)].st;
+      let si = stSlots.findIndex(st => st && st.id === "sen_array");
+      if (si < 0) si = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
+      if (si < 0) si = stSlots.findIndex(Boolean);
+      if (si >= 0) {
+        const gone = stSlots[si];
+        stSlots[si] = null;
+        state[opp(side)].gy.push(gone);
+      }
       did = true;
+    }
+    if (["cov_firebomb", "unsc_frag"].includes(d.id)) {
+      deal(state, opp(side), 500, d.id);
+      did = true;
+    }
+    if (d.id === "unsc_boom_headshot") {
+      const oppM = mons(state, opp(side)).filter(m => {
+        if (m.faceDown) return false;
+        const def = (defOf(db, m).def || 0) + (m.permDefMod || 0) + (m.tempDefMod || 0);
+        if (def <= 1600) return true;
+        return def <= 2000 && (hasTag(db, m, "Sentinel") || hasTag(db, m, "Forerunner"));
+      }).sort((a, b) => {
+        const score = (m) => (m.id === "sen_spark" ? 10000 : 0) + (defOf(db, m).atk || 0);
+        return score(b) - score(a);
+      });
+      if (oppM.length) {
+        const idx = state[opp(side)].monsters.findIndex(m => m && m.uid === oppM[0].uid);
+        destroyMon(state, opp(side), idx, db, {});
+        deal(state, opp(side), 400, "boom");
+        did = true;
+      }
     }
     if (!did && d.subType === "Continuous") {
       const slot = emptySlot(state[side].st);
@@ -782,9 +847,10 @@
     const aIdx = state[side].monsters.findIndex(m => m && m.uid === atkMon.uid);
     const tIdx = state[opp(side)].monsters.findIndex(m => m && m.uid === targetMon.uid);
     const aDef = defOf(db, atkMon);
-    const banishFlood = !!(aDef && aDef.banishesFloodByBattle && hasTag(db, targetMon, "Flood"));
+    const flamerBanish = equipsFor(state, side, atkMon.uid).some(e => e.st.id === "unsc_flamer");
+    const banishKill = flamerBanish || !!(aDef && aDef.banishesFloodByBattle && hasTag(db, targetMon, "Flood"));
     if (a.atk > tVal) {
-      destroyMon(state, opp(side), tIdx, db, { byBattle: true, banish: banishFlood });
+      destroyMon(state, opp(side), tIdx, db, { byBattle: true, banish: banishKill });
       if (tPos === "ATK") deal(state, opp(side), a.atk - tVal, "battle");
       else if (a.piercing) deal(state, opp(side), a.atk - tVal, "pierce");
     } else if (a.atk < tVal && tPos === "ATK") {
@@ -792,7 +858,7 @@
       deal(state, side, tVal - a.atk, "battle");
     } else if (a.atk === tVal && tPos === "ATK") {
       destroyMon(state, side, aIdx, db, { byBattle: true });
-      destroyMon(state, opp(side), tIdx, db, { byBattle: true, banish: banishFlood });
+      destroyMon(state, opp(side), tIdx, db, { byBattle: true, banish: banishKill });
     } else if (a.atk < tVal && tPos === "DEF") {
       // attacker survives, no damage unless reverse
     }
@@ -811,7 +877,8 @@
     }
     if (amt <= 0) return;
     arr.arrayCounters = (arr.arrayCounters || 0) + amt;
-    if (arr.arrayCounters >= 20) {
+    // Installation cannot fire before turn 7 (v1.5-2A6 hard floor)
+    if (arr.arrayCounters >= 20 && state.turn >= 7) {
       state.telemetry.arrayWin = true;
       state.telemetry.arrayTurn = state.turn;
       end(state, side, "halo_array");
@@ -819,7 +886,14 @@
   }
   function tickArrayStandby(state) {
     for (const side of ["player", "ai"]) {
-      if (findArray(state, side)) advanceArray(state, side, 1, "standby");
+      const arr = findArray(state, side);
+      if (arr && (arr.arrayCounters || 0) >= 20 && state.turn >= 7) {
+        state.telemetry.arrayWin = true;
+        state.telemetry.arrayTurn = state.turn;
+        end(state, side, "halo_array");
+        return;
+      }
+      if (arr) advanceArray(state, side, 1, "standby");
       if (state.gameOver) return;
     }
   }
@@ -856,16 +930,16 @@
       const i = state[side].hand.findIndex(c => c.id === "sen_ark");
       if (i >= 0 && playField(state, db, side, i)) { spells++; push("play Ark"); }
     }
-    // 3) Quarantine once Array is online (or as emergency stall)
-    if (findArray(state, side) || state[side].lp <= 4500) {
+    // 3) Quarantine only under LP pressure (avoid early GY-lock vs Flood/midrange)
+    if (state[side].lp <= 4500) {
       const i = state[side].hand.findIndex(c => c.id === "sen_quarantine");
       if (i >= 0 && trySimpleSpell(state, db, side, i)) { spells++; push("play Quarantine"); }
     }
-    // 4) Ark search every turn — prefer Spark then Index then Array pieces
+    // 4) Ark search every turn — Array if missing, else Spark/Index/Aggressor
     if (state.field && state.field.id === "sen_ark" && state.fieldOwner === side && state.arkUsedTurn !== state.turn) {
       const prefer = !findArray(state, side)
         ? ["sen_array", "sen_spark", "sen_index", "sen_aggressor"]
-        : ["sen_spark", "sen_index", "sen_aggressor"];
+        : ["sen_index", "sen_spark", "sen_aggressor"];
       let di = -1;
       for (const id of prefer) {
         di = state[side].deck.findIndex(c => c.id === id);
@@ -890,21 +964,22 @@
       if (i >= 0 && summon(state, db, side, i, "DEF")) push("summon Spark DEF");
     }
     // 6) Spark ignition — 1/turn total (even if multiple Sparks are on board)
+    // Prefer search Array if missing; if Array up prefer Index (+4) over mere +1 advance
     {
       const spark = mons(state, side).find(m => m.id === "sen_spark" && m.ignitionUsedTurn !== state.turn);
       if (spark) {
         spark.ignitionUsedTurn = state.turn;
         for (const m of mons(state, side)) if (m.id === "sen_spark") m.ignitionUsedTurn = state.turn;
-        if (!findArray(state, side)) {
-          const want = state[side].deck.findIndex(c => c.id === "sen_array") >= 0 ? "sen_array" : "sen_index";
-          let di = state[side].deck.findIndex(c => c.id === want);
-          if (di < 0) di = state[side].deck.findIndex(c => c.id === "sen_array" || c.id === "sen_index");
-          if (di >= 0) {
-            state[side].hand.push(state[side].deck.splice(di, 1)[0]);
-            state.telemetry.sparkSearches = (state.telemetry.sparkSearches || 0) + 1;
-            push("Spark search " + state[side].hand[state[side].hand.length - 1].id);
-          }
-        } else {
+        const hasArr = !!findArray(state, side);
+        let want = null;
+        if (!hasArr && state[side].deck.some(c => c.id === "sen_array")) want = "sen_array";
+        else if (state[side].deck.some(c => c.id === "sen_index")) want = "sen_index";
+        if (want) {
+          const di = state[side].deck.findIndex(c => c.id === want);
+          state[side].hand.push(state[side].deck.splice(di, 1)[0]);
+          state.telemetry.sparkSearches = (state.telemetry.sparkSearches || 0) + 1;
+          push("Spark search " + want);
+        } else if (hasArr) {
           advanceArray(state, side, 1, "spark");
           state.telemetry.sparkAdvances = (state.telemetry.sparkAdvances || 0) + 1;
           push("Spark advance +1");
@@ -916,7 +991,7 @@
       const i = state[side].hand.findIndex(c => c.id === "sen_array");
       if (i >= 0 && trySimpleSpell(state, db, side, i)) { spells++; push("play Array (post-search)"); }
     }
-    // 8) Index as soon as Array is face-up (play all available copies)
+    // 8) Index as soon as Array is face-up (all copies; T7 fire floor prevents pre-7 wins)
     if (findArray(state, side)) {
       for (let n = 0; n < 3; n++) {
         const i = state[side].hand.findIndex(c => c.id === "sen_index");
@@ -925,7 +1000,7 @@
         else break;
       }
     }
-    // 9) Maw +1 as soon as Array is face-up (play all available)
+    // 9) Maw +1 as soon as Array is face-up (all copies; T7 fire floor prevents pre-7 wins)
     if (findArray(state, side)) {
       for (let n = 0; n < 3; n++) {
         const i = state[side].hand.findIndex(c => c.id === "sen_maw");
@@ -1072,10 +1147,45 @@
         }
       }
     }
+    // UNSC: Kat network hack vs face-up Continuous / Equip / Field (Array answer)
+    if (factionOf(state, side) === "UNSC") {
+      const kat = mons(state, side).find(m => m.id === "unsc_kat" && m.ignitionUsedTurn !== state.turn);
+      if (kat) {
+        let oi = state[opp(side)].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+        if (oi < 0) oi = state[opp(side)].st.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
+        if (oi < 0) oi = state[opp(side)].st.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Equip");
+        if (oi >= 0) {
+          const gone = state[opp(side)].st[oi];
+          state[opp(side)].st[oi] = null;
+          state[opp(side)].gy.push(gone);
+          kat.ignitionUsedTurn = state.turn;
+          state.telemetry.played.unsc_kat = (state.telemetry.played.unsc_kat || 0) + 1;
+          log(state, "Kat hack " + gone.id);
+        } else if (state.field && state.fieldOwner === opp(side)) {
+          state[opp(side)].gy.push(state.field);
+          state.field = null; state.fieldOwner = null;
+          kat.ignitionUsedTurn = state.turn;
+          state.telemetry.played.unsc_kat = (state.telemetry.played.unsc_kat || 0) + 1;
+          log(state, "Kat hack field");
+        }
+      }
+    }
     let spells = 0;
     // Covenant: prioritize Glassing / EMP / Plasma Overload before other spells
     if (factionOf(state, side) === "Covenant") {
       for (const id of ["cov_glassing", "neu_emp", "neu_plasma_overload"]) {
+        const i = state[side].hand.findIndex(c => c.id === id);
+        if (i >= 0 && trySimpleSpell(state, db, side, i)) spells++;
+      }
+    }
+    // UNSC: prioritize EMP / Archer / Boom vs Array / Spark
+    if (factionOf(state, side) === "UNSC") {
+      const oppHasArray = !!findArray(state, opp(side));
+      const oppHasSpark = mons(state, opp(side)).some(m => m.id === "sen_spark");
+      const anti = [];
+      if (oppHasArray) anti.push("neu_emp", "unsc_archer");
+      if (oppHasSpark || oppHasArray) anti.push("unsc_boom_headshot");
+      for (const id of anti) {
         const i = state[side].hand.findIndex(c => c.id === id);
         if (i >= 0 && trySimpleSpell(state, db, side, i)) spells++;
       }
@@ -1085,7 +1195,7 @@
       for (let i = 0; i < state[side].hand.length; i++) {
         const d = defOf(db, state[side].hand[i]);
         if (!d || d.cardType !== "Spell" || d.subType === "Equip" || d.subType === "Field") continue;
-        if (["cov_glassing", "neu_emp", "neu_plasma_overload"].includes(d.id)) continue;
+        if (["cov_glassing", "neu_emp", "neu_plasma_overload", "unsc_archer", "unsc_boom_headshot"].includes(d.id)) continue;
         if (trySimpleSpell(state, db, side, i)) { spells++; played = true; break; }
       }
       if (!played) break;
@@ -1105,6 +1215,19 @@
       if (opts.length) {
         const top = Math.max(0, ...mons(state, side).map(m => defOf(db, m).atk || 0));
         if (opts[0].cost === 0 || opts[0].atk > top) summon(state, db, side, opts[0].i, "ATK");
+      }
+    }
+    // Prefer Flamer vs Flood before other equips
+    if (factionOf(state, side) === "UNSC" && (
+      factionOf(state, opp(side)) === "Flood" || mons(state, opp(side)).some(m => hasTag(db, m, "Flood"))
+    )) {
+      const fi = state[side].hand.findIndex(c => c.id === "unsc_flamer");
+      if (fi >= 0) {
+        const targets = mons(state, side).filter(m => canEquip(state, db, side, state[side].hand[fi], m));
+        if (targets.length) {
+          targets.sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+          playEquip(state, db, side, fi, targets[0]);
+        }
       }
     }
     for (let guard = 0; guard < 5; guard++) {
@@ -1150,10 +1273,12 @@
     const db = opts.db || applyPatches(data.CARD_DB, opts.patches);
     const state = createMatch({ ...data, CARD_DB: db }, { ...opts, db });
     const maxTurns = opts.maxTurns || 60;
-    // first player already set; they act first without draw on T1
+    // v1.5-2A6: first player draws 1 on turn 1 (parity with second player's Draw Phase).
+    // Battle Phase remains blocked on turn === 1. Starting hand size stays 5.
+    draw(state, state.active, 1, db);
     while (!state.gameOver && state.turn <= maxTurns) {
-      // Standby: Array ticks for BOTH controllers while face-up
-      if (state.turn > 1 || state.active) {
+      // Standby: Array ticks for BOTH controllers while face-up (skip absolute T1 — nothing live)
+      if (state.turn > 1) {
         tickArrayStandby(state);
         if (state.gameOver) break;
       }

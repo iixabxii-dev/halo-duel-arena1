@@ -548,7 +548,7 @@
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A5 CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A6 CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -903,7 +903,7 @@ const CARD_DB = {
     level: 4, atk: 1600, def: 1800, tags: ["UNSC", "Spartan", "Noble"],
     url: "https://halo.wiki.gallery/images/7/74/HTMCC-HR_Visegrad_Kat_1.png",
     altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
-    desc: "1/TURN IGNITION: Destroy 1 face-up Equip Spell or Field Spell your opponent controls (its effect is negated as it leaves the field).",
+    desc: "1/TURN IGNITION: Destroy 1 face-up Equip, Field, or Continuous Spell your opponent controls (network hack — answers Halo Array / Forerunner Continuous stalls).",
     quote: "\"Give me a minute with their network.\""
   },
   unsc_jun: {
@@ -940,9 +940,9 @@ const CARD_DB = {
   },
   unsc_chief: {
     id: "unsc_chief", name: "Master Chief (Spartan-117)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 8, atk: 2800, def: 2400, tags: ["UNSC", "Spartan"], dualWield: true,
+    level: 8, atk: 2800, def: 2400, tags: ["UNSC", "Spartan"], dualWield: true, vsFloodBonus: true, banishesFloodByBattle: true,
     url: "https://halo.wiki.gallery/images/0/08/H3_-_Concept_-_Master_chief.jpg", crop: "crop-portrait",
-    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). 1/TURN, cannot be destroyed by card effects. FUSION material for Master Chief & Cortana.",
+    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). 1/TURN, cannot be destroyed by card effects. +400 ATK when attacking Flood; Flood destroyed by this card's battle are banished (Spartan Flood purge). FUSION material for Master Chief & Cortana.",
     quote: "\"I need a weapon.\""
   },
 
@@ -1391,7 +1391,7 @@ const CARD_DB = {
     id: "unsc_boom_headshot", name: "Boom, Headshot", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
     url: "https://halo.wiki.gallery/images/7/75/Headshot%21.png",
-    desc: "Destroy 1 face-up opponent monster with DEF ≤ 1600, then deal 400 BURN damage."
+    desc: "Destroy 1 face-up opponent monster with DEF ≤ 1600, OR 1 face-up Sentinel/Forerunner with DEF ≤ 2000 (Monitor-hunting headshot — hits 343 Guilty Spark), then deal 400 BURN damage."
   },
   unsc_tip_spear: {
     id: "unsc_tip_spear", name: "Tip of the Spear", faction: "UNSC", cardType: "Spell", subType: "Normal",
@@ -1403,7 +1403,7 @@ const CARD_DB = {
     id: "unsc_archer", name: "Archer Missile Salvo", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
     url: "https://halo.wiki.gallery/images/5/53/FoR_-_Archer_missile.jpg",
-    desc: "Deal 300 BURN damage for each face-up UNSC monster you control (max 1500). You may also destroy 1 Spell/Trap your opponent controls."
+    desc: "Deal 300 BURN damage for each face-up UNSC monster you control (max 1500). You may also destroy 1 Spell/Trap your opponent controls (prefer face-up Continuous — orbital answer to Array)."
   },
   unsc_wake_me: {
     id: "unsc_wake_me", name: "Wake Me, When You Need Me", faction: "UNSC", cardType: "Trap", subType: "Normal",
@@ -1592,7 +1592,7 @@ const CARD_DB = {
     id: "neu_emp", name: "Overcharged EMP", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
     url: "https://halo.wiki.gallery/images/c/cd/EMP_Pulse.jpg",
-    desc: "Destroy all face-up Equip Spells on the field."
+    desc: "Destroy all face-up Equip Spells on the field. Then destroy 1 face-up Continuous Spell your opponent controls (EMP scramble vs hardlight / Array constructs)."
   },
 
   // --- PASS 1C-2b: COMBAT SKULLS, LEGENDARY & LASO ---
@@ -1855,13 +1855,13 @@ const CARD_DB = {
     id: "sen_array", name: "Halo Array — Firing Sequence", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
     tags: ["Sentinel", "Forerunner", "Array"],
     url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
-    desc: "CONTINUOUS: Place 1 Array Counter during each player's Standby Phase while face-up. At 20 counters, you win the Duel immediately."
+    desc: "CONTINUOUS: Place 1 Array Counter during each player's Standby Phase while face-up. At 20 counters, you win the Duel immediately (Installation cannot fire before turn 7)."
   },
   sen_ark: {
     id: "sen_ark", name: "Installation 00 — The Ark", faction: "Sentinel", cardType: "Spell", subType: "Field",
     tags: ["Sentinel", "Forerunner"],
     url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
-    desc: "FIELD: Forerunner/Sentinel monsters gain +400 DEF. 1/TURN: Add 1 343 Guilty Spark, The Activation Index, or Aggressor Sentinel from Deck to hand OR Special Summon 1 Sentinel Token."
+    desc: "FIELD: Forerunner/Sentinel monsters gain +400 DEF. 1/TURN: Add 1 Halo Array — Firing Sequence (if you control none), 343 Guilty Spark, The Activation Index, or Aggressor Sentinel from Deck to hand OR Special Summon 1 Sentinel Token."
   },
   sen_index: {
     id: "sen_index", name: "The Activation Index", faction: "Sentinel", cardType: "Spell", subType: "Normal",
@@ -2018,21 +2018,21 @@ const CARD_DB = {
   },
   unsc_fred: {
     id: "unsc_fred", name: "Fred-104", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 6, atk: 2400, def: 2050, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true,
+    level: 6, atk: 2400, def: 2050, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/7/74/Fred-104_ThePackage.jpg",
-    desc: "1 Tribute. Blue Team leader under Chief. DUAL-WIELD. Must remain below Master Chief (2800/2400)."
+    desc: "1 Tribute. Blue Team leader under Chief. DUAL-WIELD. +400 ATK when attacking Flood. Must remain below Master Chief (2800/2400)."
   },
   unsc_kelly: {
     id: "unsc_kelly", name: "Kelly-087", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 6, atk: 2350, def: 1750, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true,
+    level: 6, atk: 2350, def: 1750, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/0/00/Kelly-087_ThePackage.jpg",
-    desc: "1 Tribute. Fastest Spartan. DUAL-WIELD. Can attack twice if she destroys a monster by battle (once per turn). Below Master Chief."
+    desc: "1 Tribute. Fastest Spartan. DUAL-WIELD. Can attack twice if she destroys a monster by battle (once per turn). +400 ATK when attacking Flood. Below Master Chief."
   },
   unsc_linda: {
     id: "unsc_linda", name: "Linda-058", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 6, atk: 2300, def: 1900, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, piercing: true,
+    level: 6, atk: 2300, def: 1900, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, piercing: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/8/86/H5G-Linda%26ARC920.png",
-    desc: "1 Tribute. Blue Team sniper. DUAL-WIELD + PIERCING. Below Master Chief."
+    desc: "1 Tribute. Blue Team sniper. DUAL-WIELD + PIERCING. +400 ATK when attacking Flood. Below Master Chief."
   },
   unsc_br55: {
     id: "unsc_br55", name: "BR55 Battle Rifle", faction: "UNSC", cardType: "Spell", subType: "Equip",
@@ -2056,7 +2056,7 @@ const CARD_DB = {
     id: "unsc_spartan_laser", name: "Spartan Laser", faction: "UNSC", cardType: "Spell", subType: "Equip",
     tags: ["UNSC", "Equip", "Weapon"], piercing: true, minEquipLevel: 4,
     url: "https://halo.wiki.gallery/images/3/3a/Halo_Reach_-_Model_8_SP_Laser.png",
-    desc: "WEAPON EQUIP (Lv4+): +900 ATK and PIERCING."
+    desc: "WEAPON EQUIP (Lv4+): +900 ATK and PIERCING. When this card is equipped: you may destroy 1 face-up Continuous Spell your opponent controls (Sentinel-hunting charge vs Array hardlight)."
   },
   unsc_falcon: {
     id: "unsc_falcon", name: "UH-144 Falcon", faction: "UNSC", cardType: "Spell", subType: "Equip",
@@ -2235,8 +2235,8 @@ const FACTION_PACKS = {
   UNSC: [
     {
       id: "unsc_vehicles", short: "VEH", icon: "🚙", name: "Vehicles Pack",
-      desc: "Armor, Reach/Mombasa, Warthog Run, Armory, Archer & Desperate Measures",
-      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","unsc_armory","unsc_archer"]
+      desc: "Armor, Reach/Mombasa, Warthog Run, Overcharged EMP, Archer & Desperate Measures",
+      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","neu_emp","unsc_archer"]
     },
     {
       id: "unsc_weapons", short: "WPN", icon: "🔫", name: "Weapons Pack",
@@ -2255,8 +2255,8 @@ const FACTION_PACKS = {
     },
     {
       id: "unsc_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Magnum, Spartan Laser, Combat Skulls, Legendary & LASO",
-      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_m6d","unsc_spartan_laser","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_famine"]
+      desc: "Magnum, Spartan Laser, Overcharged EMP, Combat Skulls, Legendary & LASO",
+      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_m6d","unsc_spartan_laser","neu_emp","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch"]
     }
   ],
   Covenant: [
@@ -2273,12 +2273,12 @@ const FACTION_PACKS = {
     {
       id: "cov_command", short: "CMD", icon: "★", name: "Command Pack",
       desc: "Prophets, Chieftain, Mantle, Glassing Protocol & Sanghelios rites",
-      cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_jiralhanae_rage"]
+      cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_delta_halo"]
     },
     {
       id: "cov_support", short: "SUP", icon: "🛡", name: "Support Pack",
-      desc: "Drones, Engineer, Skirmisher, Ranger, Stalker & finishers",
-      cards: ["cov_drones","cov_skirmisher","cov_engineer","cov_drone_leader","cov_grunt_heavy","cov_brute_stalker","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","cov_were_it_so_easy"]
+      desc: "Drones, Engineer, Skirmisher, Ranger, Stalker, EMP & finishers",
+      cards: ["cov_drones","cov_skirmisher","cov_engineer","cov_drone_leader","cov_grunt_heavy","cov_brute_stalker","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","neu_emp"]
     },
     {
       id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
@@ -2321,7 +2321,7 @@ const FACTION_PACKS = {
     },
     {
       id: "sen_accel", short: "ARY", icon: "⭕", name: "Array Acceleration",
-      desc: "Extra Index / Maw / Delta (Array copy trimmed from pack for fire-window)",
+      desc: "Extra Index / Maw / Ark (Array core×2; fire speed via Spark/Ark→Index + T7 floor)",
       cards: ["sen_index", "sen_maw", "sen_delta", "sen_ark", "sen_monitor_ward", "sen_quarantine", "sen_containment", "sen_pulse", "sen_lockdown", "sen_assembler"]
     },
     {
@@ -2841,7 +2841,11 @@ function advanceHaloArray(ownerSide, amount, reason) {
   logMsg(`${reason || "Halo Array — Firing Sequence"} → Array Counter ${n}/20.`, { cls: ownerSide, tag: "ARRAY", tagCls: "lt-fusion", isKey: true });
   pushActionCallout("ARRAY", `Counter ${n}/20`, reason || "Firing Sequence advancing.", "fusion");
   if (n >= 20) {
-    endGame(ownerSide, "Halo Array — Firing Sequence reached 20 counters — Installation fired!");
+    if (state.turn < 7) {
+      logMsg(`Halo Array reached 20 counters, but Installation safeties hold until turn 7 (now turn ${state.turn}).`, { cls: ownerSide, tag: "ARRAY HOLD", tagCls: "lt-info", isKey: true });
+    } else {
+      endGame(ownerSide, "Halo Array — Firing Sequence reached 20 counters — Installation fired!");
+    }
   }
   return amount;
 }
@@ -2849,7 +2853,13 @@ function tickHaloArrayStandby() {
   if (!state || state.gameOver) return;
   // +1 each Standby Phase for BOTH players' turns while face-up
   for (const side of ["player", "ai"]) {
-    if (findHaloArrayCard(side)) advanceHaloArray(side, 1, "Standby Phase Array tick");
+    const arr = findHaloArrayCard(side);
+    // If counters already hit 20 before turn 7, fire on the first legal Standby
+    if (arr && (arr.arrayCounters || 0) >= 20 && state.turn >= 7) {
+      endGame(side, "Halo Array — Firing Sequence reached 20 counters — Installation fired!");
+      return;
+    }
+    if (arr) advanceHaloArray(side, 1, "Standby Phase Array tick");
     if (state.gameOver) return;
   }
 }
@@ -3379,10 +3389,14 @@ function startTurn(side, isFirstTurn = false) {
       if (m) { m.attacksThisTurn = 0; m.tempAtkMod = 0; m.tempDefMod = 0; }
     }
   }
+  // Standby Array ticks skip the absolute first turn of the match (nothing is live yet).
+  // Draw Phase: BOTH players draw 1 on their first turn (v1.5-2A6 first-player parity rule).
+  // Battle Phase still blocked on turn === 1.
   if (!isFirstTurn) {
-    // Standby: Halo Array ticks for both controllers while face-up
     tickHaloArrayStandby();
     if (state.gameOver) return;
+  }
+  {
     let drawN = 1;
     if (hasFaceUpST("neu_skull_famine")) {
       drawN = Math.max(0, drawN - 1);
@@ -4108,7 +4122,7 @@ async function executeFusion(side, spellName, fusionId, mat1Id, mat2Id) {
 const IGNITION_LABELS = {
   unsc_chief_cortana: "★ Activate Fusion Ignition",
   cov_arbiter_rtas: "★ Activate Fusion Ignition",
-  unsc_kat: "★ Kat Ignition: Destroy Opp Equip/Field",
+  unsc_kat: "★ Kat Ignition: Destroy Opp Equip/Field/Continuous",
   unsc_jun: "★ Jun Ignition: 400 Sniper Burn",
   unsc_jorge: "★ Jorge Ignition: Tribute → Banish",
   cov_truth: "★ Truth: Search Cov S/T OR pop Continuous",
@@ -4132,7 +4146,11 @@ function getTruthTargets(side) {
 
 function getKatTargets(side) {
   const opp = oppSide(side), list = [];
-  state[opp].st.forEach((st, i) => { if (st && !st.faceDown && getCardDef(st).subType === "Equip") list.push({ kind: "st", side: opp, idx: i, inst: st }); });
+  state[opp].st.forEach((st, i) => {
+    if (!st || st.faceDown) return;
+    const sub = getCardDef(st).subType;
+    if (sub === "Equip" || sub === "Continuous") list.push({ kind: "st", side: opp, idx: i, inst: st });
+  });
   if (state.field && state.fieldOwner === opp) list.push({ kind: "field", side: opp, inst: state.field });
   return list;
 }
@@ -4259,8 +4277,14 @@ async function activateMonsterIgnition(side, monUid) {
       pushActionCallout("IGNITION", "Kat-B320 Hack!", msg, "wipe");
       renderAll();
     };
-    if (side === "player") pickIgnitionTarget("Kat-B320 — Destroy Opponent Equip/Field Spell", targets, resolveKat);
-    else resolveKat(targets.find(t => t.kind === "st" && hasTag(t.inst, "Vehicle")) || targets.find(t => t.kind === "st") || targets[0]);
+    if (side === "player") pickIgnitionTarget("Kat-B320 — Destroy Opponent Equip/Field/Continuous", targets, resolveKat);
+    else resolveKat(
+      targets.find(t => t.inst && t.inst.id === "sen_array")
+      || targets.find(t => t.kind === "st" && getCardDef(t.inst).subType === "Continuous")
+      || targets.find(t => t.kind === "st" && hasTag(t.inst, "Vehicle"))
+      || targets.find(t => t.kind === "st")
+      || targets[0]
+    );
   } else if (mon.id === "unsc_jun") {
     mon.ignitionUsedTurn = state.turn;
     const msg = `Jun-A266 (Ignition) lined up a long-range shot → ${opp === "ai" ? "AI" : "Player"} takes 400 burn damage.`;
@@ -4405,20 +4429,27 @@ async function activateMonsterIgnition(side, monUid) {
   } else if (mon.id === "sen_spark") {
     mon.ignitionUsedTurn = state.turn;
     const arr = findHaloArrayCard(side);
-    const canSearch = s.deck.some(c => c.id === "sen_array" || c.id === "sen_index");
-    // AI: prefer search if no Array, else advance
-    const preferAdvance = !!arr;
-    if (preferAdvance && arr) {
-      advanceHaloArray(side, 1, "343 Guilty Spark — Protocol dictates action!");
-    } else if (canSearch) {
-      const want = !arr && s.deck.some(c => c.id === "sen_array") ? "sen_array" : "sen_index";
-      const di = s.deck.findIndex(c => c.id === want) !== -1 ? s.deck.findIndex(c => c.id === want) : s.deck.findIndex(c => c.id === "sen_array" || c.id === "sen_index");
-      if (di !== -1) {
-        const found = s.deck.splice(di, 1)[0];
-        shuffle(s.deck); s.hand.push(found);
-        logMsg(`343 Guilty Spark added ${getCardDef(found).name} from Deck to hand.`, { cls: side, tag: "SPARK", tagCls: "lt-fusion", isKey: true });
-        pushActionCallout("PROTOCOL", "Spark Searches!", getCardDef(found).name, "fusion");
-      }
+    const canSearchArray = s.deck.some(c => c.id === "sen_array");
+    const canSearchIndex = s.deck.some(c => c.id === "sen_index");
+    // Search Array if missing. If Array is up, prefer Index (+4) over a mere +1 advance (fire-window consistency).
+    if (!arr && canSearchArray) {
+      const di = s.deck.findIndex(c => c.id === "sen_array");
+      const found = s.deck.splice(di, 1)[0];
+      shuffle(s.deck); s.hand.push(found);
+      logMsg(`343 Guilty Spark added ${getCardDef(found).name} from Deck to hand.`, { cls: side, tag: "SPARK", tagCls: "lt-fusion", isKey: true });
+      pushActionCallout("PROTOCOL", "Spark Searches!", getCardDef(found).name, "fusion");
+    } else if (arr && canSearchIndex) {
+      const di = s.deck.findIndex(c => c.id === "sen_index");
+      const found = s.deck.splice(di, 1)[0];
+      shuffle(s.deck); s.hand.push(found);
+      logMsg(`343 Guilty Spark added ${getCardDef(found).name} from Deck to hand.`, { cls: side, tag: "SPARK", tagCls: "lt-fusion", isKey: true });
+      pushActionCallout("PROTOCOL", "Spark Searches!", getCardDef(found).name, "fusion");
+    } else if (!arr && canSearchIndex) {
+      const di = s.deck.findIndex(c => c.id === "sen_index");
+      const found = s.deck.splice(di, 1)[0];
+      shuffle(s.deck); s.hand.push(found);
+      logMsg(`343 Guilty Spark added ${getCardDef(found).name} from Deck to hand.`, { cls: side, tag: "SPARK", tagCls: "lt-fusion", isKey: true });
+      pushActionCallout("PROTOCOL", "Spark Searches!", getCardDef(found).name, "fusion");
     } else if (arr) {
       advanceHaloArray(side, 1, "343 Guilty Spark — Protocol dictates action!");
     }
@@ -4577,8 +4608,14 @@ function tryArkSearchOrToken(side) {
   if (!state || state.gameOver || !state.field || state.field.id !== "sen_ark" || state.fieldOwner !== side) return false;
   if (state.arkUsedTurn === state.turn) return false;
   const s = state[side];
-  const want = ["sen_spark", "sen_index", "sen_aggressor"];
-  const di = s.deck.findIndex(c => want.includes(c.id));
+  const prefer = !findHaloArrayCard(side)
+    ? ["sen_array", "sen_spark", "sen_index", "sen_aggressor"]
+    : ["sen_index", "sen_spark", "sen_aggressor"];
+  let di = -1;
+  for (const id of prefer) {
+    di = s.deck.findIndex(c => c.id === id);
+    if (di !== -1) break;
+  }
   state.arkUsedTurn = state.turn;
   if (di !== -1) {
     const found = s.deck.splice(di, 1)[0]; shuffle(s.deck); s.hand.push(found);
@@ -4664,6 +4701,17 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
       if (isDWSecond) pushActionCallout("DUAL-WIELD", getCardDef(target).name, `Equipped 2nd Weapon (${d.name})!`, "fusion");
       if (card.id === "unsc_spnkr") pushActionCallout("SPNKR", d.name + " Locked!", "Piercing rockets armed — 2 ammo.", "wipe");
       if (card.id === "neu_hardlight") pushActionCallout("HARDLIGHT", "Shield Online!", getCardDef(target).name + " gains +800 DEF and 1/turn battle protect.", "bail");
+      if (card.id === "unsc_spartan_laser") {
+        const contIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+        if (contIdx !== -1) {
+          const prefer = state[opp].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+          const hit = prefer !== -1 ? prefer : contIdx;
+          const nm = getCardDef(state[opp].st[hit]).name;
+          destroyST(opp, hit, true, "Spartan Laser");
+          logMsg(`Spartan Laser charge sliced through ${nm}!`, { cls: side, tag: "LASER", tagCls: "lt-wipe", isKey: true });
+          pushActionCallout("SPARTAN LASER", "Hardlight Cut!", `Destroyed ${nm}.`, "wipe");
+        }
+      }
       renderAll();
     };
     if (side === "player") pickCardFromList(`Equip ${d.name} (Open Slot Required)`, eligibleMons, attach, false, side);
@@ -5125,7 +5173,12 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
   }
 
   if (d.id === "unsc_boom_headshot") {
-    const targets = activeMonsters(opp).filter(m => !m.faceDown && getEffectiveStats(m, opp).def <= 1600);
+    const targets = activeMonsters(opp).filter(m => {
+      if (m.faceDown) return false;
+      const def = getEffectiveStats(m, opp).def;
+      if (def <= 1600) return true;
+      return def <= 2000 && (hasTag(m, "Sentinel") || hasTag(m, "Forerunner"));
+    });
     if (targets.length === 0) return;
     const pop = async (picked) => {
       if (canUseActiveCamo(picked)) {
@@ -5142,8 +5195,8 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
       pushActionCallout("HEADSHOT", "Boom!", `${getCardDef(picked).name} eliminated + 400 burn.`, "wipe");
       renderAll();
     };
-    if (side === "player") pickCardFromList("Boom, Headshot — Destroy DEF≤1600", targets, pop, false);
-    else await pop(targets[0]);
+    if (side === "player") pickCardFromList("Boom, Headshot — Destroy DEF≤1600 / Sentinel≤2000", targets, pop, false);
+    else await pop(targets.find(m => m.id === "sen_spark") || targets.sort((a, b) => getEffectiveStats(b, opp).atk - getEffectiveStats(a, opp).atk)[0]);
     return;
   }
 
@@ -5174,7 +5227,9 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     removeCard(); s.gy.push(card);
     const burn = n * 300;
     if (burn > 0) dealDamage(opp, burn, "Archer Missile Salvo", true);
-    const stIdx = state[opp].st.findIndex(Boolean);
+    let stIdx = state[opp].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+    if (stIdx === -1) stIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+    if (stIdx === -1) stIdx = state[opp].st.findIndex(Boolean);
     if (stIdx !== -1) destroyST(opp, stIdx, true, "Archer Missile Salvo");
     logMsg(`Archer Missile Salvo → ${burn} burn${stIdx !== -1 ? " + popped 1 backrow" : ""}.`, { cls: side, tag: "SALVO", tagCls: "lt-wipe", isKey: true });
     pushActionCallout("ARCHER SALVO", "Missiles Away!", `${burn} burn damage` + (stIdx !== -1 ? " and backrow destroyed." : "."), "wipe");
@@ -5528,11 +5583,19 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     for (const sd of ["player", "ai"]) {
       state[sd].st.forEach((st, idx) => { if (st && !st.faceDown && getCardDef(st).subType === "Equip") hits.push({ sd, idx }); });
     }
-    if (hits.length === 0) return;
+    const hasCont = state[opp].st.some(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+    if (hits.length === 0 && !hasCont) return;
     removeCard(); s.gy.push(card);
-    for (const h of hits) destroyST(h.sd, h.idx, true, "Overcharged EMP");
-    logMsg(`Overcharged EMP → Destroyed ${hits.length} face-up Equip(s)!`, { cls: side, tag: "EMP", tagCls: "lt-wipe", isKey: true });
-    pushActionCallout("OVERCHARGED EMP", "Systems Offline!", hits.length + " Equip(s) destroyed.", "wipe");
+    for (const h of hits.slice().sort((a, b) => b.idx - a.idx)) destroyST(h.sd, h.idx, true, "Overcharged EMP");
+    let contName = null;
+    let contIdx = state[opp].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+    if (contIdx === -1) contIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+    if (contIdx !== -1) {
+      contName = getCardDef(state[opp].st[contIdx]).name;
+      destroyST(opp, contIdx, true, "Overcharged EMP");
+    }
+    logMsg(`Overcharged EMP → Destroyed ${hits.length} Equip(s)${contName ? " + Continuous " + contName : ""}!`, { cls: side, tag: "EMP", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("OVERCHARGED EMP", "Systems Offline!", hits.length + " Equip(s)" + (contName ? " + Continuous scramble." : " destroyed."), "wipe");
     renderAll(); return;
   }
 }
@@ -5908,8 +5971,8 @@ async function runSentinelArrayPlan(side, spellCap, tried) {
     }
   }
 
-  // 3) Quarantine once Array online (or LP pressure)
-  if (used < spellCap && firstEmptySlot(s.st) !== -1 && (findHaloArrayCard(side) || s.lp <= 4500)) {
+  // 3) Quarantine only under LP pressure (was: as soon as Array online — over-taxed Flood GY / midrange)
+  if (used < spellCap && firstEmptySlot(s.st) !== -1 && s.lp <= 4500) {
     const q = s.hand.find(c => c.id === "sen_quarantine" && !tried.has(c.uid));
     if (q) { await activateSpell(side, q.uid, "hand"); mark(q.uid); }
   }
@@ -5948,7 +6011,7 @@ async function runSentinelArrayPlan(side, spellCap, tried) {
     }
   }
 
-  // 8) Activation Index as soon as Array is face-up — play all copies in hand
+  // 8) Activation Index as soon as Array is face-up — play available copies (T7 fire floor prevents pre-7 wins)
   while (findHaloArrayCard(side) && used < spellCap) {
     const idx = s.hand.find(c => c.id === "sen_index" && !tried.has(c.uid));
     if (!idx) break;
@@ -5957,7 +6020,7 @@ async function runSentinelArrayPlan(side, spellCap, tried) {
     logMsg(`AI Array Plan → Activation Index (+4).`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
   }
 
-  // 9) Maw +1 as soon as Array is face-up — play all copies in hand
+  // 9) Maw +1 as soon as Array is face-up — play available copies (T7 fire floor prevents pre-7 wins)
   while (findHaloArrayCard(side) && used < spellCap) {
     const maw = s.hand.find(c => c.id === "sen_maw" && !tried.has(c.uid));
     if (!maw) break;
@@ -6037,6 +6100,24 @@ async function runAITurn(myMatchId) {
     if (sentinelPlan) {
       spellsUsed += await runSentinelArrayPlan("ai", diffCfg.spellCap, tried);
       await sleep(getAIDelay()); if (!alive()) return;
+    }
+    // UNSC: prioritize EMP / Archer / Boom vs face-up Array / Spark before other spells
+    if (!sentinelPlan && ai.faction === "UNSC" && spellsUsed < diffCfg.spellCap) {
+      const oppHasArray = !!findHaloArrayCard("player");
+      const oppHasSpark = activeMonsters("player").some(m => m.id === "sen_spark");
+      const antiIds = [];
+      if (oppHasArray) antiIds.push("neu_emp", "unsc_archer");
+      if (oppHasSpark || oppHasArray) antiIds.push("unsc_boom_headshot");
+      for (const id of antiIds) {
+        if (spellsUsed >= diffCfg.spellCap) break;
+        const c = ai.hand.find(x => x.id === id && !tried.has(x.uid));
+        if (!c) continue;
+        tried.add(c.uid);
+        const prevLen = ai.hand.length;
+        await activateSpell("ai", c.uid, "hand"); spellsUsed++;
+        await sleep(getAIDelay()); if (!alive()) return;
+        if (ai.hand.length === prevLen) break;
+      }
     }
     while (spellsUsed < diffCfg.spellCap) {
       const sp = ai.hand.find(c => {
@@ -6515,7 +6596,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2A5 PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2A6 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -6879,21 +6960,21 @@ function runSelfCheck() {
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2A5 PASS ✓";
+    badge.textContent = "v1.5-2A6 PASS ✓";
     badge.title = "Pass 2A3 (Flood/Forerunner v1.4 archive) verified: card art accuracy (Halopedia CDN defaults; localStorage overrides win) + 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; prior 1C content retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2A5 WARN";
+    badge.textContent = "v1.5-2A6 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A5 self-diagnostic checks passed!</div>
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A6 self-diagnostic checks passed!</div>
        <div style="font-size:12px;color:#cbd5e1;">• Phase 2A3: Flood + Halo Array (Forerunner) v1.4 archive rebuild<br>• Array Continuous both-Standby +20 win; Gravemind 3500 apex exception<br>• UNSC Blue Team / Covenant Ultra gap cards • Flood lore weakness (Flamer/Shotgun/Sentinel)<br>• Card art accuracy pass retained<br>• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2A5 System Diagnostics", html, false);
+  openUiModal("v1.5-2A6 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
