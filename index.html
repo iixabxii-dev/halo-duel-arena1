@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2B2]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2B3]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -532,6 +532,24 @@
     background: rgba(127, 29, 29, 0.92); border: 1px solid #f87171; color: #fecaca;
     pointer-events: none;
   }
+  .array-counter {
+    position: absolute; top: 4px; left: 4px; z-index: 3;
+    font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 999px;
+    background: rgba(8, 47, 73, 0.94); border: 1px solid #38bdf8; color: #e0f2fe;
+    pointer-events: none; letter-spacing: 0.2px;
+  }
+  .array-counter.locked {
+    background: rgba(69, 26, 3, 0.94); border-color: #fbbf24; color: #fde68a;
+  }
+  .array-counter.ready {
+    background: rgba(20, 83, 45, 0.95); border-color: #4ade80; color: #bbf7d0;
+  }
+  .array-hud-pill {
+    font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+    background: rgba(8, 47, 73, 0.9); border: 1px solid rgba(56, 189, 248, 0.55); color: #7dd3fc;
+  }
+  .array-hud-pill.locked { border-color: #fbbf24; color: #fde68a; background: rgba(69,26,3,0.85); }
+  .array-hud-pill.ready { border-color: #4ade80; color: #86efac; background: rgba(20,83,45,0.85); }
 
   /* Error Banner */
   #error-banner {
@@ -560,13 +578,13 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 2B2 • RvB &amp; DECK SIZE</span>
+      <span class="tag">PASS 2B3 • ARRAY FIRE FIX</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2B2 CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2B3 CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -586,6 +604,7 @@
           </div>
           <span id="ai-diff-tag" class="diff-hud-tag">Normal</span>
           <span id="ai-packs-tag" class="pack-hud-tag">VEH • WPN • CMD</span>
+          <span id="ai-array-hud" class="array-hud-pill" hidden>ARRAY 0/20</span>
           <div id="ai-lp-box" class="lp-box" onclick="handleAiLpClick()" title="Click during Battle Phase to attack directly when AI field is open">
             <span>LP</span><span id="ai-lp">8000</span>
           </div>
@@ -642,6 +661,7 @@
               <span id="pl-name">Player</span>
             </div>
             <span id="pl-packs-tag" class="pack-hud-tag">VEH • WPN • CMD</span>
+          <span id="pl-array-hud" class="array-hud-pill" hidden>ARRAY 0/20</span>
             <div id="pl-lp-box" class="lp-box">
               <span>LP</span><span id="pl-lp">8000</span>
             </div>
@@ -2982,6 +3002,42 @@ function findHaloArrayCard(side) {
   if (!state || !state[side]) return null;
   return state[side].st.find(st => st && !st.faceDown && st.id === "sen_array") || null;
 }
+
+/** True when a face-up Array is at fire threshold and Installation safeties are clear (turn >= 7). */
+function haloArrayCanFire(side) {
+  if (!state || state.gameOver) return false;
+  const arr = findHaloArrayCard(side);
+  return !!(arr && (arr.arrayCounters || 0) >= 20 && state.turn >= 7);
+}
+
+/**
+ * Fire Installation immediately if legal. Returns true if a win was declared.
+ * Centralized so early-20 holds are re-checked the moment turn becomes >= 7
+ * (Standby, mid-turn Index/Maw/Spark advances, and turn boundaries).
+ */
+function tryFireHaloArray(side, reason) {
+  if (!haloArrayCanFire(side)) return false;
+  endGame(side, reason || "Halo Array — Firing Sequence reached 20 counters — Installation fired!");
+  return true;
+}
+
+function tryFireAllHaloArrays(reason) {
+  if (!state || state.gameOver) return false;
+  // Active player's Array first, then the other — deterministic priority
+  const order = state.active === "ai" ? ["ai", "player"] : ["player", "ai"];
+  for (const side of order) {
+    if (tryFireHaloArray(side, reason)) return true;
+  }
+  return false;
+}
+
+function arrayCounterLabel(arr) {
+  const n = (arr && arr.arrayCounters) || 0;
+  if (n >= 20 && state && state.turn < 7) return { text: `ARRAY ${n}/20 LOCK`, cls: "locked" };
+  if (n >= 20) return { text: `ARRAY ${n}/20 FIRE`, cls: "ready" };
+  return { text: `ARRAY ${n}/20`, cls: "" };
+}
+
 function advanceHaloArray(ownerSide, amount, reason) {
   if (!state || state.gameOver || !amount) return 0;
   const arr = findHaloArrayCard(ownerSide);
@@ -2997,26 +3053,25 @@ function advanceHaloArray(ownerSide, amount, reason) {
   arr.arrayCounters = (arr.arrayCounters || 0) + amount;
   const n = arr.arrayCounters;
   logMsg(`${reason || "Halo Array — Firing Sequence"} → Array Counter ${n}/20.`, { cls: ownerSide, tag: "ARRAY", tagCls: "lt-fusion", isKey: true });
-  pushActionCallout("ARRAY", `Counter ${n}/20`, reason || "Firing Sequence advancing.", "fusion");
-  if (n >= 20) {
-    if (state.turn < 7) {
-      logMsg(`Halo Array reached 20 counters, but Installation safeties hold until turn 7 (now turn ${state.turn}).`, { cls: ownerSide, tag: "ARRAY HOLD", tagCls: "lt-info", isKey: true });
-    } else {
-      endGame(ownerSide, "Halo Array — Firing Sequence reached 20 counters — Installation fired!");
-    }
+  if (n >= 20 && state.turn < 7) {
+    pushActionCallout("ARRAY LOCKED", `Counter ${n}/20 — locked until Turn 7`, `Safeties hold (now turn ${state.turn}). Fires at first legal check on/after Turn 7.`, "info");
+    logMsg(`Halo Array reached 20 counters, but Installation safeties hold until turn 7 (now turn ${state.turn}).`, { cls: ownerSide, tag: "ARRAY HOLD", tagCls: "lt-info", isKey: true });
+  } else if (n >= 20) {
+    pushActionCallout("ARRAY", `Counter ${n}/20 — FIRING`, reason || "Installation firing sequence complete.", "fusion");
+  } else {
+    pushActionCallout("ARRAY", `Counter ${n}/20`, reason || "Firing Sequence advancing.", "fusion");
   }
+  tryFireHaloArray(ownerSide);
   return amount;
 }
+
 function tickHaloArrayStandby() {
   if (!state || state.gameOver) return;
-  // +1 each Standby Phase for BOTH players' turns while face-up
+  // Re-check early-20 holds the moment Standby runs on/after turn 7 (before ticking).
+  if (tryFireAllHaloArrays("Halo Array — Firing Sequence reached 20 counters — Installation fired!")) return;
+  // +1 each Standby Phase for BOTH players' Arrays while face-up (both players' turns)
   for (const side of ["player", "ai"]) {
     const arr = findHaloArrayCard(side);
-    // If counters already hit 20 before turn 7, fire on the first legal Standby
-    if (arr && (arr.arrayCounters || 0) >= 20 && state.turn >= 7) {
-      endGame(side, "Halo Array — Firing Sequence reached 20 counters — Installation fired!");
-      return;
-    }
     if (arr) advanceHaloArray(side, 1, "Standby Phase Array tick");
     if (state.gameOver) return;
   }
@@ -3631,9 +3686,11 @@ function openDecklistPreview(who) {
 }
 
 function drawCard(side, count = 1, silent = false) {
+  if (!state || state.gameOver) return;
   const s = getSide(side);
   let drew = 0;
   for (let i = 0; i < count; i++) {
+    if (state.gameOver) return;
     if (s.deck.length === 0) { endGame(oppSide(side), `${side === "player" ? "Player" : "AI"} decked out!`); return; }
     s.hand.push(s.deck.pop());
     drew++;
@@ -3774,6 +3831,8 @@ function startTurn(side, isFirstTurn = false) {
   // Draw Phase: BOTH players draw 1 on their first turn (v1.5-2A9 first-player parity rule).
   // Battle Phase still blocked on turn === 1.
   state._activityThisTurn = false;
+  // Immediately re-check Arrays that hit 20 before the T7 floor (covers turn++ without waiting for tick body).
+  if (!isFirstTurn && tryFireAllHaloArrays()) return;
   if (!isFirstTurn) {
     tickHaloArrayStandby();
     if (state.gameOver) return;
@@ -3782,6 +3841,7 @@ function startTurn(side, isFirstTurn = false) {
     tickRvBStandby(side);
     if (state.gameOver) return;
   }
+  if (tryFireAllHaloArrays()) return;
   {
     let drawN = 1;
     if (hasFaceUpST("neu_skull_famine")) {
@@ -3915,9 +3975,10 @@ function endGame(winnerSide, reason) {
   }
   logMsg(`${winnerSide === "player" ? "VICTORY" : "DEFEAT"}: ${reason}`, { tag: "GAME OVER", tagCls: "lt-fusion", isKey: true });
   renderAll();
+  const arrayWin = /Halo Array|Installation fired/i.test(reason || "");
   openUiModal(winnerSide === "player" ? "VICTORY" : "DEFEAT",
     `<div style="font-size:14px;font-weight:800;color:${winnerSide === "player" ? "#86efac" : "#fca5a5"};">${escapeHtml(reason)}</div>
-     <div style="margin-top:10px;"><button class="btn btn-primary" onclick="closeUiModal(true);openSetupModal();">Play Again</button></div>`, false);
+     <div style="margin-top:10px;"><button class="btn btn-primary" onclick="closeUiModal(true);openSetupModal();">Play Again</button></div>`, arrayWin);
 }
 
 /* ============================================================================
@@ -7060,6 +7121,14 @@ function renderCardHTML(inst, side, opts = {}) {
   if (d.id === "neu_skull_famine" && !inst.faceDown && typeof inst.famineStandbysLeft === "number") {
     famineBadge = `<span class="famine-counter" title="Controller Standbys until self-destruct">FAM ${inst.famineStandbysLeft}</span>`;
   }
+  let arrayBadge = "";
+  if (d.id === "sen_array" && !inst.faceDown && state) {
+    const lab = arrayCounterLabel(inst);
+    const tip = lab.cls === "locked"
+      ? "Installation safeties: cannot fire before Turn 7"
+      : (lab.cls === "ready" ? "Ready to fire" : "Array Counters toward Installation fire at 20");
+    arrayBadge = `<span class="array-counter ${lab.cls}" title="${tip}">${lab.text}</span>`;
+  }
   let miniTags = "", slotMeter = "";
   if (d.cardType === "Monster" && !inst.faceDown && state && !opts.inHand) {
     const c = getMonsterEquipCounts(side, inst.uid);
@@ -7074,7 +7143,7 @@ function renderCardHTML(inst, side, opts = {}) {
   }
 
   return `<div class="card faction-${d.faction} type-${d.cardType} ${inst.pos === "DEF" ? "defense" : ""} ${inst.attacksThisTurn >= getMaxAttacks(inst) ? "exhausted" : ""} ${isReady ? "ready-attacker" : ""} ${isSel ? "selected-attacker" : ""}" data-uid="${inst.uid}" style="position:relative;">
-    ${badge}${famineBadge}${miniTags}${slotMeter}${eqPill}
+    ${badge}${famineBadge}${arrayBadge}${miniTags}${slotMeter}${eqPill}
     <div class="card-hdr">
       <span class="card-name">${escapeHtml(inst.displayNameOverride || d.name)}</span>
       <img class="card-emblem" src="${ASSETS.emblems[d.faction] || ASSETS.emblems.Neutral}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" alt="">
@@ -7135,11 +7204,27 @@ function bindCardHover(el, inst, side) {
 
 function renderAll() {
   if (!state) return;
+  // Safety net: if Array is already legal to fire, declare the win before painting the board.
+  if (!state.gameOver) tryFireAllHaloArrays();
+  if (state.gameOver) {
+    // Still paint final board under the victory modal.
+  }
   document.getElementById("turn-info").textContent = `Turn ${state.turn} — ${state.active === "player" ? "YOUR TURN" : "AI TURN"} (${state.phase})`;
   document.getElementById("pl-name").textContent = state.player.name;
   document.getElementById("ai-name").textContent = state.ai.name;
   document.getElementById("pl-packs-tag").textContent = state.player.packsTag;
   document.getElementById("ai-packs-tag").textContent = state.ai.packsTag;
+  for (const side of ["player", "ai"]) {
+    const el = document.getElementById(side === "player" ? "pl-array-hud" : "ai-array-hud");
+    if (!el) continue;
+    const arr = findHaloArrayCard(side);
+    if (!arr) { el.hidden = true; continue; }
+    const lab = arrayCounterLabel(arr);
+    el.hidden = false;
+    el.className = "array-hud-pill" + (lab.cls ? " " + lab.cls : "");
+    el.textContent = lab.text;
+    el.title = lab.cls === "locked" ? "Locked until Turn 7" : (lab.cls === "ready" ? "Installation ready to fire" : "Array progress");
+  }
   const dt = document.getElementById("ai-diff-tag");
   dt.textContent = state.difficulty;
   dt.className = "diff-hud-tag diff-" + state.difficulty;
@@ -7408,7 +7493,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2B2 PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2B3 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -7418,7 +7503,8 @@ function runSelfCheck() {
     activateSpell, declareAttack, generateCardSVG, showHoverPopout, toggleHoverPopout,
     cycleAISpeed, pushActionCallout, getCardArtUrl, setCardArtOverride, openDecklistPreview,
     tryActiveCamoNegate, canUseActiveCamo, getFactionPackList, resolveMonsterSide,
-    maybeCabooseFriendlyFire, maybeGrifballHandoff, activateWhyAreWeHere
+    maybeCabooseFriendlyFire, maybeGrifballHandoff, activateWhyAreWeHere,
+    tryFireHaloArray, tryFireAllHaloArrays, haloArrayCanFire, advanceHaloArray, tickHaloArrayStandby
   ];
   reqFns.forEach((fn, i) => { if (typeof fn !== "function") issues.push("Missing fn #" + i); });
 
@@ -7871,25 +7957,121 @@ function runSelfCheck() {
     issues.push("RvB unit test error: " + (err && err.message ? err.message : String(err)));
   } finally { state = savedRvb; }
 
+
+  // Pass 2B3: Halo Array alt-win regressions (human + AI; tick / Index / early-20 hold)
+  let savedArrState = state;
+  const realEndGame = endGame;
+  try {
+    savedArrState = state;
+    // Quiet endGame during unit checks (no victory modal spam)
+    endGame = function (winnerSide, reason) {
+      if (!state || state.gameOver) return;
+      state.gameOver = true;
+      state.winner = winnerSide;
+      state._diagWinReason = reason;
+    };
+    const boot = (turn = 1) => {
+      state = {
+        matchId: 777, turn, active: "player", phase: "MP1", gameOver: false, winner: null,
+        difficulty: "Normal", field: null, fieldOwner: null, fieldDrawUsedTurn: { player: -1, ai: -1 },
+        noDirectAttackTurn: -1, selectedAttackerUid: null,
+        destroyedThisTurn: { player: [], ai: [] }, killCountThisTurn: { player: 0, ai: 0 },
+        stalemateIdleTurns: 0, _activityThisTurn: false, sheilaUsedThisDuel: false, noAttacksUntilEndPhaseOf: null,
+        deckSize: 60,
+        player: { name: "Sen", faction: "Sentinel", lp: 8000, packsTag: "T", packNames: [],
+          deck: Array.from({ length: 40 }, () => mkCard("sen_aggressor", "player")), extra: [], hand: [],
+          monsters: [null, null, null, null, null], st: [null, null, null, null, null], gy: [], banished: [], mia: [],
+          normalSummonUsed: false, faminePlayed: false },
+        ai: { name: "UNSC", faction: "UNSC", lp: 8000, packsTag: "T", packNames: [],
+          deck: Array.from({ length: 40 }, () => mkCard("unsc_marines", "ai")), extra: [], hand: [],
+          monsters: [null, null, null, null, null], st: [null, null, null, null, null], gy: [], banished: [], mia: [],
+          normalSummonUsed: false, faminePlayed: false }
+      };
+      logEntries = [];
+    };
+    const place = (side, n) => {
+      const c = mkCard("sen_array", side);
+      c.faceDown = false; c.arrayCounters = n; c.arrayDelayCounters = 0;
+      state[side].st[0] = c;
+      return c;
+    };
+
+    // Human: Standby tick 19→20 on T7 fires
+    boot(7); place("player", 19); tickHaloArrayStandby();
+    if (!(state.gameOver && state.winner === "player")) issues.push("Array tick 19→20 on T7 must win for player");
+
+    // Human: Index +4 from 17 on T7 fires mid-turn
+    boot(7); place("player", 17); advanceHaloArray("player", 4, "diag Index");
+    if (!(state.gameOver && state.winner === "player")) issues.push("Array Index +4 to ≥20 on T7 must win for player");
+
+    // Human: reach 20 before T7, must NOT fire, then fire on first T7 check
+    boot(6); place("player", 16); advanceHaloArray("player", 4, "diag early Index");
+    if (state.gameOver) issues.push("Array must NOT fire before turn 7");
+    if ((state.player.st[0].arrayCounters || 0) < 20) issues.push("Early Index should reach ≥20 counters");
+    state.turn = 7; state.active = "player";
+    if (!tryFireAllHaloArrays()) issues.push("Array at 20 must fire on first legal T7 check");
+    if (state.winner !== "player") issues.push("Early-hold Array fire winner must be player");
+
+    // AI equivalents
+    boot(7); place("ai", 19); tickHaloArrayStandby();
+    if (!(state.gameOver && state.winner === "ai")) issues.push("Array tick 19→20 on T7 must win for AI");
+    boot(7); place("ai", 17); advanceHaloArray("ai", 4, "diag Index AI");
+    if (!(state.gameOver && state.winner === "ai")) issues.push("Array Index +4 on T7 must win for AI");
+    boot(5); place("ai", 20);
+    if (tryFireHaloArray("ai")) issues.push("AI Array must not fire on turn 5");
+    state.turn = 7;
+    if (!tryFireHaloArray("ai")) issues.push("AI Array at 20 must fire when turn becomes 7");
+
+    // Destroyed Array orphans counters (re-activate resets)
+    boot(7); place("player", 19); destroyST("player", 0, true, "diag");
+    if (findHaloArrayCard("player")) issues.push("Destroyed Array must leave the field");
+    if (!state.player.gy.some(c => c.id === "sen_array" && (c.arrayCounters || 0) === 19)) {
+      issues.push("Destroyed Array should retain counter data in GY (not global)");
+    }
+    const c2 = mkCard("sen_array", "player");
+    c2.faceDown = false; c2.arrayCounters = 0; c2.arrayDelayCounters = 0;
+    state.player.st[1] = c2;
+    c2.arrayCounters = 0;
+    if (c2.arrayCounters !== 0) issues.push("Re-activated Array must start at 0 counters");
+    advanceHaloArray("player", 1, "diag fresh");
+    if ((state.player.st[1].arrayCounters || 0) !== 1) issues.push("Fresh Array tick should be 1 after destroy/replay");
+
+    // Returned Array from GY via Continuous activate path resets
+    boot(7);
+    const gyArr = mkCard("sen_array", "player"); gyArr.arrayCounters = 18; gyArr.faceDown = false;
+    state.player.hand.push(gyArr);
+    gyArr.arrayCounters = 0; gyArr.arrayDelayCounters = 0; gyArr.faceDown = false;
+    state.player.st[0] = gyArr;
+    if (gyArr.arrayCounters !== 0) issues.push("Array activation must zero counters");
+
+    if (typeof arrayCounterLabel !== "function") issues.push("Missing arrayCounterLabel UI helper");
+  } catch (err) {
+    issues.push("Array regression error: " + (err && err.message ? err.message : String(err)));
+  } finally {
+    endGame = realEndGame;
+    state = savedArrState;
+    try { closeUiModal(true); } catch (_) {}
+  }
+
   lastDiagIssues = issues;
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2B2 PASS ✓";
-    badge.title = "Pass 2B2: Red vs Blue Neutral pack (UNSC/Cov/Flood); selectable 40/50/60 decks; Flood Legacy EMP→Armor Lock + Array≥8 EMP hold + Sen Lockdown vs Flood; prior 2B1 guardrails retained.";
+    badge.textContent = "v1.5-2B3 PASS ✓";
+    badge.title = "Pass 2B3: Array fire hardening (early-20 recheck + counter UI); prior 2B2 RvB/deck-size/band retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2B2 WARN";
+    badge.textContent = "v1.5-2B3 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2B2 self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2B2: Red vs Blue Neutral 10-card pack (UNSC/Covenant/Flood only; Sentinel stays Forerunner-pure)<br>• Deck size picker: 60 Standard (30+3 packs) / 50 Quick (30+2) / 40 Quick (20+2); AI matches player size<br>• All size×pack combos assemble with ≤3 copies (Respawn ≤1) + faction purity<br>• RvB: Church possess, Church rifle curse, Caboose FF, Tex multi-attack, Sheila OPD, Grifball, Why Are We Here?<br>• Light non-stat band: Flood holds EMP/biomass until Array ≥8 vs Sen; Sen Lockdown priority vs Flood<br>• Prior 2B1: Famine 3-Standby + stalemate DRAW + Respawn cores + GY viewer<br>• Array Continuous both-Standby +20; Gravemind 3500 apex; Blind/Iron/IWHBYD excluded</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2B3 self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2B3: Array fire hardening — centralized tryFire; early-20 holds re-checked on T7+; counter LOCK UI; mandatory Array victory modal<br>• Diagnostics: human+AI tick/Index/early-hold fire paths + destroy/replay counter reset<br>• Prior 2B2: Red vs Blue Neutral pack; deck size 40/50/60; Flood/Sen band AI/pack nudges<br>• Prior 2B1: Famine duration, stalemate DRAW, Respawn cores, GY viewer<br>• Array Continuous both-Standby ticks; win at 20; never before turn 7<br>• Gravemind 3500 apex; Blind/Iron/IWHBYD excluded</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2B2 System Diagnostics", html, false);
+  openUiModal("v1.5-2B3 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }

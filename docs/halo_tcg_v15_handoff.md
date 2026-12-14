@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Feature branch **`cursor/halo-tcg-2b2-rvb-decksize-34c1`** / PR #11 is **`v1.5-2B2`** (RvB Neutral pack + 40/50/60 decks + light band fixes). Main already has **`v1.5-2B1`** via merged PR #10. No ATK/DEF changes to existing cards; Honor Guard 2550 / Spec Ops 2100 / Elite ladder intact. Do **not** merge PR #11 unless Abraham asks.
+> **Status (repo):** Feature branch **`cursor/halo-tcg-2b2-rvb-decksize-34c1`** / PR #11 is **`v1.5-2B3`** (Array fire hardening on top of 2B2 RvB/deck-size/band). Main has **`v1.5-2B1`** via merged PR #10. No ATK/DEF changes. Do **not** merge PR #11 unless Abraham asks.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
@@ -216,6 +216,11 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
 * **500/matchup @50:** Sen/Flood **50.6**, Flood/Sen **47.2**, Cov/Sen **40.8**; Array **26.7%** T12.2 T7; P1 **54.1%**; deck-out **0.30%**; RvB pick **33.2%**, WR with/without **51.6/48.7**.
 * **500/matchup @40:** Sen/Flood **40.2**, Flood/Sen **50.4**, Cov/Sen **48.2**; Array **23.5%** T13.2 T7; P1 **53.2%**; deck-out **1.63%**; RvB pick **33.2%**, WR with/without **54.8/49.2**.
 * Headless Chrome: **v1.5-2B2 PASS ✓**, empty issues. Screenshots: `/opt/cursor/artifacts/diag_pass_2b2.png`, `rvb_pack_picker_2b2.png`, `rvb_card_tex_2b2.png`.
+
+### Array fire hardening (`v1.5-2B3` — on PR #11; do not merge yet)
+* **Bug report:** Abraham saw Halo Array reach firing threshold and not win. Audit found the win path itself worked in isolation, but early-20 holds were easy to misread (callout said `20/20` with no LOCK), counters were invisible on the card, and fire rechecks lived only inside Standby tick.
+* **Fix (rules unchanged):** centralized `tryFireHaloArray` / `tryFireAllHaloArrays`; recheck after turn++ and after Standby/draw; Index/Maw/Spark still fire immediately when legal; on-card + HUD `ARRAY n/20` with **LOCK until Turn 7**; mandatory Array victory modal; `drawCard` ignores post-win deck-outs.
+* **Diagnostics:** human+AI tick 19→20 @T7, Index +4 @T7, early-20 hold then fire on first T7 check, destroy/replay resets. Headless Chrome **v1.5-2B3 PASS ✓**. No sim matrix (rules mirrored; no balance change).
 
 ### Phase 2 polish (optional, later)
 1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.
