@@ -1,0 +1,875 @@
+/* Halo TCG sync battle simulator engine.
+ * Mirrors assemble60CardDeck + Normal-tier AI priorities from index.html.
+ * Intentionally DOM-free and sync for batch speed. Not a line-perfect port of every spell.
+ */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.HALO_SIM_ENGINE = factory();
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function applyPatches(CARD_DB, patches) {
+    const db = clone(CARD_DB);
+    for (const p of patches || []) {
+      if (!p || !p.id || !db[p.id]) continue;
+      if (p.atk != null) db[p.id].atk = p.atk;
+      if (p.def != null) db[p.id].def = p.def;
+      if (p.level != null) db[p.id].level = p.level;
+      if (typeof p.extraAtk === "number") db[p.id].atk = (db[p.id].atk || 0) + p.extraAtk;
+      if (typeof p.extraDef === "number") db[p.id].def = (db[p.id].def || 0) + p.extraDef;
+      if (p.disable) db[p.id]._simDisabled = true;
+    }
+    return db;
+  }
+
+  function packTrios(FACTION_PACKS, faction) {
+    const packs = (FACTION_PACKS[faction] || []).map(p => p.id);
+    const out = [];
+    for (let i = 0; i < packs.length; i++)
+      for (let j = i + 1; j < packs.length; j++)
+        for (let k = j + 1; k < packs.length; k++)
+          out.push([packs[i], packs[j], packs[k]]);
+    return out;
+  }
+
+  function assemble60(FACTION_CORES, FACTION_PACKS, faction, packIds) {
+    const core = FACTION_CORES[faction];
+    const all = FACTION_PACKS[faction] || [];
+    const picked = packIds.map(id => all.find(p => p.id === id)).filter(Boolean);
+    if (!core || picked.length !== 3) throw new Error("bad deck " + faction);
+    return {
+      main: [...core.main, ...picked.flatMap(p => p.cards)],
+      extra: [...(core.extra || [])],
+      packIds: packIds.slice(),
+      shortTag: picked.map(p => p.short).join(" • ")
+    };
+  }
+
+  function mulberry32(a) {
+    return function () {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ t >>> 15, t | 1);
+      t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffle(arr, rnd) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function requiredTributes(level) { return level >= 7 ? 2 : (level >= 5 ? 1 : 0); }
+
+  function hypGeom(N, K, n, k) {
+    // P(X=k) drawing n from N with K successes
+    function C(n, k) {
+      if (k < 0 || k > n) return 0;
+      if (k === 0 || k === n) return 1;
+      k = Math.min(k, n - k);
+      let num = 1, den = 1;
+      for (let i = 1; i <= k; i++) { num *= n - k + i; den *= i; }
+      return num / den;
+    }
+    return C(K, k) * C(N - K, n - k) / C(N, n);
+  }
+
+  function hypAtLeast(N, K, n, kMin) {
+    let p = 0;
+    for (let k = kMin; k <= Math.min(K, n); k++) p += hypGeom(N, K, n, k);
+    return p;
+  }
+
+  function analyzeOpening(CARD_DB, deckIds, handSize) {
+    const N = deckIds.length;
+    const counts = {};
+    deckIds.forEach(id => { counts[id] = (counts[id] || 0) + 1; });
+    const monsters = deckIds.filter(id => CARD_DB[id] && CARD_DB[id].cardType === "Monster");
+    const equips = deckIds.filter(id => CARD_DB[id] && CARD_DB[id].subType === "Equip");
+    const spells = deckIds.filter(id => CARD_DB[id] && CARD_DB[id].cardType === "Spell");
+    const traps = deckIds.filter(id => CARD_DB[id] && CARD_DB[id].cardType === "Trap");
+    const starters = monsters.filter(id => requiredTributes(CARD_DB[id].level || 4) === 0);
+    const bosses = monsters.filter(id => (CARD_DB[id].level || 0) >= 7);
+    const arrayEngine = deckIds.filter(id => id === "sen_array" || id === "sen_spark" || id === "sen_index").length;
+    const Km = monsters.length, Ke = equips.length, Ks = starters.length, Kb = bosses.length;
+    // brick: no Lv<=4 monster in opening hand
+    const brick = 1 - hypAtLeast(N, Ks, handSize, 1);
+    // equip flood: >=3 equips and 0 monsters
+    let equipFlood = 0;
+    for (let e = 3; e <= Math.min(Ke, handSize); e++) {
+      const rem = handSize - e;
+      if (rem > N - Ke) continue;
+      // approx: e equips and rem non-monsters from non-equip pool — tighter: 0 monsters
+      const nonMon = N - Km;
+      if (e <= Ke && rem <= nonMon - (Ke - Math.min(e, Ke))) {
+        // P(e equips) * P(0 monsters | remaining from non-equip? simplified)
+      }
+    }
+    // Exact-ish equip flood: hand has 0 monsters and >=2 equips
+    let flood = 0;
+    for (let m = 0; m <= 0; m++) {
+      for (let e = 2; e <= Math.min(Ke, handSize - m); e++) {
+        const other = handSize - m - e;
+        const nonME = N - Km - Ke;
+        if (other < 0 || other > nonME) continue;
+        flood += (hypGeom(N, Km, handSize, m) > 0)
+          ? (function () {
+              // multivariate approx via sequential
+              // P(M=0,E=e) = C(Km,0)*C(Ke,e)*C(N-Km-Ke, hand-e) / C(N,hand)
+              function C(n, k) {
+                if (k < 0 || k > n) return 0;
+                if (k === 0 || k === n) return 1;
+                k = Math.min(k, n - k);
+                let num = 1, den = 1;
+                for (let i = 1; i <= k; i++) { num *= n - k + i; den *= i; }
+                return num / den;
+              }
+              return C(Km, 0) * C(Ke, e) * C(N - Km - Ke, handSize - e) / C(N, handSize);
+            })()
+          : 0;
+      }
+    }
+    const aceIds = ["unsc_chief", "cov_arbiter", "fld_gravemind", "sen_spark", "sen_array", "cov_scarab", "unsc_chief_cortana"];
+    const aceOdds = {};
+    for (const id of aceIds) {
+      const K = counts[id] || 0;
+      if (K) aceOdds[id] = hypAtLeast(N, K, handSize, 1);
+    }
+    return {
+      handSize, N,
+      monsterShare: Km / N, spellShare: spells.length / N, trapShare: traps.length / N, equipShare: Ke / N,
+      turn1StarterOdds: hypAtLeast(N, Ks, handSize, 1),
+      brickRate: brick,
+      bossInHandOdds: hypAtLeast(N, Kb, handSize, 1),
+      equipFloodRisk: flood,
+      arrayEngineCopies: arrayEngine,
+      arrayInHandOdds: hypAtLeast(N, counts.sen_array || 0, handSize, 1),
+      aceOdds,
+      typeCounts: { monsters: Km, spells: spells.length, traps: traps.length, equips: Ke, starters: Ks, bosses: Kb }
+    };
+  }
+
+  function guardrailAudit(CARD_DB, FACTION_CORES, FACTION_PACKS) {
+    const issues = [];
+    const allowedAbove = new Set(["unsc_chief_cortana", "cov_arbiter_rtas"]);
+    const FUSION_ONLY_ABOVE = allowedAbove;
+    for (const d of Object.values(CARD_DB)) {
+      if (d.cardType !== "Monster") continue;
+      if ((d.atk || 0) > 2800 && !FUSION_ONLY_ABOVE.has(d.id)) {
+        issues.push({ rule: "2800_ace_ceiling", id: d.id, name: d.name, atk: d.atk, note: "Only Chief&Cortana / Arbiter&Shipmaster may exceed 2800" });
+      }
+      if ((d.level || 0) === 4 && (d.atk || 0) > 1900) {
+        const drawback = /lose|cannot|must|tribute|discard|destroy|banish|once|1\/turn|drawback/i.test(d.desc || "");
+        if (!drawback) issues.push({ rule: "lv4_1900_cap", id: d.id, name: d.name, atk: d.atk, note: "Drawback-free Level 4 ATK > 1900" });
+        else issues.push({ rule: "lv4_1900_cap_soft", id: d.id, name: d.name, atk: d.atk, note: "Level 4 >1900 but desc may include drawback — review" });
+      }
+      if ((d.level || 0) >= 5 && (d.level || 0) <= 6) {
+        const atk = d.atk || 0;
+        if (atk < 2100 || atk > 2450) {
+          // allow named exceptions below band (supports) and some above with notes
+          if (atk > 2450) issues.push({ rule: "1tribute_band", id: d.id, name: d.name, atk, level: d.level, note: "1-tribute band target 2100-2450" });
+        }
+      }
+    }
+    // hierarchy
+    const ladder = ["cov_blue_elite", "cov_red_elite", "cov_elite_specops", "cov_elite_ultra", "cov_elite_zealot", "cov_honorguard"];
+    for (let i = 0; i < ladder.length - 1; i++) {
+      const a = CARD_DB[ladder[i]], b = CARD_DB[ladder[i + 1]];
+      if (!a || !b || !(a.atk < b.atk)) issues.push({ rule: "elite_ladder", id: ladder[i], name: a && a.name, note: `ATK must be < ${ladder[i + 1]}` });
+    }
+    const chief = CARD_DB.unsc_chief;
+    for (const id of ["unsc_noble_six", "unsc_fred", "unsc_kelly", "unsc_linda"]) {
+      const d = CARD_DB[id];
+      if (!d || !chief) continue;
+      if ((d.atk || 0) >= (chief.atk || 0) || (d.def || 0) >= (chief.def || 0)) {
+        issues.push({ rule: "chief_ceiling", id, name: d.name, atk: d.atk, def: d.def, note: "Must not outclass Master Chief 2800/2400" });
+      }
+    }
+    // deck composition targets for each pack trio
+    const comps = [];
+    for (const fac of Object.keys(FACTION_CORES)) {
+      for (const trio of packTrios(FACTION_PACKS, fac)) {
+        const deck = assemble60(FACTION_CORES, FACTION_PACKS, fac, trio).main;
+        let m = 0, s = 0, t = 0;
+        for (const id of deck) {
+          const d = CARD_DB[id]; if (!d) continue;
+          if (d.cardType === "Monster") m++;
+          else if (d.cardType === "Spell") s++;
+          else if (d.cardType === "Trap") t++;
+        }
+        const tot = m + s + t || 1;
+        comps.push({ faction: fac, packs: trio, m: m / tot, s: s / tot, t: t / tot, counts: { m, s, t } });
+        if (Math.abs(m / tot - 0.5) > 0.12) issues.push({ rule: "type_ratio_monsters", faction: fac, packs: trio.join("+"), value: +(m / tot).toFixed(3), note: "Monster share far from ~50%" });
+        if (Math.abs(s / tot - 0.3) > 0.12) issues.push({ rule: "type_ratio_spells", faction: fac, packs: trio.join("+"), value: +(s / tot).toFixed(3), note: "Spell share far from ~30%" });
+        if (Math.abs(t / tot - 0.2) > 0.12) issues.push({ rule: "type_ratio_traps", faction: fac, packs: trio.join("+"), value: +(t / tot).toFixed(3), note: "Trap share far from ~20%" });
+      }
+    }
+    // recursion / loop flags (static description scan)
+    for (const d of Object.values(CARD_DB)) {
+      const text = `${d.name || ""} ${d.desc || ""}`;
+      if (/special summon.*this card.*when.*special summon/i.test(text) || /infinite|loop|again this turn.*same/i.test(text)) {
+        issues.push({ rule: "possible_loop", id: d.id, name: d.name, note: "Wording may allow recursion — manual review" });
+      }
+    }
+    return { issues, comps };
+  }
+
+  // ——— Battle sim ———
+  function mkCard(db, id, owner, uid) {
+    const d = db[id];
+    return {
+      id, uid, owner, faceDown: false, pos: "ATK",
+      attacksThisTurn: 0, summonTurn: 0,
+      permAtkMod: 0, permDefMod: 0, tempAtkMod: 0, tempDefMod: 0,
+      battleProtectUsedTurn: -1, floodInfested: false,
+      equipTargetUid: null
+    };
+  }
+
+  function createMatch(data, opts) {
+    const { CARD_DB, FACTION_CORES, FACTION_PACKS } = data;
+    const db = opts.db || CARD_DB;
+    const rnd = mulberry32(opts.seed >>> 0);
+    const pl = assemble60(FACTION_CORES, FACTION_PACKS, opts.plFaction, opts.plPacks);
+    const ai = assemble60(FACTION_CORES, FACTION_PACKS, opts.aiFaction, opts.aiPacks);
+    let uid = 1;
+    const state = {
+      turn: 1, active: opts.first || "player", phase: "MP1", gameOver: false,
+      winner: null, winReason: null, first: opts.first || "player",
+      field: null, fieldOwner: null,
+      log: opts.recordLog ? [] : null,
+      telemetry: {
+        played: {}, banished: 0, destroyed: 0, tokensSpawned: 0, infestations: 0,
+        bossSummons: 0, tributes: 0, fusions: 0, arrayWin: false, arrayTurn: null,
+        t1Brick: { player: false, ai: false }
+      },
+      player: sideState("player", opts.plFaction, pl, db, rnd, () => uid++),
+      ai: sideState("ai", opts.aiFaction, ai, db, rnd, () => uid++)
+    };
+    // opening hands: both 5 for parity sims (Normal AI); legendary uses 6 for second — keep both 5 unless opts
+    const handPl = opts.handSizePlayer || 5;
+    const handAi = opts.handSizeAi || 5;
+    draw(state, "player", handPl, db);
+    draw(state, "ai", handAi, db);
+    state.telemetry.t1Brick.player = !state.player.hand.some(c => db[c.id] && db[c.id].cardType === "Monster" && requiredTributes(db[c.id].level || 4) === 0);
+    state.telemetry.t1Brick.ai = !state.ai.hand.some(c => db[c.id] && db[c.id].cardType === "Monster" && requiredTributes(db[c.id].level || 4) === 0);
+    return state;
+  }
+
+  function sideState(name, faction, deck, db, rnd, nextUid) {
+    return {
+      name, faction, lp: 8000,
+      deck: shuffle(deck.main.map(id => mkCard(db, id, name, nextUid())), rnd),
+      extra: (deck.extra || []).map(id => mkCard(db, id, name, nextUid())),
+      hand: [], monsters: [null, null, null, null, null], st: [null, null, null, null, null],
+      gy: [], banished: [], normalSummonUsed: false, packsTag: deck.shortTag
+    };
+  }
+
+  function opp(side) { return side === "player" ? "ai" : "player"; }
+  function defOf(db, c) { return db[c.id]; }
+  function hasTag(db, c, tag) {
+    const d = defOf(db, c);
+    if (c.floodInfested && tag === "Flood") return true;
+    return d && Array.isArray(d.tags) && d.tags.includes(tag);
+  }
+  function emptySlot(arr) { return arr.findIndex(x => x === null); }
+  function mons(state, side) { return state[side].monsters.filter(Boolean); }
+  function countM(state, side) { return mons(state, side).length; }
+
+  function draw(state, side, n, db) {
+    for (let i = 0; i < n; i++) {
+      if (state[side].deck.length === 0) {
+        end(state, opp(side), "deck_out");
+        return;
+      }
+      state[side].hand.push(state[side].deck.shift());
+    }
+  }
+
+  function log(state, msg) {
+    if (state.log) state.log.push({ turn: state.turn, active: state.active, msg });
+  }
+
+  function end(state, winner, reason) {
+    if (state.gameOver) return;
+    state.gameOver = true;
+    state.winner = winner;
+    state.winReason = reason;
+    log(state, `END ${winner} via ${reason}`);
+  }
+
+  function deal(state, side, amt, reason) {
+    state[side].lp -= amt;
+    if (state[side].lp <= 0) {
+      state[side].lp = 0;
+      end(state, opp(side), reason || "lp");
+    }
+  }
+
+  function destroyMon(state, side, idx, db, opts) {
+    const m = state[side].monsters[idx];
+    if (!m) return;
+    const d = defOf(db, m);
+    // Enforcer / lone wolf style once-per-turn battle protect
+    if (opts && opts.byBattle && (d.enforcerShield || d.loneWolf) && m.battleProtectUsedTurn !== state.turn) {
+      m.battleProtectUsedTurn = state.turn;
+      log(state, `${d.name} battle protect`);
+      return;
+    }
+    // strip equips
+    for (let i = 0; i < 5; i++) {
+      const st = state[side].st[i];
+      if (st && st.equipTargetUid === m.uid) {
+        state[side].gy.push(st);
+        state[side].st[i] = null;
+      }
+    }
+    state[side].monsters[idx] = null;
+    state[side].gy.push(m);
+    state.telemetry.destroyed++;
+    if (d.id === "fld_carrier" || d.id === "fld_bloom") {
+      const tokens = d.id === "fld_carrier" ? 2 : 1;
+      spawnTokens(state, side, db, tokens);
+    }
+  }
+
+  function spawnTokens(state, side, db, count) {
+    if (!db.fld_infection_token) return;
+    for (let i = 0; i < count; i++) {
+      const slot = emptySlot(state[side].monsters);
+      if (slot === -1) break;
+      const t = mkCard(db, "fld_infection_token", side, 900000 + state.turn * 10 + i);
+      t.summonTurn = state.turn;
+      state[side].monsters[slot] = t;
+      state.telemetry.tokensSpawned++;
+    }
+  }
+
+  function equipsFor(state, side, uid) {
+    const out = [];
+    for (const s of ["player", "ai"]) {
+      state[s].st.forEach((st, idx) => {
+        if (st && st.equipTargetUid === uid) out.push({ st, side: s, idx });
+      });
+    }
+    return out;
+  }
+
+  function effStats(state, db, mon, side, isAttacking, oppMon) {
+    const d = defOf(db, mon);
+    let atk = (d.atk || 0) + (mon.permAtkMod || 0) + (mon.tempAtkMod || 0);
+    let def = (d.def || 0) + (mon.permDefMod || 0) + (mon.tempDefMod || 0);
+    let piercing = !!d.piercing;
+    const eqs = equipsFor(state, side, mon.uid);
+    // simplified auras
+    if (hasTag(db, mon, "Spartan") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "unsc_carter")) { atk += 300; def += 300; }
+    if (hasTag(db, mon, "Elite") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "cov_honorguard")) atk += 300;
+    if (hasTag(db, mon, "Flood") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "fld_gravemind")) atk += 400;
+    if (hasTag(db, mon, "Sentinel") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "sen_spark")) atk += 300;
+    if (state.field) {
+      const f = state.field.id;
+      if (f === "fld_library" && hasTag(db, mon, "Flood")) atk += 300;
+      if (f === "fld_infested_hc") { if (hasTag(db, mon, "Flood")) atk += 200; else atk -= 200; }
+      if (f === "sen_quarantine") {
+        if (hasTag(db, mon, "Sentinel")) { atk += 200; def += 200; }
+        if (hasTag(db, mon, "Flood")) atk -= 300;
+      }
+      if (f === "sen_array" && hasTag(db, mon, "Sentinel")) atk += Math.floor((state.field.arrayCounters || 0) / 5) * 100;
+      if (f === "cov_sanghelios" && hasTag(db, mon, "Elite")) { atk += 300; def += 300; }
+      if (f === "cov_highcharity" && hasTag(db, mon, "Covenant")) atk += 300;
+      if ((f === "unsc_autumn" || f === "unsc_reach") && hasTag(db, mon, "UNSC")) { atk += 200; def += 200; }
+    }
+    for (const { st } of eqs) {
+      const boost = EQUIP_ATK[st.id];
+      if (boost) {
+        atk += boost.atk || 0;
+        def += boost.def || 0;
+        if (boost.pierce) piercing = true;
+      }
+      if (isAttacking && oppMon && hasTag(db, oppMon, "Flood")) {
+        if (st.id === "unsc_flamer" || st.id === "unsc_m90") atk += 700;
+        if (st.id === "sen_beam") atk += 600;
+      }
+    }
+    if (isAttacking && oppMon && hasTag(db, oppMon, "Flood") && (d.vsFloodBonus || hasTag(db, mon, "Sentinel"))) {
+      atk += d.id === "sen_enforcer" ? 600 : (d.id === "sen_major" || d.id === "sen_super" ? 500 : 400);
+    }
+    return { atk, def, piercing };
+  }
+
+  const EQUIP_ATK = {
+    unsc_warthog: { atk: 400 }, unsc_scorpion: { atk: 700, def: 700, pierce: true },
+    unsc_flamer: { atk: 400 }, unsc_sniper: { atk: 300 }, unsc_br55: { atk: 400 },
+    unsc_m6d: { atk: 300 }, unsc_m90: { atk: 350 }, unsc_spartan_laser: { atk: 900, pierce: true },
+    unsc_falcon: { atk: 500 }, unsc_elephant: { atk: 600, def: 500 }, unsc_ma5b: { atk: 350 },
+    unsc_spnkr: { atk: 800, pierce: true }, unsc_s2_sniper: { atk: 400 },
+    cov_ghost: { atk: 300 }, cov_banshee: { atk: 500 }, cov_chopper: { atk: 400, pierce: true },
+    cov_wraith: { atk: 700, def: 500, pierce: true }, cov_sword: { atk: 500, pierce: true },
+    cov_carbine: { atk: 400 }, cov_plasma_rifle: { atk: 350 }, cov_fuel_rod: { atk: 700, pierce: true },
+    cov_brute_shot: { atk: 500 }, cov_beam_rifle: { atk: 450 }, cov_spiker: { atk: 300 },
+    cov_spectre: { atk: 450 }, cov_shade: { atk: 200, def: 700 }, cov_grav_hammer: { atk: 600 },
+    sen_beam: { atk: 400 }, neu_hardlight: { def: 800 }
+  };
+
+  function canEquip(state, db, side, equip, mon) {
+    if (!equip || !mon || mon.faceDown) return false;
+    const d = defOf(db, equip);
+    if (d._simDisabled) return false;
+    const eqs = equipsFor(state, side, mon.uid);
+    let w = 0, v = 0;
+    for (const e of eqs) {
+      if (hasTag(db, e.st, "Vehicle")) v++;
+      else if (hasTag(db, e.st, "Weapon")) w++;
+    }
+    const maxW = defOf(db, mon).dualWield ? 2 : 1;
+    if (hasTag(db, equip, "Vehicle")) return v < 1;
+    if (hasTag(db, equip, "Weapon")) return w < maxW;
+    return eqs.length < 2;
+  }
+
+  function summon(state, db, side, handIdx, pos) {
+    const c = state[side].hand[handIdx];
+    if (!c) return false;
+    const d = defOf(db, c);
+    if (d.cardType !== "Monster" || d._simDisabled) return false;
+    const cost = requiredTributes(d.level || 4);
+    if (cost > countM(state, side)) return false;
+    if (cost === 0 && emptySlot(state[side].monsters) === -1) return false;
+    // tribute weakest
+    for (let t = 0; t < cost; t++) {
+      const alive = mons(state, side).slice().sort((a, b) => (defOf(db, a).atk || 0) - (defOf(db, b).atk || 0));
+      if (!alive.length) return false;
+      const idx = state[side].monsters.findIndex(m => m && m.uid === alive[0].uid);
+      destroyMon(state, side, idx, db, {});
+      state.telemetry.tributes++;
+    }
+    const slot = emptySlot(state[side].monsters);
+    if (slot === -1) return false;
+    state[side].hand.splice(handIdx, 1);
+    c.pos = pos || "ATK";
+    c.faceDown = false;
+    c.summonTurn = state.turn;
+    c.attacksThisTurn = 0;
+    state[side].monsters[slot] = c;
+    state[side].normalSummonUsed = true;
+    state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+    if ((d.level || 0) >= 7) state.telemetry.bossSummons++;
+    log(state, `${side} summons ${d.name}`);
+    return true;
+  }
+
+  function playField(state, db, side, handIdx) {
+    const c = state[side].hand[handIdx];
+    if (!c) return false;
+    const d = defOf(db, c);
+    if (d.subType !== "Field") return false;
+    if (state.field) state[state.fieldOwner].gy.push(state.field);
+    state[side].hand.splice(handIdx, 1);
+    c.faceDown = false;
+    if (c.id === "sen_array") c.arrayCounters = 0;
+    state.field = c;
+    state.fieldOwner = side;
+    state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+    log(state, `${side} field ${d.name}`);
+    return true;
+  }
+
+  function playEquip(state, db, side, handIdx, mon) {
+    const c = state[side].hand[handIdx];
+    if (!c || !canEquip(state, db, side, c, mon)) return false;
+    const slot = emptySlot(state[side].st);
+    if (slot === -1) return false;
+    state[side].hand.splice(handIdx, 1);
+    c.equipTargetUid = mon.uid;
+    c.faceDown = false;
+    state[side].st[slot] = c;
+    state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+    return true;
+  }
+
+  function trySimpleSpell(state, db, side, handIdx) {
+    const c = state[side].hand[handIdx];
+    if (!c) return false;
+    const d = defOf(db, c);
+    if (d.cardType !== "Spell" || d.subType === "Equip" || d.subType === "Field") return false;
+    if (d._simDisabled) return false;
+    // simplified effects
+    let did = false;
+    if (["fld_spore", "sen_containment", "sen_pulse", "unsc_mac", "cov_glassing", "neu_legendary"].includes(d.id)) {
+      const oppM = mons(state, opp(side)).slice().sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+      if (oppM.length) {
+        const idx = state[opp(side)].monsters.findIndex(m => m && m.uid === oppM[0].uid);
+        if (d.id === "sen_pulse") {
+          // temporary atk loss approximated as 500 burn instead if no face-up flood
+          deal(state, opp(side), 500, d.id);
+        } else if (d.id === "neu_legendary") {
+          oppM[0].tempAtkMod -= Math.floor((defOf(db, oppM[0]).atk || 0) / 2);
+        } else {
+          destroyMon(state, opp(side), idx, db, {});
+        }
+        did = true;
+      }
+    }
+    if (d.id === "fld_dispersal" || d.id === "fld_infestation") {
+      if (d.id === "fld_dispersal") spawnTokens(state, side, db, 2);
+      if (d.id === "fld_infestation") {
+        // revive/take weak approximation: spawn token + mark infestation
+        spawnTokens(state, side, db, 1);
+        state.telemetry.infestations++;
+      }
+      did = true;
+    }
+    if (d.id === "sen_assembler") {
+      // summon a low sentinel from deck
+      const ix = state[side].deck.findIndex(x => defOf(db, x).cardType === "Monster" && (defOf(db, x).level || 4) <= 4 && hasTag(db, x, "Sentinel"));
+      if (ix >= 0 && emptySlot(state[side].monsters) !== -1) {
+        const card = state[side].deck.splice(ix, 1)[0];
+        const slot = emptySlot(state[side].monsters);
+        card.summonTurn = state.turn;
+        state[side].monsters[slot] = card;
+        did = true;
+      }
+    }
+    if (d.id === "cov_twoscarabs") {
+      if (emptySlot(state[side].monsters) !== -1 && db.cov_scarab_token) {
+        const slot = emptySlot(state[side].monsters);
+        const t = mkCard(db, "cov_scarab_token", side, 800000 + state.turn);
+        t.summonTurn = state.turn;
+        state[side].monsters[slot] = t;
+        did = true;
+      }
+    }
+    // burn stubs
+    if (["unsc_archer", "cov_firebomb", "unsc_frag"].includes(d.id)) {
+      deal(state, opp(side), d.id === "unsc_archer" ? 800 : 500, d.id);
+      did = true;
+    }
+    if (!did && d.subType === "Continuous") {
+      const slot = emptySlot(state[side].st);
+      if (slot === -1) return false;
+      state[side].hand.splice(handIdx, 1);
+      c.faceDown = false;
+      state[side].st[slot] = c;
+      state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+      return true;
+    }
+    if (!did) return false;
+    state[side].hand.splice(handIdx, 1);
+    state[side].gy.push(c);
+    state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+    return true;
+  }
+
+  function setTrap(state, db, side, handIdx) {
+    const c = state[side].hand[handIdx];
+    if (!c || defOf(db, c).cardType !== "Trap") return false;
+    const slot = emptySlot(state[side].st);
+    if (slot === -1) return false;
+    state[side].hand.splice(handIdx, 1);
+    c.faceDown = true;
+    state[side].st[slot] = c;
+    return true;
+  }
+
+  function battle(state, db, side, atkMon, targetMon) {
+    if (state.gameOver) return;
+    if (atkMon.summonTurn === state.turn && state.turn === 1) return; // no attack T1 handled outside
+    if (atkMon.attacksThisTurn >= 1) return;
+    atkMon.attacksThisTurn++;
+    if (!targetMon) {
+      const st = effStats(state, db, atkMon, side, true, null);
+      deal(state, opp(side), st.atk, "direct");
+      return;
+    }
+    const a = effStats(state, db, atkMon, side, true, targetMon);
+    const b = effStats(state, db, targetMon, opp(side), false, atkMon);
+    const tPos = targetMon.pos || "ATK";
+    const tVal = tPos === "ATK" ? b.atk : b.def;
+    const aIdx = state[side].monsters.findIndex(m => m && m.uid === atkMon.uid);
+    const tIdx = state[opp(side)].monsters.findIndex(m => m && m.uid === targetMon.uid);
+    if (a.atk > tVal) {
+      destroyMon(state, opp(side), tIdx, db, { byBattle: true });
+      if (tPos === "ATK") deal(state, opp(side), a.atk - tVal, "battle");
+      else if (a.piercing) deal(state, opp(side), a.atk - tVal, "pierce");
+    } else if (a.atk < tVal && tPos === "ATK") {
+      destroyMon(state, side, aIdx, db, { byBattle: true });
+      deal(state, side, tVal - a.atk, "battle");
+    } else if (a.atk === tVal && tPos === "ATK") {
+      destroyMon(state, side, aIdx, db, { byBattle: true });
+      destroyMon(state, opp(side), tIdx, db, { byBattle: true });
+    } else if (a.atk < tVal && tPos === "DEF") {
+      // attacker survives, no damage unless reverse
+    }
+  }
+
+  function tickArray(state, side) {
+    if (!state.field || state.field.id !== "sen_array" || state.fieldOwner !== side) return;
+    state.field.arrayCounters = (state.field.arrayCounters || 0) + 1;
+    if (state.field.arrayCounters >= 20) {
+      state.telemetry.arrayWin = true;
+      state.telemetry.arrayTurn = state.turn;
+      end(state, side, "halo_array");
+    }
+  }
+
+  function aiTurn(state, db, side) {
+    if (state.gameOver) return;
+    state.active = side;
+    state.phase = "MP1";
+    state[side].normalSummonUsed = false;
+    for (const m of mons(state, side)) { m.attacksThisTurn = 0; m.tempAtkMod = 0; m.tempDefMod = 0; }
+
+    // fields first
+    for (let i = 0; i < state[side].hand.length; i++) {
+      const d = defOf(db, state[side].hand[i]);
+      if (d && d.subType === "Field") { playField(state, db, side, i); break; }
+    }
+    // removal / value spells
+    let spells = 0;
+    for (let guard = 0; guard < 6 && spells < 3; guard++) {
+      let played = false;
+      for (let i = 0; i < state[side].hand.length; i++) {
+        const d = defOf(db, state[side].hand[i]);
+        if (!d || d.cardType !== "Spell" || d.subType === "Equip" || d.subType === "Field") continue;
+        if (trySimpleSpell(state, db, side, i)) { spells++; played = true; break; }
+      }
+      if (!played) break;
+    }
+    // normal summon best
+    if (!state[side].normalSummonUsed) {
+      const opts = [];
+      for (let i = 0; i < state[side].hand.length; i++) {
+        const c = state[side].hand[i];
+        const d = defOf(db, c);
+        if (!d || d.cardType !== "Monster") continue;
+        const cost = requiredTributes(d.level || 4);
+        if (cost > countM(state, side)) continue;
+        if (cost === 0 && emptySlot(state[side].monsters) === -1) continue;
+        opts.push({ i, atk: d.atk || 0, cost, id: d.id });
+      }
+      opts.sort((a, b) => b.atk - a.atk);
+      if (opts.length) {
+        const top = Math.max(0, ...mons(state, side).map(m => defOf(db, m).atk || 0));
+        if (opts[0].cost === 0 || opts[0].atk > top) summon(state, db, side, opts[0].i, "ATK");
+      }
+    }
+    // equips
+    for (let guard = 0; guard < 5; guard++) {
+      let played = false;
+      for (let i = 0; i < state[side].hand.length; i++) {
+        const c = state[side].hand[i];
+        const d = defOf(db, c);
+        if (!d || d.subType !== "Equip") continue;
+        const targets = mons(state, side).filter(m => canEquip(state, db, side, c, m));
+        if (!targets.length) continue;
+        targets.sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+        if (playEquip(state, db, side, i, targets[0])) { played = true; break; }
+      }
+      if (!played) break;
+    }
+    // set one trap
+    for (let i = 0; i < state[side].hand.length; i++) {
+      if (defOf(db, state[side].hand[i]).cardType === "Trap") { setTrap(state, db, side, i); break; }
+    }
+    // battle
+    if (state.turn > 1) {
+      state.phase = "BP";
+      for (const attacker of mons(state, side).slice()) {
+        if (state.gameOver) break;
+        if (!state[side].monsters.some(m => m && m.uid === attacker.uid)) continue;
+        const enemies = mons(state, opp(side));
+        if (!enemies.length) {
+          battle(state, db, side, attacker, null);
+          continue;
+        }
+        const myAtk = effStats(state, db, attacker, side, true, null).atk;
+        const killable = enemies.filter(pm => {
+          const st = effStats(state, db, pm, opp(side), false, attacker);
+          const val = pm.pos === "DEF" ? st.def : st.atk;
+          return myAtk > val;
+        }).sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+        if (killable.length) battle(state, db, side, attacker, killable[0]);
+      }
+    }
+    // end phase array tick for controller (and once more if still alive — mirrors multi-turn pressure)
+    tickArray(state, side);
+  }
+
+  // Also tick Array for the controller at the start of any turn (optional pacing so alt-win can appear in longer games)
+
+  function runGame(data, opts) {
+    const db = opts.db || applyPatches(data.CARD_DB, opts.patches);
+    const state = createMatch({ ...data, CARD_DB: db }, { ...opts, db });
+    const maxTurns = opts.maxTurns || 60;
+    // first player already set; they act first without draw on T1
+    while (!state.gameOver && state.turn <= maxTurns) {
+      if (state.field && state.field.id === "sen_array" && state.fieldOwner === state.active) {
+        // start-of-turn Array advance for controller (proposed live rule; measured for alt-win telemetry)
+        tickArray(state, state.active);
+        if (state.gameOver) break;
+      }
+      aiTurn(state, db, state.active);
+      if (state.gameOver) break;
+      // pass turn
+      const next = opp(state.active);
+      state.turn++;
+      state.active = next;
+      draw(state, next, 1, db);
+      if (state.gameOver) break;
+    }
+    if (!state.gameOver) {
+      // timeout: higher LP wins
+      if (state.player.lp === state.ai.lp) end(state, null, "timeout_draw");
+      else end(state, state.player.lp > state.ai.lp ? "player" : "ai", "timeout_lp");
+    }
+    return state;
+  }
+
+  function runBatch(data, config) {
+    const patches = config.patchesOn ? (config.patches || []) : [];
+    const db = applyPatches(data.CARD_DB, patches);
+    const factions = config.factions || ["UNSC", "Covenant", "Flood", "Sentinel"];
+    const gamesPerMatchup = config.gamesPerMatchup || 50;
+    const recordLogs = config.recordLogs || 0;
+    const matrix = {};
+    const firstWins = { first: 0, second: 0, games: 0 };
+    const lengths = [];
+    const bricks = [];
+    const cardGames = {}; // id -> {inDeckGames, winWhenPlayed, playedGames, baselineWins, baselineGames}
+    const arrayStats = { wins: 0, turns: [], games: 0 };
+    const floodStats = { tokens: 0, infestations: 0, games: 0 };
+    const logs = [];
+    let seed = config.seed || 1;
+    let total = 0;
+
+    for (const pf of factions) {
+      matrix[pf] = {};
+      for (const af of factions) matrix[pf][af] = { wins: 0, losses: 0, games: 0, turns: 0 };
+    }
+
+    const trios = {};
+    for (const f of factions) trios[f] = packTrios(data.FACTION_PACKS, f);
+
+    for (const pf of factions) {
+      for (const af of factions) {
+        for (let g = 0; g < gamesPerMatchup; g++) {
+          const plPacks = trios[pf][g % trios[pf].length];
+          const aiPacks = trios[af][(g * 3) % trios[af].length];
+          const first = (g % 2 === 0) ? "player" : "ai";
+          const st = runGame({ ...data, CARD_DB: db }, {
+            plFaction: pf, aiFaction: af, plPacks, aiPacks, first,
+            seed: seed++, patches: [], db,
+            recordLog: logs.length < recordLogs
+          });
+          total++;
+          const cell = matrix[pf][af];
+          cell.games++;
+          cell.turns += st.turn;
+          lengths.push(st.turn);
+          bricks.push(st.telemetry.t1Brick.player || st.telemetry.t1Brick.ai ? 1 : 0);
+          firstWins.games++;
+          const firstSideWon = st.winner === first;
+          if (st.winner) {
+            if (firstSideWon) firstWins.first++; else firstWins.second++;
+          }
+          if (st.winner === "player") cell.wins++;
+          else if (st.winner === "ai") cell.losses++;
+
+          // card impact
+          const deckIds = new Set([
+            ...assemble60(data.FACTION_CORES, data.FACTION_PACKS, pf, plPacks).main,
+            ...assemble60(data.FACTION_CORES, data.FACTION_PACKS, af, aiPacks).main
+          ]);
+          const played = st.telemetry.played;
+          const playerWon = st.winner === "player";
+          for (const id of deckIds) {
+            if (!cardGames[id]) cardGames[id] = { baselineGames: 0, baselineWins: 0, playedGames: 0, playedWins: 0 };
+            cardGames[id].baselineGames++;
+            // baseline from perspective of player faction owning the card copies — approximate: if card in player deck
+          }
+          const plDeck = new Set(assemble60(data.FACTION_CORES, data.FACTION_PACKS, pf, plPacks).main);
+          for (const id of plDeck) {
+            if (!cardGames[id]) cardGames[id] = { baselineGames: 0, baselineWins: 0, playedGames: 0, playedWins: 0 };
+            cardGames[id].baselineGames++;
+            if (playerWon) cardGames[id].baselineWins++;
+            if (played[id]) {
+              cardGames[id].playedGames++;
+              if (playerWon) cardGames[id].playedWins++;
+            }
+          }
+
+          arrayStats.games++;
+          if (st.telemetry.arrayWin) {
+            arrayStats.wins++;
+            arrayStats.turns.push(st.telemetry.arrayTurn || st.turn);
+          }
+          if (pf === "Flood" || af === "Flood") {
+            floodStats.games++;
+            floodStats.tokens += st.telemetry.tokensSpawned;
+            floodStats.infestations += st.telemetry.infestations;
+          }
+          if (st.log && logs.length < recordLogs) {
+            logs.push({
+              pl: pf, ai: af, plPacks, aiPacks, first, winner: st.winner, reason: st.winReason,
+              turns: st.turn, lp: [st.player.lp, st.ai.lp], log: st.log.slice(0, 80)
+            });
+          }
+        }
+      }
+    }
+
+    // finalize matrix rates
+    const winMatrix = {};
+    for (const pf of factions) {
+      winMatrix[pf] = {};
+      for (const af of factions) {
+        const c = matrix[pf][af];
+        winMatrix[pf][af] = {
+          games: c.games,
+          winRate: c.games ? c.wins / c.games : 0,
+          avgTurns: c.games ? c.turns / c.games : 0
+        };
+      }
+    }
+
+    const impact = Object.entries(cardGames).map(([id, s]) => {
+      const base = s.baselineGames ? s.baselineWins / s.baselineGames : 0;
+      const when = s.playedGames ? s.playedWins / s.playedGames : null;
+      const delta = when == null || s.playedGames < 8 ? null : (when - base);
+      return {
+        id, name: (db[id] || data.CARD_DB[id] || {}).name || id,
+        faction: (db[id] || data.CARD_DB[id] || {}).faction,
+        baselineWR: base, playedWR: when, delta, playedGames: s.playedGames, baselineGames: s.baselineGames
+      };
+    }).filter(x => x.delta != null).sort((a, b) => b.delta - a.delta);
+
+    return {
+      totalGames: total,
+      patchesOn: !!config.patchesOn,
+      patches,
+      winMatrix,
+      firstPlayerWR: firstWins.games ? firstWins.first / firstWins.games : 0,
+      avgTurns: lengths.length ? lengths.reduce((a, b) => a + b, 0) / lengths.length : 0,
+      t1BrickRate: bricks.length ? bricks.reduce((a, b) => a + b, 0) / bricks.length : 0,
+      arrayAltWinRate: arrayStats.games ? arrayStats.wins / arrayStats.games : 0,
+      arrayAvgTurn: arrayStats.turns.length ? arrayStats.turns.reduce((a, b) => a + b, 0) / arrayStats.turns.length : null,
+      floodStats,
+      impactTop: impact.slice(0, 25),
+      impactBottom: impact.slice(-25).reverse(),
+      logs,
+      bossSummonRate: null
+    };
+  }
+
+  return {
+    applyPatches, packTrios, assemble60, hypGeom, hypAtLeast, analyzeOpening,
+    guardrailAudit, runGame, runBatch, mulberry32, requiredTributes
+  };
+});

@@ -137,6 +137,11 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
 
 **Still skipped (in `CARD_DB` only):** `unsc_mia`, `cov_zanzibar`.
 
+### Balance tooling (v1.5-2A2+)
+* **Simulator:** `tools/halo_simulator.html` + `tools/halo_sim_engine.js` + `tools/halo_card_snapshot.js` (regen via `node tools/extract_for_sim.mjs`).
+* **Batch runner:** `node tools/run_balance_batch.mjs --games 80 --out tools/balance_results.json`
+* Does **not** patch playable `index.html` until Abraham approves the proposed nerf/buff list from the A/B toggles.
+
 ### Phase 2 polish (optional, later)
 1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.
 

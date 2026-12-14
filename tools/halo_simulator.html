@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Halo TCG Balance Simulator — v1.5-2A2</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --panel: #121a2b;
+    --ink: #e8eefc;
+    --muted: #93a4c3;
+    --accent: #5ec8ff;
+    --good: #3dd68c;
+    --bad: #ff6b7a;
+    --warn: #f0c14a;
+    --band: rgba(61, 214, 140, 0.18);
+    --out: rgba(255, 107, 122, 0.16);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+    background: radial-gradient(1200px 600px at 10% -10%, #1a2b4d 0%, var(--bg) 55%);
+    color: var(--ink); min-height: 100vh;
+  }
+  header {
+    padding: 20px 24px 8px; border-bottom: 1px solid #243352;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between;
+  }
+  h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.02em; }
+  .sub { color: var(--muted); font-size: 0.9rem; max-width: 70ch; }
+  main { display: grid; grid-template-columns: 320px 1fr; gap: 16px; padding: 16px 24px 40px; }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid #2a3b5f; border-radius: 12px; padding: 14px;
+  }
+  label { display: block; font-size: 0.78rem; color: var(--muted); margin: 8px 0 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+  input, select, button, textarea {
+    width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #334866;
+    background: #0d1524; color: var(--ink); font: inherit;
+  }
+  button {
+    cursor: pointer; background: linear-gradient(180deg, #1d4f7a, #143652); border-color: #3d7eb0;
+    font-weight: 650; margin-top: 10px;
+  }
+  button.secondary { background: #182338; border-color: #3a4d72; }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid #243352; text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  .inband { background: var(--band); }
+  .outband { background: var(--out); }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tabs button { width: auto; margin: 0; padding: 6px 12px; }
+  .tabs button.active { outline: 1px solid var(--accent); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .statgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .stat { background: #0d1524; border-radius: 10px; padding: 10px; border: 1px solid #243352; }
+  .stat b { display: block; font-size: 1.2rem; color: var(--accent); }
+  .muted { color: var(--muted); }
+  .patch { display: flex; gap: 8px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #243352; }
+  .patch input { width: auto; margin-top: 4px; }
+  pre, .log {
+    background: #0a101c; border-radius: 8px; padding: 10px; max-height: 360px; overflow: auto;
+    font-size: 0.78rem; line-height: 1.4; white-space: pre-wrap;
+  }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; border: 1px solid #3a4d72; color: var(--muted); }
+  .ok { color: var(--good); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Halo TCG Balance Simulator</h1>
+    <div class="sub">Reuses CARD_DB / cores / packs extracted from <code>index.html</code>. Sync Normal-tier AI approximation for fast AI-vs-AI batches. Live A/B patch toggles do <b>not</b> edit the playable arena.</div>
+  </div>
+  <div class="pill" id="data-status">Loading data…</div>
+</header>
+<main>
+  <aside class="card">
+    <label>Games per matchup</label>
+    <input id="games" type="number" min="5" max="500" value="40" />
+    <label>Seed</label>
+    <input id="seed" type="number" value="42" />
+    <label>Record match logs</label>
+    <input id="logs" type="number" min="0" max="30" value="12" />
+    <div class="row">
+      <button id="btn-run">Run Baseline</button>
+      <button id="btn-run-ab" class="secondary">Run A/B</button>
+    </div>
+    <button id="btn-math" class="secondary">Opening-Hand Math</button>
+    <button id="btn-guard" class="secondary">Guardrail Audit</button>
+    <p class="muted" style="font-size:0.8rem;margin-top:12px;">Parity band shaded at 46–54%. Target first-player WR ≈ 50–55%.</p>
+    <div id="progress" class="muted" style="font-size:0.8rem;"></div>
+  </aside>
+  <section>
+    <div class="tabs">
+      <button class="active" data-tab="matrix">Win Matrix</button>
+      <button data-tab="telemetry">Telemetry</button>
+      <button data-tab="impact">Card Impact</button>
+      <button data-tab="patches">A/B Patches</button>
+      <button data-tab="math">Hypergeometric</button>
+      <button data-tab="guard">Guardrails</button>
+      <button data-tab="logs">Match Logs</button>
+    </div>
+
+    <div id="tab-matrix" class="panel active card">
+      <div class="statgrid" id="summary-stats"></div>
+      <h3>Baseline matchup win rates (row = player faction)</h3>
+      <div id="matrix-base"></div>
+      <h3>Patched A/B matchup win rates</h3>
+      <div id="matrix-patch" class="muted">Run A/B to compare.</div>
+    </div>
+
+    <div id="tab-telemetry" class="panel card">
+      <div id="telemetry-body" class="muted">Run a batch first.</div>
+    </div>
+
+    <div id="tab-impact" class="panel card">
+      <h3>Top over-performers (Δ win rate when played)</h3>
+      <div id="impact-top"></div>
+      <h3>Top under-performers</h3>
+      <div id="impact-bot"></div>
+    </div>
+
+    <div id="tab-patches" class="panel card">
+      <p class="muted">Toggle proposed nerfs/buffs. These mutate a cloned CARD_DB inside the sim only.</p>
+      <div id="patch-list"></div>
+    </div>
+
+    <div id="tab-math" class="panel card">
+      <div id="math-body" class="muted">Click Opening-Hand Math.</div>
+    </div>
+
+    <div id="tab-guard" class="panel card">
+      <div id="guard-body" class="muted">Click Guardrail Audit.</div>
+    </div>
+
+    <div id="tab-logs" class="panel card">
+      <div id="logs-body" class="muted">Run a batch with logs &gt; 0.</div>
+    </div>
+  </section>
+</main>
+
+<script src="./halo_card_snapshot.js"></script>
+<script src="./halo_sim_engine.js"></script>
+<script>
+const DEFAULT_PATCHES = [
+  { id: "fld_gravemind", atk: 2800, def: 2600, on: true, reason: "Ace ceiling (was 3200/2800)" },
+  { id: "cov_scarab", atk: 2800, def: 2500, on: true, reason: "Ace ceiling (was 3000)" },
+  { id: "cov_scarab_token", atk: 2600, def: 2000, on: true, reason: "Token ceiling + Two Scarabs impact" },
+  { id: "cov_red_elite", atk: 1900, on: true, reason: "Lv4 cap (was 1950)" },
+  { id: "cov_elite_specops", atk: 1900, on: true, reason: "Lv4 cap; keywords are the drawback" },
+  { id: "cov_honorguard", atk: 2450, on: true, reason: "1-tribute band (was 2550)" },
+  { id: "fld_carrier", atk: 1200, def: 1500, on: true, reason: "Token engine trim" },
+  { id: "fld_juggernaut", atk: 2550, on: true, reason: "Flood boss soft trim" },
+  { id: "sen_aggressor", atk: 1450, def: 1100, on: true, reason: "Sentinel underpowered in sims" },
+  { id: "sen_protector", atk: 1800, def: 1800, on: true, reason: "Sentinel midcurve buff" },
+  { id: "sen_major", atk: 2100, def: 1800, on: true, reason: "Sentinel 1-tribute buff" },
+  { id: "sen_enforcer", atk: 2350, def: 2400, on: true, reason: "Slight trim, keep shield identity" },
+  { id: "sen_spark", atk: 2700, def: 2300, on: true, reason: "Sentinel ace buff ≤2800" }
+];
+
+let DATA = null;
+let ENGINE = null;
+let lastBaseline = null;
+let lastPatched = null;
+
+function $(id) { return document.getElementById(id); }
+
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("tab-" + btn.dataset.tab).classList.add("active");
+  };
+});
+
+function activePatches() {
+  return DEFAULT_PATCHES.filter(p => p.on && (p.atk != null || p.def != null || p.extraAtk != null));
+}
+
+function renderPatches() {
+  const host = $("patch-list");
+  host.innerHTML = "";
+  DEFAULT_PATCHES.forEach((p, idx) => {
+    const d = DATA.CARD_DB[p.id] || {};
+    const row = document.createElement("div");
+    row.className = "patch";
+    row.innerHTML = `<input type="checkbox" ${p.on ? "checked" : ""} data-i="${idx}" />
+      <div><b>${d.name || p.id}</b> <span class="pill">${p.id}</span><br/>
+      <span class="muted">now ${d.atk || "-"}/${d.def || "-"} → proposed ${p.atk != null ? p.atk : d.atk}/${p.def != null ? p.def : (d.def || "-")}</span><br/>
+      <span class="muted">${p.reason}</span></div>`;
+    row.querySelector("input").onchange = (e) => { DEFAULT_PATCHES[idx].on = e.target.checked; };
+    host.appendChild(row);
+  });
+}
+
+function pct(x) { return (100 * x).toFixed(1) + "%"; }
+
+function renderMatrix(host, result, title) {
+  if (!result) { host.innerHTML = `<p class="muted">${title}</p>`; return; }
+  const facs = Object.keys(result.winMatrix);
+  let html = `<table><thead><tr><th>Pl \\ AI</th>${facs.map(f => `<th>${f}</th>`).join("")}</tr></thead><tbody>`;
+  for (const pf of facs) {
+    html += `<tr><th>${pf}</th>`;
+    for (const af of facs) {
+      const c = result.winMatrix[pf][af];
+      const wr = c.winRate;
+      const cls = wr >= 0.46 && wr <= 0.54 ? "inband" : "outband";
+      html += `<td class="${cls}">${pct(wr)}<br/><span class="muted">${c.avgTurns.toFixed(1)}t</span></td>`;
+    }
+    html += "</tr>";
+  }
+  html += "</tbody></table>";
+  host.innerHTML = html;
+}
+
+function renderSummary(base, patch) {
+  const el = $("summary-stats");
+  const items = [
+    ["Games", base.totalGames],
+    ["First WR", pct(base.firstPlayerWR)],
+    ["Avg turns", base.avgTurns.toFixed(2)],
+    ["T1 brick", pct(base.t1BrickRate)],
+    ["Array alt-win", pct(base.arrayAltWinRate)],
+    ["Array avg turn", base.arrayAvgTurn != null ? base.arrayAvgTurn.toFixed(1) : "—"]
+  ];
+  if (patch) {
+    items.push(["A/B First WR", pct(patch.firstPlayerWR)]);
+    items.push(["A/B avg turns", patch.avgTurns.toFixed(2)]);
+  }
+  el.innerHTML = items.map(([k, v]) => `<div class="stat"><span class="muted">${k}</span><b>${v}</b></div>`).join("");
+}
+
+function renderImpact(result) {
+  const top = (result.impactTop || []).map(r =>
+    `<tr><td>${r.name}</td><td>${r.faction || ""}</td><td>${pct(r.baselineWR)}</td><td>${pct(r.playedWR)}</td><td class="${r.delta > 0 ? "ok" : "bad"}">${(100 * r.delta).toFixed(1)}pp</td><td>${r.playedGames}</td></tr>`
+  ).join("");
+  const bot = (result.impactBottom || []).map(r =>
+    `<tr><td>${r.name}</td><td>${r.faction || ""}</td><td>${pct(r.baselineWR)}</td><td>${pct(r.playedWR)}</td><td class="${r.delta > 0 ? "ok" : "bad"}">${(100 * r.delta).toFixed(1)}pp</td><td>${r.playedGames}</td></tr>`
+  ).join("");
+  const head = `<table><thead><tr><th>Card</th><th>Fac</th><th>Base WR</th><th>Played WR</th><th>Δ</th><th>n</th></tr></thead><tbody>`;
+  $("impact-top").innerHTML = head + top + "</tbody></table>";
+  $("impact-bot").innerHTML = head + bot + "</tbody></table>";
+}
+
+function renderTelemetry(base, patch) {
+  $("telemetry-body").innerHTML = `
+    <p><b>Baseline</b>: first WR ${pct(base.firstPlayerWR)}, brick ${pct(base.t1BrickRate)}, array wins ${pct(base.arrayAltWinRate)} (avg turn ${base.arrayAvgTurn?.toFixed?.(1) ?? "—"})</p>
+    <p>Flood telemetry: tokens ${base.floodStats.tokens}, infestations ${base.floodStats.infestations} across ${base.floodStats.games} Flood-involved games</p>
+    ${patch ? `<p><b>Patched</b>: first WR ${pct(patch.firstPlayerWR)}, brick ${pct(patch.t1BrickRate)}, array ${pct(patch.arrayAltWinRate)}</p>` : ""}
+    <p class="muted">Caveat: sim AI approximates Normal <code>runAITurn</code> — summons, fields, a subset of spells, equips, battle, Array counters, Carrier tokens. Ignitions, BAIL OUT chains, Active Camo timing, and many traps are simplified.</p>`;
+}
+
+function renderLogs(result) {
+  if (!result?.logs?.length) { $("logs-body").textContent = "No logs."; return; }
+  $("logs-body").innerHTML = result.logs.map((L, i) =>
+    `<details ${i === 0 ? "open" : ""}><summary>#${i + 1} ${L.pl} vs ${L.ai} · first=${L.first} · winner=${L.winner} (${L.reason}) · ${L.turns} turns</summary>
+     <div class="log">${(L.log || []).map(e => `T${e.turn} [${e.active}] ${e.msg}`).join("\n")}</div></details>`
+  ).join("");
+}
+
+async function runBatch(withPatches) {
+  $("btn-run").disabled = true;
+  $("btn-run-ab").disabled = true;
+  $("progress").textContent = "Running…";
+  await new Promise(r => setTimeout(r, 30));
+  const cfg = {
+    gamesPerMatchup: Number($("games").value) || 40,
+    seed: Number($("seed").value) || 42,
+    recordLogs: Number($("logs").value) || 0,
+    patchesOn: withPatches,
+    patches: withPatches ? activePatches() : []
+  };
+  const t0 = performance.now();
+  const result = ENGINE.runBatch(DATA, cfg);
+  const ms = performance.now() - t0;
+  $("progress").textContent = `Done ${result.totalGames} games in ${(ms / 1000).toFixed(2)}s (${(result.totalGames / (ms / 1000)).toFixed(0)} games/s)`;
+  if (withPatches) {
+    lastPatched = result;
+    renderMatrix($("matrix-patch"), result);
+  } else {
+    lastBaseline = result;
+    lastPatched = null;
+    renderMatrix($("matrix-base"), result);
+    renderMatrix($("matrix-patch"), null, "Run A/B to compare.");
+    renderImpact(result);
+    renderLogs(result);
+  }
+  renderSummary(lastBaseline || result, lastPatched);
+  renderTelemetry(lastBaseline || result, lastPatched);
+  $("btn-run").disabled = false;
+  $("btn-run-ab").disabled = false;
+}
+
+function runMath() {
+  const rows = [];
+  for (const fac of Object.keys(DATA.FACTION_CORES)) {
+    for (const trio of ENGINE.packTrios(DATA.FACTION_PACKS, fac)) {
+      const deck = ENGINE.assemble60(DATA.FACTION_CORES, DATA.FACTION_PACKS, fac, trio).main;
+      const a = ENGINE.analyzeOpening(DATA.CARD_DB, deck, 5);
+      const b = ENGINE.analyzeOpening(DATA.CARD_DB, deck, 6);
+      rows.push(`<tr><td>${fac}</td><td>${trio.join("+")}</td><td>${pct(a.turn1StarterOdds)}</td><td>${pct(a.brickRate)}</td><td>${pct(a.equipFloodRisk)}</td>
+        <td>${pct(a.monsterShare)}/${pct(a.spellShare)}/${pct(a.trapShare)}</td>
+        <td>${pct(b.turn1StarterOdds)}</td><td>${a.arrayInHandOdds != null ? pct(a.arrayInHandOdds) : "—"}</td></tr>`);
+    }
+  }
+  $("math-body").innerHTML = `<table><thead><tr><th>Faction</th><th>Packs</th><th>T1 starter (5)</th><th>Brick (5)</th><th>Equip flood (5)</th><th>M/S/T share</th><th>Starter (6)</th><th>Array in hand (5)</th></tr></thead><tbody>${rows.join("")}</tbody></table>
+    <p class="muted">Hypergeometric over exact 60-card lists. Brick = no tribute-free monster in opening hand. Equip flood ≈ 0 monsters and ≥2 equips.</p>`;
+  document.querySelector('[data-tab="math"]').click();
+}
+
+function runGuard() {
+  const g = ENGINE.guardrailAudit(DATA.CARD_DB, DATA.FACTION_CORES, DATA.FACTION_PACKS);
+  const hard = g.issues.filter(i => !String(i.rule).includes("soft") && !String(i.rule).startsWith("type_ratio"));
+  const soft = g.issues.filter(i => String(i.rule).includes("soft") || i.rule === "possible_loop");
+  const ratios = g.issues.filter(i => String(i.rule).startsWith("type_ratio"));
+  $("guard-body").innerHTML = `
+    <h3 class="bad">Hard / hierarchy (${hard.length})</h3>
+    <ul>${hard.map(i => `<li><code>${i.rule}</code> ${i.id || i.faction || ""} ${i.name || ""} — ${i.note || ""} ${i.atk != null ? `(ATK ${i.atk})` : ""}</li>`).join("") || "<li>None</li>"}</ul>
+    <h3 class="warn">Soft / review (${soft.length})</h3>
+    <ul>${soft.slice(0, 40).map(i => `<li><code>${i.rule}</code> ${i.id || ""} ${i.name || ""} — ${i.note || ""}</li>`).join("")}</ul>
+    <h3>Type-ratio flags (${ratios.length} deck combos)</h3>
+    <ul>${ratios.slice(0, 30).map(i => `<li>${i.faction} [${i.packs}] ${i.rule}=${i.value}</li>`).join("")}</ul>`;
+  document.querySelector('[data-tab="guard"]').click();
+}
+
+async function boot() {
+  ENGINE = window.HALO_SIM_ENGINE;
+  DATA = window.HALO_SIM_DATA;
+  // Optional live reload from sibling index.html when served from repo
+  try {
+    const res = await fetch("../index.html", { cache: "no-store" });
+    if (res.ok) {
+      $("data-status").textContent = `Snapshot + live index.html reachable (${DATA.badgeHint})`;
+    } else throw new Error("no");
+  } catch {
+    $("data-status").textContent = `Using embedded snapshot (${DATA.badgeHint})`;
+  }
+  renderPatches();
+  $("btn-run").onclick = () => runBatch(false);
+  $("btn-run-ab").onclick = () => runBatch(true);
+  $("btn-math").onclick = runMath;
+  $("btn-guard").onclick = runGuard;
+}
+boot();
+</script>
+</body>
+</html>
