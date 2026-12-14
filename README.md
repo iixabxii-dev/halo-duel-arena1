@@ -8,7 +8,7 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Version
 
-Current build: **v1.5-1B2B PASS** (Pass 1B-2b — individual Noble Team Spartans, expanded Covenant ranks, and the Type-26 Wraith).
+Current build: **v1.5-1B3 PASS** (Pass 1B-3 — Covenant deck preview fix, Elite power ladder with Spec Ops Active Camo, Noble Six vs Master Chief balance, and live card-art swapping).
 
 ## Roadmap
 

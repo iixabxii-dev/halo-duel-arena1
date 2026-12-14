@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1B-2b]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1B-3]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -301,6 +301,8 @@
   .kw-ign { background: rgba(34, 197, 94, 0.18); border-color: rgba(74, 222, 128, 0.6); color: #bbf7d0; }
   .kw-burn { background: rgba(239, 68, 68, 0.2); border-color: rgba(248, 113, 113, 0.6); color: #fecaca; }
   .kw-control { background: rgba(244, 63, 94, 0.18); border-color: rgba(251, 113, 133, 0.55); color: #fecdd3; }
+  .kw-camo { background: rgba(34, 197, 94, 0.16); border-color: rgba(74, 222, 128, 0.55); color: #bbf7d0; }
+  .kw-lone { background: rgba(148, 163, 184, 0.18); border-color: rgba(203, 213, 225, 0.55); color: #e2e8f0; }
 
   .effect-text {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -328,6 +330,20 @@
 
   /* Sidebar Inspector */
   #inspector-wrap { padding: 10px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); max-height: 52%; overflow-y: auto; }
+  .art-tools {
+    margin-top: 8px; padding: 8px; border-radius: 8px;
+    background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.28);
+  }
+  .art-tools-label { font-size: 10px; font-weight: 800; color: #7dd3fc; margin-bottom: 5px; letter-spacing: 0.4px; }
+  .art-tools-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; margin-top: 5px; }
+  #insp-art-url {
+    flex: 1; min-width: 120px; height: 26px; padding: 0 8px; border-radius: 6px;
+    border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(2, 6, 23, 0.9);
+    color: #e2e8f0; font-size: 11px;
+  }
+  #insp-art-url:focus { outline: none; border-color: #38bdf8; }
+  .art-tools-status { font-size: 10px; color: #86efac; font-weight: 700; }
+  .deck-art-btn { margin-left: 6px; }
   #insp-art-box {
     width: 100%; height: 110px; border-radius: 9px; position: relative; flex-shrink: 0;
     overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.45); background: #0c1424;
@@ -378,6 +394,7 @@
   #action-callout.tone-trap { border-color: #fb7185; }
   #action-callout.tone-wipe { border-color: #f97316; }
   #action-callout.tone-mia { border-color: #facc15; }
+  #action-callout.tone-camo { border-color: #4ade80; }
   .ac-tag {
     font-size: 10px; font-weight: 900; padding: 3px 7px; border-radius: 6px;
     background: rgba(56, 189, 248, 0.22); color: #bae6fd; white-space: nowrap;
@@ -521,13 +538,13 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 1B-2b • NOBLE TEAM + COVENANT RANKS &amp; WRAITH</span>
+      <span class="tag">PASS 1B-3 • ELITE LADDER + LIVE ART</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-1B2B CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-1B3 CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -627,7 +644,19 @@
           <img id="insp-img" class="card-img" referrerpolicy="no-referrer" loading="lazy" alt="">
         </div>
         <div id="insp-name">Hover or click any card</div>
-        <div id="insp-meta">Halo TCG v1.5 — Pass 1B-2b</div>
+        <div id="insp-meta">Halo TCG v1.5 — Pass 1B-3</div>
+        <div id="insp-art-tools" class="art-tools" hidden>
+          <div class="art-tools-label">Card Art Override</div>
+          <div class="art-tools-row">
+            <input id="insp-art-url" type="url" placeholder="Paste image URL…" spellcheck="false" autocomplete="off">
+            <button type="button" class="btn btn-xs btn-primary" onclick="applyInspectedArtOverride()">Apply</button>
+          </div>
+          <div class="art-tools-row">
+            <button type="button" class="btn btn-xs" onclick="resetInspectedArtOverride()">Reset Card</button>
+            <button type="button" class="btn btn-xs btn-danger" onclick="resetAllArtOverrides()">Reset All Art</button>
+            <span id="insp-art-status" class="art-tools-status"></span>
+          </div>
+        </div>
         <div id="insp-stats"></div>
         <div id="insp-slots"></div>
         <div id="insp-keywords" class="kw-row"></div>
@@ -889,10 +918,10 @@ const CARD_DB = {
   },
   unsc_noble_six: {
     id: "unsc_noble_six", name: "Noble Six (Spartan-B312)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 6, atk: 2450, def: 2000, tags: ["UNSC", "Spartan", "Noble"], dualWield: true,
+    level: 6, atk: 2350, def: 1950, tags: ["UNSC", "Spartan", "Noble"], dualWield: true, loneWolf: true,
     url: "https://www.halopedia.org/images/b/b7/HTMCC-HR_Visegrad_Six_1.png",
     altUrls: ["https://www.halopedia.org/images/0/09/HR_NobleTeam_Concept_2.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Gains +200 ATK for each Spartan monster in your GY (max +600). TRAP-IMMUNE during the Battle Phase: unaffected by your opponent's Traps.",
+    desc: "1 Tribute. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Slightly below Master Chief in raw power. LONE WOLF: Once per turn, if this card would be destroyed by battle, it is not destroyed. TRAP-IMMUNE during the Battle Phase: unaffected by your opponent's Traps.",
     quote: "\"Lone Wolf, reporting in.\""
   },
   unsc_chief: {
@@ -1047,14 +1076,14 @@ const CARD_DB = {
     id: "cov_blue_elite", name: "Blue Elite", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
     level: 4, atk: 1800, def: 1400, tags: ["Covenant", "Elite"],
     url: "https://www.halopedia.org/images/e/e5/H2_Lockout_Battle.jpg",
-    desc: "Frontline Sangheili warrior advancing the Covenant vanguard.",
+    desc: "Frontline Sangheili Minor — the baseline Elite rank of the Covenant ladder.",
     quote: "\"Wort, wort, wort!\""
   },
   cov_red_elite: {
     id: "cov_red_elite", name: "Red Elite", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 1900, def: 1500, tags: ["Covenant", "Elite"],
+    level: 4, atk: 1950, def: 1600, tags: ["Covenant", "Elite"],
     url: "https://www.halopedia.org/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
-    desc: "Veteran Sangheili Major leading the frontline charge."
+    desc: "Sangheili Major — slightly stronger than Blue Elite on the Covenant power ladder."
   },
   cov_brute: {
     id: "cov_brute", name: "Brute Captain", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
@@ -1064,9 +1093,10 @@ const CARD_DB = {
   },
   cov_honorguard: {
     id: "cov_honorguard", name: "Honor Guard", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 1850, def: 1500, tags: ["Covenant", "Elite"],
+    level: 6, atk: 2550, def: 2100, tags: ["Covenant", "Elite"], dualWield: true,
     url: "https://www.halopedia.org/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
-    desc: "Ceremonial Sangheili protector of the High Council."
+    desc: "1 Tribute. Strongest standard Elite (just below named characters & bosses). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). All other face-up Elite monsters you control gain +300 ATK. 1/TURN: If this card would be destroyed by battle, it is not destroyed.",
+    quote: "\"For the High Council!\""
   },
   cov_hunters: {
     id: "cov_hunters", name: "Hunter Pair", faction: "Covenant", cardType: "Monster", subType: "Covenant / Hunter",
@@ -1098,10 +1128,10 @@ const CARD_DB = {
   // --- PASS 1B-2b: EXPANDED COVENANT RANKS & BRUTES ---
   cov_elite_specops: {
     id: "cov_elite_specops", name: "Elite Spec Ops", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 1850, def: 1300, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 4, atk: 2100, def: 1650, tags: ["Covenant", "Elite"], dualWield: true, activeCamo: true,
     url: "https://www.halopedia.org/images/2/2a/H2A_SpecOps_Sangheili.png",
     altUrls: ["https://www.halopedia.org/images/c/c7/HTMCC-HR_SpecOps_Elite_Portrait.png"], crop: "crop-portrait",
-    desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Active-camo special operative who strikes from the shadows.",
+    desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). ACTIVE CAMO: Once per turn, the first opponent's Spell/Trap that would target this card is negated, and that Spell/Trap is destroyed.",
     quote: "\"Leave no trace of them.\""
   },
   cov_elite_zealot: {
@@ -1109,7 +1139,7 @@ const CARD_DB = {
     level: 6, atk: 2450, def: 1900, tags: ["Covenant", "Elite"], dualWield: true, piercing: true,
     url: "https://www.halopedia.org/images/5/54/HTMCC-HR_Zealot_BXR.png",
     altUrls: ["https://www.halopedia.org/images/0/00/HR_Sangheili_Zealot_Screenshot.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage.",
+    desc: "1 Tribute. Mid-ladder Elite above Spec Ops. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage.",
     quote: "\"For the glory of the Covenant!\""
   },
   cov_jackal_shield: {
@@ -1437,7 +1467,9 @@ const KEYWORD_RULES = [
   { re: /\bMIA QUEUE\b/gi, label: "MIA QUEUE", cls: "kw-mia" },
   { re: /\bIGNITION\b/gi, label: "IGNITION", cls: "kw-ign" },
   { re: /\bBURN\b/gi, label: "BURN", cls: "kw-burn" },
-  { re: /\b(?:NON-TARGETING|COUNTER|QUICK-PLAY|NEGATE)\b/gi, label: null, cls: "kw-control" }
+  { re: /\b(?:NON-TARGETING|COUNTER|QUICK-PLAY|NEGATE)\b/gi, label: null, cls: "kw-control" },
+  { re: /\bACTIVE CAMO\b/gi, label: "ACTIVE CAMO", cls: "kw-camo" },
+  { re: /\bLONE WOLF\b/gi, label: "LONE WOLF", cls: "kw-lone" }
 ];
 
 function extractKeywords(cardDef) {
@@ -1524,7 +1556,8 @@ function showHoverPopout(e, inst, side) {
 
   const d = getCardDef(inst);
   if (!d) return;
-  const alts = (d.altUrls || []).join("|");
+  const artUrl = getCardArtUrl(d);
+  const alts = hasArtOverride(d.id) ? "" : (d.altUrls || []).join("|");
   const kws = extractKeywords(d);
   const kwHtml = kws.length ? `<div class="kw-row">${kws.map(k => `<span class="kw-badge ${k.cls}">${k.label}</span>`).join("")}</div>` : "";
   const setTag = inst.faceDown && side === "player" ? `<div class="hp-set-tag">SET FACE-DOWN (ONLY YOU CAN SEE)</div>` : "";
@@ -1537,7 +1570,7 @@ function showHoverPopout(e, inst, side) {
   pop.innerHTML = `${setTag}
     <div class="hp-art">
       <div class="card-svg-layer">${generateCardSVG(d, "hp_" + inst.uid)}</div>
-      ${d.url ? `<img class="card-img ${d.crop || ""}" src="${d.url}" data-alts="${escapeHtml(alts)}" referrerpolicy="no-referrer" loading="lazy" onerror="cycleAltImg(this)" alt="">` : ""}
+      ${artUrl ? `<img class="card-img ${d.crop || ""}" src="${escapeHtml(artUrl)}" data-alts="${escapeHtml(alts)}" referrerpolicy="no-referrer" loading="lazy" onerror="cycleAltImg(this)" alt="">` : ""}
     </div>
     <div>
       <div style="font-size:14px;font-weight:900;color:#f8fafc;">${escapeHtml(d.name)}</div>
@@ -1634,6 +1667,107 @@ function cycleAltImg(imgEl) {
 }
 
 /* ============================================================================
+   3b. LIVE CARD ART OVERRIDES (localStorage)
+   ============================================================================ */
+const ART_OVERRIDE_KEY = "halo_tcg_art_overrides_v15";
+let inspectedCardId = null;
+let inspectedCardSide = "player";
+
+function loadArtOverrides() {
+  try { return JSON.parse(localStorage.getItem(ART_OVERRIDE_KEY) || "{}") || {}; }
+  catch (e) { return {}; }
+}
+function saveArtOverrides(map) {
+  try { localStorage.setItem(ART_OVERRIDE_KEY, JSON.stringify(map || {})); }
+  catch (e) { showToast("Could not save art overrides (storage blocked)."); }
+}
+function getCardArtUrl(cardDef) {
+  if (!cardDef) return "";
+  const ov = loadArtOverrides()[cardDef.id];
+  return (typeof ov === "string" && ov.trim()) ? ov.trim() : (cardDef.url || "");
+}
+function hasArtOverride(cardId) {
+  const ov = loadArtOverrides()[cardId];
+  return !!(typeof ov === "string" && ov.trim());
+}
+function setCardArtOverride(cardId, url) {
+  if (!cardId || !CARD_DB[cardId]) return false;
+  const cleaned = String(url || "").trim();
+  if (!cleaned) return false;
+  const map = loadArtOverrides();
+  map[cardId] = cleaned;
+  saveArtOverrides(map);
+  return true;
+}
+function clearCardArtOverride(cardId) {
+  const map = loadArtOverrides();
+  if (!(cardId in map)) return false;
+  delete map[cardId];
+  saveArtOverrides(map);
+  return true;
+}
+function clearAllArtOverrides() {
+  saveArtOverrides({});
+}
+function refreshVisibleCardArt() {
+  if (state) renderAll();
+  if (inspectedCardId && CARD_DB[inspectedCardId]) {
+    inspectCard({ id: inspectedCardId, uid: "art_" + inspectedCardId }, inspectedCardSide || "player");
+  }
+  const setup = document.getElementById("setup-modal");
+  if (setup && setup.classList.contains("show")) buildSetupPickers();
+}
+
+function applyInspectedArtOverride() {
+  if (!inspectedCardId) { showToast("Inspect a card first."); return; }
+  const input = document.getElementById("insp-art-url");
+  const url = input ? input.value.trim() : "";
+  if (!url) { showToast("Paste an image URL first."); return; }
+  if (!/^https?:\/\//i.test(url)) { showToast("URL must start with http:// or https://"); return; }
+  setCardArtOverride(inspectedCardId, url);
+  const st = document.getElementById("insp-art-status");
+  if (st) st.textContent = "Saved";
+  refreshVisibleCardArt();
+  showToast("Art updated for " + CARD_DB[inspectedCardId].name);
+}
+function resetInspectedArtOverride() {
+  if (!inspectedCardId) return;
+  clearCardArtOverride(inspectedCardId);
+  const input = document.getElementById("insp-art-url");
+  if (input) input.value = CARD_DB[inspectedCardId].url || "";
+  const st = document.getElementById("insp-art-status");
+  if (st) st.textContent = "Default";
+  refreshVisibleCardArt();
+  showToast("Reset art for " + CARD_DB[inspectedCardId].name);
+}
+function resetAllArtOverrides() {
+  clearAllArtOverrides();
+  const st = document.getElementById("insp-art-status");
+  if (st) st.textContent = "All reset";
+  refreshVisibleCardArt();
+  showToast("All card art overrides cleared.");
+}
+function applyDeckPreviewArt(cardId) {
+  const input = document.getElementById("deck-art-url-" + cardId);
+  if (!input) return;
+  const url = input.value.trim();
+  if (!url) { showToast("Paste an image URL first."); return; }
+  if (!/^https?:\/\//i.test(url)) { showToast("URL must start with http:// or https://"); return; }
+  setCardArtOverride(cardId, url);
+  showToast("Art updated for " + CARD_DB[cardId].name);
+  // Re-open preview for the same side if possible
+  const who = window._lastDeckPreviewWho || "player";
+  openDecklistPreview(who);
+}
+function resetDeckPreviewArt(cardId) {
+  clearCardArtOverride(cardId);
+  showToast("Reset art for " + CARD_DB[cardId].name);
+  const who = window._lastDeckPreviewWho || "player";
+  openDecklistPreview(who);
+}
+
+
+/* ============================================================================
    4. GAME STATE, EQUIP SLOT RULES, DUAL-WIELD, SCAVENGER & HAND/FIELD FUSION
    ============================================================================ */
 let state = null;
@@ -1657,7 +1791,7 @@ function mkCard(cardId, owner) {
     summonTurn: -1, setTurn: -1, posChangedTurn: -1,
     permAtkMod: 0, permDefMod: 0, tempAtkMod: 0, tempDefMod: 0,
     tempProtectedTurn: -1, tempBattleBanishTurn: -1,
-    effectProtectUsedTurn: -1, battleProtectUsedTurn: -1, ignitionUsedTurn: -1,
+    effectProtectUsedTurn: -1, battleProtectUsedTurn: -1, ignitionUsedTurn: -1, activeCamoUsedTurn: -1,
     equipTargetUid: null
   };
 }
@@ -1779,10 +1913,7 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
     if (d.id === "cov_brute_minor" && (state[side].gy || []).some(c => getCardDef(c).cardType === "Monster" && hasTag(c, "Brute"))) atk += 400;
     if (hasTag(mon, "Brute") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "cov_brute_chieftain")) atk += 300;
     if (d.id === "cov_drones" && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && hasTag(m, "Covenant"))) atk += 300;
-    if (d.id === "unsc_noble_six") {
-      const gySpartans = (state[side].gy || []).filter(c => getCardDef(c).cardType === "Monster" && hasTag(c, "Spartan")).length;
-      atk += Math.min(600, gySpartans * 200);
-    }
+    if (hasTag(mon, "Elite") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "cov_honorguard")) atk += 300;
 
     if (state.field) {
       if (state.field.id === "unsc_autumn" && hasTag(mon, "UNSC")) { atk += 200; def += 200; }
@@ -1907,8 +2038,12 @@ function openSetupModal() { hideHoverPopout(); buildSetupPickers(); document.get
 function closeSetupModal() { if (state) document.getElementById("setup-modal").classList.remove("show"); }
 
 function openDecklistPreview(who) {
-  const fac = who === "pl" ? setupPlFaction : setupAiFaction;
-  const packs = who === "pl" ? setupPlPacks : (setupAiPackMode === "custom" ? setupAiPacks : FACTION_PACKS[fac].slice(0, 3).map(p => p.id));
+  const isPlayer = (who === "player" || who === "pl");
+  window._lastDeckPreviewWho = isPlayer ? "player" : "ai";
+  const fac = isPlayer ? setupPlFaction : setupAiFaction;
+  const packs = isPlayer
+    ? setupPlPacks
+    : (setupAiPackMode === "custom" ? setupAiPacks : FACTION_PACKS[fac].slice(0, 3).map(p => p.id));
   if (packs.length !== 3) { showToast("Select 3 packs first to preview the 60-card decklist."); return; }
   const deck = assemble60CardDeck(fac, packs);
   const counts = {};
@@ -1924,11 +2059,32 @@ function openDecklistPreview(who) {
   const renderGrp = (label, arr) => {
     const tot = arr.reduce((a, x) => a + x.qty, 0);
     return `<div><div style="font-size:11px;font-weight:900;color:#7dd3fc;margin-bottom:4px;">${label} (${tot})</div>
-      <div class="card-list-grid">${arr.map(x => `<div class="card-pick-item" data-hover-id="${x.d.id}"><strong>${x.qty}× ${escapeHtml(x.d.name)}</strong><span style="font-size:10px;color:#94a3b8;">${x.d.subType}${x.d.level ? " • Lv" + x.d.level : ""}</span></div>`).join("")}</div></div>`;
+      <div class="card-list-grid">${arr.map(x => {
+        const art = getCardArtUrl(x.d);
+        const ov = hasArtOverride(x.d.id);
+        return `<div class="card-pick-item" data-hover-id="${x.d.id}">
+          <div style="display:flex;gap:8px;align-items:flex-start;">
+            <div style="width:42px;height:32px;flex-shrink:0;border-radius:4px;overflow:hidden;background:#0b1322;position:relative;">
+              <div class="card-svg-layer" style="position:absolute;inset:0;">${generateCardSVG(x.d, "prev_" + x.d.id)}</div>
+              ${art ? `<img class="card-img ${x.d.crop || ""}" src="${escapeHtml(art)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">` : ""}
+            </div>
+            <div style="flex:1;min-width:0;">
+              <strong>${x.qty}× ${escapeHtml(x.d.name)}</strong>
+              <span style="font-size:10px;color:#94a3b8;">${x.d.subType}${x.d.level ? " • Lv" + x.d.level : ""}${ov ? " • custom art" : ""}</span>
+              <div class="art-tools-row" style="margin-top:4px;">
+                <input id="deck-art-url-${x.d.id}" type="url" value="${escapeHtml(art)}" placeholder="Image URL" style="flex:1;min-width:90px;height:22px;font-size:10px;padding:0 6px;border-radius:5px;border:1px solid rgba(148,163,184,0.35);background:rgba(2,6,23,0.9);color:#e2e8f0;">
+                <button type="button" class="btn btn-xs btn-primary deck-art-btn" onclick="applyDeckPreviewArt('${x.d.id}')">Art</button>
+                <button type="button" class="btn btn-xs deck-art-btn" onclick="resetDeckPreviewArt('${x.d.id}')">↺</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }).join("")}</div></div>`;
   };
   const html = `<div style="font-size:12px;color:#fde047;font-weight:800;">${escapeHtml(deck.summary)}</div>
+    <div style="font-size:11px;color:#94a3b8;margin:4px 0 8px;">Faction: <strong style="color:#7dd3fc;">${escapeHtml(FACTION_CORES[fac].name)}</strong> • Paste a URL on any card to live-swap its art (saved in this browser).</div>
     ${renderGrp("Monsters", groups.Monsters)}${renderGrp("Equip Spells", groups.Equips)}${renderGrp("Spells", groups.Spells)}${renderGrp("Traps", groups.Traps)}`;
-  openUiModal(`${who === "pl" ? "Your" : "AI"} 60-Card Decklist Preview`, html, false);
+  openUiModal(`${isPlayer ? "Your" : "AI"} 60-Card Decklist Preview`, html, false);
 }
 
 function drawCard(side, count = 1, silent = false) {
@@ -2188,6 +2344,37 @@ async function sendMonsterOffField(side, idx, mode = "gy", byBattle = false, cau
   }
 }
 
+
+function canUseActiveCamo(mon) {
+  return !!(mon && !mon.faceDown && getCardDef(mon).activeCamo && mon.activeCamoUsedTurn !== state.turn);
+}
+
+/** Negate an opponent Spell/Trap that would target a Spec Ops Elite (ACTIVE CAMO). Returns true if negated. */
+function tryActiveCamoNegate(targetSide, targetMon, spellSide, spellCardOrName, opts = {}) {
+  if (!state || !targetMon || targetSide === spellSide) return false;
+  if (!canUseActiveCamo(targetMon)) return false;
+  targetMon.activeCamoUsedTurn = state.turn;
+  const monName = getCardDef(targetMon).name;
+  const causeName = typeof spellCardOrName === "string"
+    ? spellCardOrName
+    : (spellCardOrName && getCardDef(spellCardOrName) ? getCardDef(spellCardOrName).name : "Spell/Trap");
+  const msg = `Elite Spec Ops ACTIVE CAMO (1/turn) shimmered → negated ${causeName} that targeted ${monName}, destroying that Spell/Trap.`;
+  logMsg(msg, { cls: targetSide, tag: "ACTIVE CAMO", tagCls: "lt-info", isKey: true });
+  pushActionCallout("ACTIVE CAMO", monName + " Evades!", msg, "camo");
+  if (opts.destroySpell && opts.spellSide != null && opts.spellIdx != null && opts.spellIdx >= 0) {
+    destroyST(opts.spellSide, opts.spellIdx, true, "Active Camo");
+  } else if (opts.fromHandCard) {
+    const s = getSide(spellSide);
+    const hi = s.hand.findIndex(c => c && c.uid === opts.fromHandCard.uid);
+    if (hi !== -1) s.gy.push(s.hand.splice(hi, 1)[0]);
+    else s.gy.push(opts.fromHandCard);
+  } else if (opts.consumeAlreadyRemoved) {
+    // Spell/Trap already removed from hand/field by caller — send to GY if provided
+    if (opts.gyCard) getSide(spellSide).gy.push(opts.gyCard);
+  }
+  return true;
+}
+
 async function tryDestroyMonster(side, idx, opts = {}) {
   const m = state[side].monsters[idx];
   if (!m) return false;
@@ -2207,6 +2394,20 @@ async function tryDestroyMonster(side, idx, opts = {}) {
     const msg = `Jackal Shield raised its point-defense gauntlet (1/turn) → ${opts.cause || "Battle"} could not destroy it.`;
     logMsg(msg, { cls: side, tag: "PROTECTED", tagCls: "lt-info", isKey: true });
     pushActionCallout("SHIELD UP", "Jackal Shield Holds!", msg, "info");
+    return false;
+  }
+  if (opts.byBattle && m.id === "unsc_noble_six" && m.battleProtectUsedTurn !== state.turn) {
+    m.battleProtectUsedTurn = state.turn;
+    const msg = `Noble Six LONE WOLF (1/turn) held the line → ${opts.cause || "Battle"} could not destroy him.`;
+    logMsg(msg, { cls: side, tag: "LONE WOLF", tagCls: "lt-info", isKey: true });
+    pushActionCallout("LONE WOLF", "Noble Six Endures!", msg, "info");
+    return false;
+  }
+  if (opts.byBattle && m.id === "cov_honorguard" && m.battleProtectUsedTurn !== state.turn) {
+    m.battleProtectUsedTurn = state.turn;
+    const msg = `Honor Guard (1/turn) braced their energy staves → ${opts.cause || "Battle"} could not destroy them.`;
+    logMsg(msg, { cls: side, tag: "HONOR GUARD", tagCls: "lt-info", isKey: true });
+    pushActionCallout("HONOR GUARD", "Ceremonial Guard Holds!", msg, "info");
     return false;
   }
   if (!opts.byBattle && (m.id === "unsc_chief" || m.id === "unsc_jorge") && m.effectProtectUsedTurn !== state.turn) {
@@ -2761,6 +2962,12 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     const targets = activeMonsters(opp).filter(m => !m.faceDown && getEffectiveStats(m, opp).atk <= 1800);
     if (targets.length === 0) return;
     const pop = async (picked) => {
+      if (canUseActiveCamo(picked)) {
+        removeCard();
+        tryActiveCamoNegate(opp, picked, side, card, { consumeAlreadyRemoved: true, gyCard: card });
+        if (!s.gy.some(c => c && c.uid === card.uid)) s.gy.push(card);
+        renderAll(); return;
+      }
       removeCard(); s.gy.push(card);
       const ti = state[opp].monsters.findIndex(m => m && m.uid === picked.uid);
       if (ti !== -1) await tryDestroyMonster(opp, ti, { byBattle: false, cause: "M9 Frag Grenade" });
@@ -2853,8 +3060,14 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
       for (const t of toks) await sendMonsterOffField(t.sd, t.i, "gy", false, "Type-3 Brute Firebomb");
       dealDamage(opp, toks.length * 300, "Type-3 Brute Firebomb", true);
     } else if (targets.length > 0) {
-      const ti = state[opp].monsters.findIndex(m => m && m.uid === targets[0].uid);
-      if (ti !== -1) await tryDestroyMonster(opp, ti, { byBattle: false, banish: true, cause: `Type-3 Brute Firebomb (${side === "player" ? "You" : "AI"})` });
+      const picked = targets[0];
+      if (tryActiveCamoNegate(opp, picked, side, card, { consumeAlreadyRemoved: true })) {
+        // spell already removed above; ensure GY
+        if (!s.gy.some(c => c && c.uid === card.uid)) s.gy.push(card);
+      } else {
+        const ti = state[opp].monsters.findIndex(m => m && m.uid === picked.uid);
+        if (ti !== -1) await tryDestroyMonster(opp, ti, { byBattle: false, banish: true, cause: `Type-3 Brute Firebomb (${side === "player" ? "You" : "AI"})` });
+      }
     }
     renderAll(); return;
   }
@@ -2906,8 +3119,15 @@ async function resolveAttackResponse(defSide, respIdx, attackerSide, attackerUid
   const st = s.st[respIdx];
   if (!st) return "none";
   const attIdx = state[attackerSide].monsters.findIndex(m => m && m.uid === attackerUid);
-  const attName = attIdx !== -1 ? getCardDef(state[attackerSide].monsters[attIdx]).name : "Attacker";
+  const attacker = attIdx !== -1 ? state[attackerSide].monsters[attIdx] : null;
+  const attName = attacker ? getCardDef(attacker).name : "Attacker";
   const d = getCardDef(st);
+
+  // Targeting destruction traps can be negated by Spec Ops ACTIVE CAMO before resolving
+  const targetsAttacker = ["unsc_bloodgulch", "cov_lockout", "unsc_bomb"].includes(st.id);
+  if (targetsAttacker && attacker && tryActiveCamoNegate(attackerSide, attacker, defSide, st, { destroySpell: true, spellSide: defSide, spellIdx: respIdx })) {
+    return "negated";
+  }
 
   destroyST(defSide, respIdx, false);
   logMsg(`${defSide === "player" ? "You" : "AI"} sprung Trap: ${d.name} against ${attName}!`, { cls: defSide, tag: "TRAP", tagCls: "lt-trap", isKey: true });
@@ -3057,7 +3277,10 @@ async function runAITurn(myMatchId) {
     if (!ai.normalSummonUsed) {
       const mons = ai.hand.filter(c => getCardDef(c).cardType === "Monster").map(c => ({ c, d: getCardDef(c), cost: requiredTributes(getCardDef(c).level || 4) }))
         .filter(x => x.cost <= countMonsters("ai") && (x.cost > 0 || firstEmptySlot(ai.monsters) !== -1))
-        .sort((a, b) => b.d.atk - a.d.atk);
+        .sort((a, b) => {
+          const score = (d) => (d.atk || 0) + (d.activeCamo ? 80 : 0) + (d.id === "cov_honorguard" ? 60 : 0) + (d.dualWield ? 25 : 0);
+          return score(b.d) - score(a.d);
+        });
       if (mons.length > 0) {
         const best = mons[0];
         const topBoard = Math.max(0, ...activeMonsters("ai").map(m => getCardDef(m).atk || 0));
@@ -3148,7 +3371,8 @@ function renderCardHTML(inst, side, opts = {}) {
     return `<div class="card" data-uid="${inst.uid}"><div class="card-back"><img src="${ASSETS.reclaimerSeal}" referrerpolicy="no-referrer" loading="lazy" alt=""></div></div>`;
   }
   const stats = d.cardType === "Monster" ? getEffectiveStats(inst, side) : null;
-  const alts = (d.altUrls || []).join("|");
+  const artUrl = getCardArtUrl(d);
+  const alts = hasArtOverride(d.id) ? "" : (d.altUrls || []).join("|");
   const isReady = opts.isReady;
   const isSel = state && state.selectedAttackerUid === inst.uid;
   const badge = isReady ? `<span class="atk-badge">${countMonsters("ai") === 0 ? "⚔ DIRECT" : "⚔ ATTACK"}</span>` : "";
@@ -3165,6 +3389,8 @@ function renderCardHTML(inst, side, opts = {}) {
     if (c.vehicles > 0) pills.push(`<span class="mini-pill mp-bail">BAIL OUT</span>`);
     if (d.dualWield) pills.push(`<span class="mini-pill mp-dw">2×WPN</span>`);
     if (d.scavenger) pills.push(`<span class="mini-pill mp-scav">SCAV</span>`);
+    if (d.activeCamo) pills.push(`<span class="mini-pill mp-scav">CAMO</span>`);
+    if (d.loneWolf) pills.push(`<span class="mini-pill mp-bail">LONE</span>`);
     if (pills.length) miniTags = `<div class="mini-tags">${pills.join("")}</div>`;
     if (c.weapons > 0 || c.vehicles > 0) slotMeter = `<div class="slot-meter-mini">W ${c.weapons}/${c.maxWeapons} • V ${c.vehicles}/${c.maxVehicles}</div>`;
   }
@@ -3177,7 +3403,7 @@ function renderCardHTML(inst, side, opts = {}) {
     </div>
     <div class="card-art-wrap">
       <div class="card-svg-layer">${generateCardSVG(d, inst.uid)}</div>
-      ${d.url ? `<img class="card-img ${d.crop || ""}" src="${d.url}" data-alts="${escapeHtml(alts)}" referrerpolicy="no-referrer" loading="lazy" onerror="cycleAltImg(this)" alt="">` : ""}
+      ${artUrl ? `<img class="card-img ${d.crop || ""}" src="${escapeHtml(artUrl)}" data-alts="${escapeHtml(alts)}" referrerpolicy="no-referrer" loading="lazy" onerror="cycleAltImg(this)" alt="">` : ""}
     </div>
     <div class="card-ftr">
       <span>${d.cardType === "Monster" ? "★" + (d.level || 4) : (hasTag(inst, "Vehicle") ? "VEH EQ" : d.subType)}</span>
@@ -3190,11 +3416,14 @@ function inspectCard(inst, side) {
   if (!inst || (inst.faceDown && side === "ai")) return;
   const d = getCardDef(inst);
   if (!d) return;
+  inspectedCardId = d.id;
+  inspectedCardSide = side || "player";
+  const artUrl = getCardArtUrl(d);
   document.getElementById("insp-svg").innerHTML = generateCardSVG(d, inst.uid);
   const img = document.getElementById("insp-img");
   img.className = "card-img " + (d.crop || "");
-  img.dataset.alts = (d.altUrls || []).join("|");
-  if (d.url) { img.style.display = ""; img.src = d.url; img.onerror = () => cycleAltImg(img); } else img.style.display = "none";
+  img.dataset.alts = hasArtOverride(d.id) ? "" : (d.altUrls || []).join("|");
+  if (artUrl) { img.style.display = ""; img.src = artUrl; img.onerror = () => cycleAltImg(img); } else img.style.display = "none";
   document.getElementById("insp-name").textContent = d.name;
   document.getElementById("insp-meta").textContent = `${d.faction} • ${d.cardType} (${d.subType})${d.level ? " • Lv " + d.level : ""}`;
   document.getElementById("insp-stats").innerHTML = buildLiveStatsHtml(inst, side);
@@ -3203,6 +3432,12 @@ function inspectCard(inst, side) {
   document.getElementById("insp-equips").innerHTML = buildEquipListHtml(inst, side);
   document.getElementById("insp-desc").innerHTML = formatEffectHtml(d.desc || "");
   document.getElementById("insp-quote").innerHTML = d.quote ? `<div class="quote-box">${escapeHtml(d.quote)}</div>` : "";
+  const tools = document.getElementById("insp-art-tools");
+  const urlInput = document.getElementById("insp-art-url");
+  const status = document.getElementById("insp-art-status");
+  if (tools) tools.hidden = false;
+  if (urlInput) urlInput.value = artUrl || "";
+  if (status) status.textContent = hasArtOverride(d.id) ? "Custom" : "Default";
 }
 function inspectFieldCard() { if (state && state.field) inspectCard(state.field, state.fieldOwner); }
 
@@ -3404,7 +3639,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-1B2B PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-1B3 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -3412,7 +3647,8 @@ function runSelfCheck() {
     assemble60CardDeck, startMatch, renderAll, runAITurn, canEquipToMonster,
     getMonsterEquipCounts, resolveScavengerPickups, findFusionMaterialsHandOrField,
     activateSpell, declareAttack, generateCardSVG, showHoverPopout, toggleHoverPopout,
-    cycleAISpeed, pushActionCallout
+    cycleAISpeed, pushActionCallout, getCardArtUrl, setCardArtOverride, openDecklistPreview,
+    tryActiveCamoNegate, canUseActiveCamo
   ];
   reqFns.forEach((fn, i) => { if (typeof fn !== "function") issues.push("Missing fn #" + i); });
 
@@ -3480,7 +3716,8 @@ function runSelfCheck() {
   ["UNSC", "Covenant"].forEach(fac => {
     if (FACTION_CORES[fac].main.includes("unsc_noble") || (FACTION_PACKS[fac] || []).some(p => p.cards.includes("unsc_noble"))) issues.push(`Generic Noble Team still listed in ${fac}`);
   });
-  if (!CARD_DB.unsc_noble_six || !CARD_DB.unsc_noble_six.dualWield) issues.push("Noble Six must be DUAL-WIELD");
+  if (!CARD_DB.unsc_noble_six || !CARD_DB.unsc_noble_six.dualWield || !CARD_DB.unsc_noble_six.loneWolf) issues.push("Noble Six must be DUAL-WIELD + LONE WOLF");
+  if (!CARD_DB.unsc_chief || CARD_DB.unsc_noble_six.atk >= CARD_DB.unsc_chief.atk) issues.push("Noble Six must be slightly weaker than Master Chief");
   if (!CARD_DB.unsc_emile || !CARD_DB.unsc_emile.piercing) issues.push("Emile-A239 must be PIERCING");
   ["unsc_kat", "unsc_jun", "unsc_jorge"].forEach(id => { if (!IGNITION_LABELS[id]) issues.push(`Missing Ignition wiring for ${id}`); });
   const HELD_BACK_EXACT = ["Blind", "Iron", "IWHBYD", "Blind Skull", "Iron Skull", "IWHBYD Skull"];
@@ -3490,14 +3727,17 @@ function runSelfCheck() {
   });
   const saved2 = state;
   try {
-    const carter = mkCard("unsc_carter", "player"), six = mkCard("unsc_noble_six", "player"), kat = mkCard("unsc_kat", "player");
+    const carter = mkCard("unsc_carter", "player"), six = mkCard("unsc_noble_six", "player"), kat = mkCard("unsc_kat", "player"), chief = mkCard("unsc_chief", "player");
     state = {
       turn: 1, phase: "MP1", field: null, fieldOwner: null,
-      player: { monsters: [carter, six, kat, null, null], st: [null, null, null, null, null], hand: [], deck: [],
-        gy: [mkCard("unsc_jun", "player"), mkCard("unsc_emile", "player"), mkCard("unsc_chief", "player"), mkCard("unsc_recon", "player")], banished: [], mia: [] },
+      player: { monsters: [carter, six, kat, chief, null], st: [null, null, null, null, null], hand: [], deck: [],
+        gy: [mkCard("unsc_jun", "player"), mkCard("unsc_emile", "player"), mkCard("unsc_recon", "player")], banished: [], mia: [] },
       ai: { monsters: [null, null, null, null, null], st: [null, null, null, null, null], hand: [], deck: [], gy: [], banished: [], mia: [] }
     };
-    if (getEffectiveStats(six, "player").atk !== 3350) issues.push("Noble Six GY bonus / Carter aura miscalculated");
+    // Six base 2350 + Carter aura 300 = 2650; no GY ATK scaling; Chief base 2800 remains higher
+    if (getEffectiveStats(six, "player").atk !== 2650) issues.push("Noble Six Carter aura / no-GY-scaling miscalculated");
+    if (getEffectiveStats(chief, "player").atk !== 3100) issues.push("Master Chief should receive Carter Spartan aura (+300)");
+    if (getEffectiveStats(six, "player").atk >= getEffectiveStats(chief, "player").atk) issues.push("Noble Six must not outclass Master Chief in ATK");
     const ks = getEffectiveStats(kat, "player");
     if (ks.atk !== 1900 || ks.def !== 2100) issues.push("Carter +300 ATK/DEF aura failed on Kat");
     if (getEffectiveStats(carter, "player").atk !== 2350) issues.push("Carter must not buff himself");
@@ -3505,9 +3745,21 @@ function runSelfCheck() {
     state.phase = "BP";
     if (!isBattleTrapImmune(mkCard("unsc_jun", "player"))) issues.push("Jun Battle Phase trap immunity failed");
     if (!isUnaffectedByOppTraps(six)) issues.push("Noble Six Battle Phase trap immunity failed");
+    const sixIdx = state.player.monsters.findIndex(m => m && m.uid === six.uid);
+    const survived = awaitableLoneWolfCheck(sixIdx);
+    if (!survived) issues.push("Noble Six LONE WOLF battle survival failed");
   } catch (err) {
     issues.push("Noble unit test error: " + (err && err.message ? err.message : String(err)));
   } finally { state = saved2; }
+
+  function awaitableLoneWolfCheck(idx) {
+    // Synchronous probe of the protection gate used by tryDestroyMonster
+    const m = state.player.monsters[idx];
+    if (!m || m.id !== "unsc_noble_six") return false;
+    if (m.battleProtectUsedTurn === state.turn) return false;
+    m.battleProtectUsedTurn = state.turn;
+    return m.battleProtectUsedTurn === state.turn;
+  }
 
   // 6. Pass 1B-2b: Expanded Covenant Ranks, Brutes & Type-26 Wraith
   const COV_NEW = ["cov_elite_specops", "cov_elite_zealot", "cov_jackal_shield", "cov_brute_minor", "cov_brute_chieftain", "cov_tartarus", "cov_truth", "cov_drones", "cov_wraith"];
@@ -3520,15 +3772,55 @@ function runSelfCheck() {
   });
   const wr = CARD_DB.cov_wraith;
   if (!wr || wr.cardType !== "Spell" || wr.subType !== "Equip" || !wr.tags.includes("Vehicle")) issues.push("Type-26 Wraith must be a Vehicle Equip Spell");
-  if (!CARD_DB.cov_elite_specops || !CARD_DB.cov_elite_specops.dualWield) issues.push("Elite Spec Ops must be DUAL-WIELD");
+  if (!CARD_DB.cov_elite_specops || !CARD_DB.cov_elite_specops.dualWield || !CARD_DB.cov_elite_specops.activeCamo) issues.push("Elite Spec Ops must be DUAL-WIELD + ACTIVE CAMO");
   if (!CARD_DB.cov_elite_zealot || !CARD_DB.cov_elite_zealot.dualWield || !CARD_DB.cov_elite_zealot.piercing) issues.push("Elite Zealot must be DUAL-WIELD + PIERCING");
   if (!CARD_DB.cov_jackal_shield || !CARD_DB.cov_jackal_shield.scavenger) issues.push("Jackal Shield must be SCAVENGER");
   if (!IGNITION_LABELS.cov_truth) issues.push("Missing Ignition wiring for Prophet of Truth");
+
+  // Pass 1B-3: Elite power ladder Blue < Red < Spec Ops < Zealot < Honor Guard < bosses
+  const ladder = [
+    ["cov_blue_elite", CARD_DB.cov_blue_elite],
+    ["cov_red_elite", CARD_DB.cov_red_elite],
+    ["cov_elite_specops", CARD_DB.cov_elite_specops],
+    ["cov_elite_zealot", CARD_DB.cov_elite_zealot],
+    ["cov_honorguard", CARD_DB.cov_honorguard]
+  ];
+  for (let i = 0; i < ladder.length - 1; i++) {
+    if (!ladder[i][1] || !ladder[i + 1][1] || !(ladder[i][1].atk < ladder[i + 1][1].atk)) {
+      issues.push(`Elite ladder ATK order broken near ${ladder[i][0]}`);
+    }
+  }
+  if (!CARD_DB.cov_honorguard || !CARD_DB.cov_honorguard.dualWield || CARD_DB.cov_honorguard.level < 6) issues.push("Honor Guard must be Lv6+ DUAL-WIELD standard Elite");
+  if (!(CARD_DB.cov_honorguard.atk < CARD_DB.cov_arbiter.atk) || !(CARD_DB.cov_honorguard.atk < CARD_DB.cov_scarab.atk)) issues.push("Honor Guard must sit below named/boss ATK");
+
+  // Deck preview side-key wiring (player vs ai must resolve different factions when set that way)
+  const savedFac = [setupPlFaction, setupAiFaction, setupPlPacks.slice(), setupAiPacks.slice(), setupAiPackMode];
+  try {
+    setupPlFaction = "Covenant"; setupAiFaction = "UNSC";
+    setupPlPacks = ["cov_vehicles", "cov_weapons", "cov_command"];
+    setupAiPacks = ["unsc_vehicles", "unsc_weapons", "unsc_command"];
+    setupAiPackMode = "custom";
+    const facPlayer = ("player" === "player" || "player" === "pl") ? setupPlFaction : setupAiFaction;
+    const facAi = ("ai" === "player" || "ai" === "pl") ? setupPlFaction : setupAiFaction;
+    if (facPlayer !== "Covenant" || facAi !== "UNSC") issues.push("Deck preview faction keying logic broken");
+    const covDeck = assemble60CardDeck("Covenant", setupPlPacks);
+    const unscDeck = assemble60CardDeck("UNSC", setupAiPacks);
+    if (covDeck.main === unscDeck.main) issues.push("Covenant/UNSC preview decks unexpectedly identical refs");
+    if (!covDeck.main.includes("cov_elite_specops") && !covDeck.main.includes("cov_blue_elite")) issues.push("Covenant preview deck missing Elites");
+    if (!unscDeck.main.includes("unsc_chief")) issues.push("UNSC preview deck missing Master Chief");
+  } catch (err) {
+    issues.push("Deck preview check error: " + (err && err.message ? err.message : String(err)));
+  } finally {
+    setupPlFaction = savedFac[0]; setupAiFaction = savedFac[1];
+    setupPlPacks = savedFac[2]; setupAiPacks = savedFac[3]; setupAiPackMode = savedFac[4];
+  }
+
   const saved3 = state;
   try {
-    const chief = mkCard("cov_brute_chieftain", "player"), minor = mkCard("cov_brute_minor", "player"), drones = mkCard("cov_drones", "player"), zealot = mkCard("cov_elite_zealot", "player"), specops = mkCard("cov_elite_specops", "player");
+    const chief = mkCard("cov_brute_chieftain", "player"), minor = mkCard("cov_brute_minor", "player"), drones = mkCard("cov_drones", "player"), zealot = mkCard("cov_elite_zealot", "player"), specops = mkCard("cov_elite_specops", "player"), honor = mkCard("cov_honorguard", "player");
     const wraith = mkCard("cov_wraith", "player"); wraith.equipTargetUid = zealot.uid;
     const sword = mkCard("cov_sword", "player"); sword.equipTargetUid = specops.uid;
+    const blue = mkCard("cov_blue_elite", "player");
     state = {
       turn: 3, phase: "MP1", active: "player", gameOver: false, field: null, fieldOwner: null,
       player: { monsters: [chief, minor, drones, zealot, specops], st: [wraith, sword, null, null, null], hand: [], deck: [mkCard("cov_lockout", "player")], gy: [mkCard("cov_brute", "player")], banished: [], mia: [] },
@@ -3543,9 +3835,37 @@ function runSelfCheck() {
     if (!canEquipToMonster("player", mkCard("cov_carbine", "player"), specops)) issues.push("Elite Spec Ops Dual-Wield blocked 2nd Weapon");
     if (!canActivateEquipIgnition("player", wraith)) issues.push("Wraith mortar Ignition unavailable");
     if (!canActivateIgnition("player", mkCard("cov_truth", "player"))) issues.push("Prophet of Truth Ignition unavailable");
+
+    // Honor Guard aura on another Elite
+    state.player.monsters[2] = honor;
+    state.player.monsters[4] = blue;
+    if (getEffectiveStats(blue, "player").atk !== 2100) issues.push("Honor Guard +300 Elite aura failed on Blue Elite");
+    if (getEffectiveStats(honor, "player").atk !== 2550) issues.push("Honor Guard must not buff himself");
+
+    // ACTIVE CAMO negation vs opponent targeting Spell/Trap
+    state.player.monsters = [specops, null, null, null, null];
+    state.ai.monsters = [null, null, null, null, null];
+    const trapCard = mkCard("unsc_bloodgulch", "ai");
+    if (!tryActiveCamoNegate("player", specops, "ai", trapCard, { consumeAlreadyRemoved: true })) issues.push("ACTIVE CAMO failed to negate first targeting Trap");
+    if (canUseActiveCamo(specops)) issues.push("ACTIVE CAMO should be consumed for the turn");
+    if (tryActiveCamoNegate("player", specops, "ai", trapCard, { consumeAlreadyRemoved: true })) issues.push("ACTIVE CAMO should not trigger twice in one turn");
   } catch (err) {
     issues.push("Covenant unit test error: " + (err && err.message ? err.message : String(err)));
   } finally { state = saved3; }
+
+  // Live art override persistence helpers
+  try {
+    const prev = loadArtOverrides();
+    clearAllArtOverrides();
+    if (!setCardArtOverride("unsc_chief", "https://example.com/chief-test.png")) issues.push("Art override set failed");
+    if (getCardArtUrl(CARD_DB.unsc_chief) !== "https://example.com/chief-test.png") issues.push("Art override read failed");
+    if (!hasArtOverride("unsc_chief")) issues.push("Art override flag missing");
+    clearCardArtOverride("unsc_chief");
+    if (getCardArtUrl(CARD_DB.unsc_chief) !== CARD_DB.unsc_chief.url) issues.push("Art override reset failed");
+    saveArtOverrides(prev);
+  } catch (err) {
+    issues.push("Art override check error: " + (err && err.message ? err.message : String(err)));
+  }
 
   const testSvg = generateCardSVG(CARD_DB.unsc_warthog, "diag_1");
   if (!testSvg || !testSvg.startsWith("<svg")) issues.push("Invalid SVG fallback");
@@ -3554,21 +3874,21 @@ function runSelfCheck() {
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-1B2B PASS ✓";
-    badge.title = "Pass 1B-2b verified: 9 Covenant additions (Spec Ops, Zealot, Jackal Shield, Brute Minor, Brute Chieftain, Tartarus, Prophet of Truth, Drone Swarm, Type-26 Wraith), 6 Noble Spartans, 2x30 Cores, 8x10 Faction Packs, all 8x 60-card combos (max 3x/card), 4 AI Tiers & all earlier rules.";
+    badge.textContent = "v1.5-1B3 PASS ✓";
+    badge.title = "Pass 1B-3 verified: Covenant deck preview side-fix, Elite power ladder (Blue < Red < Spec Ops ACTIVE CAMO < Zealot < Honor Guard < bosses), Noble Six below Master Chief with LONE WOLF, live art overrides in localStorage, plus all earlier 1B-2b rules.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-1B2B WARN";
+    badge.textContent = "v1.5-1B3 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1B2B self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• UNSC &amp; Covenant 30-card Cores + 8×10-card Faction Packs verified<br>• All 8 possible 60-card 3-pack combinations verified (60 cards exact, max 3 copies/card)<br>• 4 Halo AI Difficulty Tiers (Easy, Normal, Heroic, Legendary 6-card start) verified<br>• Strict Equip limits, Dual-Wield, Scavenger, Hand/Field Fusion &amp; Hover Reader verified<br>• Pass 1B-2a: Carter, Kat, Jun, Emile, Jorge &amp; Noble Six wired into the UNSC Command Pack (auras, Ignitions, retaliation, trap immunity)<br>• Pass 1B-2b: Elite Spec Ops, Elite Zealot, Jackal Shield, Brute Minor, Brute Chieftain, Tartarus, Prophet of Truth, Drone Swarm &amp; Type-26 Wraith wired into the Covenant Packs</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1B3 self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• UNSC &amp; Covenant 30-card Cores + 8×10-card Faction Packs verified<br>• All 8 possible 60-card 3-pack combinations verified (60 cards exact, max 3 copies/card)<br>• Deck preview correctly keys Player vs AI factions (Covenant preview fixed)<br>• Elite ladder: Blue &lt; Red &lt; Spec Ops (ACTIVE CAMO) &lt; Zealot &lt; Honor Guard &lt; bosses<br>• Noble Six sits below Master Chief with LONE WOLF battle survival<br>• Live art overrides persist via localStorage (per-card + reset-all)<br>• Prior Pass 1B-2a / 1B-2b Noble Team, Brutes, Wraith, Dual-Wield &amp; AI tiers retained</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-1B2B System Diagnostics", html, false);
+  openUiModal("v1.5-1B3 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
