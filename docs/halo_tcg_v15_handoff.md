@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Passes **1C-1a → 1C-2b** + art on PR #3; Phase 2A Flood/Sentinel on PR #4 (`cursor/halo-flood-sentinel-factions-34c1`). **PR #5** (`cursor/halo-tcg-balance-pass-34c1`) badge **`v1.5-2A6`**: soft-spot pass — UNSC anti-Array/Sentinel answers (no UNSC ATK/DEF bumps), Array fire window + T7 hard floor, first player draws on turn 1; 1000 games/matchup. UNSC/Covenant proposed nerfs remain **report-only**. Do **not** merge.
+> **Status (repo):** Feature branch **`cursor/restore-1c-pack-seats-34c1`** (PR #9) is **`v1.5-2A9`**: Ranger L4 drawback compliance + Flood vs Sen Array tech on top of 2A8. Soft-spot balance (`v1.5-2A6`) is on main via PR #8. No Flood/UNSC/Sentinel ATK/DEF or Array rule changes; Honor Guard 2550 / Spec Ops 2100 / Elite ladder intact. Do **not** merge unless Abraham asks.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
@@ -142,11 +142,45 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
 * **Batch runner:** `node tools/run_balance_batch.mjs --games 1000 --out tools/balance_results_tuned.json`
 * Does **not** patch playable `index.html` until Abraham approves the proposed nerf/buff list from the A/B toggles.
 
-### Phase 2A balance soft-spot pass (`v1.5-2A6` on PR #5)
+### Phase 2A balance soft-spot pass (`v1.5-2A6`, on main via PR #8)
 * **First player:** draws 1 on turn 1 (starting hand still 5; Battle Phase still blocked on turn 1).
 * **Array:** Index +4 / Maw +1 / Spark L4 1200/1900 / both-Standby ticks / win at 20; **cannot fire before turn 7**; Spark/Ark prefer Index once Array is up; Index·Maw banish; Sentinel decks Forerunner-pure.
-* **UNSC anti-Array (no monster ATK/DEF changes):** Kat pops Continuous; EMP destroys Continuous after Equips; Spartan Laser on-equip Continuous cut; Boom Headshot hits Forerunner/Sentinel DEF≤2000; EMP in Vehicles + Armory; Archer prefers Continuous; Chief + Blue Team `vsFloodBonus` (Chief also banishes Flood by battle).
-* **Covenant:** EMP seat in Support; Delta Halo also in Command (kept prior vsFlood Elite ladder / Glassing / Truth heresy).
+* **UNSC anti-Array (no monster ATK/DEF changes):** Kat pops Continuous; EMP destroys Continuous after Equips; Spartan Laser on-equip Continuous cut; Boom Headshot hits Forerunner/Sentinel DEF≤2000; EMP in Vehicles + Armory chaos; Archer prefers Continuous; Chief + Blue Team `vsFloodBonus` (Chief also banishes Flood by battle).
+* **Covenant:** EMP + Glassing + Delta Halo in chaos; Delta Halo also in Command (kept prior vsFlood Elite ladder / Glassing / Truth heresy).
+
+### Pack seat restore (`v1.5-2A7`)
+* Boot diagnostics require 1C pack membership again: `unsc_armory`; `cov_jiralhanae_rage`; chaos Legendary/LASO; UNSC chaos Tilt/Catch/Famine; Covenant chaos Cowbell/Black Eye/Mythic/Thunderstorm/Grunt Birthday; all eight Skulls somewhere in packs.
+* Kept 2A6 balance seats (EMP, Spartan Laser, Delta Halo, Glassing, Fuel Rod). Trimmed lowest-impact fillers from packs only: `unsc_kizingo`, `unsc_m6d`, `cov_spectre`, `cov_shade`, `cov_jump_brute`, `cov_skirmisher`, `cov_elite_ranger` (still in `CARD_DB`).
+
+### Covenant pack tune (`v1.5-2A8`, PR #9 — do not merge yet)
+* **Goal:** Cov vs Flood / Cov vs Sen into 46–54% (2A7 was 44.4 / 44.3).
+* **Pack seats (exact):**
+  * **Vehicles:** … `cov_grunt_heavy`, `cov_drone_leader`, `neu_emp` (trimmed `cov_brute_stalker`; restored EMP density for Array).
+  * **Support:** … `cov_elite_ranger`, `neu_active_camo`, `neu_killtacular`, `neu_emp` (Ranger in for Engineer; EMP in for Plasma Overload — Overload remains in Flood packs for 1C-2a).
+  * **Weapons / Command / Chaos:** unchanged from 2A7 (Glassing + Delta in Command; EMP + Glassing + Delta in Chaos; Legendary/LASO + 5 Cov Skulls).
+* **Effect / AI (no ATK/DEF):**
+  * Elite Ranger → **Lv4** 2050/1600, `vsFloodBonus`, Ignition pops 1 face-up Continuous (prefer Array); AI same-turn ignition after summon.
+  * Overcharged EMP → destroys **opponent** face-up Equips only, then 1 opponent Continuous (no self-strip of Wraith/Ghost when answering Array).
+  * Cov AI holds Glassing/Overload for face-up Continuous; still allows Glassing orbital GY purge vs Flood; prefers Delta field vs Flood; EMP not fired for own-only Equips.
+
+### Ranger drawback + Flood vs Sen (`v1.5-2A9`, PR #9 — do not merge yet)
+* **Elite Ranger L4 1900-cap compliance:** keeps Lv4 **2050/1600**, `vsFloodBonus`, Continuous ignition. Drawback: **cannot attack the turn it is Normal Summoned/Set** (jetpack/EVA settle). Ladder note: ATK stays under Spec Ops (2100) / Ultra / Zealot / Honor Guard; summon-turn attack lock further prevents it from outracing Spec Ops/Ultra as an immediate beatstick. Named bosses remain above Honor Guard.
+* **Flood vs Sen (was 41.3%):**
+  * **Spore Burst:** may destroy 1 face-up Continuous (prefer Array) instead of an ATK≤1800 monster, then SS Infection Token.
+  * **Flood Biomass:** Ignition 1/TURN destroy 1 face-up opponent Continuous (prefer Array).
+  * **Infection Swarm pack:** `neu_skull_blackeye` → `neu_emp` (Black Eye remains in Ambush + Cov chaos).
+  * Flood AI: EMP/Spore/Overload + Biomass ignition vs Array; prefer Infested High Charity field vs Sentinel; prioritize Spark/Enforcer in battle.
+  * Kept: Fragile Biomass / banish-on-leave / Hive-Mind Collapse; Gravemind 3500/3500; no Flood ATK/DEF; no Sentinel nerfs; Index +4 / Maw +1 / Array rules unchanged.
+* **1000/matchup vs 2A8 (seed 42):**
+
+  | | UNSC | Cov | Flood | Sen |
+  |---|---:|---:|---:|---:|
+  | **UNSC** | 49.9 | 47.4 | 46.2 | 48.3 |
+  | **Cov** | 50.8 | 51.0 | **49.6** | **46.5** |
+  | **Flood** | **53.5** | 48.3 | 49.6 | **51.4** |
+  | **Sen** | 50.6 | 51.4 | 47.2 | 51.4 |
+
+  Array alt-win **24.4%**, avg fire **T12.7**, earliest **T7**, P1 WR **53.5%**. Headless Chrome: **PASS ✓**, empty issues.
 
 ### Phase 2 polish (optional, later)
 1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.

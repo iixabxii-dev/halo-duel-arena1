@@ -774,7 +774,7 @@
     id: "neu_emp", name: "Overcharged EMP", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
     url: "https://halo.wiki.gallery/images/c/cd/EMP_Pulse.jpg",
-    desc: "Destroy all face-up Equip Spells on the field. Then destroy 1 face-up Continuous Spell your opponent controls (EMP scramble vs hardlight / Array constructs)."
+    desc: "Destroy all face-up Equip Spells your opponent controls. Then destroy 1 face-up Continuous Spell your opponent controls (EMP scramble vs hardlight / Array constructs)."
   },
 
   // --- PASS 1C-2b: COMBAT SKULLS, LEGENDARY & LASO ---
@@ -957,7 +957,7 @@
     id: "fld_spore", name: "Spore Burst", faction: "Flood", cardType: "Spell", subType: "Normal",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/c/cf/H3_Voi_Infested.jpg",
-    desc: "Destroy 1 face-up opponent monster with ATK ≤ 1800, then Special Summon 1 Infection Form Token if able."
+    desc: "Destroy 1 face-up opponent monster with ATK ≤ 1800, OR destroy 1 face-up Continuous Spell your opponent controls (prefer Halo Array). Then Special Summon 1 Infection Form Token if able."
   },
   fld_infested_hc: {
     id: "fld_infested_hc", name: "Infested High Charity", faction: "Flood", cardType: "Spell", subType: "Field",
@@ -1135,7 +1135,7 @@
     id: "fld_biomass", name: "Flood Biomass", faction: "Flood", cardType: "Spell", subType: "Continuous",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
-    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK."
+    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK. Ignition (1/TURN): destroy 1 face-up Continuous Spell your opponent controls (biomass shorts hardlight / Array lattices)."
   },
   fld_bloom: {
     id: "fld_bloom", name: "Outbreak Bloom", faction: "Flood", cardType: "Trap", subType: "Normal",
@@ -1290,9 +1290,10 @@
   },
   cov_elite_ranger: {
     id: "cov_elite_ranger", name: "Elite Ranger", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 5, atk: 2050, def: 1600, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 4, atk: 2050, def: 1600, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
+    noAttackOnSummonTurn: true,
     url: "https://halo.wiki.gallery/images/8/84/H2A-SangheiliRanger.jpg",
-    desc: "1 Tribute. Aerial Sangheili Ranger. DUAL-WIELD. Below Ultra / Zealot on the Elite ladder."
+    desc: "Aerial Sangheili Ranger (Lv4 jetpack/EVA). Cannot attack the turn it is Normal Summoned or Set (jetpack deployment / EVA settle). DUAL-WIELD. +400 ATK when attacking Flood. Ignition: destroy 1 face-up Continuous Spell (prefer Array). Below Spec Ops (2100) / Ultra / Zealot on the Elite ladder — ATK under Spec Ops, and the summon-turn attack lock keeps it from outracing Spec Ops/Ultra as a beatstick."
   },
   cov_elite_ultra: {
     id: "cov_elite_ultra", name: "Elite Ultra", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
@@ -1415,8 +1416,8 @@
   UNSC: [
     {
       id: "unsc_vehicles", short: "VEH", icon: "🚙", name: "Vehicles Pack",
-      desc: "Armor, Reach/Mombasa, Warthog Run, Overcharged EMP, Archer & Desperate Measures",
-      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","neu_emp","unsc_archer"]
+      desc: "Armor, Reach/Mombasa, Warthog Run, Armory, Overcharged EMP, Archer & Desperate Measures",
+      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_armory","unsc_reach","unsc_mombasa","unsc_warthog_run","neu_emp","unsc_archer"]
     },
     {
       id: "unsc_weapons", short: "WPN", icon: "🔫", name: "Weapons Pack",
@@ -1435,42 +1436,42 @@
     },
     {
       id: "unsc_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Magnum, Spartan Laser, Overcharged EMP, Combat Skulls, Legendary & LASO",
-      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_m6d","unsc_spartan_laser","neu_emp","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch"]
+      desc: "MA5B/SPNKR/S2, Spartan Laser, EMP, Tilt/Catch/Famine Skulls, Legendary & LASO",
+      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_spartan_laser","neu_emp","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_famine"]
     }
   ],
   Covenant: [
     {
       id: "cov_vehicles", short: "VEH", icon: "🛸", name: "Vehicles Pack",
-      desc: "Brute Minor, Two Scarabs, Spectre/Shade, Jump Pack Brute & vehicles",
-      cards: ["cov_brute_minor","cov_twoscarabs","cov_scarab","cov_ghost","cov_banshee","cov_chopper","cov_wraith","cov_spectre","cov_shade","cov_jump_brute"]
+      desc: "Brute Minor, Two Scarabs, vehicles, Grunt Heavy, Drone Leader & EMP",
+      cards: ["cov_brute_minor","cov_twoscarabs","cov_scarab","cov_ghost","cov_banshee","cov_chopper","cov_wraith","cov_grunt_heavy","cov_drone_leader","neu_emp"]
     },
     {
       id: "cov_weapons", short: "WPN", icon: "⚔", name: "Weapons Pack",
-      desc: "Spec Ops, Ultra, Zealot, Tartarus, Coffins, Rite, Plasma & Needler",
+      desc: "Spec Ops, Ultra, Zealot, Jackal Shield, Tartarus, Coffins, Rite, Plasma, Fuel Rod & Needler",
       cards: ["cov_elite_specops","cov_elite_ultra","cov_elite_zealot","cov_jackal_shield","cov_tartarus","cov_elite_coffins","cov_rite_promotion","cov_plasma_rifle","cov_fuel_rod","cov_needler"]
     },
     {
       id: "cov_command", short: "CMD", icon: "★", name: "Command Pack",
-      desc: "Prophets, Chieftain, Mantle, Glassing Protocol & Sanghelios rites",
+      desc: "Prophets, Chieftain, Mantle, Glassing Protocol, Sanghelios rites & Delta Halo",
       cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_delta_halo"]
     },
     {
       id: "cov_support", short: "SUP", icon: "🛡", name: "Support Pack",
-      desc: "Drones, Engineer, Skirmisher, Ranger, Stalker, EMP & finishers",
-      cards: ["cov_drones","cov_skirmisher","cov_engineer","cov_drone_leader","cov_grunt_heavy","cov_brute_stalker","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","neu_emp"]
+      desc: "Drones, Elite Ranger (Array beam / Flood cauterize), finishers, Camo, EMP, Killtacular & Gravity Hammer",
+      cards: ["cov_drones","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","cov_jiralhanae_rage","cov_were_it_so_easy","cov_grav_hammer","neu_active_camo","neu_killtacular","neu_emp"]
     },
     {
       id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Gravity Hammer, EMP/Plasma overload, Glassing, Were It So Easy, Delta Halo vs Flood/stall",
-      cards: ["cov_grav_hammer","neu_active_camo","neu_legendary","neu_emp","neu_plasma_overload","cov_glassing","cov_were_it_so_easy","cov_delta_halo","neu_skull_mythic","neu_killtacular"]
+      desc: "Legendary + LASO, Cowbell/Black Eye/Mythic/Thunderstorm/Grunt Birthday Skulls, EMP, Glassing & Delta Halo",
+      cards: ["neu_legendary","neu_laso","neu_skull_cowbell","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","neu_emp","cov_glassing","cov_delta_halo"]
     }
   ],
   Flood: [
     {
       id: "fld_swarm", short: "SWM", icon: "🦠", name: "Infection Swarm",
-      desc: "Carrier/Tokens engine, Jenkins' Helmet Cam & infection tools",
-      cards: ["fld_jenkins", "fld_jenkins", "fld_jenkins", "fld_spore", "fld_infestation", "fld_spore_ambush", "neu_skull_famine", "neu_skull_blackeye", "fld_captive", "fld_swarmer"]
+      desc: "Carrier/Tokens engine, Spore (Array corrosion), EMP & infection tools",
+      cards: ["fld_jenkins", "fld_jenkins", "fld_jenkins", "fld_spore", "fld_infestation", "fld_spore_ambush", "neu_skull_famine", "neu_emp", "fld_captive", "fld_swarmer"]
     },
     {
       id: "fld_pure", short: "PUR", icon: "🧬", name: "Pure Forms",
@@ -1527,5 +1528,5 @@
   Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
   Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
 };
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A6' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A9' };
 });

@@ -548,7 +548,7 @@
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A6 CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A9 CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -1592,7 +1592,7 @@ const CARD_DB = {
     id: "neu_emp", name: "Overcharged EMP", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
     url: "https://halo.wiki.gallery/images/c/cd/EMP_Pulse.jpg",
-    desc: "Destroy all face-up Equip Spells on the field. Then destroy 1 face-up Continuous Spell your opponent controls (EMP scramble vs hardlight / Array constructs)."
+    desc: "Destroy all face-up Equip Spells your opponent controls. Then destroy 1 face-up Continuous Spell your opponent controls (EMP scramble vs hardlight / Array constructs)."
   },
 
   // --- PASS 1C-2b: COMBAT SKULLS, LEGENDARY & LASO ---
@@ -1775,7 +1775,7 @@ const CARD_DB = {
     id: "fld_spore", name: "Spore Burst", faction: "Flood", cardType: "Spell", subType: "Normal",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/c/cf/H3_Voi_Infested.jpg",
-    desc: "Destroy 1 face-up opponent monster with ATK ≤ 1800, then Special Summon 1 Infection Form Token if able."
+    desc: "Destroy 1 face-up opponent monster with ATK ≤ 1800, OR destroy 1 face-up Continuous Spell your opponent controls (prefer Halo Array). Then Special Summon 1 Infection Form Token if able."
   },
   fld_infested_hc: {
     id: "fld_infested_hc", name: "Infested High Charity", faction: "Flood", cardType: "Spell", subType: "Field",
@@ -1953,7 +1953,7 @@ const CARD_DB = {
     id: "fld_biomass", name: "Flood Biomass", faction: "Flood", cardType: "Spell", subType: "Continuous",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
-    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK."
+    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK. Ignition (1/TURN): destroy 1 face-up Continuous Spell your opponent controls (biomass shorts hardlight / Array lattices)."
   },
   fld_bloom: {
     id: "fld_bloom", name: "Outbreak Bloom", faction: "Flood", cardType: "Trap", subType: "Normal",
@@ -2108,9 +2108,10 @@ const CARD_DB = {
   },
   cov_elite_ranger: {
     id: "cov_elite_ranger", name: "Elite Ranger", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 5, atk: 2050, def: 1600, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 4, atk: 2050, def: 1600, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
+    noAttackOnSummonTurn: true,
     url: "https://halo.wiki.gallery/images/8/84/H2A-SangheiliRanger.jpg",
-    desc: "1 Tribute. Aerial Sangheili Ranger. DUAL-WIELD. Below Ultra / Zealot on the Elite ladder."
+    desc: "Aerial Sangheili Ranger (Lv4 jetpack/EVA). Cannot attack the turn it is Normal Summoned or Set (jetpack deployment / EVA settle). DUAL-WIELD. +400 ATK when attacking Flood. Ignition: destroy 1 face-up Continuous Spell (prefer Array). Below Spec Ops (2100) / Ultra / Zealot on the Elite ladder — ATK under Spec Ops, and the summon-turn attack lock keeps it from outracing Spec Ops/Ultra as a beatstick."
   },
   cov_elite_ultra: {
     id: "cov_elite_ultra", name: "Elite Ultra", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
@@ -2235,8 +2236,8 @@ const FACTION_PACKS = {
   UNSC: [
     {
       id: "unsc_vehicles", short: "VEH", icon: "🚙", name: "Vehicles Pack",
-      desc: "Armor, Reach/Mombasa, Warthog Run, Overcharged EMP, Archer & Desperate Measures",
-      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","neu_emp","unsc_archer"]
+      desc: "Armor, Reach/Mombasa, Warthog Run, Armory, Overcharged EMP, Archer & Desperate Measures",
+      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_armory","unsc_reach","unsc_mombasa","unsc_warthog_run","neu_emp","unsc_archer"]
     },
     {
       id: "unsc_weapons", short: "WPN", icon: "🔫", name: "Weapons Pack",
@@ -2255,42 +2256,42 @@ const FACTION_PACKS = {
     },
     {
       id: "unsc_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Magnum, Spartan Laser, Overcharged EMP, Combat Skulls, Legendary & LASO",
-      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_m6d","unsc_spartan_laser","neu_emp","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch"]
+      desc: "MA5B/SPNKR/S2, Spartan Laser, EMP, Tilt/Catch/Famine Skulls, Legendary & LASO",
+      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_spartan_laser","neu_emp","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_famine"]
     }
   ],
   Covenant: [
     {
       id: "cov_vehicles", short: "VEH", icon: "🛸", name: "Vehicles Pack",
-      desc: "Brute Minor, Two Scarabs, Spectre/Shade, Jump Pack Brute & vehicles",
-      cards: ["cov_brute_minor","cov_twoscarabs","cov_scarab","cov_ghost","cov_banshee","cov_chopper","cov_wraith","cov_spectre","cov_shade","cov_jump_brute"]
+      desc: "Brute Minor, Two Scarabs, vehicles, Grunt Heavy, Drone Leader & EMP",
+      cards: ["cov_brute_minor","cov_twoscarabs","cov_scarab","cov_ghost","cov_banshee","cov_chopper","cov_wraith","cov_grunt_heavy","cov_drone_leader","neu_emp"]
     },
     {
       id: "cov_weapons", short: "WPN", icon: "⚔", name: "Weapons Pack",
-      desc: "Spec Ops, Ultra, Zealot, Tartarus, Coffins, Rite, Plasma & Needler",
+      desc: "Spec Ops, Ultra, Zealot, Jackal Shield, Tartarus, Coffins, Rite, Plasma, Fuel Rod & Needler",
       cards: ["cov_elite_specops","cov_elite_ultra","cov_elite_zealot","cov_jackal_shield","cov_tartarus","cov_elite_coffins","cov_rite_promotion","cov_plasma_rifle","cov_fuel_rod","cov_needler"]
     },
     {
       id: "cov_command", short: "CMD", icon: "★", name: "Command Pack",
-      desc: "Prophets, Chieftain, Mantle, Glassing Protocol & Sanghelios rites",
+      desc: "Prophets, Chieftain, Mantle, Glassing Protocol, Sanghelios rites & Delta Halo",
       cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_delta_halo"]
     },
     {
       id: "cov_support", short: "SUP", icon: "🛡", name: "Support Pack",
-      desc: "Drones, Engineer, Skirmisher, Ranger, Stalker, EMP & finishers",
-      cards: ["cov_drones","cov_skirmisher","cov_engineer","cov_drone_leader","cov_grunt_heavy","cov_brute_stalker","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","neu_emp"]
+      desc: "Drones, Elite Ranger (Array beam / Flood cauterize), finishers, Camo, EMP, Killtacular & Gravity Hammer",
+      cards: ["cov_drones","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","cov_jiralhanae_rage","cov_were_it_so_easy","cov_grav_hammer","neu_active_camo","neu_killtacular","neu_emp"]
     },
     {
       id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Gravity Hammer, EMP/Plasma overload, Glassing, Were It So Easy, Delta Halo vs Flood/stall",
-      cards: ["cov_grav_hammer","neu_active_camo","neu_legendary","neu_emp","neu_plasma_overload","cov_glassing","cov_were_it_so_easy","cov_delta_halo","neu_skull_mythic","neu_killtacular"]
+      desc: "Legendary + LASO, Cowbell/Black Eye/Mythic/Thunderstorm/Grunt Birthday Skulls, EMP, Glassing & Delta Halo",
+      cards: ["neu_legendary","neu_laso","neu_skull_cowbell","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","neu_emp","cov_glassing","cov_delta_halo"]
     }
   ],
   Flood: [
     {
       id: "fld_swarm", short: "SWM", icon: "🦠", name: "Infection Swarm",
-      desc: "Carrier/Tokens engine, Jenkins' Helmet Cam & infection tools",
-      cards: ["fld_jenkins", "fld_jenkins", "fld_jenkins", "fld_spore", "fld_infestation", "fld_spore_ambush", "neu_skull_famine", "neu_skull_blackeye", "fld_captive", "fld_swarmer"]
+      desc: "Carrier/Tokens engine, Spore (Array corrosion), EMP & infection tools",
+      cards: ["fld_jenkins", "fld_jenkins", "fld_jenkins", "fld_spore", "fld_infestation", "fld_spore_ambush", "neu_skull_famine", "neu_emp", "fld_captive", "fld_swarmer"]
     },
     {
       id: "fld_pure", short: "PUR", icon: "🧬", name: "Pure Forms",
@@ -2939,6 +2940,9 @@ function getMaxAttacks(mon) {
 
 function canMonsterAttack(mon, targetIsDirect = false, targetMon = null) {
   if (!mon || mon.faceDown || mon.pos !== "ATK") return false;
+  const dAtk = getCardDef(mon);
+  // Elite Ranger jetpack/EVA settle: cannot attack the turn it was Normal Summoned/Set
+  if (state && (dAtk.noAttackOnSummonTurn || mon.id === "cov_elite_ranger") && mon.summonTurn === state.turn) return false;
   const eqs = getEquipsForMonster(mon.owner, mon.uid);
   // SPNKR with 0 ammo cannot attack (equip should already be gone, but guard)
   const spnkr = eqs.find(e => e.st.id === "unsc_spnkr");
@@ -3390,7 +3394,7 @@ function startTurn(side, isFirstTurn = false) {
     }
   }
   // Standby Array ticks skip the absolute first turn of the match (nothing is live yet).
-  // Draw Phase: BOTH players draw 1 on their first turn (v1.5-2A6 first-player parity rule).
+  // Draw Phase: BOTH players draw 1 on their first turn (v1.5-2A9 first-player parity rule).
   // Battle Phase still blocked on turn === 1.
   if (!isFirstTurn) {
     tickHaloArrayStandby();
@@ -4126,6 +4130,7 @@ const IGNITION_LABELS = {
   unsc_jun: "★ Jun Ignition: 400 Sniper Burn",
   unsc_jorge: "★ Jorge Ignition: Tribute → Banish",
   cov_truth: "★ Truth: Search Cov S/T OR pop Continuous",
+  cov_elite_ranger: "★ Ranger Ignition: Pop Continuous",
   unsc_romeo: "★ Romeo Ignition: 400 Sniper Burn",
   unsc_mickey: "★ Mickey Ignition: Pop Set S/T",
   sen_constructor: "★ Constructor: Repair Ally +400 DEF / +400 LP",
@@ -4185,6 +4190,10 @@ function canActivateIgnition(side, mon) {
     const o = oppSide(side);
     const hasCont = state[o].st.some(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
     return getTruthTargets(side).length > 0 || hasCont;
+  }
+  if (mon.id === "cov_elite_ranger") {
+    const o = oppSide(side);
+    return state[o].st.some(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
   }
   if (mon.id === "sen_constructor") return activeMonsters(side).some(m => m.uid !== mon.uid && !m.faceDown && hasTag(m, "Sentinel"));
   if (mon.id === "unsc_halsey") return true;
@@ -4331,6 +4340,17 @@ async function activateMonsterIgnition(side, monUid) {
     };
     if (side === "player") pickIgnitionTarget("Jorge-052 — Tribute Self to Banish 1 Target", targets, resolveJorge);
     else await resolveJorge(pickJorgeTargetAI(targets, mon));
+  } else if (mon.id === "cov_elite_ranger") {
+    const opp = oppSide(side);
+    let contIdx = state[opp].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+    if (contIdx === -1) contIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+    if (contIdx === -1) return;
+    mon.ignitionUsedTurn = state.turn;
+    const gone = getCardDef(state[opp].st[contIdx]).name;
+    destroyST(opp, contIdx, true, "Elite Ranger");
+    logMsg(`Elite Ranger overcharged a beam → destroyed ${gone}!`, { cls: side, tag: "RANGER", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("IGNITION", "Ranger Beam!", `Destroyed ${gone}.`, "wipe");
+    renderAll();
   } else if (mon.id === "cov_truth") {
     const opp = oppSide(side);
     const contIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
@@ -4750,11 +4770,21 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
   // --- PHASE 2A / v1.4 ARCHIVE SPELLS ---
   if (d.id === "fld_spore") {
     const targets = activeMonsters(opp).filter(m => !m.faceDown && getEffectiveStats(m, opp).atk <= 1800);
+    let contIdx = state[opp].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+    if (contIdx === -1) contIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+    if (!targets.length && contIdx === -1) { if (side === "player") showToast("No ATK≤1800 monster or face-up Continuous to Spore."); return; }
     removeCard(); s.gy.push(card);
-    if (targets.length) {
+    // Prefer Array/Continuous when present (Sentinel answer); else hit low-ATK body
+    if (contIdx !== -1 && (side === "ai" || !targets.length || state[opp].st[contIdx].id === "sen_array")) {
+      const gone = getCardDef(state[opp].st[contIdx]).name;
+      destroyST(opp, contIdx, true, "Spore Burst");
+      logMsg(`Spore Burst corroded ${gone}!`, { cls: side, tag: "SPORE", tagCls: "lt-wipe", isKey: true });
+    } else if (targets.length) {
       const picked = targets.sort((a, b) => getEffectiveStats(b, opp).atk - getEffectiveStats(a, opp).atk)[0];
       const di = state[opp].monsters.findIndex(x => x && x.uid === picked.uid);
       if (di !== -1) await tryDestroyMonster(opp, di, { byBattle: false, cause: "Spore Burst" });
+    } else if (contIdx !== -1) {
+      destroyST(opp, contIdx, true, "Spore Burst");
     }
     spawnInfectionTokens(side, 1, "Spore Burst");
     renderAll(); return;
@@ -5580,9 +5610,7 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
 
   if (d.id === "neu_emp") {
     const hits = [];
-    for (const sd of ["player", "ai"]) {
-      state[sd].st.forEach((st, idx) => { if (st && !st.faceDown && getCardDef(st).subType === "Equip") hits.push({ sd, idx }); });
-    }
+    state[opp].st.forEach((st, idx) => { if (st && !st.faceDown && getCardDef(st).subType === "Equip") hits.push({ sd: opp, idx }); });
     const hasCont = state[opp].st.some(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
     if (hits.length === 0 && !hasCont) return;
     removeCard(); s.gy.push(card);
@@ -5594,8 +5622,8 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
       contName = getCardDef(state[opp].st[contIdx]).name;
       destroyST(opp, contIdx, true, "Overcharged EMP");
     }
-    logMsg(`Overcharged EMP → Destroyed ${hits.length} Equip(s)${contName ? " + Continuous " + contName : ""}!`, { cls: side, tag: "EMP", tagCls: "lt-wipe", isKey: true });
-    pushActionCallout("OVERCHARGED EMP", "Systems Offline!", hits.length + " Equip(s)" + (contName ? " + Continuous scramble." : " destroyed."), "wipe");
+    logMsg(`Overcharged EMP → Destroyed ${hits.length} opponent Equip(s)${contName ? " + Continuous " + contName : ""}!`, { cls: side, tag: "EMP", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("OVERCHARGED EMP", "Systems Offline!", hits.length + " opponent Equip(s)" + (contName ? " + Continuous scramble." : " destroyed."), "wipe");
     renderAll(); return;
   }
 }
@@ -6101,6 +6129,25 @@ async function runAITurn(myMatchId) {
       spellsUsed += await runSentinelArrayPlan("ai", diffCfg.spellCap, tried);
       await sleep(getAIDelay()); if (!alive()) return;
     }
+    // Flood: prioritize EMP / Spore / Overload vs Array/Continuous before other spells
+    if (!sentinelPlan && ai.faction === "Flood" && spellsUsed < diffCfg.spellCap) {
+      const oppHasCont = state.player.st.some(st => st && !st.faceDown && (st.id === "sen_array" || getCardDef(st).subType === "Continuous"));
+      if (oppHasCont) {
+        for (const id of ["neu_emp", "fld_spore", "neu_plasma_overload"]) {
+          if (spellsUsed >= diffCfg.spellCap) break;
+          const c = ai.hand.find(x => x.id === id && !tried.has(x.uid));
+          if (!c) continue;
+          tried.add(c.uid);
+          const prevLen = ai.hand.length;
+          await activateSpell("ai", c.uid, "hand"); spellsUsed++;
+          await sleep(getAIDelay()); if (!alive()) return;
+          if (ai.hand.length === prevLen) break;
+        }
+      }
+      // Biomass ignition vs Array while face-up
+      const bio = ai.st.find(st => st && !st.faceDown && st.id === "fld_biomass" && canActivateBiomassIgnition("ai", st));
+      if (bio) { activateBiomassIgnition("ai", bio.uid); await sleep(getAIDelay()); if (!alive()) return; }
+    }
     // UNSC: prioritize EMP / Archer / Boom vs face-up Array / Spark before other spells
     if (!sentinelPlan && ai.faction === "UNSC" && spellsUsed < diffCfg.spellCap) {
       const oppHasArray = !!findHaloArrayCard("player");
@@ -6119,6 +6166,37 @@ async function runAITurn(myMatchId) {
         if (ai.hand.length === prevLen) break;
       }
     }
+    // Covenant: hold Glassing/Overload for face-up Continuous (Array); EMP also answers opp Equips.
+    // Vs Flood with no Continuous: still fire Glassing for orbital GY purge.
+    if (!sentinelPlan && ai.faction === "Covenant" && spellsUsed < diffCfg.spellCap) {
+      const oppHasCont = state.player.st.some(st => st && !st.faceDown && (st.id === "sen_array" || getCardDef(st).subType === "Continuous"));
+      const oppHasEquip = state.player.st.some(st => st && !st.faceDown && getCardDef(st).subType === "Equip");
+      const vsFlood = state.player.faction === "Flood" || activeMonsters("player").some(m => hasTag(m, "Flood"));
+      const order = oppHasCont ? ["neu_emp", "cov_glassing", "neu_plasma_overload"]
+        : (oppHasEquip ? ["neu_emp"] : (vsFlood ? ["cov_glassing"] : []));
+      for (const id of order) {
+        if (spellsUsed >= diffCfg.spellCap) break;
+        const c = ai.hand.find(x => x.id === id && !tried.has(x.uid));
+        if (!c) continue;
+        tried.add(c.uid);
+        const prevLen = ai.hand.length;
+        await activateSpell("ai", c.uid, "hand"); spellsUsed++;
+        await sleep(getAIDelay()); if (!alive()) return;
+        if (ai.hand.length === prevLen) break;
+      }
+    }
+    // Covenant vs Flood: prefer Delta Halo field before other Fields
+    if (!sentinelPlan && ai.faction === "Covenant") {
+      const vsFlood = state.player.faction === "Flood" || activeMonsters("player").some(m => hasTag(m, "Flood"));
+      if (vsFlood) {
+        const delta = ai.hand.find(c => c.id === "cov_delta_halo" && !tried.has(c.uid));
+        if (delta && (!state.field || state.field.id !== "cov_delta_halo")) {
+          tried.add(delta.uid);
+          await activateSpell("ai", delta.uid, "hand"); spellsUsed++;
+          await sleep(getAIDelay()); if (!alive()) return;
+        }
+      }
+    }
     while (spellsUsed < diffCfg.spellCap) {
       const sp = ai.hand.find(c => {
         if (tried.has(c.uid)) return false;
@@ -6127,6 +6205,13 @@ async function runAITurn(myMatchId) {
         // Sentinel plan already handled Array/Ark/Index/Maw/Ward/Lure — skip re-picking those
         if (sentinelPlan && ["sen_array","sen_ark","sen_index","sen_maw","sen_monitor_ward","sen_lure","sen_quarantine"].includes(d.id)) return false;
         if (d.subType === "Field") return true;
+        // EMP / Glassing / Overload: only when opp has Continuous (Array) or (EMP) opp Equips — hold for Array race
+        if (d.id === "neu_emp" || d.id === "cov_glassing" || d.id === "neu_plasma_overload") {
+          const oppHasCont = state.player.st.some(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+          const oppHasEquip = state.player.st.some(st => st && !st.faceDown && getCardDef(st).subType === "Equip");
+          if (d.id === "neu_emp") { if (!oppHasCont && !oppHasEquip) return false; }
+          else if (!oppHasCont) return false;
+        }
         if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive", "cov_elite_coffins", "cov_pink_mist", "cov_grunt_suicide", "cov_jiralhanae_rage", "cov_swords_sanghelios", "cov_rite_promotion", "cov_mantle_arbiter", "neu_respawn", "neu_from_grave", "neu_killtacular", "neu_assassination", "neu_plasma_overload", "neu_emp", "neu_plasma_nade", "neu_splatter", "neu_skyjack", "neu_active_camo", "neu_legendary", "fld_spore", "fld_dispersal", "fld_infestation", "fld_monument", "fld_floodgate", "sen_containment", "sen_pulse", "sen_assembler", "sen_index", "sen_maw", "sen_delta", "sen_monitor_ward"].includes(d.id)) return true;
         if ((d.subType === "Continuous" || ["neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_cowbell","neu_skull_famine","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","fld_biomass","sen_array","sen_quarantine"].includes(d.id)) && firstEmptySlot(ai.st) !== -1) return true;
         if (d.id === "cov_twoscarabs" && firstEmptySlot(ai.monsters) !== -1) return true;
@@ -6146,11 +6231,15 @@ async function runAITurn(myMatchId) {
     }
 
     if (!ai.normalSummonUsed) {
+      const vsFloodBoard = state.player.faction === "Flood" || activeMonsters("player").some(m => hasTag(m, "Flood"));
+      const vsSenBoard = state.player.faction === "Sentinel" || !!findHaloArrayCard("player");
       const mons = ai.hand.filter(c => getCardDef(c).cardType === "Monster").map(c => ({ c, d: getCardDef(c), cost: requiredTributes(getCardDef(c).level || 4) }))
         .filter(x => x.cost <= countMonsters("ai") && (x.cost > 0 || firstEmptySlot(ai.monsters) !== -1))
         .sort((a, b) => {
           if (sentinelPlan) return aiSentinelSummonScore(b.d) - aiSentinelSummonScore(a.d);
-          const score = (d) => (d.atk || 0) + (d.activeCamo ? 80 : 0) + (d.id === "cov_honorguard" ? 60 : 0) + (d.dualWield ? 25 : 0);
+          const score = (d) => (d.atk || 0) + (d.activeCamo ? 80 : 0) + (d.id === "cov_honorguard" ? 60 : 0) + (d.dualWield ? 25 : 0)
+            + (vsFloodBoard && (d.vsFloodBonus || d.banishesFloodByBattle) ? 500 : 0)
+            + (vsSenBoard && (d.id === "cov_truth" || d.id === "cov_elite_ranger") ? 800 : 0);
           return score(b.d) - score(a.d);
         });
       if (mons.length > 0) {
@@ -6452,8 +6541,37 @@ function renderBoardRow(containerId, slots, side, label) {
       if (side === "player" && label === "MON") openFieldMonPopover(e, inst);
       if (side === "player" && label === "S/T" && inst.faceDown) openSetSpellPopover(e, inst);
       else if (side === "player" && label === "S/T" && inst.id === "cov_wraith") openEquipIgnitionPopover(e, inst);
+      else if (side === "player" && label === "S/T" && !inst.faceDown && inst.id === "fld_biomass") openBiomassIgnitionPopover(e, inst);
     };
   });
+}
+
+function canActivateBiomassIgnition(side, st) {
+  if (!state || state.gameOver || !st || st.faceDown || st.id !== "fld_biomass") return false;
+  if (state.active !== side || state.phase === "BP" || st.ignitionUsedTurn === state.turn) return false;
+  const opp = oppSide(side);
+  return state[opp].st.some(x => x && !x.faceDown && getCardDef(x).subType === "Continuous");
+}
+
+function activateBiomassIgnition(side, stUid) {
+  const s = getSide(side);
+  const st = s.st.find(x => x && x.uid === stUid);
+  if (!canActivateBiomassIgnition(side, st)) return;
+  const opp = oppSide(side);
+  let contIdx = state[opp].st.findIndex(x => x && !x.faceDown && x.id === "sen_array");
+  if (contIdx === -1) contIdx = state[opp].st.findIndex(x => x && !x.faceDown && getCardDef(x).subType === "Continuous");
+  if (contIdx === -1) return;
+  st.ignitionUsedTurn = state.turn;
+  const gone = getCardDef(state[opp].st[contIdx]).name;
+  destroyST(opp, contIdx, true, "Flood Biomass");
+  logMsg(`Flood Biomass shorted ${gone}!`, { cls: side, tag: "BIOMASS", tagCls: "lt-wipe", isKey: true });
+  pushActionCallout("IGNITION", "Biomass Short!", `Destroyed ${gone}.`, "wipe");
+  renderAll();
+}
+
+function openBiomassIgnitionPopover(e, st) {
+  if (!canActivateBiomassIgnition("player", st)) return;
+  showPopover(e, "Flood Biomass", [{ label: "★ Biomass: Pop Continuous", fn: () => activateBiomassIgnition("player", st.uid) }]);
 }
 
 function showPopover(e, title, buttons) {
@@ -6596,7 +6714,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2A6 PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2A9 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -6753,6 +6871,17 @@ function runSelfCheck() {
   }
   if (!CARD_DB.cov_honorguard || !CARD_DB.cov_honorguard.dualWield || CARD_DB.cov_honorguard.level < 6) issues.push("Honor Guard must be Lv6+ DUAL-WIELD standard Elite");
   if (!(CARD_DB.cov_honorguard.atk < CARD_DB.cov_arbiter.atk) || !(CARD_DB.cov_honorguard.atk < CARD_DB.cov_scarab.atk)) issues.push("Honor Guard must sit below named/boss ATK");
+  // Elite Ranger L4 >1900 must keep a real drawback (no attack on summon turn) and stay under Spec Ops ATK
+  if (!CARD_DB.cov_elite_ranger || CARD_DB.cov_elite_ranger.level !== 4 || CARD_DB.cov_elite_ranger.atk !== 2050 || CARD_DB.cov_elite_ranger.def !== 1600) {
+    issues.push("Elite Ranger must remain Lv4 2050/1600");
+  } else {
+    if (!CARD_DB.cov_elite_ranger.noAttackOnSummonTurn && !/cannot attack the turn/i.test(CARD_DB.cov_elite_ranger.desc || "")) {
+      issues.push("Elite Ranger L4 >1900 needs summon-turn attack lock drawback");
+    }
+    if (!(CARD_DB.cov_elite_ranger.atk < CARD_DB.cov_elite_specops.atk)) issues.push("Elite Ranger ATK must stay below Spec Ops");
+    if (!CARD_DB.cov_elite_ranger.vsFloodBonus) issues.push("Elite Ranger must keep vsFloodBonus");
+    if (!IGNITION_LABELS.cov_elite_ranger) issues.push("Elite Ranger Continuous ignition missing");
+  }
 
   // Deck preview side-key wiring (player vs ai must resolve different factions when set that way)
   const savedFac = [setupPlFaction, setupAiFaction, setupPlPacks.slice(), setupAiPacks.slice(), setupAiPackMode];
@@ -6960,21 +7089,21 @@ function runSelfCheck() {
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2A6 PASS ✓";
+    badge.textContent = "v1.5-2A9 PASS ✓";
     badge.title = "Pass 2A3 (Flood/Forerunner v1.4 archive) verified: card art accuracy (Halopedia CDN defaults; localStorage overrides win) + 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; prior 1C content retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2A6 WARN";
+    badge.textContent = "v1.5-2A9 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A6 self-diagnostic checks passed!</div>
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A9 self-diagnostic checks passed!</div>
        <div style="font-size:12px;color:#cbd5e1;">• Phase 2A3: Flood + Halo Array (Forerunner) v1.4 archive rebuild<br>• Array Continuous both-Standby +20 win; Gravemind 3500 apex exception<br>• UNSC Blue Team / Covenant Ultra gap cards • Flood lore weakness (Flamer/Shotgun/Sentinel)<br>• Card art accuracy pass retained<br>• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2A6 System Diagnostics", html, false);
+  openUiModal("v1.5-2A9 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }

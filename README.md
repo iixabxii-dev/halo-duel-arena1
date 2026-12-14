@@ -8,10 +8,17 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Version
 
-Current build: **v1.5-2A2 PASS** (Flood & Sentinel factions + UNSC/Covenant gap cards).
+Current build: **v1.5-2A9 PASS** (Ranger L4 drawback + Flood vs Sen Array tech).
 
 ## Changelog
 
+- **v1.5-2A9** — Elite Ranger keeps Lv4 2050/1600 with jetpack/EVA **cannot-attack-on-summon-turn** drawback (still below Spec Ops); Flood Spore/Biomass Continuous answers + EMP in Infection Swarm; Flood AI prioritizes Array pops. 1000/matchup: Flood vs Sen **51.4%** (was 41.3); Flood vs UNSC **53.5**; Cov vs Flood/Sen **49.6/46.5**. Diagnostics PASS (empty).
+- **v1.5-2A8** — Covenant pack/effect tune: Elite Ranger restored (Lv4, vsFlood + Continuous ignition), EMP opp-Equips-only + seats in Vehicles/Support/Chaos, AI holds Glassing for Array (Flood purge still allowed). 1000/matchup: Cov vs Flood/Sen **46.8/46.8** (was 44.4/44.3). Diagnostics PASS (empty).
+- **v1.5-2A7** — Restored 1C pack seats required by boot diagnostics (UNSC Armory, Jiralhanae Rage, chaos Skulls + Legendary/LASO) without loosening checks; kept 2A6 EMP/Delta/Laser anti-Array seats.
+- **v1.5-2A6** — Soft-spot balance: UNSC anti-Array tech, Array T7 fire floor, first player draws on turn 1; 1000-game matrix re-run.
+- **v1.5-2A5** — Maw +1, Array-up Index/Maw AI, Covenant Flood/stall tech.
+- **v1.5-2A4** — Sentinel Array AI plan + defense pack tune.
+- **v1.5-2A3** — Flood + Halo Array rebuilt to v1.4 archive on the balance branch.
 - **v1.5-2A2** — Restored Desperate Measures / Two Scarabs / Glassing Protocol to selectable packs; visual art audit fixes for Flood, Sentinel, and gap cards (Halopedia CDN).
 - **v1.5-2A** — Flood Infestation & Sentinel Network playable factions (30-core + 5 packs). Halo Array Activation alternate win. UNSC Blue Team / gap roster and Covenant Ultra ladder slot. Flood lore weakness vs Flamethrower, Shotgun, and Sentinels.
 - **v1.5-1C2B-ART** — Audited default card art vs names; mismatched art swapped to Halopedia CDN images (or accurate icons). Live localStorage art overrides still win.
