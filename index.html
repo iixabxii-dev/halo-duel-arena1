@@ -548,7 +548,7 @@
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A2 CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A6 CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -903,7 +903,7 @@ const CARD_DB = {
     level: 4, atk: 1600, def: 1800, tags: ["UNSC", "Spartan", "Noble"],
     url: "https://halo.wiki.gallery/images/7/74/HTMCC-HR_Visegrad_Kat_1.png",
     altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
-    desc: "1/TURN IGNITION: Destroy 1 face-up Equip Spell or Field Spell your opponent controls (its effect is negated as it leaves the field).",
+    desc: "1/TURN IGNITION: Destroy 1 face-up Equip, Field, or Continuous Spell your opponent controls (network hack — answers Halo Array / Forerunner Continuous stalls).",
     quote: "\"Give me a minute with their network.\""
   },
   unsc_jun: {
@@ -940,9 +940,9 @@ const CARD_DB = {
   },
   unsc_chief: {
     id: "unsc_chief", name: "Master Chief (Spartan-117)", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 8, atk: 2800, def: 2400, tags: ["UNSC", "Spartan"], dualWield: true,
+    level: 8, atk: 2800, def: 2400, tags: ["UNSC", "Spartan"], dualWield: true, vsFloodBonus: true, banishesFloodByBattle: true,
     url: "https://halo.wiki.gallery/images/0/08/H3_-_Concept_-_Master_chief.jpg", crop: "crop-portrait",
-    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). 1/TURN, cannot be destroyed by card effects. FUSION material for Master Chief & Cortana.",
+    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). 1/TURN, cannot be destroyed by card effects. +400 ATK when attacking Flood; Flood destroyed by this card's battle are banished (Spartan Flood purge). FUSION material for Master Chief & Cortana.",
     quote: "\"I need a weapon.\""
   },
 
@@ -1095,9 +1095,9 @@ const CARD_DB = {
   },
   cov_red_elite: {
     id: "cov_red_elite", name: "Red Elite", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 1950, def: 1600, tags: ["Covenant", "Elite"],
+    level: 4, atk: 1950, def: 1600, tags: ["Covenant", "Elite"], vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/2/20/RedEliteHale1.jpg", crop: "crop-blitz-framed",
-    desc: "Sangheili Major — slightly stronger than Blue Elite on the Covenant power ladder."
+    desc: "Sangheili Major — slightly stronger than Blue Elite on the Covenant power ladder. +400 ATK when attacking Flood."
   },
   cov_brute: {
     id: "cov_brute", name: "Brute Captain", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
@@ -1107,9 +1107,9 @@ const CARD_DB = {
   },
   cov_honorguard: {
     id: "cov_honorguard", name: "Honor Guard", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 6, atk: 2550, def: 2100, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 6, atk: 2550, def: 2100, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
-    desc: "1 Tribute. Strongest standard Elite (just below named characters & bosses). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). All other face-up Elite monsters you control gain +300 ATK. 1/TURN: If this card would be destroyed by battle, it is not destroyed.",
+    desc: "1 Tribute. Strongest standard Elite (just below named characters & bosses). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). All other face-up Elite monsters you control gain +300 ATK. 1/TURN: If this card would be destroyed by battle, it is not destroyed. +400 ATK when attacking Flood.",
     quote: "\"For the High Council!\""
   },
   cov_hunters: {
@@ -1127,9 +1127,9 @@ const CARD_DB = {
   },
   cov_arbiter: {
     id: "cov_arbiter", name: "The Arbiter", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 8, atk: 2800, def: 2300, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 8, atk: 2800, def: 2300, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true, banishesFloodByBattle: true,
     url: "https://halo.wiki.gallery/images/f/fc/Blitz_Arbiter.png", crop: "crop-blitz-framed",
-    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). FUSION material for Arbiter & Shipmaster.",
+    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). FUSION material for Arbiter & Shipmaster. +400 ATK vs Flood; Flood destroyed by this card's battle are banished (Delta Halo purge).",
     quote: "\"Were it so easy.\""
   },
   cov_scarab: {
@@ -1142,18 +1142,18 @@ const CARD_DB = {
   // --- PASS 1B-2b: EXPANDED COVENANT RANKS & BRUTES ---
   cov_elite_specops: {
     id: "cov_elite_specops", name: "Elite Spec Ops", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 2100, def: 1650, tags: ["Covenant", "Elite"], dualWield: true, activeCamo: true,
+    level: 4, atk: 2100, def: 1650, tags: ["Covenant", "Elite"], dualWield: true, activeCamo: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/2/2a/H2A_SpecOps_Sangheili.png",
     altUrls: ["https://www.halopedia.org/images/c/c7/HTMCC-HR_SpecOps_Elite_Portrait.png"], crop: "crop-portrait",
-    desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). ACTIVE CAMO: Once per turn, the first opponent's Spell/Trap that would target this card is negated, and that Spell/Trap is destroyed.",
+    desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). ACTIVE CAMO: Once per turn, the first opponent's Spell/Trap that would target this card is negated, and that Spell/Trap is destroyed. +400 ATK when attacking Flood.",
     quote: "\"Leave no trace of them.\""
   },
   cov_elite_zealot: {
     id: "cov_elite_zealot", name: "Elite Zealot", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 6, atk: 2450, def: 1900, tags: ["Covenant", "Elite"], dualWield: true, piercing: true,
+    level: 6, atk: 2450, def: 1900, tags: ["Covenant", "Elite"], dualWield: true, piercing: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/5/54/HTMCC-HR_Zealot_BXR.png",
     altUrls: ["https://halo.wiki.gallery/images/0/00/HR_Sangheili_Zealot_Screenshot.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. Mid-ladder Elite above Spec Ops. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage.",
+    desc: "1 Tribute. Mid-ladder Elite above Spec Ops. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage. +400 ATK when attacking Flood.",
     quote: "\"For the glory of the Covenant!\""
   },
   cov_jackal_shield: {
@@ -1192,7 +1192,7 @@ const CARD_DB = {
     level: 5, atk: 1400, def: 2100, tags: ["Covenant", "Prophet"],
     url: "https://halo.wiki.gallery/images/b/b5/HTMCC-H2A_Truth_3.png",
     altUrls: ["https://www.halopedia.org/images/e/ed/Truth_close.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. 1/TURN IGNITION: Add 1 Covenant Spell or Trap from your Deck to your hand.",
+    desc: "1 Tribute. 1/TURN IGNITION: Add 1 Covenant Spell or Trap from your Deck to your hand, OR destroy 1 face-up Continuous Spell your opponent controls (heresy against the Journey — hits Array stalls).",
     quote: "\"The Great Journey awaits the faithful.\""
   },
   cov_drones: {
@@ -1283,7 +1283,7 @@ const CARD_DB = {
     id: "cov_sword", name: "Energy Sword", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Weapon"],
     url: "https://halo.wiki.gallery/images/2/26/H2-EnergySword.jpg", crop: "crop-blitz-framed",
-    desc: "WEAPON EQUIP: +500 ATK and PIERCING."
+    desc: "WEAPON EQUIP: +500 ATK and PIERCING. Extra +400 ATK when battling Flood."
   },
 
   // --- COVENANT TRAPS ---
@@ -1391,7 +1391,7 @@ const CARD_DB = {
     id: "unsc_boom_headshot", name: "Boom, Headshot", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
     url: "https://halo.wiki.gallery/images/7/75/Headshot%21.png",
-    desc: "Destroy 1 face-up opponent monster with DEF ≤ 1600, then deal 400 BURN damage."
+    desc: "Destroy 1 face-up opponent monster with DEF ≤ 1600, OR 1 face-up Sentinel/Forerunner with DEF ≤ 2000 (Monitor-hunting headshot — hits 343 Guilty Spark), then deal 400 BURN damage."
   },
   unsc_tip_spear: {
     id: "unsc_tip_spear", name: "Tip of the Spear", faction: "UNSC", cardType: "Spell", subType: "Normal",
@@ -1403,7 +1403,7 @@ const CARD_DB = {
     id: "unsc_archer", name: "Archer Missile Salvo", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
     url: "https://halo.wiki.gallery/images/5/53/FoR_-_Archer_missile.jpg",
-    desc: "Deal 300 BURN damage for each face-up UNSC monster you control (max 1500). You may also destroy 1 Spell/Trap your opponent controls."
+    desc: "Deal 300 BURN damage for each face-up UNSC monster you control (max 1500). You may also destroy 1 Spell/Trap your opponent controls (prefer face-up Continuous — orbital answer to Array)."
   },
   unsc_wake_me: {
     id: "unsc_wake_me", name: "Wake Me, When You Need Me", faction: "UNSC", cardType: "Trap", subType: "Normal",
@@ -1592,7 +1592,7 @@ const CARD_DB = {
     id: "neu_emp", name: "Overcharged EMP", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
     url: "https://halo.wiki.gallery/images/c/cd/EMP_Pulse.jpg",
-    desc: "Destroy all face-up Equip Spells on the field."
+    desc: "Destroy all face-up Equip Spells on the field. Then destroy 1 face-up Continuous Spell your opponent controls (EMP scramble vs hardlight / Array constructs)."
   },
 
   // --- PASS 1C-2b: COMBAT SKULLS, LEGENDARY & LASO ---
@@ -1657,13 +1657,291 @@ const CARD_DB = {
     desc: "CONTINUOUS SPELL (LASO): On activation — Halves both players' current LP, doubles the original ATK of all monsters on the field, and prevents direct attacks on the turn it is activated."
   },
 
-// --- PHASE 2A: FLOOD, SENTINEL & GAP CARDS ---
+// --- PHASE 2A / v1.4 ARCHIVE: FLOOD + FORERUNNER (SENTINEL) & GAP CARDS ---
 
+  // --- v1.4 ARCHIVE FLOOD + FORERUNNER (Sentinel) ---
+
+  fld_infection_token: {
+    id: "fld_infection_token", name: "Infection Form Token", faction: "Flood", cardType: "Monster", subType: "Flood / Token",
+    level: 1, atk: 0, def: 0, tags: ["Flood", "Infection", "Token"], isToken: true, fragileBiomass: true,
+    url: "https://halo.wiki.gallery/images/9/90/H2A_-_Flood_infection_form_model.jpg",
+    desc: "Token (0/0). FRAGILE BIOMASS: opposing monsters inflict full piercing battle damage against this card."
+  },
+  fld_infection: {
+    id: "fld_infection", name: "Flood Infection Form", faction: "Flood", cardType: "Monster", subType: "Flood / Infection",
+    level: 1, atk: 400, def: 300, tags: ["Flood", "Infection"],
+    url: "https://halo.wiki.gallery/images/9/90/H2A_-_Flood_infection_form_model.jpg",
+    desc: "1/TURN Ignition: Special Summon 1 monster with ATK ≤ 1600 from either GY in Defense Position. That monster is banished when it leaves the field."
+  },
+  fld_human_combat: {
+    id: "fld_human_combat", name: "Human Combat Form", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
+    level: 4, atk: 1550, def: 1200, tags: ["Flood", "Combat"],
+    url: "https://halo.wiki.gallery/images/b/bd/H2_Human_Flood_Combat_Form.png",
+    desc: "Infected human host Combat Form."
+  },
+  fld_elite_combat: {
+    id: "fld_elite_combat", name: "Elite Combat Form", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
+    level: 4, atk: 1600, def: 1400, tags: ["Flood", "Combat", "Elite"],
+    url: "https://halo.wiki.gallery/images/4/46/H3_-_Sangheili_Major_combat_form.jpg",
+    desc: "Infected Sangheili Combat Form."
+  },
+  fld_carrier: {
+    id: "fld_carrier", name: "Flood Carrier Form", faction: "Flood", cardType: "Monster", subType: "Flood / Carrier",
+    level: 3, atk: 1000, def: 1400, tags: ["Flood", "Carrier"],
+    url: "https://halo.wiki.gallery/images/5/5f/Flood_Carrier_Form.png",
+    desc: "When destroyed by battle and sent to the GY: Special Summon 2 Infection Form Tokens (0/0) in Defense Position."
+  },
+  fld_stalker: {
+    id: "fld_stalker", name: "Pure Form — Stalker", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
+    level: 4, atk: 1650, def: 1100, tags: ["Flood", "Pure"], mutate: true,
+    url: "https://halo.wiki.gallery/images/d/d0/HTMCC_Avatar_StalkerForm.png",
+    desc: "MUTATE (1/TURN): Swap this card with a different Pure Form in your Hand or GY (never Deck)."
+  },
+  fld_ranged: {
+    id: "fld_ranged", name: "Pure Form — Ranged", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
+    level: 4, atk: 1750, def: 1300, tags: ["Flood", "Pure"], mutate: true,
+    url: "https://halo.wiki.gallery/images/a/a2/H3_FloodRangedForms.jpg",
+    desc: "1/TURN: Inflict 400 burn. MUTATE: Swap with a different Pure Form in Hand or GY."
+  },
+  fld_tank: {
+    id: "fld_tank", name: "Pure Form — Tank", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
+    level: 6, atk: 2450, def: 2100, tags: ["Flood", "Pure"], piercing: true, mutate: true,
+    url: "https://halo.wiki.gallery/images/1/1a/H3_Flood_Tank_Form_profile.jpg",
+    desc: "1 Tribute. PIERCING. MUTATE: Swap with a different Pure Form in Hand or GY."
+  },
+  fld_proto_keyes: {
+    id: "fld_proto_keyes", name: "Proto-Gravemind", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
+    level: 6, atk: 2200, def: 1800, tags: ["Flood", "Boss"], hiveMindCollapse: true, specialSummonOnly: true,
+    url: "https://halo.wiki.gallery/images/b/b7/HCEV_Keyes_ProtoGravemind_8.png",
+    desc: "Cannot be Normal Summoned. Special Summon from hand by Tributing 1 Flood and banishing 2 Flood from your GY. HIVE-MIND COLLAPSE: If this leaves the field, destroy all your Infection Form Tokens and take 800 damage."
+  },
+  fld_gravemind: {
+    id: "fld_gravemind", name: "The Gravemind", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
+    level: 10, atk: 3500, def: 3500, tags: ["Flood", "Boss"], hiveMindCollapse: true,
+    untargetableByEffects: true, trapImmune: true, apexException: true,
+    url: "https://halo.wiki.gallery/images/6/6f/H2A_Gravemind_Render.jpg",
+    desc: "2 Tributes (or via Monument). Untargetable by card effects; Trap-immune; can be destroyed by battle. 1/TURN: Banish 1 card from your GY; Special Summon 1 Lv ≤ 6 Flood from your GY (banished when it leaves). HIVE-MIND COLLAPSE on leave.",
+    quote: "\"I am a monument to all your sins.\""
+  },
+  fld_juggernaut: {
+    id: "fld_juggernaut", name: "Flood Juggernaut", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
+    level: 8, atk: 2700, def: 2200, tags: ["Flood", "Boss"], piercing: true,
+    url: "https://halo.wiki.gallery/images/f/f9/Flood_Juggernaut_High_Charity.jpg",
+    desc: "2 Tributes. Halo 2 Juggernaut. Inflicts PIERCING battle damage."
+  },
+  fld_rocket: {
+    id: "fld_rocket", name: "Rocket Flood", faction: "Flood", cardType: "Monster", subType: "Flood / Flip",
+    level: 4, atk: 1600, def: 1200, tags: ["Flood", "Flip"],
+    url: "https://halo.wiki.gallery/images/1/1b/H3_FloodCombatForm_Trio.jpg",
+    desc: "FLIP: Destroy the opponent's face-up monster with the highest ATK (non-targeting), then destroy this card and both players take 400 damage."
+  },
+  fld_brute_combat: {
+    id: "fld_brute_combat", name: "Flood Combat Form — Brute", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
+    level: 5, atk: 2200, def: 1500, tags: ["Flood", "Combat", "Brute"], piercing: true,
+    url: "https://halo.wiki.gallery/images/f/f9/Flood_Juggernaut_High_Charity.jpg",
+    desc: "1 Tribute OR free Special Summon from hand if you control a Flood and opponent controls a Lv ≥ 5 monster. PIERCING. If it destroys by battle: mill 1 Flood from your Deck."
+  },
+  fld_library: {
+    id: "fld_library", name: "The Library", faction: "Flood", cardType: "Spell", subType: "Field",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/f/f8/H1_Library_assault.jpg",
+    desc: "FIELD: Flood monsters gain +300 ATK. 1/TURN: If you control 0 Infection Form Tokens, pay 500 LP; Special Summon 1 Infection Form Token in Defense Position."
+  },
+  fld_monument: {
+    id: "fld_monument", name: "A Monument to All Your Sins", faction: "Flood", cardType: "Spell", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/4/49/HTMCC-H2A_AMonumentToAllYourSins.png",
+    desc: "Tribute 1 Proto-Gravemind OR 2 Flood monsters; Special Summon The Gravemind from your Hand, Deck, or GY."
+  },
+  fld_floodgate: {
+    id: "fld_floodgate", name: "Floodgate — Live Infection", faction: "Flood", cardType: "Spell", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
+    desc: "Mill the top 2 cards of your Deck, then add 1 Lv ≤ 4 Flood monster from your Deck or GY to your hand."
+  },
+  fld_dispersal: {
+    id: "fld_dispersal", name: "Flood Dispersal Pod", faction: "Flood", cardType: "Spell", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/2/22/H3_Flood_dispersal_pod_opening.jpg",
+    desc: "Send 1 Lv ≤ 4 Flood from Deck to GY, then Special Summon 1 Lv ≤ 4 Flood from hand or GY. It cannot be Tributed this turn."
+  },
+  fld_infestation: {
+    id: "fld_infestation", name: "Infestation", faction: "Flood", cardType: "Spell", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
+    desc: "Take control of 1 monster in either GY that was destroyed this turn; Special Summon it to your field. It is treated as Flood and is banished when it leaves the field."
+  },
+  fld_spore: {
+    id: "fld_spore", name: "Spore Burst", faction: "Flood", cardType: "Spell", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/c/cf/H3_Voi_Infested.jpg",
+    desc: "Destroy 1 face-up opponent monster with ATK ≤ 1800, then Special Summon 1 Infection Form Token if able."
+  },
+  fld_infested_hc: {
+    id: "fld_infested_hc", name: "Infested High Charity", faction: "Flood", cardType: "Spell", subType: "Field",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/8/82/High_Charity_Infested.jpg",
+    desc: "FIELD: Flood monsters gain +200 ATK. Non-Flood monsters lose 200 ATK."
+  },
+  fld_spore_ambush: {
+    id: "fld_spore_ambush", name: "Spore Cloud Ambush", faction: "Flood", cardType: "Trap", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/4/4c/Halo_Wars_Flood.jpg",
+    desc: "Special Summon 1 Lv ≤ 4 Flood from your GY in Attack Position. It is banished when it leaves the field."
+  },
+  fld_jenkins: {
+    id: "fld_jenkins", name: "Jenkins' Helmet Cam", faction: "Flood", cardType: "Trap", subType: "Normal",
+    tags: ["Flood"],
+    url: "https://halo.wiki.gallery/images/b/bd/H2_Human_Flood_Combat_Form.png",
+    desc: "When opponent adds a card from Deck to hand outside Draw Phase, or Sets a card: peek their hand; Special Summon 2 Infection Form Tokens in Defense Position."
+  },
+
+  sen_token: {
+    id: "sen_token", name: "Sentinel Token", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Token",
+    level: 3, atk: 1000, def: 1000, tags: ["Sentinel", "Forerunner", "Token"], isToken: true,
+    url: "https://halo.wiki.gallery/images/2/2b/HCEA_Sentinel.png",
+    desc: "Token. Deployed by Installation 00 — The Ark. Chump blocker / shield wall."
+  },
+  sen_spark: {
+    id: "sen_spark", name: "343 Guilty Spark", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Monitor",
+    level: 4, atk: 1200, def: 1900, tags: ["Sentinel", "Forerunner", "Monitor"],
+    url: "https://halo.wiki.gallery/images/7/71/GuiltySparkAnniversary.png",
+    desc: "1/TURN Ignition: Add Halo Array — Firing Sequence or The Activation Index from Deck to hand, OR advance your active Array +1. \"Protocol dictates action!\"",
+    quote: "\"Protocol dictates action.\""
+  },
+  sen_aggressor: {
+    id: "sen_aggressor", name: "Aggressor Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Sentinel",
+    level: 4, atk: 1650, def: 1700, tags: ["Sentinel", "Forerunner"], banishesFloodByBattle: true, vsFloodBonus: true,
+    url: "https://halo.wiki.gallery/images/2/2b/HCEA_Sentinel.png",
+    desc: "Any Flood monster this card destroys by battle is banished. Gains +400 ATK when attacking Flood."
+  },
+  sen_enforcer: {
+    id: "sen_enforcer", name: "Sentinel Enforcer", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Heavy",
+    level: 6, atk: 2300, def: 2400, tags: ["Sentinel", "Forerunner"], enforcerShield: true, spellDestructionImmune: true,
+    url: "https://halo.wiki.gallery/images/8/83/HMCC-H2A-Enforcer-Render.jpg",
+    desc: "1 Tribute. +400 DEF while you control a Field Spell. Cannot be destroyed by Spell effects. Frontal shield: 1/TURN first battle destruction negated."
+  },
+  sen_constructor: {
+    id: "sen_constructor", name: "Constructor Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Support",
+    level: 2, atk: 600, def: 1600, tags: ["Sentinel", "Forerunner"], healAlly: true,
+    url: "https://halo.wiki.gallery/images/b/bf/H3-SentinelConstructor.png",
+    desc: "1/TURN Ignition: Target 1 other face-up Sentinel; it gains +500 DEF until End Phase, and you gain 400 LP."
+  },
+  sen_protector: {
+    id: "sen_protector", name: "Protector Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Effect",
+    level: 4, atk: 1400, def: 1800, tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/f/f8/Blitz_Protector.png",
+    desc: "1/TURN: the first time another Sentinel you control would be destroyed by battle, it is not. Gains +300 DEF while you control Spark."
+  },
+  sen_major: {
+    id: "sen_major", name: "Sentinel Major", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Effect",
+    level: 5, atk: 1800, def: 2100, tags: ["Sentinel", "Forerunner"], vsFloodBonus: true,
+    url: "https://halo.wiki.gallery/images/2/28/H2-SentinelAggressor-Gold.png",
+    desc: "1 Tribute. +500 DEF vs Flood. Gains +400 ATK when attacking Flood."
+  },
+  sen_watcher: {
+    id: "sen_watcher", name: "Watcher Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Effect",
+    level: 3, atk: 1000, def: 1600, tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/f/ff/H4_Watcher_3D.jpg",
+    desc: "While face-up, opponent's first Trap each turn resolves with effects negated (1/TURN)."
+  },
+  sen_super: {
+    id: "sen_super", name: "Super Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Effect",
+    level: 6, atk: 2000, def: 2300, tags: ["Sentinel", "Forerunner"], vsFloodBonus: true,
+    url: "https://halo.wiki.gallery/images/c/c1/HW_SuperSentinelCloseup.png",
+    desc: "1 Tribute. Heavy chassis. +500 DEF. +400 ATK vs Flood."
+  },
+  sen_array: {
+    id: "sen_array", name: "Halo Array — Firing Sequence", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
+    tags: ["Sentinel", "Forerunner", "Array"],
+    url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
+    desc: "CONTINUOUS: Place 1 Array Counter during each player's Standby Phase while face-up. At 20 counters, you win the Duel immediately (Installation cannot fire before turn 7)."
+  },
+  sen_ark: {
+    id: "sen_ark", name: "Installation 00 — The Ark", faction: "Sentinel", cardType: "Spell", subType: "Field",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
+    desc: "FIELD: Forerunner/Sentinel monsters gain +400 DEF. 1/TURN: Add 1 Halo Array — Firing Sequence (if you control none), 343 Guilty Spark, The Activation Index, or Aggressor Sentinel from Deck to hand OR Special Summon 1 Sentinel Token."
+  },
+  sen_index: {
+    id: "sen_index", name: "The Activation Index", faction: "Sentinel", cardType: "Spell", subType: "Normal",
+    tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
+    url: "https://halo.wiki.gallery/images/7/73/Miranda_and_the_Index.png",
+    desc: "While you control Halo Array — Firing Sequence: advance YOUR Array +4, draw 1. Banish this card on resolution (anti-recursion)."
+  },
+  sen_quarantine: {
+    id: "sen_quarantine", name: "Quarantine Zone", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/a/a1/HTMCC-H2A_Quarantine_Zone.jpg",
+    desc: "CONTINUOUS: Each player can Special Summon from GY at most once per turn. 1/TURN: the first monster destroyed by battle is banished instead."
+  },
+  sen_maw: {
+    id: "sen_maw", name: "The Maw", faction: "Sentinel", cardType: "Spell", subType: "Quick-Play",
+    tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
+    url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
+    desc: "Quick-Play: Advance YOUR Array +1 OR destroy 1 face-up opponent monster. Banish on resolution. (Delay mode: +2 Delay Counters on opponent's Array if any.) [A/B: was +2]"
+  },
+  sen_delta: {
+    id: "sen_delta", name: "Delta Halo", faction: "Sentinel", cardType: "Spell", subType: "Normal",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
+    desc: "Draw 2 cards, then discard 1."
+  },
+  sen_beam: {
+    id: "sen_beam", name: "Sentinel Beam", faction: "Sentinel", cardType: "Spell", subType: "Equip",
+    tags: ["Sentinel", "Forerunner", "Equip", "Weapon"],
+    url: "https://halo.wiki.gallery/images/a/ae/HINF_Aggressor_Beam.png",
+    desc: "WEAPON EQUIP: +300 ATK / +400 DEF. Extra +600 ATK vs Flood during damage calculation."
+  },
+  sen_lure: {
+    id: "sen_lure", name: "Containment Lure", faction: "Sentinel", cardType: "Spell", subType: "Equip",
+    tags: ["Sentinel", "Forerunner", "Equip"], tauntEquip: true,
+    url: "https://halo.wiki.gallery/images/8/83/HMCC-H2A-Enforcer-Render.jpg",
+    desc: "EQUIP to a Sentinel: opponent's monsters must attack the equipped monster if able (Ring of Magnetism). Equipped monster gains +300 DEF."
+  },
+  sen_monitor_ward: {
+    id: "sen_monitor_ward", name: "Monitor Safeguard", faction: "Sentinel", cardType: "Spell", subType: "Quick-Play",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/7/71/GuiltySparkAnniversary.png",
+    desc: "Quick-Play: Target 343 Guilty Spark you control; until End Phase it cannot be targeted or destroyed by card effects."
+  },
+  sen_containment: {
+    id: "sen_containment", name: "Containment Protocol", faction: "Sentinel", cardType: "Spell", subType: "Normal",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/a/aa/ConservationCEA.jpg",
+    desc: "Destroy 1 face-up Flood monster, or destroy 1 face-up monster with ATK ≤ 1900."
+  },
+  sen_protocol: {
+    id: "sen_protocol", name: "Protocol Dictates Action", faction: "Sentinel", cardType: "Trap", subType: "Counter",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/7/73/H2A_SpecOpsVsSentinel.png",
+    desc: "COUNTER: When opponent Normal/Special Summons: negate and destroy if Flood OR Lv ≥ 6. If you control Spark, also advance your Array +1."
+  },
+  sen_valhalla: {
+    id: "sen_valhalla", name: "Valhalla — Orbital Defense", faction: "Sentinel", cardType: "Trap", subType: "Normal",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/a/a6/H2_-_Quarantine_Zone_door_1.png",
+    desc: "When an opponent's monster declares an attack: negate the attack and end the Battle Phase."
+  },
+  sen_sandtrap: {
+    id: "sen_sandtrap", name: "Sandtrap — Elephant Siege", faction: "Sentinel", cardType: "Trap", subType: "Normal",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/8/82/H3_Elephant_Battle.jpg",
+    desc: "When an opponent's monster declares an attack: destroy the attacking monster."
+  },
+  sen_guardian: {
+    id: "sen_guardian", name: "Guardian — Forest Ambush", faction: "Sentinel", cardType: "Trap", subType: "Normal",
+    tags: ["Sentinel", "Forerunner"],
+    url: "https://halo.wiki.gallery/images/d/d5/Origins_H3_Sentinels.png",
+    desc: "When an opponent's monster declares an attack: that monster loses half its ATK (non-targeting), then draw 1."
+  },
+
+  // Draft/legacy Flood & Sentinel cards retained for pack flexibility
   fld_swarmer: {
     id: "fld_swarmer", name: "Flood Swarmer Pod", faction: "Flood", cardType: "Monster", subType: "Flood / Infection",
-    level: 2, atk: 1000, def: 600, tags: ["Flood", "Infection"],
+    level: 2, atk: 900, def: 500, tags: ["Flood", "Infection"],
     url: "https://halo.wiki.gallery/images/d/dd/HW_FloodSwarm_Render.jpg",
-    desc: "Immature Flood pod. If sent to GY by battle: Special Summon 1 Infection Form Token if able."
+    desc: "Immature Flood pod. If destroyed by battle: Special Summon 1 Infection Form Token if able."
   },
   fld_captive: {
     id: "fld_captive", name: "Flood Captive Host", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
@@ -1675,223 +1953,33 @@ const CARD_DB = {
     id: "fld_biomass", name: "Flood Biomass", faction: "Flood", cardType: "Spell", subType: "Continuous",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
-    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK. If this card is sent to GY: Special Summon 1 Infection Form Token."
-  },
-  fld_dispersal: {
-    id: "fld_dispersal", name: "Flood Dispersal Pod", faction: "Flood", cardType: "Spell", subType: "Normal",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/2/22/H3_Flood_dispersal_pod_opening.jpg",
-    desc: "Special Summon up to 2 Infection Form Tokens. You cannot Normal Summon the turn you activate this card."
+    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK."
   },
   fld_bloom: {
     id: "fld_bloom", name: "Outbreak Bloom", faction: "Flood", cardType: "Trap", subType: "Normal",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/4/4c/Halo_Wars_Flood.jpg",
-    desc: "When a Flood monster you control is destroyed: Special Summon 1 Infection Form Token and draw 1 card."
-  },
-  sen_watcher: {
-    id: "sen_watcher", name: "Watcher Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
-    level: 3, atk: 1100, def: 1400, tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/f/ff/H4_Watcher_3D.jpg",
-    desc: "Light Sentinel. While face-up, your opponent's first Trap each turn resolves with its effects negated (1/TURN)."
-  },
-  sen_super: {
-    id: "sen_super", name: "Super Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
-    level: 6, atk: 2200, def: 2000, tags: ["Sentinel"], piercing: true,
-    url: "https://halo.wiki.gallery/images/c/c1/HW_SuperSentinelCloseup.png",
-    desc: "1 Tribute. Heavy Aggressor chassis. +500 ATK vs Flood. Inflicts PIERCING battle damage."
+    desc: "When a Flood monster you control is destroyed: Special Summon 1 Infection Form Token and draw 1."
   },
   sen_assembler: {
     id: "sen_assembler", name: "Assembler Code", faction: "Sentinel", cardType: "Spell", subType: "Normal",
-    tags: ["Sentinel"],
+    tags: ["Sentinel", "Forerunner"],
     url: "https://halo.wiki.gallery/images/d/d5/Origins_H3_Sentinels.png",
     desc: "Special Summon 1 Lv≤4 Sentinel from your Deck in Defense Position, then shuffle."
   },
   sen_pulse: {
     id: "sen_pulse", name: "Suppression Pulse", faction: "Sentinel", cardType: "Spell", subType: "Normal",
-    tags: ["Sentinel"],
+    tags: ["Sentinel", "Forerunner"],
     url: "https://halo.wiki.gallery/images/4/45/H2A_FirinMahLazer.png",
     desc: "All face-up Flood monsters lose 500 ATK until End Phase. Draw 1 card."
   },
   sen_lockdown: {
     id: "sen_lockdown", name: "Facility Lockdown", faction: "Sentinel", cardType: "Trap", subType: "Normal",
-    tags: ["Sentinel"],
+    tags: ["Sentinel", "Forerunner"],
     url: "https://halo.wiki.gallery/images/a/a6/H2_-_Quarantine_Zone_door_1.png",
     desc: "When an opponent's monster declares an attack: negate the attack. If it is Flood, destroy it."
   },
 
-  fld_infection_token: {
-    id: "fld_infection_token", name: "Infection Form (Token)", faction: "Flood", cardType: "Monster", subType: "Flood / Token",
-    level: 1, atk: 500, def: 200, tags: ["Flood", "Infection", "Token"], isToken: true,
-    url: "https://halo.wiki.gallery/images/9/90/H2A_-_Flood_infection_form_model.jpg",
-    desc: "Token. Spawned by Carrier Form. Cannot be Normal Summoned from Deck."
-  },
-  fld_infection: {
-    id: "fld_infection", name: "Infection Form Swarm", faction: "Flood", cardType: "Monster", subType: "Flood / Infection",
-    level: 1, atk: 800, def: 400, tags: ["Flood", "Infection"],
-    url: "https://halo.wiki.gallery/images/9/90/H2A_-_Flood_infection_form_model.jpg",
-    desc: "Swarm parasites. If you control another Flood monster, this card can attack directly for half damage.",
-    quote: "\"We hunger!\""
-  },
-  fld_human_combat: {
-    id: "fld_human_combat", name: "Human Combat Form", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
-    level: 4, atk: 1700, def: 1200, tags: ["Flood", "Combat"],
-    url: "https://halo.wiki.gallery/images/b/bd/H2_Human_Flood_Combat_Form.png",
-    desc: "Infected human host. Gains +200 ATK for each Infection monster you control."
-  },
-  fld_elite_combat: {
-    id: "fld_elite_combat", name: "Elite Combat Form", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
-    level: 5, atk: 2000, def: 1500, tags: ["Flood", "Combat", "Elite"],
-    url: "https://halo.wiki.gallery/images/4/46/H3_-_Sangheili_Major_combat_form.jpg",
-    desc: "1 Tribute. Infected Sangheili host \u2014 stronger Combat Form."
-  },
-  fld_carrier: {
-    id: "fld_carrier", name: "Carrier Form", faction: "Flood", cardType: "Monster", subType: "Flood / Carrier",
-    level: 4, atk: 1400, def: 1600, tags: ["Flood", "Carrier"],
-    url: "https://halo.wiki.gallery/images/5/5f/Flood_Carrier_Form.png",
-    desc: "When destroyed: Special Summon up to 2 Infection Form Tokens to your Monster Zones."
-  },
-  fld_stalker: {
-    id: "fld_stalker", name: "Pure Form \u2014 Stalker", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
-    level: 4, atk: 1600, def: 900, tags: ["Flood", "Pure"],
-    url: "https://halo.wiki.gallery/images/d/d0/HTMCC_Avatar_StalkerForm.png",
-    desc: "Can attack Set monsters with piercing damage."
-  },
-  fld_ranged: {
-    id: "fld_ranged", name: "Pure Form \u2014 Ranged", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
-    level: 5, atk: 1850, def: 1100, tags: ["Flood", "Pure"], piercing: true,
-    url: "https://halo.wiki.gallery/images/a/a2/H3_FloodRangedForms.jpg",
-    desc: "1 Tribute. Inflicts PIERCING battle damage."
-  },
-  fld_tank: {
-    id: "fld_tank", name: "Pure Form \u2014 Tank", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
-    level: 6, atk: 2400, def: 2100, tags: ["Flood", "Pure"], piercing: true,
-    url: "https://halo.wiki.gallery/images/1/1a/H3_Flood_Tank_Form_profile.jpg",
-    desc: "1 Tribute. Heavy Pure Form. Inflicts PIERCING battle damage."
-  },
-  fld_juggernaut: {
-    id: "fld_juggernaut", name: "Flood Juggernaut", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
-    level: 8, atk: 2700, def: 2200, tags: ["Flood", "Boss"], piercing: true,
-    url: "https://halo.wiki.gallery/images/f/f9/Flood_Juggernaut_High_Charity.jpg",
-    desc: "2 Tributes. Halo 2 juggernaut abomination. Inflicts PIERCING battle damage.",
-    quote: "\"This is not your grave... but you are welcome in it.\""
-  },
-  fld_proto_keyes: {
-    id: "fld_proto_keyes", name: "Proto-Gravemind Keyes", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
-    level: 7, atk: 2500, def: 2300, tags: ["Flood", "Boss"],
-    url: "https://halo.wiki.gallery/images/b/b7/HCEV_Keyes_ProtoGravemind_8.png",
-    desc: "1 Tribute. Captured Captain Keyes as Proto-Gravemind. Once per turn: look at top 3 of your Deck; add 1 Flood card, shuffle the rest."
-  },
-  fld_gravemind: {
-    id: "fld_gravemind", name: "The Gravemind", faction: "Flood", cardType: "Monster", subType: "Flood / Boss",
-    level: 10, atk: 3200, def: 2800, tags: ["Flood", "Boss"], dualWield: true,
-    url: "https://halo.wiki.gallery/images/6/6f/H2A_Gravemind_Render.jpg",
-    desc: "2 Tributes. Flood hive-mind boss. All other Flood monsters you control gain +400 ATK. 1/TURN: cannot be destroyed by card effects.",
-    quote: "\"I am a monument to all your sins.\""
-  },
-  fld_infestation: {
-    id: "fld_infestation", name: "Infestation", faction: "Flood", cardType: "Spell", subType: "Normal",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
-    desc: "Target 1 monster that was destroyed this turn in either GY: Special Summon it to your field as a Flood Combat Form proxy (+0 ATK, gains Flood tag) if you have a Monster Zone."
-  },
-  fld_library: {
-    id: "fld_library", name: "The Library", faction: "Flood", cardType: "Spell", subType: "Field",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/f/f8/H1_Library_assault.jpg",
-    desc: "FIELD: All Flood monsters gain +300 ATK. Once per turn, when a Flood monster you control is destroyed by battle: draw 1 card."
-  },
-  fld_infested_hc: {
-    id: "fld_infested_hc", name: "Infested High Charity", faction: "Flood", cardType: "Spell", subType: "Field",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/8/82/High_Charity_Infested.jpg",
-    desc: "FIELD: Flood monsters gain +200 ATK. Non-Flood monsters lose 200 ATK."
-  },
-  fld_spore: {
-    id: "fld_spore", name: "Spore Burst", faction: "Flood", cardType: "Spell", subType: "Normal",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/c/cf/H3_Voi_Infested.jpg",
-    desc: "Destroy 1 face-up opponent monster with ATK \u2264 1800. Then, if able, Special Summon 1 Infection Form Token."
-  },
-  fld_monument: {
-    id: "fld_monument", name: "I Am a Monument to All Your Sins", faction: "Flood", cardType: "Trap", subType: "Normal",
-    tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/4/49/HTMCC-H2A_AMonumentToAllYourSins.png",
-    desc: "When an opponent's monster declares an attack: negate the attack, and if that monster has ATK \u2264 2200, destroy it."
-  },
-  sen_aggressor: {
-    id: "sen_aggressor", name: "Aggressor Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Swarm",
-    level: 2, atk: 1200, def: 1000, tags: ["Sentinel"], vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/2/2b/HCEA_Sentinel.png",
-    desc: "Forerunner patrol drone. Gains +400 ATK when attacking a Flood monster."
-  },
-  sen_constructor: {
-    id: "sen_constructor", name: "Constructor Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Support",
-    level: 2, atk: 700, def: 1500, tags: ["Sentinel"], healAlly: true,
-    url: "https://halo.wiki.gallery/images/b/bf/H3-SentinelConstructor.png",
-    desc: "1/TURN Ignition: Target 1 other face-up Sentinel you control; it gains +400 DEF until End Phase, and you gain 400 LP."
-  },
-  sen_protector: {
-    id: "sen_protector", name: "Protector Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
-    level: 4, atk: 1600, def: 1700, tags: ["Sentinel"], vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/f/f8/Blitz_Protector.png",
-    desc: "Halo 3 Protector. Gains +400 ATK vs Flood. 1/TURN: the first time another Sentinel you control would be destroyed by battle, it is not."
-  },
-  sen_major: {
-    id: "sen_major", name: "Sentinel Major", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
-    level: 5, atk: 1950, def: 1750, tags: ["Sentinel"], piercing: true, vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/2/28/H2-SentinelAggressor-Gold.png",
-    desc: "1 Tribute. Elite Aggressor. +500 ATK vs Flood. Inflicts PIERCING battle damage."
-  },
-  sen_enforcer: {
-    id: "sen_enforcer", name: "Sentinel Enforcer", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Heavy",
-    level: 7, atk: 2400, def: 2500, tags: ["Sentinel"], enforcerShield: true, vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/8/83/HMCC-H2A-Enforcer-Render.jpg",
-    desc: "1 Tribute. Frontal shield: 1/TURN, the first battle that would destroy this card is negated (crushing claws hold the line). +600 ATK vs Flood."
-  },
-  sen_spark: {
-    id: "sen_spark", name: "343 Guilty Spark", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Boss",
-    level: 8, atk: 2600, def: 2200, tags: ["Sentinel", "Boss", "Monitor"],
-    url: "https://halo.wiki.gallery/images/7/71/GuiltySparkAnniversary.png",
-    desc: "2 Tributes. Installation Monitor. All other Sentinels you control gain +300 ATK. 1/TURN: look at opponent's hand.",
-    quote: "\"Protocol dictates action.\""
-  },
-  sen_beam: {
-    id: "sen_beam", name: "Sentinel Beam", faction: "Sentinel", cardType: "Spell", subType: "Equip",
-    tags: ["Sentinel", "Equip", "Weapon"],
-    url: "https://halo.wiki.gallery/images/a/ae/HINF_Aggressor_Beam.png",
-    desc: "WEAPON EQUIP: +400 ATK. If equipped monster battles a Flood monster, it gains an extra +600 ATK during damage calculation."
-  },
-  sen_containment: {
-    id: "sen_containment", name: "Containment Protocol", faction: "Sentinel", cardType: "Spell", subType: "Normal",
-    tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/a/aa/ConservationCEA.jpg",
-    desc: "Destroy 1 face-up Flood monster on the field, or destroy 1 face-up monster with ATK \u2264 1900."
-  },
-  sen_index: {
-    id: "sen_index", name: "The Index", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
-    tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/7/73/Miranda_and_the_Index.png",
-    desc: "Continuous: Face-up Sentinel monsters you control gain +300 ATK. Once per turn, if a Flood monster is destroyed: draw 1 card."
-  },
-  sen_quarantine: {
-    id: "sen_quarantine", name: "Quarantine Zone", faction: "Sentinel", cardType: "Spell", subType: "Field",
-    tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/a/a1/HTMCC-H2A_Quarantine_Zone.jpg",
-    desc: "FIELD: Sentinel monsters gain +200 ATK/DEF. Flood monsters lose 300 ATK."
-  },
-  sen_protocol: {
-    id: "sen_protocol", name: "Protocol Dictates Action", faction: "Sentinel", cardType: "Trap", subType: "Counter",
-    tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/7/73/H2A_SpecOpsVsSentinel.png",
-    desc: "COUNTER: When your opponent Normal or Special Summons a monster: negate the summon and destroy that monster if it is Flood OR Level \u2265 6."
-  },
-  sen_array: {
-    id: "sen_array", name: "Halo Array Activation", faction: "Sentinel", cardType: "Spell", subType: "Field",
-    tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
-    desc: "FIELD (Alternate Win): At the start of each of your turns, place 1 Array Counter on this card. When it has 20 counters, you win the Duel. Sentinels you control gain +100 ATK per 5 counters."
-  },
   unsc_rifleman: {
     id: "unsc_rifleman", name: "Marine Rifleman", faction: "UNSC", cardType: "Monster", subType: "UNSC / Human",
     level: 2, atk: 1200, def: 1000, tags: ["UNSC", "Human", "Marine"],
@@ -1930,21 +2018,21 @@ const CARD_DB = {
   },
   unsc_fred: {
     id: "unsc_fred", name: "Fred-104", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 6, atk: 2400, def: 2050, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true,
+    level: 6, atk: 2400, def: 2050, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/7/74/Fred-104_ThePackage.jpg",
-    desc: "1 Tribute. Blue Team leader under Chief. DUAL-WIELD. Must remain below Master Chief (2800/2400)."
+    desc: "1 Tribute. Blue Team leader under Chief. DUAL-WIELD. +400 ATK when attacking Flood. Must remain below Master Chief (2800/2400)."
   },
   unsc_kelly: {
     id: "unsc_kelly", name: "Kelly-087", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 6, atk: 2350, def: 1750, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true,
+    level: 6, atk: 2350, def: 1750, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/0/00/Kelly-087_ThePackage.jpg",
-    desc: "1 Tribute. Fastest Spartan. DUAL-WIELD. Can attack twice if she destroys a monster by battle (once per turn). Below Master Chief."
+    desc: "1 Tribute. Fastest Spartan. DUAL-WIELD. Can attack twice if she destroys a monster by battle (once per turn). +400 ATK when attacking Flood. Below Master Chief."
   },
   unsc_linda: {
     id: "unsc_linda", name: "Linda-058", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
-    level: 6, atk: 2300, def: 1900, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, piercing: true,
+    level: 6, atk: 2300, def: 1900, tags: ["UNSC", "Spartan", "BlueTeam"], dualWield: true, piercing: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/8/86/H5G-Linda%26ARC920.png",
-    desc: "1 Tribute. Blue Team sniper. DUAL-WIELD + PIERCING. Below Master Chief."
+    desc: "1 Tribute. Blue Team sniper. DUAL-WIELD + PIERCING. +400 ATK when attacking Flood. Below Master Chief."
   },
   unsc_br55: {
     id: "unsc_br55", name: "BR55 Battle Rifle", faction: "UNSC", cardType: "Spell", subType: "Equip",
@@ -1968,7 +2056,7 @@ const CARD_DB = {
     id: "unsc_spartan_laser", name: "Spartan Laser", faction: "UNSC", cardType: "Spell", subType: "Equip",
     tags: ["UNSC", "Equip", "Weapon"], piercing: true, minEquipLevel: 4,
     url: "https://halo.wiki.gallery/images/3/3a/Halo_Reach_-_Model_8_SP_Laser.png",
-    desc: "WEAPON EQUIP (Lv4+): +900 ATK and PIERCING."
+    desc: "WEAPON EQUIP (Lv4+): +900 ATK and PIERCING. When this card is equipped: you may destroy 1 face-up Continuous Spell your opponent controls (Sentinel-hunting charge vs Array hardlight)."
   },
   unsc_falcon: {
     id: "unsc_falcon", name: "UH-144 Falcon", faction: "UNSC", cardType: "Spell", subType: "Equip",
@@ -2026,9 +2114,9 @@ const CARD_DB = {
   },
   cov_elite_ultra: {
     id: "cov_elite_ultra", name: "Elite Ultra", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 5, atk: 2275, def: 1800, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 5, atk: 2275, def: 1800, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/7/73/H2A_Sangheili_Ultra_2.png",
-    desc: "1 Tribute. Between Spec Ops and Zealot on the Elite ladder (Blue < Red < Spec Ops < Ultra < Zealot < Honor Guard). DUAL-WIELD."
+    desc: "1 Tribute. Between Spec Ops and Zealot on the Elite ladder (Blue < Red < Spec Ops < Ultra < Zealot < Honor Guard). DUAL-WIELD. +400 ATK when attacking Flood."
   },
   cov_jump_brute: {
     id: "cov_jump_brute", name: "Jump Pack Brute", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
@@ -2044,9 +2132,9 @@ const CARD_DB = {
   },
   cov_plasma_rifle: {
     id: "cov_plasma_rifle", name: "Plasma Rifle", faction: "Covenant", cardType: "Spell", subType: "Equip",
-    tags: ["Covenant", "Equip", "Weapon"],
+    tags: ["Covenant", "Equip", "Weapon"], vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/9/91/HCEA_Plasma_Rifle.png",
-    desc: "WEAPON EQUIP: +350 ATK."
+    desc: "WEAPON EQUIP: +350 ATK. Extra +500 ATK when battling Flood (cauterizing plasma)."
   },
   cov_fuel_rod: {
     id: "cov_fuel_rod", name: "Fuel Rod Gun", faction: "Covenant", cardType: "Spell", subType: "Equip",
@@ -2088,7 +2176,7 @@ const CARD_DB = {
     id: "cov_delta_halo", name: "Delta Halo", faction: "Covenant", cardType: "Spell", subType: "Field",
     tags: ["Covenant"],
     url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
-    desc: "FIELD: Covenant monsters gain +200 ATK. Flood monsters lose 200 ATK."
+    desc: "FIELD: Covenant monsters gain +300 ATK. Flood monsters lose 300 ATK (Quarantine Zone pressure)."
   },
   cov_sanghelios: {
     id: "cov_sanghelios", name: "Sanghelios", faction: "Covenant", cardType: "Spell", subType: "Field",
@@ -2132,12 +2220,13 @@ const FACTION_CORES = {
   },
   Flood: {
     name: "Flood Infestation", faction: "Flood",
-    main: ["fld_infection","fld_swarmer","fld_human_combat","fld_captive","fld_elite_combat","fld_carrier","fld_stalker","fld_ranged","fld_tank","fld_juggernaut","fld_proto_keyes","fld_gravemind","fld_infestation","fld_spore","fld_biomass","fld_dispersal","fld_library","fld_infested_hc","fld_monument","fld_bloom","neu_bubble","fld_infection","fld_swarmer","fld_human_combat","fld_captive","fld_carrier","fld_spore","fld_infestation","fld_monument","fld_biomass"],
+    main: ["fld_infection", "fld_infection", "fld_infection", "fld_human_combat", "fld_human_combat", "fld_human_combat", "fld_elite_combat", "fld_elite_combat", "fld_elite_combat", "fld_carrier", "fld_carrier", "fld_carrier", "fld_stalker", "fld_stalker", "fld_ranged", "fld_ranged", "fld_tank", "fld_tank", "fld_proto_keyes", "fld_gravemind", "fld_library", "fld_library", "fld_monument", "fld_monument", "fld_floodgate", "fld_floodgate", "fld_spore_ambush", "fld_spore_ambush", "neu_bubble", "neu_bubble"],
     extra: []
   },
   Sentinel: {
-    name: "Sentinel Network", faction: "Sentinel",
-    main: ["sen_aggressor","sen_watcher","sen_constructor","sen_protector","sen_major","sen_super","sen_enforcer","sen_spark","sen_beam","sen_containment","sen_index","sen_quarantine","sen_array","sen_protocol","sen_assembler","sen_pulse","sen_lockdown","neu_bubble","sen_aggressor","sen_watcher","sen_constructor","sen_protector","sen_major","sen_beam","sen_containment","sen_protocol","sen_assembler","sen_pulse","sen_lockdown","sen_index"],
+    name: "Halo Array (Forerunner)", faction: "Sentinel",
+    // v1.5 defense pass: 1 Enforcer / 1 Valhalla in core (pack headroom); Mythic + Pulse fill seats
+    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher", "neu_skull_mythic", "sen_pulse"],
     extra: []
   }
 };
@@ -2146,8 +2235,8 @@ const FACTION_PACKS = {
   UNSC: [
     {
       id: "unsc_vehicles", short: "VEH", icon: "🚙", name: "Vehicles Pack",
-      desc: "Armor, Reach/Mombasa, Warthog Run, Armory, Archer & Desperate Measures",
-      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","unsc_armory","unsc_archer"]
+      desc: "Armor, Reach/Mombasa, Warthog Run, Overcharged EMP, Archer & Desperate Measures",
+      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","neu_emp","unsc_archer"]
     },
     {
       id: "unsc_weapons", short: "WPN", icon: "🔫", name: "Weapons Pack",
@@ -2166,8 +2255,8 @@ const FACTION_PACKS = {
     },
     {
       id: "unsc_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Magnum, Spartan Laser, Combat Skulls, Legendary & LASO",
-      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_m6d","unsc_spartan_laser","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_famine"]
+      desc: "Magnum, Spartan Laser, Overcharged EMP, Combat Skulls, Legendary & LASO",
+      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_m6d","unsc_spartan_laser","neu_emp","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch"]
     }
   ],
   Covenant: [
@@ -2184,71 +2273,71 @@ const FACTION_PACKS = {
     {
       id: "cov_command", short: "CMD", icon: "★", name: "Command Pack",
       desc: "Prophets, Chieftain, Mantle, Glassing Protocol & Sanghelios rites",
-      cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_jiralhanae_rage"]
+      cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_delta_halo"]
     },
     {
       id: "cov_support", short: "SUP", icon: "🛡", name: "Support Pack",
-      desc: "Drones, Engineer, Skirmisher, Ranger, Stalker & finishers",
-      cards: ["cov_drones","cov_skirmisher","cov_engineer","cov_drone_leader","cov_grunt_heavy","cov_brute_stalker","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","cov_were_it_so_easy"]
+      desc: "Drones, Engineer, Skirmisher, Ranger, Stalker, EMP & finishers",
+      cards: ["cov_drones","cov_skirmisher","cov_engineer","cov_drone_leader","cov_grunt_heavy","cov_brute_stalker","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","neu_emp"]
     },
     {
       id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Gravity Hammer, Skulls, Legendary, LASO & Active Camo",
-      cards: ["cov_grav_hammer","neu_active_camo","neu_legendary","neu_laso","neu_skull_cowbell","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","neu_killtacular"]
+      desc: "Gravity Hammer, EMP/Plasma overload, Glassing, Were It So Easy, Delta Halo vs Flood/stall",
+      cards: ["cov_grav_hammer","neu_active_camo","neu_legendary","neu_emp","neu_plasma_overload","cov_glassing","cov_were_it_so_easy","cov_delta_halo","neu_skull_mythic","neu_killtacular"]
     }
   ],
   Flood: [
     {
       id: "fld_swarm", short: "SWM", icon: "🦠", name: "Infection Swarm",
-      desc: "Infection Forms, Combat Forms & Spore Burst",
-      cards: ["fld_infection","fld_swarmer","fld_human_combat","fld_captive","fld_carrier","fld_spore","fld_dispersal","fld_bloom","fld_biomass","fld_infestation"]
+      desc: "Carrier/Tokens engine, Jenkins' Helmet Cam & infection tools",
+      cards: ["fld_jenkins", "fld_jenkins", "fld_jenkins", "fld_spore", "fld_infestation", "fld_spore_ambush", "neu_skull_famine", "neu_skull_blackeye", "fld_captive", "fld_swarmer"]
     },
     {
       id: "fld_pure", short: "PUR", icon: "🧬", name: "Pure Forms",
-      desc: "Stalker, Ranged, Tank Pure Forms & Chaos tools",
-      cards: ["fld_stalker","fld_ranged","fld_tank","fld_elite_combat","fld_juggernaut","fld_proto_keyes","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack"]
+      desc: "Stalker / Ranged / Tank + Dispersal Pod",
+      cards: ["fld_dispersal", "fld_dispersal", "fld_dispersal", "fld_rocket", "fld_rocket", "fld_rocket", "fld_proto_keyes", "neu_splatter", "neu_plasma_nade", "neu_armor_lock"]
     },
     {
-      id: "fld_bosses", short: "BOS", icon: "🧠", name: "Gravemind Ascendant",
-      desc: "Juggernaut, Proto-Keyes, Gravemind & Monument trap",
-      cards: ["fld_juggernaut","fld_proto_keyes","fld_gravemind","fld_monument","fld_tank","fld_elite_combat","fld_library","fld_infested_hc","fld_bloom","fld_ranged"]
+      id: "fld_ambush", short: "AMB", icon: "💀", name: "Ambush Forms",
+      desc: "Rocket Flood, Brute Combat Form & Skull tools",
+      cards: ["fld_brute_combat", "fld_brute_combat", "fld_brute_combat", "neu_skull_famine", "neu_skull_blackeye", "neu_skull_catch", "neu_skull_tilt", "neu_skyjack", "neu_betrayal", "neu_assassination"]
     },
     {
-      id: "fld_fields", short: "FLD", icon: "🏚", name: "Outbreak Fields",
-      desc: "The Library, Infested High Charity & Multiplayer Chaos",
-      cards: ["fld_library","fld_infested_hc","fld_stalker","neu_betrayal","neu_assassination","neu_plasma_overload","neu_emp","neu_from_grave","neu_hardlight","neu_respawn"]
+      id: "fld_apex", short: "APX", icon: "🧠", name: "Apex Gravemind",
+      desc: "Extra Gravemind / Monument / Library pressure",
+      cards: ["fld_gravemind", "fld_monument", "fld_library", "fld_proto_keyes", "fld_tank", "fld_floodgate", "fld_juggernaut", "fld_infested_hc", "fld_ranged", "fld_stalker"]
     },
     {
-      id: "fld_chaos", short: "CHS", icon: "💥", name: "Parasite Chaos",
-      desc: "Combat Skulls, Legendary, LASO & Killtacular",
-      cards: ["neu_legendary","neu_laso","neu_skull_tilt","neu_skull_famine","neu_skull_mythic","neu_skull_cowbell","neu_skull_blackeye","neu_skull_thunderstorm","neu_skull_catch","neu_killtacular"]
+      id: "fld_legacy", short: "LEG", icon: "🏚", name: "Infestation Legacy",
+      desc: "Juggernaut, Infested High Charity, Spore Burst & Infestation",
+      cards: ["fld_juggernaut", "fld_juggernaut", "fld_infested_hc", "fld_spore", "fld_infestation", "neu_emp", "neu_plasma_overload", "neu_from_grave", "neu_respawn", "fld_biomass"]
     }
   ],
   Sentinel: [
     {
-      id: "sen_patrol", short: "PTR", icon: "🔷", name: "Patrol Swarm",
-      desc: "Aggressors, Constructors & Protectors",
-      cards: ["sen_aggressor","sen_watcher","sen_constructor","sen_protector","sen_beam","sen_assembler","sen_pulse","sen_lockdown","sen_containment","sen_protocol"]
+      id: "sen_defense", short: "DEF", icon: "🛡", name: "Sentinel Defense",
+      desc: "Enforcers, Hardlight Shield, Containment Lure & Tokens",
+      cards: ["sen_enforcer", "sen_lure", "neu_hardlight", "sen_protector", "sen_constructor", "sen_major", "sen_super", "sen_watcher", "sen_beam", "sen_assembler"]
     },
     {
-      id: "sen_heavy", short: "HVY", icon: "🛡", name: "Enforcer Guard",
-      desc: "Majors, Enforcer, Spark & Index",
-      cards: ["sen_major","sen_super","sen_enforcer","sen_spark","sen_index","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_famine","neu_skull_mythic"]
+      id: "sen_accel", short: "ARY", icon: "⭕", name: "Array Acceleration",
+      desc: "Extra Index / Maw / Ark (Array core×2; fire speed via Spark/Ark→Index + T7 floor)",
+      cards: ["sen_index", "sen_maw", "sen_delta", "sen_ark", "sen_monitor_ward", "sen_quarantine", "sen_containment", "sen_pulse", "sen_lockdown", "sen_assembler"]
     },
     {
-      id: "sen_array_pack", short: "ARY", icon: "⭕", name: "Array Control",
-      desc: "Halo Array Activation, Quarantine Zone & Monitor tools",
-      cards: ["sen_array","sen_quarantine","sen_spark","sen_super","sen_enforcer","neu_skull_cowbell","neu_skull_blackeye","neu_skull_thunderstorm","neu_hardlight","neu_respawn"]
+      id: "sen_skulls", short: "SKL", icon: "💀", name: "Forerunner Skulls",
+      desc: "Enforcer/Lure/Mythic/Hardlight/Bubble over Neutral Skull seats",
+      cards: ["sen_enforcer", "neu_skull_mythic", "neu_hardlight", "neu_bubble", "neu_skull_thunderstorm", "neu_legendary", "neu_laso", "neu_skull_tilt", "neu_skull_catch", "neu_skull_famine"]
     },
     {
-      id: "sen_protocol_pack", short: "PRT", icon: "⚙", name: "Protocol Suite",
-      desc: "Array tools plus Multiplayer Chaos tech",
-      cards: ["sen_quarantine","sen_array","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack","neu_betrayal","neu_assassination","neu_plasma_overload","neu_emp"]
+      id: "sen_fortress", short: "FRT", icon: "🏰", name: "Fortress Protocols",
+      desc: "Valhalla, Sandtrap, Guardian & Bubble Shield",
+      cards: ["sen_valhalla", "sen_sandtrap", "sen_guardian", "neu_bubble", "sen_protocol", "sen_lockdown", "sen_containment", "sen_pulse", "sen_assembler", "sen_lure"]
     },
     {
-      id: "sen_chaos", short: "CHS", icon: "💥", name: "Monitor Chaos",
-      desc: "Combat Skulls, Legendary, LASO & From the Grave",
-      cards: ["neu_legendary","neu_laso","neu_skull_tilt","neu_skull_famine","neu_skull_mythic","neu_skull_cowbell","neu_skull_blackeye","neu_skull_thunderstorm","neu_from_grave","neu_respawn"]
+      id: "sen_patrol", short: "PTR", icon: "🔷", name: "Patrol Network",
+      desc: "Constructor, Protector, Major, Watcher, Super, Beam & Containment",
+      cards: ["sen_constructor", "sen_protector", "sen_major", "sen_major", "sen_super", "sen_super", "sen_beam", "sen_containment", "sen_protocol", "sen_assembler"]
     }
   ]
 };
@@ -2720,7 +2809,7 @@ function spawnInfectionTokens(side, count = 2, reason = "Carrier Form") {
     const slot = firstEmptySlot(state[side].monsters);
     if (slot === -1) break;
     const tok = mkCard("fld_infection_token", side);
-    tok.pos = "ATK"; tok.faceDown = false; tok.summonTurn = state.turn;
+    tok.pos = "DEF"; tok.faceDown = false; tok.summonTurn = state.turn;
     state[side].monsters[slot] = tok;
     spawned++;
   }
@@ -2731,15 +2820,47 @@ function spawnInfectionTokens(side, count = 2, reason = "Carrier Form") {
   return spawned;
 }
 
-function tickHaloArray(side) {
-  if (!state || state.gameOver || !state.field || state.field.id !== "sen_array") return;
-  if (state.fieldOwner !== side) return;
-  state.field.arrayCounters = (state.field.arrayCounters || 0) + 1;
-  const n = state.field.arrayCounters;
-  logMsg(`Halo Array Activation → Array Counter ${n}/20.`, { cls: side, tag: "ARRAY", tagCls: "lt-fusion", isKey: true });
-  pushActionCallout("ARRAY", `Counter ${n}/20`, "Halo Array Activation advancing.", "fusion");
+function findHaloArrayCard(side) {
+  if (!state || !state[side]) return null;
+  return state[side].st.find(st => st && !st.faceDown && st.id === "sen_array") || null;
+}
+function advanceHaloArray(ownerSide, amount, reason) {
+  if (!state || state.gameOver || !amount) return 0;
+  const arr = findHaloArrayCard(ownerSide);
+  if (!arr) return 0;
+  // Delay counters on Array slow its advance (The Maw delay mode)
+  if (amount > 0 && (arr.arrayDelayCounters || 0) > 0) {
+    const absorbed = Math.min(amount, arr.arrayDelayCounters);
+    arr.arrayDelayCounters -= absorbed;
+    amount -= absorbed;
+    logMsg(`Halo Array delay absorbed ${absorbed} advance(s) (${arr.arrayDelayCounters} delay left).`, { cls: ownerSide, tag: "ARRAY DELAY", tagCls: "lt-info", isKey: true });
+  }
+  if (amount <= 0) return 0;
+  arr.arrayCounters = (arr.arrayCounters || 0) + amount;
+  const n = arr.arrayCounters;
+  logMsg(`${reason || "Halo Array — Firing Sequence"} → Array Counter ${n}/20.`, { cls: ownerSide, tag: "ARRAY", tagCls: "lt-fusion", isKey: true });
+  pushActionCallout("ARRAY", `Counter ${n}/20`, reason || "Firing Sequence advancing.", "fusion");
   if (n >= 20) {
-    endGame(side, "Halo Array Activation reached 20 counters — Installation fired!");
+    if (state.turn < 7) {
+      logMsg(`Halo Array reached 20 counters, but Installation safeties hold until turn 7 (now turn ${state.turn}).`, { cls: ownerSide, tag: "ARRAY HOLD", tagCls: "lt-info", isKey: true });
+    } else {
+      endGame(ownerSide, "Halo Array — Firing Sequence reached 20 counters — Installation fired!");
+    }
+  }
+  return amount;
+}
+function tickHaloArrayStandby() {
+  if (!state || state.gameOver) return;
+  // +1 each Standby Phase for BOTH players' turns while face-up
+  for (const side of ["player", "ai"]) {
+    const arr = findHaloArrayCard(side);
+    // If counters already hit 20 before turn 7, fire on the first legal Standby
+    if (arr && (arr.arrayCounters || 0) >= 20 && state.turn >= 7) {
+      endGame(side, "Halo Array — Firing Sequence reached 20 counters — Installation fired!");
+      return;
+    }
+    if (arr) advanceHaloArray(side, 1, "Standby Phase Array tick");
+    if (state.gameOver) return;
   }
 }
 
@@ -2838,6 +2959,16 @@ function canMonsterAttack(mon, targetIsDirect = false, targetMon = null) {
     const attackerHasVehicle = eqs.some(e => hasTag(e.st, "Vehicle")) || hasTag(mon, "Vehicle");
     if (targetHasBanshee && (getCardDef(mon).level || 0) <= 4 && !attackerHasVehicle) return false;
   }
+  // Containment Lure (Ring of Magnetism): must attack the taunted Sentinel if able
+  if (!targetIsDirect) {
+    const opp = oppSide(mon.owner);
+    const taunts = activeMonsters(opp).filter(m => !m.faceDown && getEquipsForMonster(opp, m.uid).some(e => e.st.id === "sen_lure" || getCardDef(e.st).tauntEquip));
+    if (taunts.length && targetMon && !taunts.some(t => t.uid === targetMon.uid)) return false;
+  } else {
+    const opp = oppSide(mon.owner);
+    const taunts = activeMonsters(opp).filter(m => !m.faceDown && getEquipsForMonster(opp, m.uid).some(e => e.st.id === "sen_lure" || getCardDef(e.st).tauntEquip));
+    if (taunts.length) return false;
+  }
   return true;
 }
 
@@ -2898,52 +3029,52 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
     }
 
 
-    // Flood / Sentinel / gap auras & lore weaknesses
-    if (d.id === "fld_human_combat") {
-      const infections = activeMonsters(side).filter(m => !m.faceDown && (hasTag(m, "Infection") || m.id === "fld_infection" || m.id === "fld_infection_token")).length;
-      atk += infections * 200;
-    }
+    // Flood / Sentinel / gap auras & lore weaknesses (v1.4 archive)
     if (d.id === "fld_captive" && activeMonsters(side).some(m => !m.faceDown && m.id === "fld_carrier")) atk += 300;
     if (d.id === "fld_grunt_heavy" || d.id === "cov_grunt_heavy") {
       if (activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && hasTag(m, "Grunt"))) atk += 300;
     }
-    if (hasTag(mon, "Flood") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "fld_gravemind")) atk += 400;
-    if (hasTag(mon, "Sentinel") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "sen_spark")) atk += 300;
-    if (hasTag(mon, "Sentinel") && hasFaceUpST("sen_index") && controllersOfFaceUpST("sen_index").includes(side)) atk += 300;
+    if (d.id === "sen_protector" && activeMonsters(side).some(m => !m.faceDown && m.id === "sen_spark")) def += 300;
+    if (d.id === "sen_enforcer" && state.field) def += 400;
+    if (d.id === "sen_major" && oppMon && hasTag(oppMon, "Flood")) def += 500;
+    if (d.id === "sen_super") def += 500;
     if (hasTag(mon, "Drone") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "cov_drone_leader")) atk += 300;
     if (hasTag(mon, "UNSC") && activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "unsc_hood")) atk += 200;
     if (activeMonsters(side).some(m => !m.faceDown && m.uid !== mon.uid && m.id === "cov_engineer")) def += 300;
-    if (hasTag(mon, "Flood") && (d.vsFloodBonus || false)) {}
     // Attacker lore bonuses vs Flood defender
     if (isAttacking && oppMon && hasTag(oppMon, "Flood")) {
-      if (d.vsFloodBonus || hasTag(mon, "Sentinel")) atk += (d.id === "sen_enforcer" ? 600 : (d.id === "sen_major" || d.id === "sen_super" ? 500 : 400));
-      // Flamethrower / Shotgun equips
+      if (d.vsFloodBonus || hasTag(mon, "Sentinel") || d.banishesFloodByBattle) atk += (d.id === "sen_major" || d.id === "sen_super" ? 400 : 400);
       for (const { st } of eqs) {
         if (st.id === "unsc_flamer") atk += 700;
         if (st.id === "unsc_m90") atk += 700;
         if (st.id === "sen_beam") atk += 600;
+        if (st.id === "cov_plasma_rifle") atk += 500;
+        if (st.id === "cov_sword") atk += 400;
+        if (st.id === "cov_fuel_rod") atk += 300;
       }
+      if (d.banishesFloodByBattle) battleBanish = true;
     }
+    // Fragile Biomass: full piercing vs Infection Form Tokens
+    if (isAttacking && oppMon && (oppMon.id === "fld_infection_token" || getCardDef(oppMon).fragileBiomass)) piercing = true;
     if (d.id === "unsc_hornet" && eqs.some(e => hasTag(e.st, "Vehicle"))) atk += 300;
+    // Equip: Containment Lure +300 DEF; Sentinel Beam base
+    for (const { st } of eqs) {
+      if (st.id === "sen_lure") def += 300;
+      if (st.id === "sen_beam") { atk += 300; def += 400; }
+    }
     if (state.field) {
       if (state.field.id === "fld_library" && hasTag(mon, "Flood")) atk += 300;
       if (state.field.id === "fld_infested_hc") {
         if (hasTag(mon, "Flood")) atk += 200; else atk -= 200;
       }
-      if (state.field.id === "sen_quarantine") {
-        if (hasTag(mon, "Sentinel")) { atk += 200; def += 200; }
-        if (hasTag(mon, "Flood")) atk -= 300;
-      }
-      if (state.field.id === "sen_array" && hasTag(mon, "Sentinel")) {
-        const n = state.field.arrayCounters || 0;
-        atk += Math.floor(n / 5) * 100;
-      }
+      if (state.field.id === "sen_ark" && (hasTag(mon, "Sentinel") || hasTag(mon, "Forerunner"))) def += 400;
       if (state.field.id === "cov_delta_halo") {
-        if (hasTag(mon, "Covenant")) atk += 200;
-        if (hasTag(mon, "Flood")) atk -= 200;
+        if (hasTag(mon, "Covenant")) atk += 300;
+        if (hasTag(mon, "Flood")) atk -= 300;
       }
       if (state.field.id === "cov_sanghelios" && hasTag(mon, "Elite")) { atk += 300; def += 300; }
     }
+    if (hasFaceUpST("fld_biomass") && controllersOfFaceUpST("fld_biomass").includes(side) && hasTag(mon, "Flood")) atk += 200;
     for (const { st } of eqs) {
       if (st.id === "unsc_br55") { atk += 400; if (hasTag(mon, "Spartan")) atk += 200; }
       if (st.id === "unsc_m6d") atk += 300;
@@ -2951,14 +3082,13 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
       if (st.id === "unsc_spartan_laser") { atk += 900; piercing = true; }
       if (st.id === "unsc_falcon") atk += 500;
       if (st.id === "unsc_elephant") { atk += 600; def += 500; }
-      if (st.id === "cov_plasma_rifle") atk += 350;
+      if (st.id === "cov_plasma_rifle") atk += 350; // Flood bonus applied in attacker lore block
       if (st.id === "cov_fuel_rod") { atk += 700; piercing = true; }
       if (st.id === "cov_brute_shot") { atk += 500; if (hasTag(mon, "Brute")) atk += 200; }
       if (st.id === "cov_beam_rifle") { atk += 450; if (oppMon && (getCardDef(oppMon).level || 0) >= 5) atk += 600; }
       if (st.id === "cov_spiker") atk += 300;
       if (st.id === "cov_spectre") atk += 450;
       if (st.id === "cov_shade") { atk += 200; def += 700; }
-      if (st.id === "sen_beam") atk += 400;
     }
 
     // Skull: Cowbell — Vehicle Equips give +300 extra ATK
@@ -3259,7 +3389,14 @@ function startTurn(side, isFirstTurn = false) {
       if (m) { m.attacksThisTurn = 0; m.tempAtkMod = 0; m.tempDefMod = 0; }
     }
   }
+  // Standby Array ticks skip the absolute first turn of the match (nothing is live yet).
+  // Draw Phase: BOTH players draw 1 on their first turn (v1.5-2A6 first-player parity rule).
+  // Battle Phase still blocked on turn === 1.
   if (!isFirstTurn) {
+    tickHaloArrayStandby();
+    if (state.gameOver) return;
+  }
+  {
     let drawN = 1;
     if (hasFaceUpST("neu_skull_famine")) {
       drawN = Math.max(0, drawN - 1);
@@ -3440,14 +3577,33 @@ async function sendMonsterOffField(side, idx, mode = "gy", byBattle = false, cau
   if (orphanedWeapons.length > 0) await resolveScavengerPickups(side, m, orphanedWeapons);
 
 
-  if ((m.id === "fld_carrier" || (byBattle && m.id === "fld_swarmer")) && !getCardDef(m).isToken) {
-    spawnInfectionTokens(side, m.id === "fld_carrier" ? 2 : 1, getCardDef(m).name);
+  // Force banish-on-leave for Flood Infection / Gravemind / Spore Cloud revives
+  if (m.banishOnLeave && mode !== "banish") {
+    // already sent to GY above — move to banished
+    const gi = state[side].gy.findIndex(c => c && c.uid === m.uid);
+    if (gi !== -1) {
+      state[side].banished.push(state[side].gy.splice(gi, 1)[0]);
+      logMsg(`${d.name} was banished on leave (Flood revive lock).`, { cls: side, tag: "BANISHED", tagCls: "lt-banish", isKey: true });
+    }
   }
-  if (byBattle && state.field && state.field.id === "fld_library" && state.fieldOwner === side && hasTag(m, "Flood") && state.fieldDrawUsedTurn[side] !== state.turn) {
-    state.fieldDrawUsedTurn[side] = state.turn;
-    logMsg(`The Library → Flood battle loss draws 1 card.`, { cls: side, tag: "LIBRARY", tagCls: "lt-info", isKey: true });
-    drawCard(side, 1, true);
+  // Carrier: tokens only when destroyed by battle & sent to GY
+  if (byBattle && m.id === "fld_carrier" && !getCardDef(m).isToken && mode === "gy") {
+    spawnInfectionTokens(side, 2, getCardDef(m).name);
   }
+  if (byBattle && m.id === "fld_swarmer" && !getCardDef(m).isToken) {
+    spawnInfectionTokens(side, 1, getCardDef(m).name);
+  }
+  // Hive-Mind Collapse
+  if (getCardDef(m).hiveMindCollapse || m.id === "fld_proto_keyes" || m.id === "fld_gravemind") {
+    const toks = state[side].monsters.map((x, i) => ({ x, i })).filter(o => o.x && o.x.id === "fld_infection_token");
+    for (const t of toks.slice().reverse()) {
+      state[side].monsters[t.i] = null;
+      logMsg(`Hive-Mind Collapse destroyed Infection Form Token.`, { cls: side, tag: "COLLAPSE", tagCls: "lt-wipe", isKey: true });
+    }
+    dealDamage(side, 800, "Hive-Mind Collapse", true);
+    pushActionCallout("COLLAPSE", "Hive-Mind Collapse!", "Infection Tokens destroyed; 800 damage.", "wipe");
+  }
+  // Brute Combat Form: mill 1 Flood on battle kill (handled on attacker side via opts — see tryDestroyMonster)
   // Outbreak Bloom trap
   if (!getCardDef(m).isToken && hasTag(m, "Flood")) {
     const bloomIdx = state[side].st.findIndex(st => st && st.id === "fld_bloom" && (!st.faceDown || st.setTurn < state.turn));
@@ -3572,9 +3728,18 @@ async function tryDestroyMonster(side, idx, opts = {}) {
       return false;
     }
   }
-  if (!opts.byBattle && m.id === "fld_gravemind" && m.effectProtectUsedTurn !== state.turn) {
-    m.effectProtectUsedTurn = state.turn;
-    logMsg(`The Gravemind (1/turn) shrugged off ${opts.cause || "effect destruction"}!`, { cls: side, tag: "IMMUNE", tagCls: "lt-info", isKey: true });
+  if (!opts.byBattle && (m.id === "fld_gravemind" || getCardDef(m).untargetableByEffects || getCardDef(m).trapImmune && /trap/i.test(opts.cause || ""))) {
+    if (m.id === "fld_gravemind" || getCardDef(m).untargetableByEffects) {
+      logMsg(`The Gravemind shrugs off ${opts.cause || "effect destruction"} (untargetable / effect-immune)!`, { cls: side, tag: "IMMUNE", tagCls: "lt-info", isKey: true });
+      return false;
+    }
+  }
+  if (!opts.byBattle && getCardDef(m).spellDestructionImmune && /spell|protocol|containment|pulse|spore|mac|legendary|index|maw/i.test(opts.cause || "")) {
+    logMsg(`${d.name} cannot be destroyed by Spell effects!`, { cls: side, tag: "SPELL IMMUNE", tagCls: "lt-bail", isKey: true });
+    return false;
+  }
+  if (m.monitorWardTurn === state.turn && !opts.byBattle) {
+    logMsg(`Monitor Safeguard protected ${d.name} this turn!`, { cls: side, tag: "SAFEGUARD", tagCls: "lt-bail", isKey: true });
     return false;
   }
   if (opts.byBattle && m.id === "cov_honorguard" && m.battleProtectUsedTurn !== state.turn) {
@@ -3618,7 +3783,13 @@ async function tryDestroyMonster(side, idx, opts = {}) {
       return false;
     }
   }
-  await sendMonsterOffField(side, idx, opts.banish ? "banish" : "gy", !!opts.byBattle, opts.cause);
+  let banishMode = !!opts.banish;
+  if (opts.byBattle && hasFaceUpST("sen_quarantine") && state.quarantineBanishUsedTurn !== state.turn) {
+    state.quarantineBanishUsedTurn = state.turn;
+    banishMode = true;
+    logMsg(`Quarantine Zone → first battle destruction this turn is banished instead.`, { tag: "QUARANTINE", tagCls: "lt-banish", isKey: true });
+  }
+  await sendMonsterOffField(side, idx, banishMode ? "banish" : "gy", !!opts.byBattle, opts.cause);
   if (!getCardDef(m).isToken) {
     if (!state.destroyedThisTurn) state.destroyedThisTurn = { player: [], ai: [] };
     if (!state.killCountThisTurn) state.killCountThisTurn = { player: 0, ai: 0 };
@@ -3627,6 +3798,18 @@ async function tryDestroyMonster(side, idx, opts = {}) {
     state.killCountThisTurn[killer] = (state.killCountThisTurn[killer] || 0) + 1;
   }
   if (opts.byBattle && m.id === "unsc_emile" && opts.battlerUid) await resolveEmileRetaliation(side, opts.battlerUid);
+  // Brute Combat Form mill on battle kill
+  if (opts.byBattle && opts.battlerUid) {
+    const killerRef = findMonsterByUid(opts.battlerUid);
+    if (killerRef && killerRef.mon.id === "fld_brute_combat") {
+      const ks = getSide(killerRef.side);
+      const mi = ks.deck.findIndex(c => hasTag(c, "Flood") && getCardDef(c).cardType === "Monster");
+      if (mi !== -1) {
+        ks.gy.push(ks.deck.splice(mi, 1)[0]);
+        logMsg(`Flood Combat Form — Brute milled 1 Flood from Deck.`, { cls: killerRef.side, tag: "BRUTE", tagCls: "lt-mia", isKey: true });
+      }
+    }
+  }
   await resolveUNSCDestructionTraps(side, m, !!opts.byBattle, opts.battlerUid || null);
   if (opts.byBattle) resolveSkullBattleDestruction(side, m);
   return true;
@@ -3713,6 +3896,9 @@ function tryProtocolDictate(summonSide, mon) {
     const m = state[summonSide].monsters[mi];
     state[summonSide].monsters[mi] = null;
     state[summonSide].gy.push(m);
+  }
+  if (activeMonsters(defSide).some(m => m.id === "sen_spark")) {
+    advanceHaloArray(defSide, 1, "Protocol Dictates Action (Spark)");
   }
   return true;
 }
@@ -3821,12 +4007,26 @@ async function summonFromHand(side, handUid, pos = "ATK", faceDown = false) {
   const hi = s.hand.findIndex(c => c.uid === handUid);
   if (hi === -1) return;
   const card = s.hand[hi], d = getCardDef(card);
+  if (d.specialSummonOnly) { if (side === "player") showToast("Cannot Normal Summon — Special Summon only."); return; }
+  // Free SS: Flood Combat Form — Brute
+  if (d.id === "fld_brute_combat" && activeMonsters(side).some(m => hasTag(m, "Flood")) && activeMonsters(oppSide(side)).some(m => (getCardDef(m).level || 0) >= 5) && firstEmptySlot(s.monsters) !== -1) {
+    const mon = s.hand.splice(hi, 1)[0];
+    const slot = firstEmptySlot(s.monsters);
+    mon.pos = pos; mon.faceDown = false; mon.summonTurn = state.turn;
+    s.monsters[slot] = mon;
+    logMsg(`Flood Combat Form — Brute free Special Summoned!`, { cls: side, tag: "BRUTE", tagCls: "lt-mia", isKey: true });
+    renderAll(); return;
+  }
   const cost = requiredTributes(d.level || 4);
   if (cost === 0 && firstEmptySlot(s.monsters) === -1) return;
   if (cost > countMonsters(side)) return;
 
   const finish = async (tribIndices) => {
-    for (const ti of tribIndices) await sendMonsterOffField(side, ti, "gy", false);
+    for (const ti of tribIndices) {
+      const tm = state[side].monsters[ti];
+      if (tm && tm.cannotTributeTurn === state.turn) { if (side === "player") showToast("That monster cannot be Tributed this turn."); return; }
+      await sendMonsterOffField(side, ti, "gy", false);
+    }
     const idx = s.hand.findIndex(c => c.uid === handUid);
     if (idx === -1) return;
     const mon = s.hand.splice(idx, 1)[0];
@@ -3922,18 +4122,22 @@ async function executeFusion(side, spellName, fusionId, mat1Id, mat2Id) {
 const IGNITION_LABELS = {
   unsc_chief_cortana: "★ Activate Fusion Ignition",
   cov_arbiter_rtas: "★ Activate Fusion Ignition",
-  unsc_kat: "★ Kat Ignition: Destroy Opp Equip/Field",
+  unsc_kat: "★ Kat Ignition: Destroy Opp Equip/Field/Continuous",
   unsc_jun: "★ Jun Ignition: 400 Sniper Burn",
   unsc_jorge: "★ Jorge Ignition: Tribute → Banish",
-  cov_truth: "★ Truth Ignition: Search Covenant S/T",
-  unsc_romeo: "★ Romeo Ignition: 400 Sniper Burn",
+  cov_truth: "★ Truth: Search Cov S/T OR pop Continuous",
   unsc_romeo: "★ Romeo Ignition: 400 Sniper Burn",
   unsc_mickey: "★ Mickey Ignition: Pop Set S/T",
   sen_constructor: "★ Constructor: Repair Ally +400 DEF / +400 LP",
   unsc_halsey: "★ Halsey Ignition: Dig for Spartan/Spell",
   cov_engineer: "★ Engineer Ignition: +500 LP",
-  fld_proto_keyes: "★ Proto-Keyes: Dig Flood card"
-
+  sen_spark: "★ Spark: Search Array/Index OR Advance +1",
+  fld_infection: "★ Infection Form: Revive ≤1600 ATK from GY",
+  fld_ranged: "★ Ranged Pure Form: 400 Burn",
+  fld_stalker: "★ Mutate: Swap Pure Form (Hand/GY)",
+  fld_tank: "★ Mutate: Swap Pure Form (Hand/GY)",
+  fld_gravemind: "★ Gravemind: Banish GY → Revive Lv≤6 Flood",
+  fld_library_field: "★ Library: Pay 500 → Infection Token"
 };
 
 function getTruthTargets(side) {
@@ -3942,7 +4146,11 @@ function getTruthTargets(side) {
 
 function getKatTargets(side) {
   const opp = oppSide(side), list = [];
-  state[opp].st.forEach((st, i) => { if (st && !st.faceDown && getCardDef(st).subType === "Equip") list.push({ kind: "st", side: opp, idx: i, inst: st }); });
+  state[opp].st.forEach((st, i) => {
+    if (!st || st.faceDown) return;
+    const sub = getCardDef(st).subType;
+    if (sub === "Equip" || sub === "Continuous") list.push({ kind: "st", side: opp, idx: i, inst: st });
+  });
   if (state.field && state.fieldOwner === opp) list.push({ kind: "field", side: opp, inst: state.field });
   return list;
 }
@@ -3973,11 +4181,26 @@ function canActivateIgnition(side, mon) {
   if (mon.id === "unsc_romeo") return true;
   if (mon.id === "unsc_mickey") return state[opp].st.some(st => st && st.faceDown);
   if (mon.id === "unsc_jorge") return getJorgeTargets(side).length > 0;
-  if (mon.id === "cov_truth") return getTruthTargets(side).length > 0;
+  if (mon.id === "cov_truth") {
+    const o = oppSide(side);
+    const hasCont = state[o].st.some(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+    return getTruthTargets(side).length > 0 || hasCont;
+  }
   if (mon.id === "sen_constructor") return activeMonsters(side).some(m => m.uid !== mon.uid && !m.faceDown && hasTag(m, "Sentinel"));
   if (mon.id === "unsc_halsey") return true;
   if (mon.id === "cov_engineer") return true;
-  if (mon.id === "fld_proto_keyes") return true;
+  if (mon.id === "sen_spark") return true;
+  if (mon.id === "fld_infection") {
+    return [...state[side].gy, ...state[opp].gy].some(c => getCardDef(c).cardType === "Monster" && !getCardDef(c).isToken && (getCardDef(c).atk || 0) <= 1600);
+  }
+  if (mon.id === "fld_ranged") return true;
+  if (mon.id === "fld_stalker" || mon.id === "fld_tank" || (getCardDef(mon).mutate && mon.id === "fld_ranged")) {
+    return [...state[side].hand, ...state[side].gy].some(c => hasTag(c, "Pure") && c.id !== mon.id);
+  }
+  if (mon.id === "fld_gravemind") {
+    return state[side].gy.some(c => getCardDef(c).cardType === "Monster") &&
+      state[side].gy.some(c => hasTag(c, "Flood") && (getCardDef(c).level || 0) <= 6 && !getCardDef(c).isToken);
+  }
   return false;
 }
 
@@ -4054,8 +4277,14 @@ async function activateMonsterIgnition(side, monUid) {
       pushActionCallout("IGNITION", "Kat-B320 Hack!", msg, "wipe");
       renderAll();
     };
-    if (side === "player") pickIgnitionTarget("Kat-B320 — Destroy Opponent Equip/Field Spell", targets, resolveKat);
-    else resolveKat(targets.find(t => t.kind === "st" && hasTag(t.inst, "Vehicle")) || targets.find(t => t.kind === "st") || targets[0]);
+    if (side === "player") pickIgnitionTarget("Kat-B320 — Destroy Opponent Equip/Field/Continuous", targets, resolveKat);
+    else resolveKat(
+      targets.find(t => t.inst && t.inst.id === "sen_array")
+      || targets.find(t => t.kind === "st" && getCardDef(t.inst).subType === "Continuous")
+      || targets.find(t => t.kind === "st" && hasTag(t.inst, "Vehicle"))
+      || targets.find(t => t.kind === "st")
+      || targets[0]
+    );
   } else if (mon.id === "unsc_jun") {
     mon.ignitionUsedTurn = state.turn;
     const msg = `Jun-A266 (Ignition) lined up a long-range shot → ${opp === "ai" ? "AI" : "Player"} takes 400 burn damage.`;
@@ -4103,26 +4332,69 @@ async function activateMonsterIgnition(side, monUid) {
     if (side === "player") pickIgnitionTarget("Jorge-052 — Tribute Self to Banish 1 Target", targets, resolveJorge);
     else await resolveJorge(pickJorgeTargetAI(targets, mon));
   } else if (mon.id === "cov_truth") {
+    const opp = oppSide(side);
+    const contIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
     const targets = getTruthTargets(side);
-    if (targets.length === 0) return;
-    const takeTruth = (picked) => {
-      if (!state || state.gameOver || mon.ignitionUsedTurn === state.turn) return;
+    const doHeresy = () => {
+      const i = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+      if (i === -1) return false;
+      mon.ignitionUsedTurn = state.turn;
+      destroyST(opp, i, true, "Prophet of Truth — Heresy");
+      logMsg(`Prophet of Truth denounced a Continuous Spell!`, { cls: side, tag: "HERESY", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("IGNITION", "Heresy Purged!", "Destroyed a face-up Continuous Spell.", "wipe");
+      renderAll();
+      return true;
+    };
+    // AI: purge Array Continuous first; otherwise search tech
+    if (side === "ai") {
+      if (contIdx !== -1 && (state[opp].st[contIdx].id === "sen_array" || state[opp].st[contIdx].id === "sen_quarantine" || targets.length === 0)) {
+        doHeresy();
+        return;
+      }
+      if (!targets.length) { if (contIdx !== -1) doHeresy(); return; }
+      const hasSetTrap = s.st.some(st => st && st.faceDown && getCardDef(st).cardType === "Trap");
+      const trap = targets.find(c => getCardDef(c).cardType === "Trap");
+      const glass = targets.find(c => c.id === "cov_glassing" || c.id === "neu_emp" || c.id === "neu_plasma_overload");
+      const equip = targets.find(c => getCardDef(c).subType === "Equip" && activeMonsters(side).some(m => canEquipToMonster(side, c, m)));
+      const picked = glass || ((!hasSetTrap && trap) || equip || trap || targets[0]);
       const di = s.deck.findIndex(c => c.uid === picked.uid);
       if (di === -1) return;
       mon.ignitionUsedTurn = state.turn;
       s.hand.push(s.deck.splice(di, 1)[0]); shuffle(s.deck);
-      const what = side === "player" ? getCardDef(picked).name : `a Covenant ${getCardDef(picked).cardType}`;
-      const msg = `Prophet of Truth (Ignition) decreed a search → Added ${what} from Deck to hand.`;
-      logMsg(msg, { cls: side, tag: "SEARCH", tagCls: "lt-info", isKey: true });
-      pushActionCallout("IGNITION", "Prophet of Truth Decrees!", msg, "info");
+      logMsg(`Prophet of Truth searched a Covenant Spell/Trap.`, { cls: side, tag: "SEARCH", tagCls: "lt-info", isKey: true });
+      renderAll();
+      return;
+    }
+    if (!targets.length) { if (contIdx !== -1) doHeresy(); return; }
+    const heresyProxy = contIdx !== -1 ? { uid: "__truth_heresy__", id: "cov_truth", __heresy: true } : null;
+    const list = heresyProxy ? [heresyProxy, ...targets] : targets;
+    const takeTruth = (picked) => {
+      if (!state || state.gameOver || mon.ignitionUsedTurn === state.turn) return;
+      if (picked && picked.__heresy) { doHeresy(); return; }
+      const di = s.deck.findIndex(c => c.uid === picked.uid);
+      if (di === -1) return;
+      mon.ignitionUsedTurn = state.turn;
+      s.hand.push(s.deck.splice(di, 1)[0]); shuffle(s.deck);
+      logMsg(`Prophet of Truth (Ignition) → Added ${getCardDef(picked).name} from Deck to hand.`, { cls: side, tag: "SEARCH", tagCls: "lt-info", isKey: true });
+      pushActionCallout("IGNITION", "Prophet of Truth Decrees!", getCardDef(picked).name, "info");
       renderAll();
     };
-    if (side === "player") pickCardFromList("Prophet of Truth — Search 1 Covenant Spell/Trap", targets, takeTruth, false);
-    else {
-      const hasSetTrap = s.st.some(st => st && st.faceDown && getCardDef(st).cardType === "Trap");
-      const trap = targets.find(c => getCardDef(c).cardType === "Trap");
-      const equip = targets.find(c => getCardDef(c).subType === "Equip" && activeMonsters(side).some(m => canEquipToMonster(side, c, m)));
-      takeTruth((!hasSetTrap && trap) || equip || trap || targets[0]);
+    // Inject a displayable pick row for heresy
+    if (heresyProxy) {
+      window._pickListCard = (uid) => {
+        const found = list.find(c => c.uid === uid);
+        closeUiModal(true);
+        if (found) takeTruth(found);
+      };
+      const html = `<div class="card-list-grid">` +
+        `<div class="card-pick-item" onclick="window._pickListCard('__truth_heresy__')"><strong>Destroy Continuous Spell</strong><span style="font-size:10px;color:#fde047;">Heresy — pop Array / Continuous</span></div>` +
+        targets.map(c => {
+          const d = getCardDef(c);
+          return `<div class="card-pick-item" data-hover-id="${c.id}" onclick="window._pickListCard('${c.uid}')"><strong>${escapeHtml(d.name)}</strong><span style="font-size:10px;color:#fde047;">${d.subType || d.cardType}</span></div>`;
+        }).join("") + `</div>`;
+      openUiModal("Prophet of Truth — Search or Heresy", html, false);
+    } else {
+      pickCardFromList("Prophet of Truth — Search 1 Covenant Spell/Trap", targets, takeTruth, false);
     }
   } else if (mon.id === "sen_constructor") {
     const allies = activeMonsters(side).filter(m => m.uid !== mon.uid && !m.faceDown && hasTag(m, "Sentinel"));
@@ -4154,16 +4426,94 @@ async function activateMonsterIgnition(side, monUid) {
       logMsg(`Halsey excavated ${getCardDef(pick).name} from the top of the Deck.`, { cls: side, tag: "HALSEY", tagCls: "lt-info", isKey: true });
     }
     renderAll();
-  } else if (mon.id === "fld_proto_keyes") {
+  } else if (mon.id === "sen_spark") {
     mon.ignitionUsedTurn = state.turn;
-    const top = s.deck.slice(0, 3);
-    const pick = top.find(c => hasTag(c, "Flood")) || top[0];
-    if (pick) {
-      const di = s.deck.findIndex(c => c.uid === pick.uid);
-      if (di !== -1) s.hand.push(s.deck.splice(di, 1)[0]);
-      shuffle(s.deck);
-      logMsg(`Proto-Gravemind Keyes pulled ${side === "player" ? getCardDef(pick).name : "a Flood card"} from the top 3.`, { cls: side, tag: "PROTO-KEYES", tagCls: "lt-wipe", isKey: true });
+    const arr = findHaloArrayCard(side);
+    const canSearchArray = s.deck.some(c => c.id === "sen_array");
+    const canSearchIndex = s.deck.some(c => c.id === "sen_index");
+    // Search Array if missing. If Array is up, prefer Index (+4) over a mere +1 advance (fire-window consistency).
+    if (!arr && canSearchArray) {
+      const di = s.deck.findIndex(c => c.id === "sen_array");
+      const found = s.deck.splice(di, 1)[0];
+      shuffle(s.deck); s.hand.push(found);
+      logMsg(`343 Guilty Spark added ${getCardDef(found).name} from Deck to hand.`, { cls: side, tag: "SPARK", tagCls: "lt-fusion", isKey: true });
+      pushActionCallout("PROTOCOL", "Spark Searches!", getCardDef(found).name, "fusion");
+    } else if (arr && canSearchIndex) {
+      const di = s.deck.findIndex(c => c.id === "sen_index");
+      const found = s.deck.splice(di, 1)[0];
+      shuffle(s.deck); s.hand.push(found);
+      logMsg(`343 Guilty Spark added ${getCardDef(found).name} from Deck to hand.`, { cls: side, tag: "SPARK", tagCls: "lt-fusion", isKey: true });
+      pushActionCallout("PROTOCOL", "Spark Searches!", getCardDef(found).name, "fusion");
+    } else if (!arr && canSearchIndex) {
+      const di = s.deck.findIndex(c => c.id === "sen_index");
+      const found = s.deck.splice(di, 1)[0];
+      shuffle(s.deck); s.hand.push(found);
+      logMsg(`343 Guilty Spark added ${getCardDef(found).name} from Deck to hand.`, { cls: side, tag: "SPARK", tagCls: "lt-fusion", isKey: true });
+      pushActionCallout("PROTOCOL", "Spark Searches!", getCardDef(found).name, "fusion");
+    } else if (arr) {
+      advanceHaloArray(side, 1, "343 Guilty Spark — Protocol dictates action!");
     }
+    renderAll();
+  } else if (mon.id === "fld_infection") {
+    const pool = [...s.gy, ...state[opp].gy].filter(c => getCardDef(c).cardType === "Monster" && !getCardDef(c).isToken && (getCardDef(c).atk || 0) <= 1600);
+    const slot = firstEmptySlot(s.monsters);
+    if (!pool.length || slot === -1) return;
+    mon.ignitionUsedTurn = state.turn;
+    const picked = pool.sort((a, b) => (getCardDef(b).atk || 0) - (getCardDef(a).atk || 0))[0];
+    const from = s.gy.includes(picked) ? s.gy : state[opp].gy;
+    const gi = from.findIndex(c => c.uid === picked.uid);
+    if (gi === -1) return;
+    const host = from.splice(gi, 1)[0];
+    host.owner = side; host.pos = "DEF"; host.faceDown = false; host.summonTurn = state.turn; host.banishOnLeave = true;
+    s.monsters[slot] = host;
+    logMsg(`Flood Infection Form revived ${getCardDef(host).name} (banished on leave).`, { cls: side, tag: "INFECTION", tagCls: "lt-mia", isKey: true });
+    renderAll();
+  } else if (mon.id === "fld_ranged") {
+    mon.ignitionUsedTurn = state.turn;
+    dealDamage(opp, 400, "Pure Form — Ranged", true);
+    logMsg(`Pure Form — Ranged burned for 400.`, { cls: side, tag: "RANGED", tagCls: "lt-wipe", isKey: true });
+    renderAll();
+  } else if (mon.id === "fld_stalker" || mon.id === "fld_tank") {
+    const cands = [...s.hand.map(c => ({ c, zone: "hand" })), ...s.gy.map(c => ({ c, zone: "gy" }))].filter(x => hasTag(x.c, "Pure") && x.c.id !== mon.id);
+    if (!cands.length) return;
+    mon.ignitionUsedTurn = state.turn;
+    const pick = cands.sort((a, b) => (getCardDef(b.c).atk || 0) - (getCardDef(a.c).atk || 0))[0];
+    const mi = s.monsters.findIndex(m => m && m.uid === mon.uid);
+    if (mi === -1) return;
+    // remove pick from hand/gy
+    if (pick.zone === "hand") {
+      const hi = s.hand.findIndex(c => c.uid === pick.c.uid);
+      if (hi !== -1) s.hand.splice(hi, 1);
+    } else {
+      const gi = s.gy.findIndex(c => c.uid === pick.c.uid);
+      if (gi !== -1) s.gy.splice(gi, 1);
+    }
+    const leaving = s.monsters[mi];
+    s.monsters[mi] = null;
+    // field card goes to hand (mutate out)
+    leaving.faceDown = false;
+    s.hand.push(leaving);
+    const incoming = pick.c;
+    incoming.owner = side; incoming.pos = leaving.pos || "ATK"; incoming.faceDown = false; incoming.summonTurn = state.turn;
+    s.monsters[mi] = incoming;
+    logMsg(`MUTATE: ${getCardDef(leaving).name} ↔ ${getCardDef(incoming).name} (Hand/GY only).`, { cls: side, tag: "MUTATE", tagCls: "lt-mia", isKey: true });
+    pushActionCallout("MUTATE", "Pure Form Swap!", `${getCardDef(incoming).name} entered.`, "mia");
+    renderAll();
+  } else if (mon.id === "fld_gravemind") {
+    const cost = s.gy.find(c => getCardDef(c).cardType === "Monster" || getCardDef(c).cardType === "Spell" || getCardDef(c).cardType === "Trap");
+    const revs = s.gy.filter(c => hasTag(c, "Flood") && (getCardDef(c).level || 0) <= 6 && !getCardDef(c).isToken && getCardDef(c).cardType === "Monster");
+    const slot = firstEmptySlot(s.monsters);
+    if (!cost || !revs.length || slot === -1) return;
+    mon.ignitionUsedTurn = state.turn;
+    const ci = s.gy.findIndex(c => c.uid === cost.uid);
+    if (ci !== -1) s.banished.push(s.gy.splice(ci, 1)[0]);
+    const picked = revs.filter(c => c.uid !== cost.uid).sort((a, b) => (getCardDef(b).atk || 0) - (getCardDef(a).atk || 0))[0] || revs[0];
+    const gi = s.gy.findIndex(c => c.uid === picked.uid);
+    if (gi === -1) return;
+    const host = s.gy.splice(gi, 1)[0];
+    host.owner = side; host.pos = "ATK"; host.faceDown = false; host.summonTurn = state.turn; host.banishOnLeave = true;
+    s.monsters[slot] = host;
+    logMsg(`The Gravemind revived ${getCardDef(host).name} (Lv≤6, banished on leave).`, { cls: side, tag: "GRAVEMIND", tagCls: "lt-wipe", isKey: true });
     renderAll();
   }
 
@@ -4240,6 +4590,73 @@ function applyLasoActivation(side) {
   pushActionCallout("LASO", "All Skulls On!", "LP halved, original ATK doubled, no direct attacks this turn.", "fusion");
 }
 
+
+function tryLibraryToken(side) {
+  if (!state || state.gameOver || !state.field || state.field.id !== "fld_library" || state.fieldOwner !== side) return false;
+  if (state.libraryTokenUsedTurn === state.turn) return false;
+  if (activeMonsters(side).some(m => m.id === "fld_infection_token")) return false;
+  if (state[side].lp <= 500) return false;
+  if (firstEmptySlot(state[side].monsters) === -1) return false;
+  state.libraryTokenUsedTurn = state.turn;
+  state[side].lp -= 500;
+  spawnInfectionTokens(side, 1, "The Library");
+  logMsg(`The Library → Paid 500 LP; Infection Form Token Special Summoned.`, { cls: side, tag: "LIBRARY", tagCls: "lt-mia", isKey: true });
+  return true;
+}
+
+function tryArkSearchOrToken(side) {
+  if (!state || state.gameOver || !state.field || state.field.id !== "sen_ark" || state.fieldOwner !== side) return false;
+  if (state.arkUsedTurn === state.turn) return false;
+  const s = state[side];
+  const prefer = !findHaloArrayCard(side)
+    ? ["sen_array", "sen_spark", "sen_index", "sen_aggressor"]
+    : ["sen_index", "sen_spark", "sen_aggressor"];
+  let di = -1;
+  for (const id of prefer) {
+    di = s.deck.findIndex(c => c.id === id);
+    if (di !== -1) break;
+  }
+  state.arkUsedTurn = state.turn;
+  if (di !== -1) {
+    const found = s.deck.splice(di, 1)[0]; shuffle(s.deck); s.hand.push(found);
+    logMsg(`Installation 00 — The Ark searched ${getCardDef(found).name}.`, { cls: side, tag: "ARK", tagCls: "lt-fusion", isKey: true });
+    return true;
+  }
+  // Deploy Sentinel Token
+  const slot = firstEmptySlot(s.monsters);
+  if (slot !== -1 && CARD_DB.sen_token) {
+    const tok = mkCard("sen_token", side);
+    tok.pos = "DEF"; tok.faceDown = false; tok.summonTurn = state.turn;
+    s.monsters[slot] = tok;
+    logMsg(`The Ark deployed a Sentinel Token.`, { cls: side, tag: "ARK", tagCls: "lt-info", isKey: true });
+    return true;
+  }
+  return false;
+}
+
+async function tryProtoGravemindSS(side, handUid) {
+  const s = getSide(side);
+  const hi = s.hand.findIndex(c => c && c.uid === handUid && c.id === "fld_proto_keyes");
+  if (hi === -1) return false;
+  const floods = activeMonsters(side).filter(m => hasTag(m, "Flood") && !getCardDef(m).isToken);
+  const gyFlood = s.gy.filter(c => hasTag(c, "Flood"));
+  if (floods.length < 1 || gyFlood.length < 2 || firstEmptySlot(s.monsters) === -1) return false;
+  const trib = floods.sort((a, b) => (getCardDef(a).atk || 0) - (getCardDef(b).atk || 0))[0];
+  const ti = s.monsters.findIndex(m => m && m.uid === trib.uid);
+  if (ti !== -1) await sendMonsterOffField(side, ti, "gy", false, "Proto-Gravemind Tribute");
+  for (let n = 0; n < 2; n++) {
+    const gi = s.gy.findIndex(c => hasTag(c, "Flood"));
+    if (gi !== -1) s.banished.push(s.gy.splice(gi, 1)[0]);
+  }
+  const mon = s.hand.splice(s.hand.findIndex(c => c.uid === handUid), 1)[0];
+  const slot = firstEmptySlot(s.monsters);
+  mon.pos = "ATK"; mon.faceDown = false; mon.summonTurn = state.turn;
+  s.monsters[slot] = mon;
+  logMsg(`Proto-Gravemind Special Summoned (tribute 1 Flood + banish 2 Flood from GY)!`, { cls: side, tag: "PROTO", tagCls: "lt-wipe", isKey: true });
+  renderAll();
+  return true;
+}
+
 async function activateSpell(side, cardUid, fromZone = "hand") {
   const s = getSide(side), opp = oppSide(side);
   const src = fromZone === "hand" ? s.hand : s.st;
@@ -4257,11 +4674,10 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     removeCard();
     if (state.field) state[state.fieldOwner].gy.push(state.field);
     card.faceDown = false; state.field = card; state.fieldOwner = side;
-    if (card.id === "sen_array") card.arrayCounters = 0;
     updateBackdrop();
     logMsg(`${side === "player" ? "You" : "AI"} activated Field Spell: ${d.name}!`, side);
-    if (card.id === "sen_array") {
-      pushActionCallout("ARRAY", "Halo Array Activation Online", "Gain 1 counter at the start of each of your turns. At 20, you win.", "fusion");
+    if (card.id === "sen_ark") {
+      pushActionCallout("ARK", "Installation 00 Online", "Forerunner +400 DEF. Search Spark/Index/Aggressor or deploy a Token.", "fusion");
     }
     renderAll(); return;
   }
@@ -4285,10 +4701,31 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
       if (isDWSecond) pushActionCallout("DUAL-WIELD", getCardDef(target).name, `Equipped 2nd Weapon (${d.name})!`, "fusion");
       if (card.id === "unsc_spnkr") pushActionCallout("SPNKR", d.name + " Locked!", "Piercing rockets armed — 2 ammo.", "wipe");
       if (card.id === "neu_hardlight") pushActionCallout("HARDLIGHT", "Shield Online!", getCardDef(target).name + " gains +800 DEF and 1/turn battle protect.", "bail");
+      if (card.id === "unsc_spartan_laser") {
+        const contIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+        if (contIdx !== -1) {
+          const prefer = state[opp].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+          const hit = prefer !== -1 ? prefer : contIdx;
+          const nm = getCardDef(state[opp].st[hit]).name;
+          destroyST(opp, hit, true, "Spartan Laser");
+          logMsg(`Spartan Laser charge sliced through ${nm}!`, { cls: side, tag: "LASER", tagCls: "lt-wipe", isKey: true });
+          pushActionCallout("SPARTAN LASER", "Hardlight Cut!", `Destroyed ${nm}.`, "wipe");
+        }
+      }
       renderAll();
     };
     if (side === "player") pickCardFromList(`Equip ${d.name} (Open Slot Required)`, eligibleMons, attach, false, side);
-    else attach(eligibleMons.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0]);
+    else {
+      let pick = eligibleMons.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0];
+      if (d.id === "sen_lure" || d.id === "neu_hardlight") {
+        // Prefer Enforcer wall; avoid Hardlight on Spark so killing Spark stays a real answer
+        pick = eligibleMons.find(m => m.id === "sen_enforcer")
+          || eligibleMons.find(m => m.id === "sen_protector")
+          || eligibleMons.find(m => d.id === "sen_lure" && m.id === "sen_spark")
+          || eligibleMons.sort((a, b) => getEffectiveStats(b, side).def - getEffectiveStats(a, side).def)[0];
+      }
+      attach(pick);
+    }
     return;
   }
 
@@ -4298,6 +4735,10 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     removeCard(); card.faceDown = false; s.st[slot] = card;
     if (d.id === "neu_laso") {
       applyLasoActivation(side);
+    } else if (d.id === "sen_array") {
+      card.arrayCounters = 0; card.arrayDelayCounters = 0;
+      logMsg(`${side === "player" ? "You" : "AI"} activated Halo Array — Firing Sequence!`, { cls: side, tag: "ARRAY", tagCls: "lt-fusion", isKey: true });
+      pushActionCallout("ARRAY", "Firing Sequence Online", "+1 each Standby (both turns). At 20, you win.", "fusion");
     } else {
       logMsg(`${side === "player" ? "You" : "AI"} activated Continuous Spell: ${d.name}!`, { cls: side, tag: "SKULL", tagCls: "lt-wipe", isKey: true });
       pushActionCallout("SKULL ONLINE", d.name, d.desc.split(":")[0].replace("CONTINUOUS SPELL (", "").replace(")", "") || "Continuous effect active.", "wipe");
@@ -4306,7 +4747,7 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
   }
 
 
-  // --- PHASE 2A SPELLS ---
+  // --- PHASE 2A / v1.4 ARCHIVE SPELLS ---
   if (d.id === "fld_spore") {
     const targets = activeMonsters(opp).filter(m => !m.faceDown && getEffectiveStats(m, opp).atk <= 1800);
     removeCard(); s.gy.push(card);
@@ -4319,10 +4760,65 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     renderAll(); return;
   }
   if (d.id === "fld_dispersal") {
+    const millIdx = s.deck.findIndex(c => hasTag(c, "Flood") && getCardDef(c).cardType === "Monster" && (getCardDef(c).level || 0) <= 4);
     removeCard(); s.gy.push(card);
-    spawnInfectionTokens(side, 2, "Flood Dispersal Pod");
-    s.normalSummonUsed = true;
-    logMsg(`Flood Dispersal Pod → Tokens spawned; Normal Summon locked this turn.`, { cls: side, tag: "DISPERSAL", tagCls: "lt-mia", isKey: true });
+    if (millIdx !== -1) s.gy.push(s.deck.splice(millIdx, 1)[0]);
+    const slot = firstEmptySlot(s.monsters);
+    const cands = [...s.hand, ...s.gy].filter(c => c.uid !== card.uid && hasTag(c, "Flood") && getCardDef(c).cardType === "Monster" && (getCardDef(c).level || 0) <= 4 && !getCardDef(c).isToken);
+    if (slot !== -1 && cands.length) {
+      const picked = cands.sort((a, b) => (getCardDef(b).atk || 0) - (getCardDef(a).atk || 0))[0];
+      const fromHand = s.hand.findIndex(c => c.uid === picked.uid);
+      if (fromHand !== -1) s.hand.splice(fromHand, 1);
+      else {
+        const gi = s.gy.findIndex(c => c.uid === picked.uid);
+        if (gi !== -1) s.gy.splice(gi, 1);
+      }
+      picked.owner = side; picked.pos = "ATK"; picked.faceDown = false; picked.summonTurn = state.turn; picked.cannotTributeTurn = state.turn;
+      s.monsters[slot] = picked;
+      logMsg(`Flood Dispersal Pod → SS ${getCardDef(picked).name} (cannot be Tributed this turn).`, { cls: side, tag: "DISPERSAL", tagCls: "lt-mia", isKey: true });
+    }
+    renderAll(); return;
+  }
+  if (d.id === "fld_monument") {
+    const protos = activeMonsters(side).filter(m => m.id === "fld_proto_keyes");
+    const floods = activeMonsters(side).filter(m => hasTag(m, "Flood") && !getCardDef(m).isToken);
+    const canProto = protos.length >= 1;
+    const canTwo = floods.length >= 2;
+    if (!canProto && !canTwo) { if (side === "player") showToast("Tribute 1 Proto-Gravemind OR 2 Flood."); return; }
+    removeCard(); s.gy.push(card);
+    const trib = canProto ? [protos[0]] : floods.slice(0, 2);
+    for (const t of trib) {
+      const ti = s.monsters.findIndex(m => m && m.uid === t.uid);
+      if (ti !== -1) await sendMonsterOffField(side, ti, "gy", false, "Monument Tribute");
+    }
+    const slot = firstEmptySlot(s.monsters);
+    let host = null;
+    for (const zone of [s.hand, s.deck, s.gy]) {
+      const gi = zone.findIndex(c => c.id === "fld_gravemind");
+      if (gi !== -1) { host = zone.splice(gi, 1)[0]; if (zone === s.deck) shuffle(s.deck); break; }
+    }
+    if (host && slot !== -1) {
+      host.owner = side; host.pos = "ATK"; host.faceDown = false; host.summonTurn = state.turn;
+      s.monsters[slot] = host;
+      logMsg(`A Monument to All Your Sins → The Gravemind arrives!`, { cls: side, tag: "MONUMENT", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("MONUMENT", "Gravemind Summoned!", "From Hand/Deck/GY.", "wipe");
+    }
+    renderAll(); return;
+  }
+  if (d.id === "fld_floodgate") {
+    removeCard(); s.gy.push(card);
+    for (let i = 0; i < 2 && s.deck.length; i++) s.gy.push(s.deck.shift());
+    const cands = [...s.deck, ...s.gy].filter(c => hasTag(c, "Flood") && getCardDef(c).cardType === "Monster" && (getCardDef(c).level || 0) <= 4);
+    if (cands.length) {
+      const picked = cands[0];
+      let from = s.deck.findIndex(c => c.uid === picked.uid);
+      if (from !== -1) { s.hand.push(s.deck.splice(from, 1)[0]); shuffle(s.deck); }
+      else {
+        from = s.gy.findIndex(c => c.uid === picked.uid);
+        if (from !== -1) s.hand.push(s.gy.splice(from, 1)[0]);
+      }
+      logMsg(`Floodgate — Live Infection added ${side === "player" ? getCardDef(picked).name : "a Lv≤4 Flood"} to hand.`, { cls: side, tag: "FLOODGATE", tagCls: "lt-info", isKey: true });
+    }
     renderAll(); return;
   }
   if (d.id === "fld_infestation") {
@@ -4337,12 +4833,62 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
       if (gi !== -1) {
         const host = from.splice(gi, 1)[0];
         host.owner = side; host.pos = "ATK"; host.faceDown = false; host.summonTurn = state.turn;
-        host.floodInfested = true;
+        host.floodInfested = true; host.banishOnLeave = true;
         s.monsters[slot] = host;
-        logMsg(`Infestation → Reanimated ${getCardDef(host).name} under Flood control!`, { cls: side, tag: "INFESTATION", tagCls: "lt-wipe", isKey: true });
-        pushActionCallout("INFESTATION", getCardDef(host).name + " Turned!", "Destroyed monster Special Summoned to your field.", "wipe");
+        logMsg(`Infestation → Reanimated ${getCardDef(host).name} (banished on leave)!`, { cls: side, tag: "INFESTATION", tagCls: "lt-wipe", isKey: true });
       }
     } else if (side === "player") showToast("No valid destroyed monster to infest this turn.");
+    renderAll(); return;
+  }
+  if (d.id === "sen_index") {
+    if (!findHaloArrayCard(side)) { if (side === "player") showToast("You need Halo Array — Firing Sequence face-up."); return; }
+    removeCard();
+    s.banished.push(card); // anti-recursion: banish on resolution
+    advanceHaloArray(side, 4, "The Activation Index");
+    drawCard(side, 1, true);
+    logMsg(`The Activation Index → Array +4, draw 1, banished on resolution.`, { cls: side, tag: "INDEX", tagCls: "lt-fusion", isKey: true });
+    pushActionCallout("INDEX", "Array +4!", "Banished on resolution.", "fusion");
+    renderAll(); return;
+  }
+  if (d.id === "sen_maw") {
+    removeCard();
+    s.banished.push(card);
+    const oppArr = findHaloArrayCard(opp);
+    const myArr = findHaloArrayCard(side);
+    // Prefer advance if Array up; else destroy; delay mode if opp has Array and we already advanced this turn heavily
+    if (myArr) {
+      advanceHaloArray(side, 1, "The Maw");
+    } else if (oppArr) {
+      oppArr.arrayDelayCounters = (oppArr.arrayDelayCounters || 0) + 2;
+      logMsg(`The Maw delay mode → +2 Delay Counters on opponent's Array.`, { cls: side, tag: "MAW", tagCls: "lt-wipe", isKey: true });
+    } else {
+      const targets = activeMonsters(opp).filter(m => !m.faceDown);
+      if (targets.length) {
+        const picked = targets.sort((a, b) => getEffectiveStats(b, opp).atk - getEffectiveStats(a, opp).atk)[0];
+        const di = state[opp].monsters.findIndex(x => x && x.uid === picked.uid);
+        if (di !== -1) await tryDestroyMonster(opp, di, { byBattle: false, cause: "The Maw" });
+      }
+    }
+    logMsg(`The Maw banished itself on resolution.`, { cls: side, tag: "MAW", tagCls: "lt-banish", isKey: true });
+    renderAll(); return;
+  }
+  if (d.id === "sen_delta") {
+    removeCard(); s.gy.push(card);
+    drawCard(side, 2, true);
+    if (s.hand.length) {
+      const discard = s.hand.sort((a, b) => (getCardDef(a).atk || 0) - (getCardDef(b).atk || 0))[0];
+      const hi = s.hand.findIndex(c => c.uid === discard.uid);
+      if (hi !== -1) s.gy.push(s.hand.splice(hi, 1)[0]);
+    }
+    logMsg(`Delta Halo → Draw 2, discard 1.`, { cls: side, tag: "DELTA", tagCls: "lt-info", isKey: true });
+    renderAll(); return;
+  }
+  if (d.id === "sen_monitor_ward") {
+    const sparks = activeMonsters(side).filter(m => m.id === "sen_spark");
+    if (!sparks.length) { if (side === "player") showToast("No 343 Guilty Spark to safeguard."); return; }
+    removeCard(); s.gy.push(card);
+    sparks[0].monitorWardTurn = state.turn; sparks[0].tempProtectedTurn = state.turn;
+    logMsg(`Monitor Safeguard → 343 Guilty Spark cannot be targeted/destroyed by card effects this turn.`, { cls: side, tag: "SAFEGUARD", tagCls: "lt-bail", isKey: true });
     renderAll(); return;
   }
   if (d.id === "sen_containment") {
@@ -4627,7 +5173,12 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
   }
 
   if (d.id === "unsc_boom_headshot") {
-    const targets = activeMonsters(opp).filter(m => !m.faceDown && getEffectiveStats(m, opp).def <= 1600);
+    const targets = activeMonsters(opp).filter(m => {
+      if (m.faceDown) return false;
+      const def = getEffectiveStats(m, opp).def;
+      if (def <= 1600) return true;
+      return def <= 2000 && (hasTag(m, "Sentinel") || hasTag(m, "Forerunner"));
+    });
     if (targets.length === 0) return;
     const pop = async (picked) => {
       if (canUseActiveCamo(picked)) {
@@ -4644,8 +5195,8 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
       pushActionCallout("HEADSHOT", "Boom!", `${getCardDef(picked).name} eliminated + 400 burn.`, "wipe");
       renderAll();
     };
-    if (side === "player") pickCardFromList("Boom, Headshot — Destroy DEF≤1600", targets, pop, false);
-    else await pop(targets[0]);
+    if (side === "player") pickCardFromList("Boom, Headshot — Destroy DEF≤1600 / Sentinel≤2000", targets, pop, false);
+    else await pop(targets.find(m => m.id === "sen_spark") || targets.sort((a, b) => getEffectiveStats(b, opp).atk - getEffectiveStats(a, opp).atk)[0]);
     return;
   }
 
@@ -4676,7 +5227,9 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     removeCard(); s.gy.push(card);
     const burn = n * 300;
     if (burn > 0) dealDamage(opp, burn, "Archer Missile Salvo", true);
-    const stIdx = state[opp].st.findIndex(Boolean);
+    let stIdx = state[opp].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+    if (stIdx === -1) stIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+    if (stIdx === -1) stIdx = state[opp].st.findIndex(Boolean);
     if (stIdx !== -1) destroyST(opp, stIdx, true, "Archer Missile Salvo");
     logMsg(`Archer Missile Salvo → ${burn} burn${stIdx !== -1 ? " + popped 1 backrow" : ""}.`, { cls: side, tag: "SALVO", tagCls: "lt-wipe", isKey: true });
     pushActionCallout("ARCHER SALVO", "Missiles Away!", `${burn} burn damage` + (stIdx !== -1 ? " and backrow destroyed." : "."), "wipe");
@@ -5030,11 +5583,19 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     for (const sd of ["player", "ai"]) {
       state[sd].st.forEach((st, idx) => { if (st && !st.faceDown && getCardDef(st).subType === "Equip") hits.push({ sd, idx }); });
     }
-    if (hits.length === 0) return;
+    const hasCont = state[opp].st.some(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+    if (hits.length === 0 && !hasCont) return;
     removeCard(); s.gy.push(card);
-    for (const h of hits) destroyST(h.sd, h.idx, true, "Overcharged EMP");
-    logMsg(`Overcharged EMP → Destroyed ${hits.length} face-up Equip(s)!`, { cls: side, tag: "EMP", tagCls: "lt-wipe", isKey: true });
-    pushActionCallout("OVERCHARGED EMP", "Systems Offline!", hits.length + " Equip(s) destroyed.", "wipe");
+    for (const h of hits.slice().sort((a, b) => b.idx - a.idx)) destroyST(h.sd, h.idx, true, "Overcharged EMP");
+    let contName = null;
+    let contIdx = state[opp].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+    if (contIdx === -1) contIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+    if (contIdx !== -1) {
+      contName = getCardDef(state[opp].st[contIdx]).name;
+      destroyST(opp, contIdx, true, "Overcharged EMP");
+    }
+    logMsg(`Overcharged EMP → Destroyed ${hits.length} Equip(s)${contName ? " + Continuous " + contName : ""}!`, { cls: side, tag: "EMP", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("OVERCHARGED EMP", "Systems Offline!", hits.length + " Equip(s)" + (contName ? " + Continuous scramble." : " destroyed."), "wipe");
     renderAll(); return;
   }
 }
@@ -5073,7 +5634,8 @@ function getEligibleAttackResponses(defSide, attacker) {
   const list = [];
   s.st.forEach((st, i) => {
     if (!st || !st.faceDown || st.setTurn >= state.turn) return;
-    if (["neu_bubble", "cov_zanzibar", "unsc_im_ready", "neu_armor_lock"].includes(st.id)) list.push({ st, i });
+    if (["neu_bubble", "cov_zanzibar", "unsc_im_ready", "neu_armor_lock", "sen_valhalla", "sen_guardian"].includes(st.id)) list.push({ st, i });
+    else if (["sen_sandtrap", "sen_lockdown"].includes(st.id) && !isBattleTrapImmune(attacker)) list.push({ st, i });
     else if (st.id === "neu_betrayal" && countMonsters(oppSide(defSide)) >= 2 && !isBattleTrapImmune(attacker)) list.push({ st, i });
     else if (st.id === "cov_were_it_so_easy" && activeMonsters(defSide).some(m => !m.faceDown && hasTag(m, "Elite")) && !isBattleTrapImmune(attacker)) list.push({ st, i });
     else if (st.id === "cov_needler" && !isBattleTrapImmune(attacker)) list.push({ st, i });
@@ -5130,17 +5692,27 @@ async function resolveAttackResponse(defSide, respIdx, attackerSide, attackerUid
     if (best) best.permAtkMod += 300;
     return "negated";
   }
-  if (st.id === "fld_monument") {
-    // Negate attack; destroy if ATK <= 2200
-    if (attIdx !== -1) {
-      const atk = getEffectiveStats(state[attackerSide].monsters[attIdx], attackerSide).atk;
-      if (atk <= 2200) await tryDestroyMonster(attackerSide, attIdx, { byBattle: false, cause: d.name });
-    }
-    return "negated";
-  }
   if (st.id === "sen_lockdown") {
     if (attIdx !== -1 && attacker && hasTag(attacker, "Flood")) {
       await tryDestroyMonster(attackerSide, attIdx, { byBattle: false, cause: d.name });
+    }
+    return "negated";
+  }
+  if (st.id === "sen_valhalla") {
+    state.phase = "MP2";
+    logMsg(`Valhalla — Orbital Defense negated the attack and ended the Battle Phase.`, { cls: defSide, tag: "VALHALLA", tagCls: "lt-bail", isKey: true });
+    return "end_bp";
+  }
+  if (st.id === "sen_sandtrap") {
+    if (attIdx !== -1) await tryDestroyMonster(attackerSide, attIdx, { byBattle: false, cause: d.name });
+    return "negated";
+  }
+  if (st.id === "sen_guardian") {
+    if (attacker) {
+      const half = Math.floor(getEffectiveStats(attacker, attackerSide).atk / 2);
+      attacker.tempAtkMod -= half;
+      drawCard(defSide, 1, true);
+      logMsg(`Guardian — Forest Ambush halved attacker ATK (non-targeting) + draw 1.`, { cls: defSide, tag: "GUARDIAN", tagCls: "lt-trap", isKey: true });
     }
     return "negated";
   }
@@ -5261,7 +5833,22 @@ async function declareAttack(attSide, attackerUid, targetUid, onComplete = null)
     const defIdx = state[defSide].monsters.findIndex(m => m && m.uid === targetUid);
     if (defIdx === -1) { renderAll(); if (onComplete) onComplete(); return; }
     const defender = state[defSide].monsters[defIdx];
+    const wasSet = !!defender.faceDown;
     defender.faceDown = false;
+    // Rocket Flood FLIP
+    if (wasSet && defender.id === "fld_rocket") {
+      const oppMons = activeMonsters(attSide).filter(m => !m.faceDown);
+      if (oppMons.length) {
+        const hi = oppMons.sort((a, b) => getEffectiveStats(b, attSide).atk - getEffectiveStats(a, attSide).atk)[0];
+        const hiIdx = state[attSide].monsters.findIndex(m => m && m.uid === hi.uid);
+        if (hiIdx !== -1) await tryDestroyMonster(attSide, hiIdx, { byBattle: false, cause: "Rocket Flood FLIP" });
+      }
+      await tryDestroyMonster(defSide, defIdx, { byBattle: false, cause: "Rocket Flood self" });
+      dealDamage(attSide, 400, "Rocket Flood", true);
+      dealDamage(defSide, 400, "Rocket Flood", true);
+      logMsg(`Rocket Flood FLIP resolved!`, { cls: defSide, tag: "FLIP", tagCls: "lt-wipe", isKey: true });
+      renderAll(); if (onComplete) onComplete(); return;
+    }
     const aStats = getEffectiveStats(curAtt, attSide, true, defender);
     const dStats = getEffectiveStats(defender, defSide, false, curAtt);
 
@@ -5351,6 +5938,153 @@ function resolveEndPhaseDraws(side) {
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
+
+function isSentinelArrayAI(side) {
+  return !!(state && state[side] && state[side].faction === "Sentinel");
+}
+
+/** Prioritized Halo Array plan for Sentinel AI. Returns spells consumed. */
+async function runSentinelArrayPlan(side, spellCap, tried) {
+  const s = getSide(side);
+  let used = 0;
+  const mark = (uid) => { tried.add(uid); used++; };
+
+  // 1) Get Array face-up ASAP
+  if (!findHaloArrayCard(side) && firstEmptySlot(s.st) !== -1) {
+    const arr = s.hand.find(c => c.id === "sen_array" && !tried.has(c.uid));
+    if (arr) {
+      const prev = s.hand.length;
+      await activateSpell(side, arr.uid, "hand");
+      mark(arr.uid);
+      if (s.hand.length === prev && !findHaloArrayCard(side)) { /* failed */ }
+      else logMsg(`AI Array Plan → Halo Array — Firing Sequence online.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+    }
+  }
+
+  // 2) Ark field early (search engine)
+  if ((!state.field || state.fieldOwner !== side || state.field.id !== "sen_ark") && used < spellCap) {
+    const ark = s.hand.find(c => c.id === "sen_ark" && !tried.has(c.uid));
+    if (ark) {
+      await activateSpell(side, ark.uid, "hand");
+      mark(ark.uid);
+      logMsg(`AI Array Plan → Installation 00 — The Ark activated.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+    }
+  }
+
+  // 3) Quarantine only under LP pressure (was: as soon as Array online — over-taxed Flood GY / midrange)
+  if (used < spellCap && firstEmptySlot(s.st) !== -1 && s.lp <= 4500) {
+    const q = s.hand.find(c => c.id === "sen_quarantine" && !tried.has(c.uid));
+    if (q) { await activateSpell(side, q.uid, "hand"); mark(q.uid); }
+  }
+
+  // 4) Ark search every turn
+  if (tryArkSearchOrToken(side)) {
+    logMsg(`AI Array Plan → Ark search/token used.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-info", isKey: true });
+  }
+
+  // 5) Summon Spark (DEF) if not on field and Array missing or need advancer
+  if (!s.normalSummonUsed) {
+    const sparkH = s.hand.find(c => c.id === "sen_spark");
+    const hasSpark = activeMonsters(side).some(m => m.id === "sen_spark");
+    if (sparkH && !hasSpark && requiredTributes(4) <= countMonsters(side) && firstEmptySlot(s.monsters) !== -1) {
+      await summonFromHand(side, sparkH.uid, "DEF", false);
+      logMsg(`AI Array Plan → 343 Guilty Spark set in Defense.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+    }
+  }
+
+  // 6) Spark ignition: search Array/Index OR advance (1/turn total)
+  for (const m of [...activeMonsters(side)]) {
+    if (m.id === "sen_spark" && canActivateIgnition(side, m)) {
+      await activateMonsterIgnition(side, m.uid);
+      logMsg(`AI Array Plan → Spark ignition resolved.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+      break;
+    }
+  }
+
+  // 7) If Array still missing but now in hand from search, play it
+  if (!findHaloArrayCard(side) && used < spellCap && firstEmptySlot(s.st) !== -1) {
+    const arr = s.hand.find(c => c.id === "sen_array" && !tried.has(c.uid));
+    if (arr) {
+      await activateSpell(side, arr.uid, "hand");
+      mark(arr.uid);
+      logMsg(`AI Array Plan → Array played after Spark search.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+    }
+  }
+
+  // 8) Activation Index as soon as Array is face-up — play available copies (T7 fire floor prevents pre-7 wins)
+  while (findHaloArrayCard(side) && used < spellCap) {
+    const idx = s.hand.find(c => c.id === "sen_index" && !tried.has(c.uid));
+    if (!idx) break;
+    await activateSpell(side, idx.uid, "hand");
+    mark(idx.uid);
+    logMsg(`AI Array Plan → Activation Index (+4).`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+  }
+
+  // 9) Maw +1 as soon as Array is face-up — play available copies (T7 fire floor prevents pre-7 wins)
+  while (findHaloArrayCard(side) && used < spellCap) {
+    const maw = s.hand.find(c => c.id === "sen_maw" && !tried.has(c.uid));
+    if (!maw) break;
+    await activateSpell(side, maw.uid, "hand");
+    mark(maw.uid);
+    logMsg(`AI Array Plan → The Maw Array advance (+1).`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+  }
+
+  // 10) Protect Spark: Monitor Safeguard when pressured (keep Spark killable as the answer)
+  if (used < spellCap && activeMonsters(side).some(m => m.id === "sen_spark") && (s.lp <= 5500 || countMonsters(side === "ai" ? "player" : "ai") >= 2)) {
+    const ward = s.hand.find(c => c.id === "sen_monitor_ward" && !tried.has(c.uid));
+    if (ward) {
+      await activateSpell(side, ward.uid, "hand");
+      mark(ward.uid);
+      logMsg(`AI Array Plan → Monitor Safeguard on Spark.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-bail", isKey: true });
+    }
+  }
+
+  // 11) Summon Enforcer (DEF) as taunt wall
+  if (!s.normalSummonUsed) {
+    const enf = s.hand.find(c => c.id === "sen_enforcer");
+    if (enf && requiredTributes(getCardDef(enf).level || 6) <= countMonsters(side)) {
+      await summonFromHand(side, enf.uid, "DEF", false);
+      logMsg(`AI Array Plan → Enforcer in Defense.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-bail", isKey: true });
+    }
+  }
+
+  // 12) Containment Lure on Enforcer (else highest DEF Sentinel)
+  if (used < spellCap && firstEmptySlot(s.st) !== -1) {
+    const lure = s.hand.find(c => c.id === "sen_lure" && !tried.has(c.uid));
+    if (lure && activeMonsters(side).some(m => canEquipToMonster(side, lure, m))) {
+      await activateSpell(side, lure.uid, "hand");
+      mark(lure.uid);
+      logMsg(`AI Array Plan → Containment Lure equipped.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-bail", isKey: true });
+    }
+  }
+
+  // 13) Hardlight on Spark or Enforcer
+  if (used < spellCap && firstEmptySlot(s.st) !== -1) {
+    const hl = s.hand.find(c => c.id === "neu_hardlight" && !tried.has(c.uid));
+    if (hl && activeMonsters(side).some(m => canEquipToMonster(side, hl, m))) {
+      await activateSpell(side, hl.uid, "hand");
+      mark(hl.uid);
+    }
+  }
+
+  return used;
+}
+
+function aiSentinelSummonScore(d) {
+  // Prefer high DEF walls / Spark / Enforcer over ATK racers
+  let sc = (d.def || 0) * 2 + (d.atk || 0) * 0.25;
+  if (d.id === "sen_spark") sc += 800;
+  if (d.id === "sen_enforcer") sc += 600;
+  if (d.id === "sen_protector" || d.id === "sen_constructor" || d.id === "sen_watcher") sc += 200;
+  return sc;
+}
+
+function aiSentinelTrapPriority(id) {
+  const order = ["sen_valhalla", "sen_guardian", "sen_sandtrap", "sen_lockdown", "sen_protocol", "neu_bubble", "neu_armor_lock"];
+  const i = order.indexOf(id);
+  return i === -1 ? 50 : i;
+}
+
 async function runAITurn(myMatchId) {
   const alive = () => state && state.matchId === myMatchId && !state.gameOver && state.active === "ai";
   const ai = state.ai;
@@ -5362,14 +6096,39 @@ async function runAITurn(myMatchId) {
 
     let spellsUsed = 0;
     const tried = new Set();
+    const sentinelPlan = isSentinelArrayAI("ai");
+    if (sentinelPlan) {
+      spellsUsed += await runSentinelArrayPlan("ai", diffCfg.spellCap, tried);
+      await sleep(getAIDelay()); if (!alive()) return;
+    }
+    // UNSC: prioritize EMP / Archer / Boom vs face-up Array / Spark before other spells
+    if (!sentinelPlan && ai.faction === "UNSC" && spellsUsed < diffCfg.spellCap) {
+      const oppHasArray = !!findHaloArrayCard("player");
+      const oppHasSpark = activeMonsters("player").some(m => m.id === "sen_spark");
+      const antiIds = [];
+      if (oppHasArray) antiIds.push("neu_emp", "unsc_archer");
+      if (oppHasSpark || oppHasArray) antiIds.push("unsc_boom_headshot");
+      for (const id of antiIds) {
+        if (spellsUsed >= diffCfg.spellCap) break;
+        const c = ai.hand.find(x => x.id === id && !tried.has(x.uid));
+        if (!c) continue;
+        tried.add(c.uid);
+        const prevLen = ai.hand.length;
+        await activateSpell("ai", c.uid, "hand"); spellsUsed++;
+        await sleep(getAIDelay()); if (!alive()) return;
+        if (ai.hand.length === prevLen) break;
+      }
+    }
     while (spellsUsed < diffCfg.spellCap) {
       const sp = ai.hand.find(c => {
         if (tried.has(c.uid)) return false;
         const d = getCardDef(c);
         if (d.cardType !== "Spell") return false;
+        // Sentinel plan already handled Array/Ark/Index/Maw/Ward/Lure — skip re-picking those
+        if (sentinelPlan && ["sen_array","sen_ark","sen_index","sen_maw","sen_monitor_ward","sen_lure","sen_quarantine"].includes(d.id)) return false;
         if (d.subType === "Field") return true;
-        if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive", "cov_elite_coffins", "cov_pink_mist", "cov_grunt_suicide", "cov_jiralhanae_rage", "cov_swords_sanghelios", "cov_rite_promotion", "cov_mantle_arbiter", "neu_respawn", "neu_from_grave", "neu_killtacular", "neu_assassination", "neu_plasma_overload", "neu_emp", "neu_plasma_nade", "neu_splatter", "neu_skyjack", "neu_active_camo", "neu_legendary", "fld_spore", "fld_dispersal", "fld_infestation", "sen_containment", "sen_pulse", "sen_assembler"].includes(d.id)) return true;
-        if ((d.subType === "Continuous" || ["neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_cowbell","neu_skull_famine","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","sen_index","fld_biomass"].includes(d.id)) && firstEmptySlot(ai.st) !== -1) return true;
+        if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive", "cov_elite_coffins", "cov_pink_mist", "cov_grunt_suicide", "cov_jiralhanae_rage", "cov_swords_sanghelios", "cov_rite_promotion", "cov_mantle_arbiter", "neu_respawn", "neu_from_grave", "neu_killtacular", "neu_assassination", "neu_plasma_overload", "neu_emp", "neu_plasma_nade", "neu_splatter", "neu_skyjack", "neu_active_camo", "neu_legendary", "fld_spore", "fld_dispersal", "fld_infestation", "fld_monument", "fld_floodgate", "sen_containment", "sen_pulse", "sen_assembler", "sen_index", "sen_maw", "sen_delta", "sen_monitor_ward"].includes(d.id)) return true;
+        if ((d.subType === "Continuous" || ["neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_cowbell","neu_skull_famine","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","fld_biomass","sen_array","sen_quarantine"].includes(d.id)) && firstEmptySlot(ai.st) !== -1) return true;
         if (d.id === "cov_twoscarabs" && firstEmptySlot(ai.monsters) !== -1) return true;
         if (d.id === "unsc_mac" && countMonsters("player") >= (state.difficulty === "Legendary" ? 1 : 2)) return true;
         return false;
@@ -5390,15 +6149,22 @@ async function runAITurn(myMatchId) {
       const mons = ai.hand.filter(c => getCardDef(c).cardType === "Monster").map(c => ({ c, d: getCardDef(c), cost: requiredTributes(getCardDef(c).level || 4) }))
         .filter(x => x.cost <= countMonsters("ai") && (x.cost > 0 || firstEmptySlot(ai.monsters) !== -1))
         .sort((a, b) => {
+          if (sentinelPlan) return aiSentinelSummonScore(b.d) - aiSentinelSummonScore(a.d);
           const score = (d) => (d.atk || 0) + (d.activeCamo ? 80 : 0) + (d.id === "cov_honorguard" ? 60 : 0) + (d.dualWield ? 25 : 0);
           return score(b.d) - score(a.d);
         });
       if (mons.length > 0) {
         const best = mons[0];
-        const topBoard = Math.max(0, ...activeMonsters("ai").map(m => getCardDef(m).atk || 0));
-        if (best.cost === 0 || best.d.atk > topBoard) {
-          await summonFromHand("ai", best.c.uid, "ATK", false);
+        if (sentinelPlan) {
+          const pos = (best.d.def || 0) >= (best.d.atk || 0) || ["sen_spark","sen_enforcer","sen_protector","sen_constructor","sen_watcher"].includes(best.d.id) ? "DEF" : "ATK";
+          await summonFromHand("ai", best.c.uid, pos, false);
           await sleep(getAIDelay()); if (!alive()) return;
+        } else {
+          const topBoard = Math.max(0, ...activeMonsters("ai").map(m => getCardDef(m).atk || 0));
+          if (best.cost === 0 || best.d.atk > topBoard) {
+            await summonFromHand("ai", best.c.uid, "ATK", false);
+            await sleep(getAIDelay()); if (!alive()) return;
+          }
         }
       }
     }
@@ -5424,6 +6190,19 @@ async function runAITurn(myMatchId) {
       await sleep(getAIDelay()); if (!alive() || ai.hand.length === prevLen) break;
     }
 
+    // Field effects: Library / Ark
+    tryLibraryToken("ai");
+    tryArkSearchOrToken("ai");
+    // Proto-Gravemind SS from hand
+    const proto = ai.hand.find(c => c.id === "fld_proto_keyes");
+    if (proto) { await tryProtoGravemindSS("ai", proto.uid); await sleep(getAIDelay()); if (!alive()) return; }
+    // Flood traps from set
+    for (const st of [...ai.st]) {
+      if (!alive()) return;
+      if (st && ["fld_spore_ambush", "fld_jenkins"].includes(st.id) && st.setTurn < state.turn) {
+        await activateFloodTrap("ai", st.uid); await sleep(getAIDelay());
+      }
+    }
     for (const m of [...activeMonsters("ai")]) {
       if (!alive()) return;
       if (!ai.monsters.some(x => x && x.uid === m.uid)) continue;
@@ -5437,8 +6216,17 @@ async function runAITurn(myMatchId) {
     }
 
     let setLimit = diffCfg.setCap;
+    if (sentinelPlan) {
+      const fd = ai.st.filter(st => st && st.faceDown).length;
+      const arrayOnline = !!findHaloArrayCard("ai");
+      // Hold stall traps until Array is online (or desperate) — max 1 face-down
+      if (!arrayOnline && ai.lp > 3500) setLimit = 0;
+      else setLimit = Math.min(setLimit, Math.max(0, 1 - fd));
+    }
     while (setLimit > 0 && firstEmptySlot(ai.st) !== -1) {
-      const st = ai.hand.find(c => getCardDef(c).cardType === "Trap");
+      const traps = ai.hand.filter(c => getCardDef(c).cardType === "Trap")
+        .sort((a, b) => sentinelPlan ? (aiSentinelTrapPriority(a.id) - aiSentinelTrapPriority(b.id)) : 0);
+      const st = traps[0];
       if (!st) break;
       setSTFromHand("ai", st.uid); setLimit--;
       await sleep(Math.floor(getAIDelay() * 0.65)); if (!alive()) return;
@@ -5446,7 +6234,11 @@ async function runAITurn(myMatchId) {
 
     if (state.turn > 1) {
       state.phase = "BP"; renderAll(); await sleep(getAIDelay());
+      const arrayOnline = !!findHaloArrayCard("ai");
       for (const attacker of activeMonsters("ai")) {
+        // Array plan: keep Spark/Enforcer in DEF — don't attack with dedicated walls
+        if (sentinelPlan && attacker.pos === "DEF") continue;
+        if (sentinelPlan && ["sen_spark","sen_constructor"].includes(attacker.id)) continue;
         while (alive() && state.phase === "BP" && canMonsterAttack(attacker, countMonsters("player") === 0)) {
           const plMons = activeMonsters("player");
           let targetUid = null;
@@ -5460,8 +6252,16 @@ async function runAITurn(myMatchId) {
             if (killable.length === 0) {
               if (attacker.id === "cov_drones" && state.noDirectAttackTurn !== state.turn) targetUid = null;
               else break;
-            } else targetUid = killable[0].uid;
+            } else {
+              const taunt = killable.find(pm => getEquipsForMonster("player", pm.uid).some(e => e.st.id === "sen_lure"));
+              targetUid = (taunt || killable[0]).uid;
+            }
           } else if (state.noDirectAttackTurn === state.turn) break;
+          else if (sentinelPlan && arrayOnline && state.ai.lp > 2000) {
+            // Stall: skip low-value directs while Array ticks unless close to lethal
+            const dmg = getEffectiveStats(attacker, "ai", true, null).atk;
+            if (dmg < state.player.lp) break;
+          }
 
           await new Promise(res => declareAttack("ai", attacker.uid, targetUid, res));
           await sleep(getAIDelay());
@@ -5555,7 +6355,15 @@ function inspectCard(inst, side) {
   if (urlInput) urlInput.value = artUrl || "";
   if (status) status.textContent = hasArtOverride(d.id) ? "Custom" : "Default";
 }
-function inspectFieldCard() { if (state && state.field) inspectCard(state.field, state.fieldOwner); }
+function inspectFieldCard() {
+  if (!state || !state.field) return;
+  inspectCard(state.field, state.fieldOwner);
+  if (state.active !== "player" || state.fieldOwner !== "player" || state.phase === "BP" || state.gameOver) return;
+  const btns = [];
+  if (state.field.id === "fld_library") btns.push({ label: "Pay 500 → Infection Token", fn: () => { tryLibraryToken("player"); renderAll(); } });
+  if (state.field.id === "sen_ark") btns.push({ label: "Ark: Search or Deploy Token", fn: () => { tryArkSearchOrToken("player"); renderAll(); } });
+  if (btns.length) showPopover({ clientX: window.innerWidth / 2, clientY: 120, stopPropagation(){} }, state.field.name || "Field", btns);
+}
 
 function bindCardHover(el, inst, side) {
   el.onmouseenter = (e) => { if (!inst.faceDown || side === "player") inspectCard(inst, side); showHoverPopout(e, inst, side); };
@@ -5672,6 +6480,7 @@ function openHandPopover(e, card) {
       btns.push({ label: `Set DEF${cost ? " (" + cost + " Trib)" : ""}`, fn: () => summonFromHand("player", card.uid, "DEF", true) });
     }
     if (d.id === "unsc_cortana") btns.push({ label: "Discard: Search UNSC Spell", fn: () => activateCortanaHand("player", card.uid) });
+    if (d.id === "fld_proto_keyes") btns.push({ label: "★ Special Summon Proto-Gravemind", fn: () => tryProtoGravemindSS("player", card.uid) });
   } else if (d.cardType === "Spell") {
     btns.push({ label: d.subType === "Equip" ? "Equip to Monster" : "Activate Spell", fn: () => activateSpell("player", card.uid, "hand") });
     if (d.subType === "Quick-Play") btns.push({ label: "Set Face-Down", fn: () => setSTFromHand("player", card.uid) });
@@ -5709,6 +6518,38 @@ function openSetSpellPopover(e, st) {
   if (!state || state.gameOver || state.active !== "player" || state.phase === "BP") return;
   const d = getCardDef(st);
   if (d.cardType === "Spell" && d.subType === "Quick-Play") showPopover(e, d.name, [{ label: "Activate Quick-Play", fn: () => activateSpell("player", st.uid, "st") }]);
+  if (d.cardType === "Trap" && ["fld_spore_ambush", "fld_jenkins"].includes(st.id) && st.setTurn < state.turn) {
+    showPopover(e, d.name, [{ label: "Activate Trap", fn: () => activateFloodTrap("player", st.uid) }]);
+  }
+}
+
+async function activateFloodTrap(side, stUid) {
+  const s = getSide(side);
+  const idx = s.st.findIndex(c => c && c.uid === stUid);
+  if (idx === -1) return;
+  const st = s.st[idx];
+  const d = getCardDef(st);
+  if (st.setTurn >= state.turn) return;
+  if (d.id === "fld_spore_ambush") {
+    const cands = s.gy.filter(c => hasTag(c, "Flood") && getCardDef(c).cardType === "Monster" && (getCardDef(c).level || 0) <= 4 && !getCardDef(c).isToken);
+    const slot = firstEmptySlot(s.monsters);
+    destroyST(side, idx, false);
+    if (slot !== -1 && cands.length) {
+      const picked = cands.sort((a, b) => (getCardDef(b).atk || 0) - (getCardDef(a).atk || 0))[0];
+      const gi = s.gy.findIndex(c => c.uid === picked.uid);
+      const host = s.gy.splice(gi, 1)[0];
+      host.owner = side; host.pos = "ATK"; host.faceDown = false; host.summonTurn = state.turn; host.banishOnLeave = true;
+      s.monsters[slot] = host;
+      logMsg(`Spore Cloud Ambush → SS ${getCardDef(host).name} (banished on leave).`, { cls: side, tag: "AMBUSHI", tagCls: "lt-mia", isKey: true });
+    }
+    renderAll(); return;
+  }
+  if (d.id === "fld_jenkins") {
+    destroyST(side, idx, false);
+    spawnInfectionTokens(side, 2, "Jenkins' Helmet Cam");
+    logMsg(`Jenkins' Helmet Cam → Peeked hand (sim) + 2 Infection Tokens.`, { cls: side, tag: "JENKINS", tagCls: "lt-mia", isKey: true });
+    renderAll(); return;
+  }
 }
 
 function openUiModal(title, html, mandatory = false) {
@@ -5755,7 +6596,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2A2 PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2A6 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -6029,6 +6870,20 @@ function runSelfCheck() {
   if (!CARD_DB.fld_gravemind || !CARD_DB.sen_array || !CARD_DB.sen_enforcer) issues.push("Missing Flood/Sentinel key cards");
   if (!FACTION_CORES.Flood || !FACTION_CORES.Sentinel) issues.push("Missing Flood/Sentinel cores");
   if ((FACTION_PACKS.Flood || []).length !== 5 || (FACTION_PACKS.Sentinel || []).length !== 5) issues.push("Flood/Sentinel need 5 packs each");
+  if (!(CARD_DB.fld_gravemind.atk === 3500 && CARD_DB.fld_gravemind.def === 3500 && CARD_DB.fld_gravemind.apexException)) issues.push("Gravemind must be 3500/3500 apex exception");
+  if (!(CARD_DB.fld_infection_token.atk === 0 && CARD_DB.fld_infection_token.def === 0)) issues.push("Infection Form Token must be 0/0");
+  if (CARD_DB.sen_array.subType !== "Continuous") issues.push("Halo Array must be Continuous Spell");
+  if (!(CARD_DB.sen_spark.level === 4 && CARD_DB.sen_spark.atk === 1200 && CARD_DB.sen_spark.def === 1900)) issues.push("343 Guilty Spark must be L4 1200/1900");
+  if (!(CARD_DB.sen_aggressor.atk === 1650 && CARD_DB.sen_aggressor.def === 1700)) issues.push("Aggressor must be 1650/1700");
+  if (!(CARD_DB.sen_enforcer.level === 6 && CARD_DB.sen_enforcer.atk === 2300 && CARD_DB.sen_enforcer.def === 2400)) issues.push("Enforcer must be L6 2300/2400");
+  if (!CARD_DB.sen_lure || !CARD_DB.sen_lure.tauntEquip) issues.push("Containment Lure taunt equip missing");
+  if (!CARD_DB.sen_maw || !CARD_DB.sen_index || !CARD_DB.sen_ark) issues.push("Missing Index/Maw/Ark");
+  if (!CARD_DB.fld_floodgate || !CARD_DB.fld_spore_ambush || !CARD_DB.fld_monument || CARD_DB.fld_monument.cardType !== "Spell") issues.push("Missing Flood archive spells/traps");
+  // Forerunner-pure: Sentinel packs must not splash UNSC/Covenant
+  (FACTION_PACKS.Sentinel || []).forEach(p => p.cards.forEach(id => {
+    const d = CARD_DB[id];
+    if (d && d.faction !== "Sentinel" && d.faction !== "Neutral") issues.push(`Sentinel pack ${p.id} has non-Forerunner ${id}`);
+  }));
 
   // Pass 1C-2a Armory & Multiplayer Chaos (cards retained; pack seats may redistribute)
   const C2A_ALL = ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","neu_hardlight","neu_respawn","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack","neu_betrayal","cov_grav_hammer","neu_assassination","neu_active_camo","neu_plasma_overload","neu_emp","neu_from_grave","neu_killtacular"];
@@ -6105,21 +6960,21 @@ function runSelfCheck() {
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2A2 PASS ✓";
-    badge.title = "Pass 2A verified: card art accuracy (Halopedia CDN defaults; localStorage overrides win) + 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; prior 1C content retained.";
+    badge.textContent = "v1.5-2A6 PASS ✓";
+    badge.title = "Pass 2A3 (Flood/Forerunner v1.4 archive) verified: card art accuracy (Halopedia CDN defaults; localStorage overrides win) + 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; prior 1C content retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2A2 WARN";
+    badge.textContent = "v1.5-2A6 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A2 self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• Phase 2A: Flood Infestation + Sentinel Network factions (5 packs each)<br>• Halo Array Activation alternate win (20 counters)<br>• UNSC Blue Team / Covenant Ultra gap cards • Flood lore weakness (Flamer/Shotgun/Sentinel)<br>• Card art accuracy pass retained<br>• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A6 self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• Phase 2A3: Flood + Halo Array (Forerunner) v1.4 archive rebuild<br>• Array Continuous both-Standby +20 win; Gravemind 3500 apex exception<br>• UNSC Blue Team / Covenant Ultra gap cards • Flood lore weakness (Flamer/Shotgun/Sentinel)<br>• Card art accuracy pass retained<br>• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2A2 System Diagnostics", html, false);
+  openUiModal("v1.5-2A6 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
