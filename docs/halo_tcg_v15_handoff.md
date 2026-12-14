@@ -1,5 +1,7 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
+> **Status (repo):** Passes **1C-1a → 1C-2b are implemented** in `index.html` (boot badge `v1.5-1C2B PASS ✓`). This document remains the design source; Phase 2 items below are still future work.
+
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
 ---
