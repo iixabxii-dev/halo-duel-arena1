@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Passes **1C-1a → 1C-2b** + art accuracy live on PR #3 (`cursor/halo-tcg-1c-passes-34c1`). **Phase 2A** (Flood Infestation + Sentinel Network + UNSC/Covenant gap cards) lives on branch `cursor/halo-flood-sentinel-factions-34c1` with boot badge `v1.5-2A2 PASS ✓`. Do **not** merge Phase 2A before PR #3. Remaining Phase 2 polish below is optional future work.
+> **Status (repo):** Passes **1C-1a → 1C-2b** + art on PR #3; Phase 2A Flood/Sentinel on PR #4 (`cursor/halo-flood-sentinel-factions-34c1`). **PR #5** (`cursor/halo-tcg-balance-pass-34c1`) rebuilds Flood + Halo Array (Forerunner) to Abraham's locked **v1.4 archive** (badge `v1.5-2A3`), updates the balance simulator, and re-runs ~1000 games/matchup. UNSC/Covenant proposed nerfs remain **report-only**. Do **not** merge.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
