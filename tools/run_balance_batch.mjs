@@ -37,10 +37,10 @@ const REPORTED_ONLY_PATCHES = [
 
 /** Optional A/B toggles within archive rules (not applied unless --ab). */
 const ARCHIVE_AB_TOGGLES = [
-  { id: "sen_index", note: "rules", reason: "If Array fires too early: Index +3 instead of +4" },
-  { id: "sen_maw", note: "rules", reason: "If Array fires too early: Maw +1 instead of +2" },
-  { id: "fld_carrier", note: "tokens", reason: "If Flood swarm overperforms: Carrier SS 1 token instead of 2" },
-  { id: "sen_spark", note: "protection", reason: "If Spark too sticky with Safeguard+Lure: drop Monitor Safeguard copies in accel pack" },
+  { id: "sen_index", note: "rules", applied: true, reason: "APPLIED: Index +3 (was +4); AI delays until T4+" },
+  { id: "sen_maw", note: "rules", applied: false, reason: "Maw stays +2; early AI removal-only. Flip to +1 if earliest <7." },
+  { id: "fld_carrier", note: "tokens", applied: false, reason: "If Flood swarm overperforms: Carrier SS 1 token instead of 2" },
+  { id: "sen_spark", note: "protection", applied: true, reason: "APPLIED: Accel Safeguard x1; no Array in accel; Hardlight→Enforcer; trap cap 1" },
 ];
 
 function openingReport() {
@@ -132,7 +132,14 @@ for (const a of factions) {
   }
   console.log(line);
 }
-console.log("\nArray alt-win rate:", baseline.arrayAltWinRate, "avgTurn:", baseline.arrayAvgTurn);
+console.log("\nArray alt-win rate:", baseline.arrayAltWinRate, "avgTurn:", baseline.arrayAvgTurn, "earliest:", baseline.arrayEarliestFire);
+console.log("Sentinel win breakdown:", JSON.stringify(baseline.sentinelWinBreakdown));
 console.log("Sentinel opening arrayAccess 1st/2nd:", openSum.Sentinel?.arrayAccess1?.toFixed(3), openSum.Sentinel?.arrayAccess2?.toFixed(3));
 console.log("Sentinel T3 arrayAccess 1st/2nd:", openSum.Sentinel?.arrayAccessT3_1?.toFixed(3), openSum.Sentinel?.arrayAccessT3_2?.toFixed(3));
 console.log("v1.3e targets 1st/2nd:", v13eTargets.arrayAccessFirst, v13eTargets.arrayAccessSecond, "T3:", v13eTargets.arrayAccessT3First, v13eTargets.arrayAccessT3Second);
+if (baseline.arrayPlanSamples?.length) {
+  console.log("\nArray plan sample chains:");
+  for (const s of baseline.arrayPlanSamples.slice(0, 4)) {
+    console.log(`  ${s.pl} vs ${s.ai} W=${s.winner}/${s.reason} T${s.turns}:`, (s.plan || []).slice(0, 12).join(" | "));
+  }
+}

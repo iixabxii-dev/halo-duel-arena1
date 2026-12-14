@@ -1011,7 +1011,7 @@
   },
   sen_protector: {
     id: "sen_protector", name: "Protector Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Effect",
-    level: 4, atk: 1400, def: 2000, tags: ["Sentinel", "Forerunner"],
+    level: 4, atk: 1400, def: 1800, tags: ["Sentinel", "Forerunner"],
     url: "https://halo.wiki.gallery/images/f/f8/Blitz_Protector.png",
     desc: "1/TURN: the first time another Sentinel you control would be destroyed by battle, it is not. Gains +300 DEF while you control Spark."
   },
@@ -1049,7 +1049,7 @@
     id: "sen_index", name: "The Activation Index", faction: "Sentinel", cardType: "Spell", subType: "Normal",
     tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
     url: "https://halo.wiki.gallery/images/7/73/Miranda_and_the_Index.png",
-    desc: "While you control Halo Array — Firing Sequence: advance YOUR Array +4, draw 1. Banish this card on resolution (anti-recursion)."
+    desc: "While you control Halo Array — Firing Sequence: advance YOUR Array +3, draw 1. Banish this card on resolution (anti-recursion). [A/B: was +4]"
   },
   sen_quarantine: {
     id: "sen_quarantine", name: "Quarantine Zone", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
@@ -1061,7 +1061,7 @@
     id: "sen_maw", name: "The Maw", faction: "Sentinel", cardType: "Spell", subType: "Quick-Play",
     tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
     url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
-    desc: "Quick-Play: Advance YOUR Array +2 OR destroy 1 face-up opponent monster. Banish on resolution. (Delay mode: instead place 1 Delay Counter on opponent's Array if any.)"
+    desc: "Quick-Play: Advance YOUR Array +2 OR destroy 1 face-up opponent monster. Banish on resolution. (Delay mode: +2 Delay Counters on opponent's Array if any.)"
   },
   sen_delta: {
     id: "sen_delta", name: "Delta Halo", faction: "Sentinel", cardType: "Spell", subType: "Normal",
@@ -1406,7 +1406,8 @@
   },
   Sentinel: {
     name: "Halo Array (Forerunner)", faction: "Sentinel",
-    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher"],
+    // v1.5 defense pass: 1 Enforcer / 1 Valhalla in core (pack headroom); Mythic + Pulse fill seats
+    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher", "neu_skull_mythic", "sen_pulse"],
     extra: []
   }
 };
@@ -1496,22 +1497,22 @@
     {
       id: "sen_defense", short: "DEF", icon: "🛡", name: "Sentinel Defense",
       desc: "Enforcers, Hardlight Shield, Containment Lure & Tokens",
-      cards: ["sen_enforcer", "sen_lure", "neu_hardlight", "neu_hardlight", "sen_protector", "sen_constructor", "sen_major", "sen_super", "sen_watcher", "sen_beam"]
+      cards: ["sen_enforcer", "sen_lure", "neu_hardlight", "sen_protector", "sen_constructor", "sen_major", "sen_super", "sen_watcher", "sen_beam", "sen_assembler"]
     },
     {
       id: "sen_accel", short: "ARY", icon: "⭕", name: "Array Acceleration",
-      desc: "Extra Index / Maw / Delta Halo to push the count",
-      cards: ["sen_index", "sen_maw", "sen_delta", "sen_array", "sen_ark", "sen_monitor_ward", "sen_monitor_ward", "sen_quarantine", "sen_containment", "sen_pulse"]
+      desc: "Extra Index / Maw / Delta (Array copy trimmed from pack for fire-window)",
+      cards: ["sen_index", "sen_maw", "sen_delta", "sen_ark", "sen_monitor_ward", "sen_quarantine", "sen_containment", "sen_pulse", "sen_lockdown", "sen_assembler"]
     },
     {
       id: "sen_skulls", short: "SKL", icon: "💀", name: "Forerunner Skulls",
-      desc: "Mythic, Thunderstorm, GBP, Legendary & LASO",
-      cards: ["neu_skull_mythic", "neu_skull_thunderstorm", "neu_skull_grunt_bday", "neu_legendary", "neu_laso", "neu_skull_cowbell", "neu_skull_blackeye", "neu_skull_famine", "neu_skull_tilt", "neu_skull_catch"]
+      desc: "Enforcer/Lure/Mythic/Hardlight/Bubble over Neutral Skull seats",
+      cards: ["sen_enforcer", "neu_skull_mythic", "neu_hardlight", "neu_bubble", "neu_skull_thunderstorm", "neu_legendary", "neu_laso", "neu_skull_tilt", "neu_skull_catch", "neu_skull_famine"]
     },
     {
       id: "sen_fortress", short: "FRT", icon: "🏰", name: "Fortress Protocols",
       desc: "Valhalla, Sandtrap, Guardian & Bubble Shield",
-      cards: ["sen_valhalla", "sen_sandtrap", "sen_sandtrap", "sen_sandtrap", "sen_guardian", "sen_guardian", "sen_guardian", "neu_bubble", "neu_bubble", "sen_protocol"]
+      cards: ["sen_valhalla", "sen_sandtrap", "sen_guardian", "neu_bubble", "sen_protocol", "sen_lockdown", "sen_containment", "sen_pulse", "sen_assembler", "sen_lure"]
     },
     {
       id: "sen_patrol", short: "PTR", icon: "🔷", name: "Patrol Network",
@@ -1526,5 +1527,5 @@
   Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
   Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
 };
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A3' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A4' };
 });

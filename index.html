@@ -548,7 +548,7 @@
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A3 CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A4 CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -1829,7 +1829,7 @@ const CARD_DB = {
   },
   sen_protector: {
     id: "sen_protector", name: "Protector Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Effect",
-    level: 4, atk: 1400, def: 2000, tags: ["Sentinel", "Forerunner"],
+    level: 4, atk: 1400, def: 1800, tags: ["Sentinel", "Forerunner"],
     url: "https://halo.wiki.gallery/images/f/f8/Blitz_Protector.png",
     desc: "1/TURN: the first time another Sentinel you control would be destroyed by battle, it is not. Gains +300 DEF while you control Spark."
   },
@@ -1867,7 +1867,7 @@ const CARD_DB = {
     id: "sen_index", name: "The Activation Index", faction: "Sentinel", cardType: "Spell", subType: "Normal",
     tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
     url: "https://halo.wiki.gallery/images/7/73/Miranda_and_the_Index.png",
-    desc: "While you control Halo Array — Firing Sequence: advance YOUR Array +4, draw 1. Banish this card on resolution (anti-recursion)."
+    desc: "While you control Halo Array — Firing Sequence: advance YOUR Array +3, draw 1. Banish this card on resolution (anti-recursion). [A/B: was +4]"
   },
   sen_quarantine: {
     id: "sen_quarantine", name: "Quarantine Zone", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
@@ -1879,7 +1879,7 @@ const CARD_DB = {
     id: "sen_maw", name: "The Maw", faction: "Sentinel", cardType: "Spell", subType: "Quick-Play",
     tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
     url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
-    desc: "Quick-Play: Advance YOUR Array +2 OR destroy 1 face-up opponent monster. Banish on resolution. (Delay mode: instead place 1 Delay Counter on opponent's Array if any.)"
+    desc: "Quick-Play: Advance YOUR Array +2 OR destroy 1 face-up opponent monster. Banish on resolution. (Delay mode: +2 Delay Counters on opponent's Array if any.)"
   },
   sen_delta: {
     id: "sen_delta", name: "Delta Halo", faction: "Sentinel", cardType: "Spell", subType: "Normal",
@@ -2225,7 +2225,8 @@ const FACTION_CORES = {
   },
   Sentinel: {
     name: "Halo Array (Forerunner)", faction: "Sentinel",
-    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher"],
+    // v1.5 defense pass: 1 Enforcer / 1 Valhalla in core (pack headroom); Mythic + Pulse fill seats
+    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher", "neu_skull_mythic", "sen_pulse"],
     extra: []
   }
 };
@@ -2316,22 +2317,22 @@ const FACTION_PACKS = {
     {
       id: "sen_defense", short: "DEF", icon: "🛡", name: "Sentinel Defense",
       desc: "Enforcers, Hardlight Shield, Containment Lure & Tokens",
-      cards: ["sen_enforcer", "sen_lure", "neu_hardlight", "neu_hardlight", "sen_protector", "sen_constructor", "sen_major", "sen_super", "sen_watcher", "sen_beam"]
+      cards: ["sen_enforcer", "sen_lure", "neu_hardlight", "sen_protector", "sen_constructor", "sen_major", "sen_super", "sen_watcher", "sen_beam", "sen_assembler"]
     },
     {
       id: "sen_accel", short: "ARY", icon: "⭕", name: "Array Acceleration",
-      desc: "Extra Index / Maw / Delta Halo to push the count",
-      cards: ["sen_index", "sen_maw", "sen_delta", "sen_array", "sen_ark", "sen_monitor_ward", "sen_monitor_ward", "sen_quarantine", "sen_containment", "sen_pulse"]
+      desc: "Extra Index / Maw / Delta (Array copy trimmed from pack for fire-window)",
+      cards: ["sen_index", "sen_maw", "sen_delta", "sen_ark", "sen_monitor_ward", "sen_quarantine", "sen_containment", "sen_pulse", "sen_lockdown", "sen_assembler"]
     },
     {
       id: "sen_skulls", short: "SKL", icon: "💀", name: "Forerunner Skulls",
-      desc: "Mythic, Thunderstorm, GBP, Legendary & LASO",
-      cards: ["neu_skull_mythic", "neu_skull_thunderstorm", "neu_skull_grunt_bday", "neu_legendary", "neu_laso", "neu_skull_cowbell", "neu_skull_blackeye", "neu_skull_famine", "neu_skull_tilt", "neu_skull_catch"]
+      desc: "Enforcer/Lure/Mythic/Hardlight/Bubble over Neutral Skull seats",
+      cards: ["sen_enforcer", "neu_skull_mythic", "neu_hardlight", "neu_bubble", "neu_skull_thunderstorm", "neu_legendary", "neu_laso", "neu_skull_tilt", "neu_skull_catch", "neu_skull_famine"]
     },
     {
       id: "sen_fortress", short: "FRT", icon: "🏰", name: "Fortress Protocols",
       desc: "Valhalla, Sandtrap, Guardian & Bubble Shield",
-      cards: ["sen_valhalla", "sen_sandtrap", "sen_sandtrap", "sen_sandtrap", "sen_guardian", "sen_guardian", "sen_guardian", "neu_bubble", "neu_bubble", "sen_protocol"]
+      cards: ["sen_valhalla", "sen_sandtrap", "sen_guardian", "neu_bubble", "sen_protocol", "sen_lockdown", "sen_containment", "sen_pulse", "sen_assembler", "sen_lure"]
     },
     {
       id: "sen_patrol", short: "PTR", icon: "🔷", name: "Patrol Network",
@@ -4616,7 +4617,17 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
       renderAll();
     };
     if (side === "player") pickCardFromList(`Equip ${d.name} (Open Slot Required)`, eligibleMons, attach, false, side);
-    else attach(eligibleMons.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0]);
+    else {
+      let pick = eligibleMons.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0];
+      if (d.id === "sen_lure" || d.id === "neu_hardlight") {
+        // Prefer Enforcer wall; avoid Hardlight on Spark so killing Spark stays a real answer
+        pick = eligibleMons.find(m => m.id === "sen_enforcer")
+          || eligibleMons.find(m => m.id === "sen_protector")
+          || eligibleMons.find(m => d.id === "sen_lure" && m.id === "sen_spark")
+          || eligibleMons.sort((a, b) => getEffectiveStats(b, side).def - getEffectiveStats(a, side).def)[0];
+      }
+      attach(pick);
+    }
     return;
   }
 
@@ -4735,10 +4746,10 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     if (!findHaloArrayCard(side)) { if (side === "player") showToast("You need Halo Array — Firing Sequence face-up."); return; }
     removeCard();
     s.banished.push(card); // anti-recursion: banish on resolution
-    advanceHaloArray(side, 4, "The Activation Index");
+    advanceHaloArray(side, 3, "The Activation Index");
     drawCard(side, 1, true);
-    logMsg(`The Activation Index → Array +4, draw 1, banished on resolution.`, { cls: side, tag: "INDEX", tagCls: "lt-fusion", isKey: true });
-    pushActionCallout("INDEX", "Array +4!", "Banished on resolution.", "fusion");
+    logMsg(`The Activation Index → Array +3, draw 1, banished on resolution.`, { cls: side, tag: "INDEX", tagCls: "lt-fusion", isKey: true });
+    pushActionCallout("INDEX", "Array +3!", "Banished on resolution.", "fusion");
     renderAll(); return;
   }
   if (d.id === "sen_maw") {
@@ -5814,6 +5825,155 @@ function resolveEndPhaseDraws(side) {
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
+
+function isSentinelArrayAI(side) {
+  return !!(state && state[side] && state[side].faction === "Sentinel");
+}
+
+/** Prioritized Halo Array plan for Sentinel AI. Returns spells consumed. */
+async function runSentinelArrayPlan(side, spellCap, tried) {
+  const s = getSide(side);
+  let used = 0;
+  const mark = (uid) => { tried.add(uid); used++; };
+
+  // 1) Get Array face-up ASAP
+  if (!findHaloArrayCard(side) && firstEmptySlot(s.st) !== -1) {
+    const arr = s.hand.find(c => c.id === "sen_array" && !tried.has(c.uid));
+    if (arr) {
+      const prev = s.hand.length;
+      await activateSpell(side, arr.uid, "hand");
+      mark(arr.uid);
+      if (s.hand.length === prev && !findHaloArrayCard(side)) { /* failed */ }
+      else logMsg(`AI Array Plan → Halo Array — Firing Sequence online.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+    }
+  }
+
+  // 2) Ark field early (search engine)
+  if ((!state.field || state.fieldOwner !== side || state.field.id !== "sen_ark") && used < spellCap) {
+    const ark = s.hand.find(c => c.id === "sen_ark" && !tried.has(c.uid));
+    if (ark) {
+      await activateSpell(side, ark.uid, "hand");
+      mark(ark.uid);
+      logMsg(`AI Array Plan → Installation 00 — The Ark activated.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+    }
+  }
+
+  // 3) Quarantine once Array online (or LP pressure)
+  if (used < spellCap && firstEmptySlot(s.st) !== -1 && (findHaloArrayCard(side) || s.lp <= 4500)) {
+    const q = s.hand.find(c => c.id === "sen_quarantine" && !tried.has(c.uid));
+    if (q) { await activateSpell(side, q.uid, "hand"); mark(q.uid); }
+  }
+
+  // 4) Ark search every turn
+  if (tryArkSearchOrToken(side)) {
+    logMsg(`AI Array Plan → Ark search/token used.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-info", isKey: true });
+  }
+
+  // 5) Summon Spark (DEF) if not on field and Array missing or need advancer
+  if (!s.normalSummonUsed) {
+    const sparkH = s.hand.find(c => c.id === "sen_spark");
+    const hasSpark = activeMonsters(side).some(m => m.id === "sen_spark");
+    if (sparkH && !hasSpark && requiredTributes(4) <= countMonsters(side) && firstEmptySlot(s.monsters) !== -1) {
+      await summonFromHand(side, sparkH.uid, "DEF", false);
+      logMsg(`AI Array Plan → 343 Guilty Spark set in Defense.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+    }
+  }
+
+  // 6) Spark ignition: search Array/Index OR advance (1/turn total)
+  for (const m of [...activeMonsters(side)]) {
+    if (m.id === "sen_spark" && canActivateIgnition(side, m)) {
+      await activateMonsterIgnition(side, m.uid);
+      logMsg(`AI Array Plan → Spark ignition resolved.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+      break;
+    }
+  }
+
+  // 7) If Array still missing but now in hand from search, play it
+  if (!findHaloArrayCard(side) && used < spellCap && firstEmptySlot(s.st) !== -1) {
+    const arr = s.hand.find(c => c.id === "sen_array" && !tried.has(c.uid));
+    if (arr) {
+      await activateSpell(side, arr.uid, "hand");
+      mark(arr.uid);
+      logMsg(`AI Array Plan → Array played after Spark search.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+    }
+  }
+
+  // 8) Activation Index when Array is up — delay until T4+ (anti T4–6 fires)
+  if (findHaloArrayCard(side) && used < spellCap && state.turn >= 4) {
+    const idx = s.hand.find(c => c.id === "sen_index" && !tried.has(c.uid));
+    if (idx) {
+      await activateSpell(side, idx.uid, "hand");
+      mark(idx.uid);
+      logMsg(`AI Array Plan → Activation Index (+3).`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+    }
+  }
+
+  // 9) Maw +2 when Array up (T4+ only — early Maw held to avoid T4–6 fires)
+  if (findHaloArrayCard(side) && used < spellCap && state.turn >= 4) {
+    const maw = s.hand.find(c => c.id === "sen_maw" && !tried.has(c.uid));
+    if (maw) {
+      await activateSpell(side, maw.uid, "hand");
+      mark(maw.uid);
+      logMsg(`AI Array Plan → The Maw Array advance (+2).`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
+    }
+  }
+
+  // 10) Protect Spark: Monitor Safeguard when pressured (keep Spark killable as the answer)
+  if (used < spellCap && activeMonsters(side).some(m => m.id === "sen_spark") && (s.lp <= 5500 || countMonsters(side === "ai" ? "player" : "ai") >= 2)) {
+    const ward = s.hand.find(c => c.id === "sen_monitor_ward" && !tried.has(c.uid));
+    if (ward) {
+      await activateSpell(side, ward.uid, "hand");
+      mark(ward.uid);
+      logMsg(`AI Array Plan → Monitor Safeguard on Spark.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-bail", isKey: true });
+    }
+  }
+
+  // 11) Summon Enforcer (DEF) as taunt wall
+  if (!s.normalSummonUsed) {
+    const enf = s.hand.find(c => c.id === "sen_enforcer");
+    if (enf && requiredTributes(getCardDef(enf).level || 6) <= countMonsters(side)) {
+      await summonFromHand(side, enf.uid, "DEF", false);
+      logMsg(`AI Array Plan → Enforcer in Defense.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-bail", isKey: true });
+    }
+  }
+
+  // 12) Containment Lure on Enforcer (else highest DEF Sentinel)
+  if (used < spellCap && firstEmptySlot(s.st) !== -1) {
+    const lure = s.hand.find(c => c.id === "sen_lure" && !tried.has(c.uid));
+    if (lure && activeMonsters(side).some(m => canEquipToMonster(side, lure, m))) {
+      await activateSpell(side, lure.uid, "hand");
+      mark(lure.uid);
+      logMsg(`AI Array Plan → Containment Lure equipped.`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-bail", isKey: true });
+    }
+  }
+
+  // 13) Hardlight on Spark or Enforcer
+  if (used < spellCap && firstEmptySlot(s.st) !== -1) {
+    const hl = s.hand.find(c => c.id === "neu_hardlight" && !tried.has(c.uid));
+    if (hl && activeMonsters(side).some(m => canEquipToMonster(side, hl, m))) {
+      await activateSpell(side, hl.uid, "hand");
+      mark(hl.uid);
+    }
+  }
+
+  return used;
+}
+
+function aiSentinelSummonScore(d) {
+  // Prefer high DEF walls / Spark / Enforcer over ATK racers
+  let sc = (d.def || 0) * 2 + (d.atk || 0) * 0.25;
+  if (d.id === "sen_spark") sc += 800;
+  if (d.id === "sen_enforcer") sc += 600;
+  if (d.id === "sen_protector" || d.id === "sen_constructor" || d.id === "sen_watcher") sc += 200;
+  return sc;
+}
+
+function aiSentinelTrapPriority(id) {
+  const order = ["sen_valhalla", "sen_guardian", "sen_sandtrap", "sen_lockdown", "sen_protocol", "neu_bubble", "neu_armor_lock"];
+  const i = order.indexOf(id);
+  return i === -1 ? 50 : i;
+}
+
 async function runAITurn(myMatchId) {
   const alive = () => state && state.matchId === myMatchId && !state.gameOver && state.active === "ai";
   const ai = state.ai;
@@ -5825,11 +5985,18 @@ async function runAITurn(myMatchId) {
 
     let spellsUsed = 0;
     const tried = new Set();
+    const sentinelPlan = isSentinelArrayAI("ai");
+    if (sentinelPlan) {
+      spellsUsed += await runSentinelArrayPlan("ai", diffCfg.spellCap, tried);
+      await sleep(getAIDelay()); if (!alive()) return;
+    }
     while (spellsUsed < diffCfg.spellCap) {
       const sp = ai.hand.find(c => {
         if (tried.has(c.uid)) return false;
         const d = getCardDef(c);
         if (d.cardType !== "Spell") return false;
+        // Sentinel plan already handled Array/Ark/Index/Maw/Ward/Lure — skip re-picking those
+        if (sentinelPlan && ["sen_array","sen_ark","sen_index","sen_maw","sen_monitor_ward","sen_lure","sen_quarantine"].includes(d.id)) return false;
         if (d.subType === "Field") return true;
         if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive", "cov_elite_coffins", "cov_pink_mist", "cov_grunt_suicide", "cov_jiralhanae_rage", "cov_swords_sanghelios", "cov_rite_promotion", "cov_mantle_arbiter", "neu_respawn", "neu_from_grave", "neu_killtacular", "neu_assassination", "neu_plasma_overload", "neu_emp", "neu_plasma_nade", "neu_splatter", "neu_skyjack", "neu_active_camo", "neu_legendary", "fld_spore", "fld_dispersal", "fld_infestation", "fld_monument", "fld_floodgate", "sen_containment", "sen_pulse", "sen_assembler", "sen_index", "sen_maw", "sen_delta", "sen_monitor_ward"].includes(d.id)) return true;
         if ((d.subType === "Continuous" || ["neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_cowbell","neu_skull_famine","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","fld_biomass","sen_array","sen_quarantine"].includes(d.id)) && firstEmptySlot(ai.st) !== -1) return true;
@@ -5853,15 +6020,22 @@ async function runAITurn(myMatchId) {
       const mons = ai.hand.filter(c => getCardDef(c).cardType === "Monster").map(c => ({ c, d: getCardDef(c), cost: requiredTributes(getCardDef(c).level || 4) }))
         .filter(x => x.cost <= countMonsters("ai") && (x.cost > 0 || firstEmptySlot(ai.monsters) !== -1))
         .sort((a, b) => {
+          if (sentinelPlan) return aiSentinelSummonScore(b.d) - aiSentinelSummonScore(a.d);
           const score = (d) => (d.atk || 0) + (d.activeCamo ? 80 : 0) + (d.id === "cov_honorguard" ? 60 : 0) + (d.dualWield ? 25 : 0);
           return score(b.d) - score(a.d);
         });
       if (mons.length > 0) {
         const best = mons[0];
-        const topBoard = Math.max(0, ...activeMonsters("ai").map(m => getCardDef(m).atk || 0));
-        if (best.cost === 0 || best.d.atk > topBoard) {
-          await summonFromHand("ai", best.c.uid, "ATK", false);
+        if (sentinelPlan) {
+          const pos = (best.d.def || 0) >= (best.d.atk || 0) || ["sen_spark","sen_enforcer","sen_protector","sen_constructor","sen_watcher"].includes(best.d.id) ? "DEF" : "ATK";
+          await summonFromHand("ai", best.c.uid, pos, false);
           await sleep(getAIDelay()); if (!alive()) return;
+        } else {
+          const topBoard = Math.max(0, ...activeMonsters("ai").map(m => getCardDef(m).atk || 0));
+          if (best.cost === 0 || best.d.atk > topBoard) {
+            await summonFromHand("ai", best.c.uid, "ATK", false);
+            await sleep(getAIDelay()); if (!alive()) return;
+          }
         }
       }
     }
@@ -5913,8 +6087,17 @@ async function runAITurn(myMatchId) {
     }
 
     let setLimit = diffCfg.setCap;
+    if (sentinelPlan) {
+      const fd = ai.st.filter(st => st && st.faceDown).length;
+      const arrayOnline = !!findHaloArrayCard("ai");
+      // Hold stall traps until Array is online (or desperate) — max 1 face-down
+      if (!arrayOnline && ai.lp > 3500) setLimit = 0;
+      else setLimit = Math.min(setLimit, Math.max(0, 1 - fd));
+    }
     while (setLimit > 0 && firstEmptySlot(ai.st) !== -1) {
-      const st = ai.hand.find(c => getCardDef(c).cardType === "Trap");
+      const traps = ai.hand.filter(c => getCardDef(c).cardType === "Trap")
+        .sort((a, b) => sentinelPlan ? (aiSentinelTrapPriority(a.id) - aiSentinelTrapPriority(b.id)) : 0);
+      const st = traps[0];
       if (!st) break;
       setSTFromHand("ai", st.uid); setLimit--;
       await sleep(Math.floor(getAIDelay() * 0.65)); if (!alive()) return;
@@ -5922,7 +6105,11 @@ async function runAITurn(myMatchId) {
 
     if (state.turn > 1) {
       state.phase = "BP"; renderAll(); await sleep(getAIDelay());
+      const arrayOnline = !!findHaloArrayCard("ai");
       for (const attacker of activeMonsters("ai")) {
+        // Array plan: keep Spark/Enforcer in DEF — don't attack with dedicated walls
+        if (sentinelPlan && attacker.pos === "DEF") continue;
+        if (sentinelPlan && ["sen_spark","sen_constructor"].includes(attacker.id)) continue;
         while (alive() && state.phase === "BP" && canMonsterAttack(attacker, countMonsters("player") === 0)) {
           const plMons = activeMonsters("player");
           let targetUid = null;
@@ -5941,6 +6128,11 @@ async function runAITurn(myMatchId) {
               targetUid = (taunt || killable[0]).uid;
             }
           } else if (state.noDirectAttackTurn === state.turn) break;
+          else if (sentinelPlan && arrayOnline && state.ai.lp > 2000) {
+            // Stall: skip low-value directs while Array ticks unless close to lethal
+            const dmg = getEffectiveStats(attacker, "ai", true, null).atk;
+            if (dmg < state.player.lp) break;
+          }
 
           await new Promise(res => declareAttack("ai", attacker.uid, targetUid, res));
           await sleep(getAIDelay());
@@ -6275,7 +6467,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2A3 PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2A4 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -6639,21 +6831,21 @@ function runSelfCheck() {
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2A3 PASS ✓";
+    badge.textContent = "v1.5-2A4 PASS ✓";
     badge.title = "Pass 2A3 (Flood/Forerunner v1.4 archive) verified: card art accuracy (Halopedia CDN defaults; localStorage overrides win) + 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; prior 1C content retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2A3 WARN";
+    badge.textContent = "v1.5-2A4 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A3 self-diagnostic checks passed!</div>
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A4 self-diagnostic checks passed!</div>
        <div style="font-size:12px;color:#cbd5e1;">• Phase 2A3: Flood + Halo Array (Forerunner) v1.4 archive rebuild<br>• Array Continuous both-Standby +20 win; Gravemind 3500 apex exception<br>• UNSC Blue Team / Covenant Ultra gap cards • Flood lore weakness (Flamer/Shotgun/Sentinel)<br>• Card art accuracy pass retained<br>• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2A3 System Diagnostics", html, false);
+  openUiModal("v1.5-2A4 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }

@@ -501,7 +501,7 @@
     return true;
   }
 
-  function trySimpleSpell(state, db, side, handIdx) {
+  function trySimpleSpell(state, db, side, handIdx, opts) {
     const c = state[side].hand[handIdx];
     if (!c) return false;
     const d = defOf(db, c);
@@ -510,7 +510,10 @@
     // simplified effects
     let did = false;
     if (["fld_spore", "sen_containment", "sen_pulse", "unsc_mac", "cov_glassing", "neu_legendary"].includes(d.id)) {
-      const oppM = mons(state, opp(side)).slice().sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+      const oppM = mons(state, opp(side)).slice().sort((a, b) => {
+        const score = (m) => (m.id === "sen_spark" ? 10000 : 0) + (m.id === "sen_enforcer" ? 500 : 0) + (defOf(db, m).atk || 0);
+        return score(b) - score(a);
+      });
       if (oppM.length) {
         const idx = state[opp(side)].monsters.findIndex(m => m && m.uid === oppM[0].uid);
         if (d.id === "sen_pulse") {
@@ -574,7 +577,7 @@
       state[side].hand.splice(handIdx, 1);
       state[side].banished = state[side].banished || [];
       state[side].banished.push(c);
-      advanceArray(state, side, 4, "index");
+      advanceArray(state, side, 3, "index");
       draw(state, side, 1, db);
       state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
       state.telemetry.indexPlays = (state.telemetry.indexPlays || 0) + 1;
@@ -584,8 +587,9 @@
       state[side].hand.splice(handIdx, 1);
       state[side].banished = state[side].banished || [];
       state[side].banished.push(c);
-      if (findArray(state, side)) advanceArray(state, side, 2, "maw");
-      else if (findArray(state, opp(side))) {
+      const forceRemove = !!(opts && opts.mawRemove);
+      if (!forceRemove && findArray(state, side)) advanceArray(state, side, 2, "maw");
+      else if (!forceRemove && findArray(state, opp(side))) {
         const oa = findArray(state, opp(side));
         oa.arrayDelayCounters = (oa.arrayDelayCounters || 0) + 2;
       } else {
@@ -659,24 +663,72 @@
     if (slot === -1) return false;
     state[side].hand.splice(handIdx, 1);
     c.faceDown = true;
+    c.setTurn = state.turn;
     state[side].st[slot] = c;
     return true;
   }
 
+  /** Resolve known battle-stall traps only (do not consume unrelated face-downs). */
+  function tryBattleTrap(state, db, defSide, atkMon) {
+    const out = { endBp: false, destroyedAtk: false, atkMul: 1 };
+    const slots = state[defSide].st;
+    const preference = ["sen_valhalla", "neu_bubble", "sen_sandtrap", "sen_lockdown", "sen_guardian", "neu_armor_lock", "unsc_im_ready", "cov_zanzibar"];
+    let pick = -1;
+    for (const id of preference) {
+      pick = slots.findIndex(st => st && st.faceDown && st.id === id && (st.setTurn == null || st.setTurn < state.turn));
+      if (pick >= 0) break;
+    }
+    if (pick < 0) return out;
+    const st = slots[pick];
+    slots[pick] = null;
+    st.faceDown = false;
+    state[defSide].gy.push(st);
+    state.telemetry.played[st.id] = (state.telemetry.played[st.id] || 0) + 1;
+    log(state, `${defSide} trap ${st.id}`);
+    if (st.id === "sen_valhalla" || st.id === "neu_bubble" || st.id === "neu_armor_lock" || st.id === "unsc_im_ready" || st.id === "cov_zanzibar") {
+      out.endBp = true;
+      return out;
+    }
+    if (st.id === "sen_sandtrap" || st.id === "sen_lockdown") {
+      out.destroyedAtk = true;
+      return out;
+    }
+    if (st.id === "sen_guardian") {
+      out.atkMul = 0.5;
+      draw(state, defSide, 1, db);
+      return out;
+    }
+    return out;
+  }
+
   function battle(state, db, side, atkMon, targetMon) {
     if (state.gameOver) return;
+    if (state.bpEndedTurn === state.turn) return;
     if (atkMon.summonTurn === state.turn && state.turn === 1) return; // no attack T1 handled outside
     if (atkMon.attacksThisTurn >= 1) return;
     atkMon.attacksThisTurn++;
+    // Battle traps on declaration (defending side)
+    const trap = tryBattleTrap(state, db, opp(side), atkMon);
+    if (trap.endBp) {
+      state.bpEndedTurn = state.turn;
+      return;
+    }
+    if (trap.destroyedAtk) {
+      const aIdx = state[side].monsters.findIndex(m => m && m.uid === atkMon.uid);
+      if (aIdx >= 0) destroyMon(state, side, aIdx, db, {});
+      return;
+    }
     if (!targetMon) {
-      const st = effStats(state, db, atkMon, side, true, null);
-      deal(state, opp(side), st.atk, "direct");
+      let st = effStats(state, db, atkMon, side, true, null);
+      let dmg = Math.floor(st.atk * (trap.atkMul || 1));
+      deal(state, opp(side), dmg, "direct");
       return;
     }
     // Taunt: must attack Containment Lure target if present
     const taunts = mons(state, opp(side)).filter(m => equipsFor(state, opp(side), m.uid).some(e => e.st.id === "sen_lure"));
     if (taunts.length && !taunts.some(t => t.uid === targetMon.uid)) targetMon = taunts[0];
     let a = effStats(state, db, atkMon, side, true, targetMon);
+    a = { ...a, atk: Math.floor(a.atk * (trap.atkMul || 1)) };
     const b = effStats(state, db, targetMon, opp(side), false, atkMon);
     const tPos = targetMon.pos || "ATK";
     const tVal = tPos === "ATK" ? b.atk : b.def;
@@ -724,6 +776,215 @@
     }
   }
 
+  function factionOf(state, side) {
+    return state[side].faction || null;
+  }
+
+  function playEquipPrefer(state, db, side, handIdx, preferIds) {
+    const c = state[side].hand[handIdx];
+    if (!c) return false;
+    let targets = mons(state, side).filter(m => canEquip(state, db, side, c, m));
+    if (!targets.length) return false;
+    for (const id of preferIds || []) {
+      const hit = targets.find(m => m.id === id);
+      if (hit) { return playEquip(state, db, side, handIdx, hit); }
+    }
+    targets.sort((a, b) => (defOf(db, b).def || 0) - (defOf(db, a).def || 0));
+    return playEquip(state, db, side, handIdx, targets[0]);
+  }
+
+  function sentinelArrayPlan(state, db, side) {
+    const planLog = state.telemetry.arrayPlanLog || (state.telemetry.arrayPlanLog = []);
+    const push = (msg) => { planLog.push(`T${state.turn} ${side}: ${msg}`); log(state, msg); };
+    let spells = 0;
+
+    // 1) Array Continuous ASAP
+    if (!findArray(state, side)) {
+      const i = state[side].hand.findIndex(c => c.id === "sen_array");
+      if (i >= 0 && trySimpleSpell(state, db, side, i)) { spells++; push("play Array"); }
+    }
+    // 2) Ark field
+    if (!(state.field && state.fieldOwner === side && state.field.id === "sen_ark")) {
+      const i = state[side].hand.findIndex(c => c.id === "sen_ark");
+      if (i >= 0 && playField(state, db, side, i)) { spells++; push("play Ark"); }
+    }
+    // 3) Quarantine once Array is online (or as emergency stall)
+    if (findArray(state, side) || state[side].lp <= 4500) {
+      const i = state[side].hand.findIndex(c => c.id === "sen_quarantine");
+      if (i >= 0 && trySimpleSpell(state, db, side, i)) { spells++; push("play Quarantine"); }
+    }
+    // 4) Ark search every turn — prefer Spark then Index then Array pieces
+    if (state.field && state.field.id === "sen_ark" && state.fieldOwner === side && state.arkUsedTurn !== state.turn) {
+      const prefer = !findArray(state, side)
+        ? ["sen_array", "sen_spark", "sen_index", "sen_aggressor"]
+        : ["sen_spark", "sen_index", "sen_aggressor"];
+      let di = -1;
+      for (const id of prefer) {
+        di = state[side].deck.findIndex(c => c.id === id);
+        if (di >= 0) break;
+      }
+      state.arkUsedTurn = state.turn;
+      if (di >= 0) {
+        state[side].hand.push(state[side].deck.splice(di, 1)[0]);
+        state.telemetry.arkSearches = (state.telemetry.arkSearches || 0) + 1;
+        push("Ark search " + state[side].hand[state[side].hand.length - 1].id);
+      } else if (emptySlot(state[side].monsters) !== -1 && db.sen_token) {
+        const slot = emptySlot(state[side].monsters);
+        const t = mkCard(db, "sen_token", side, 910000 + state.turn);
+        t.pos = "DEF"; t.summonTurn = state.turn;
+        state[side].monsters[slot] = t;
+        push("Ark deploy token");
+      }
+    }
+    // 5) Summon Spark DEF if missing
+    if (!state[side].normalSummonUsed && !mons(state, side).some(m => m.id === "sen_spark")) {
+      const i = state[side].hand.findIndex(c => c.id === "sen_spark");
+      if (i >= 0 && summon(state, db, side, i, "DEF")) push("summon Spark DEF");
+    }
+    // 6) Spark ignition — 1/turn total (even if multiple Sparks are on board)
+    {
+      const spark = mons(state, side).find(m => m.id === "sen_spark" && m.ignitionUsedTurn !== state.turn);
+      if (spark) {
+        spark.ignitionUsedTurn = state.turn;
+        for (const m of mons(state, side)) if (m.id === "sen_spark") m.ignitionUsedTurn = state.turn;
+        if (!findArray(state, side)) {
+          const want = state[side].deck.findIndex(c => c.id === "sen_array") >= 0 ? "sen_array" : "sen_index";
+          let di = state[side].deck.findIndex(c => c.id === want);
+          if (di < 0) di = state[side].deck.findIndex(c => c.id === "sen_array" || c.id === "sen_index");
+          if (di >= 0) {
+            state[side].hand.push(state[side].deck.splice(di, 1)[0]);
+            state.telemetry.sparkSearches = (state.telemetry.sparkSearches || 0) + 1;
+            push("Spark search " + state[side].hand[state[side].hand.length - 1].id);
+          }
+        } else {
+          advanceArray(state, side, 1, "spark");
+          state.telemetry.sparkAdvances = (state.telemetry.sparkAdvances || 0) + 1;
+          push("Spark advance +1");
+        }
+      }
+    }
+    // 7) Play Array if searched into hand
+    if (!findArray(state, side)) {
+      const i = state[side].hand.findIndex(c => c.id === "sen_array");
+      if (i >= 0 && trySimpleSpell(state, db, side, i)) { spells++; push("play Array (post-search)"); }
+    }
+    // 8) Index when Array up — delay until T4+
+    if (findArray(state, side) && state.turn >= 4) {
+      const i = state[side].hand.findIndex(c => c.id === "sen_index");
+      if (i >= 0 && trySimpleSpell(state, db, side, i)) { spells++; push("Index +3"); }
+    }
+    // 9) Maw +2 when Array up (T4+); earlier only as removal if pressured
+    if (findArray(state, side)) {
+      const i = state[side].hand.findIndex(c => c.id === "sen_maw");
+      if (i >= 0) {
+        if (state.turn >= 4) {
+          if (trySimpleSpell(state, db, side, i)) { spells++; push("Maw +2"); }
+        } else if (state[side].lp <= 5000 || countM(state, side) <= 1) {
+          if (trySimpleSpell(state, db, side, i, { mawRemove: true })) { spells++; push("Maw remove"); }
+        }
+      }
+    }
+    // 10) Monitor Safeguard when pressured (not every turn — Spark must remain killable)
+    if (mons(state, side).some(m => m.id === "sen_spark") && (state[side].lp <= 5500 || countM(state, opp(side)) >= 2)) {
+      const i = state[side].hand.findIndex(c => c.id === "sen_monitor_ward");
+      if (i >= 0) {
+        const spark = mons(state, side).find(m => m.id === "sen_spark");
+        spark.monitorWardTurn = state.turn;
+        spark.tempProtectedTurn = state.turn;
+        const ward = state[side].hand.splice(i, 1)[0];
+        state[side].gy.push(ward);
+        state.telemetry.played.sen_monitor_ward = (state.telemetry.played.sen_monitor_ward || 0) + 1;
+        spells++;
+        push("Monitor Safeguard");
+      }
+    }
+    // 11) Summon Enforcer DEF
+    if (!state[side].normalSummonUsed) {
+      const i = state[side].hand.findIndex(c => c.id === "sen_enforcer");
+      if (i >= 0 && summon(state, db, side, i, "DEF")) push("summon Enforcer DEF");
+    }
+    // 12) Lure on Enforcer (taunt wall); Hardlight on Enforcer first — keep Spark killable as the real answer
+    for (let guard = 0; guard < 4; guard++) {
+      const li = state[side].hand.findIndex(c => c.id === "sen_lure");
+      if (li >= 0 && playEquipPrefer(state, db, side, li, ["sen_enforcer", "sen_protector", "sen_aggressor"])) {
+        spells++; push("equip Lure"); continue;
+      }
+      const hi = state[side].hand.findIndex(c => c.id === "neu_hardlight");
+      if (hi >= 0 && playEquipPrefer(state, db, side, hi, ["sen_enforcer", "sen_protector", "sen_aggressor"])) {
+        spells++; push("equip Hardlight"); continue;
+      }
+      break;
+    }
+    // 13) Other high-DEF summons
+    if (!state[side].normalSummonUsed) {
+      const opts = [];
+      for (let i = 0; i < state[side].hand.length; i++) {
+        const c = state[side].hand[i];
+        const d = defOf(db, c);
+        if (!d || d.cardType !== "Monster" || d.specialSummonOnly) continue;
+        const cost = requiredTributes(d.level || 4);
+        if (cost > countM(state, side)) continue;
+        if (cost === 0 && emptySlot(state[side].monsters) === -1) continue;
+        const score = (d.def || 0) * 2 + (d.atk || 0) * 0.25 + (d.id === "sen_protector" ? 150 : 0);
+        opts.push({ i, score, def: d.def || 0, atk: d.atk || 0, id: d.id });
+      }
+      opts.sort((a, b) => b.score - a.score);
+      if (opts.length) {
+        const pos = opts[0].def >= opts[0].atk ? "DEF" : "ATK";
+        if (summon(state, db, side, opts[0].i, pos)) push("summon " + opts[0].id + " " + pos);
+      }
+    }
+    // 14) Misc spells (delta, containment) after plan
+    for (let guard = 0; guard < 4 && spells < 5; guard++) {
+      let played = false;
+      for (let i = 0; i < state[side].hand.length; i++) {
+        const d = defOf(db, state[side].hand[i]);
+        if (!d || d.cardType !== "Spell" || d.subType === "Equip" || d.subType === "Field") continue;
+        if (["sen_array", "sen_index", "sen_maw", "sen_quarantine"].includes(d.id)) continue;
+        if (trySimpleSpell(state, db, side, i)) { spells++; played = true; break; }
+      }
+      if (!played) break;
+    }
+    // 15) Stall traps: hold until Array online (or LP ≤ 3500), cap 1 face-down (Valhalla last resort)
+    const faceDownTraps = state[side].st.filter(st => st && st.faceDown).length;
+    const wantStall = !!findArray(state, side) || state[side].lp <= 3500;
+    if (wantStall && faceDownTraps < 1) {
+      const trapOrder = state[side].lp <= 3500
+        ? ["sen_valhalla", "neu_bubble", "sen_sandtrap", "sen_guardian", "sen_protocol", "sen_lockdown"]
+        : ["sen_sandtrap", "sen_guardian", "sen_protocol", "sen_lockdown", "neu_bubble", "sen_valhalla"];
+      for (const tid of trapOrder) {
+        const i = state[side].hand.findIndex(c => c.id === tid);
+        if (i >= 0 && setTrap(state, db, side, i)) { push("set " + tid); break; }
+      }
+    }
+    // 16) Conservative battle
+    if (state.turn > 1) {
+      state.phase = "BP";
+      const arrayOnline = !!findArray(state, side);
+      for (const attacker of mons(state, side).slice()) {
+        if (state.gameOver) break;
+        if (!state[side].monsters.some(m => m && m.uid === attacker.uid)) continue;
+        if (attacker.pos === "DEF") continue;
+        if (attacker.id === "sen_spark" || attacker.id === "sen_constructor") continue;
+        const enemies = mons(state, opp(side));
+        if (!enemies.length) {
+          const dmg = effStats(state, db, attacker, side, true, null).atk;
+          if (arrayOnline && state[side].lp > 2000 && dmg < state[opp(side)].lp) continue;
+          battle(state, db, side, attacker, null);
+          continue;
+        }
+        const myAtk = effStats(state, db, attacker, side, true, null).atk;
+        const killable = enemies.filter(pm => {
+          const st = effStats(state, db, pm, opp(side), false, attacker);
+          const val = pm.pos === "DEF" ? st.def : st.atk;
+          return myAtk > val;
+        }).sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+        if (killable.length) battle(state, db, side, attacker, killable[0]);
+      }
+    }
+    return spells;
+  }
+
   function aiTurn(state, db, side) {
     if (state.gameOver) return;
     state.active = side;
@@ -731,40 +992,16 @@
     state[side].normalSummonUsed = false;
     for (const m of mons(state, side)) { m.attacksThisTurn = 0; m.tempAtkMod = 0; m.tempDefMod = 0; }
 
-    // Array continuous first, then fields
-    for (let i = 0; i < state[side].hand.length; i++) {
-      const d = defOf(db, state[side].hand[i]);
-      if (d && d.id === "sen_array") { trySimpleSpell(state, db, side, i); break; }
+    if (factionOf(state, side) === "Sentinel") {
+      sentinelArrayPlan(state, db, side);
+      return;
     }
+
+    // Non-Sentinel: generic AI
     for (let i = 0; i < state[side].hand.length; i++) {
       const d = defOf(db, state[side].hand[i]);
       if (d && d.subType === "Field") { playField(state, db, side, i); break; }
     }
-    // Spark: search Array/Index if missing, else advance
-    for (const m of mons(state, side)) {
-      if (m.id !== "sen_spark" || m.ignitionUsedTurn === state.turn) continue;
-      m.ignitionUsedTurn = state.turn;
-      if (!findArray(state, side)) {
-        const want = state[side].deck.findIndex(c => c.id === "sen_array") >= 0 ? "sen_array" : "sen_index";
-        const di = state[side].deck.findIndex(c => c.id === want);
-        const di2 = di >= 0 ? di : state[side].deck.findIndex(c => c.id === "sen_array" || c.id === "sen_index");
-        if (di2 >= 0) {
-          state[side].hand.push(state[side].deck.splice(di2, 1)[0]);
-          state.telemetry.sparkSearches = (state.telemetry.sparkSearches || 0) + 1;
-        }
-      } else {
-        advanceArray(state, side, 1, "spark");
-        state.telemetry.sparkAdvances = (state.telemetry.sparkAdvances || 0) + 1;
-      }
-    }
-    // Ark field 1/turn search
-    if (state.field && state.field.id === "sen_ark" && state.fieldOwner === side && state.arkUsedTurn !== state.turn) {
-      const want = ["sen_spark", "sen_index", "sen_aggressor"];
-      const di = state[side].deck.findIndex(c => want.includes(c.id));
-      state.arkUsedTurn = state.turn;
-      if (di >= 0) state[side].hand.push(state[side].deck.splice(di, 1)[0]);
-    }
-    // removal / value spells
     let spells = 0;
     for (let guard = 0; guard < 6 && spells < 3; guard++) {
       let played = false;
@@ -775,13 +1012,12 @@
       }
       if (!played) break;
     }
-    // normal summon best
     if (!state[side].normalSummonUsed) {
       const opts = [];
       for (let i = 0; i < state[side].hand.length; i++) {
         const c = state[side].hand[i];
         const d = defOf(db, c);
-        if (!d || d.cardType !== "Monster") continue;
+        if (!d || d.cardType !== "Monster" || d.specialSummonOnly) continue;
         const cost = requiredTributes(d.level || 4);
         if (cost > countM(state, side)) continue;
         if (cost === 0 && emptySlot(state[side].monsters) === -1) continue;
@@ -793,7 +1029,6 @@
         if (opts[0].cost === 0 || opts[0].atk > top) summon(state, db, side, opts[0].i, "ATK");
       }
     }
-    // equips
     for (let guard = 0; guard < 5; guard++) {
       let played = false;
       for (let i = 0; i < state[side].hand.length; i++) {
@@ -807,27 +1042,25 @@
       }
       if (!played) break;
     }
-    // set one trap
     for (let i = 0; i < state[side].hand.length; i++) {
       if (defOf(db, state[side].hand[i]).cardType === "Trap") { setTrap(state, db, side, i); break; }
     }
-    // battle
     if (state.turn > 1) {
       state.phase = "BP";
       for (const attacker of mons(state, side).slice()) {
         if (state.gameOver) break;
         if (!state[side].monsters.some(m => m && m.uid === attacker.uid)) continue;
         const enemies = mons(state, opp(side));
-        if (!enemies.length) {
-          battle(state, db, side, attacker, null);
-          continue;
-        }
+        if (!enemies.length) { battle(state, db, side, attacker, null); continue; }
         const myAtk = effStats(state, db, attacker, side, true, null).atk;
         const killable = enemies.filter(pm => {
           const st = effStats(state, db, pm, opp(side), false, attacker);
           const val = pm.pos === "DEF" ? st.def : st.atk;
           return myAtk > val;
-        }).sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+        }).sort((a, b) => {
+          const score = (m) => (m.id === "sen_spark" ? 5000 : 0) + (m.id === "sen_enforcer" ? 800 : 0) + (defOf(db, m).atk || 0);
+          return score(b) - score(a);
+        });
         if (killable.length) battle(state, db, side, attacker, killable[0]);
       }
     }
@@ -874,8 +1107,10 @@
     const lengths = [];
     const bricks = [];
     const cardGames = {}; // id -> {inDeckGames, winWhenPlayed, playedGames, baselineWins, baselineGames}
-    const arrayStats = { wins: 0, turns: [], games: 0 };
+    const arrayStats = { wins: 0, turns: [], games: 0, earliest: null };
     const floodStats = { tokens: 0, infestations: 0, games: 0 };
+    const sentinelWins = { array: 0, lp: 0, other: 0, gamesAsWinner: 0, gamesPlayed: 0 };
+    const arrayPlanSamples = [];
     const logs = [];
     let seed = config.seed || 1;
     let total = 0;
@@ -939,17 +1174,38 @@
           arrayStats.games++;
           if (st.telemetry.arrayWin) {
             arrayStats.wins++;
-            arrayStats.turns.push(st.telemetry.arrayTurn || st.turn);
+            const tFire = st.telemetry.arrayTurn || st.turn;
+            arrayStats.turns.push(tFire);
+            if (arrayStats.earliest == null || tFire < arrayStats.earliest) arrayStats.earliest = tFire;
+          }
+          if (pf === "Sentinel" || af === "Sentinel") {
+            sentinelWins.gamesPlayed++;
+            const senWon = (st.winner === "player" && pf === "Sentinel") || (st.winner === "ai" && af === "Sentinel");
+            if (senWon) {
+              sentinelWins.gamesAsWinner++;
+              if (st.winReason === "halo_array" || st.telemetry.arrayWin) sentinelWins.array++;
+              else if ((st.winReason || "").includes("lp") || st.winReason === "direct" || st.winReason === "battle" || st.winReason === "timeout_lp") sentinelWins.lp++;
+              else sentinelWins.other++;
+            }
           }
           if (pf === "Flood" || af === "Flood") {
             floodStats.games++;
             floodStats.tokens += st.telemetry.tokensSpawned;
             floodStats.infestations += st.telemetry.infestations;
           }
-          if (st.log && logs.length < recordLogs) {
+          if ((pf === "Sentinel" || af === "Sentinel") && st.telemetry.arrayPlanLog && arrayPlanSamples.length < 8) {
+            arrayPlanSamples.push({
+              pl: pf, ai: af, winner: st.winner, reason: st.winReason, turns: st.turn,
+              plan: (st.telemetry.arrayPlanLog || []).slice(0, 40)
+            });
+          }
+          const wantLog = (pf === "Sentinel" || af === "Sentinel") ? logs.length < Math.max(recordLogs, 12) : logs.length < recordLogs;
+          if (st.log && wantLog) {
             logs.push({
               pl: pf, ai: af, plPacks, aiPacks, first, winner: st.winner, reason: st.winReason,
-              turns: st.turn, lp: [st.player.lp, st.ai.lp], log: st.log.slice(0, 80)
+              turns: st.turn, lp: [st.player.lp, st.ai.lp],
+              arrayPlan: (st.telemetry.arrayPlanLog || []).slice(0, 40),
+              log: st.log.slice(0, 100)
             });
           }
         }
@@ -991,9 +1247,12 @@
       t1BrickRate: bricks.length ? bricks.reduce((a, b) => a + b, 0) / bricks.length : 0,
       arrayAltWinRate: arrayStats.games ? arrayStats.wins / arrayStats.games : 0,
       arrayAvgTurn: arrayStats.turns.length ? arrayStats.turns.reduce((a, b) => a + b, 0) / arrayStats.turns.length : null,
+      arrayEarliestFire: arrayStats.earliest,
+      sentinelWinBreakdown: sentinelWins,
       floodStats,
       impactTop: impact.slice(0, 25),
       impactBottom: impact.slice(-25).reverse(),
+      arrayPlanSamples,
       logs,
       bossSummonRate: null
     };
