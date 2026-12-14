@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1C-1b]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1C-2a]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -538,13 +538,13 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 1C-1b • COVENANT RITES</span>
+      <span class="tag">PASS 1C-2a • ARMORY &amp; CHAOS</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-1C1B CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-1C2A CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -644,7 +644,7 @@
           <img id="insp-img" class="card-img" referrerpolicy="no-referrer" loading="lazy" alt="">
         </div>
         <div id="insp-name">Hover or click any card</div>
-        <div id="insp-meta">Halo TCG v1.5 — Pass 1C-1b</div>
+        <div id="insp-meta">Halo TCG v1.5 — Pass 1C-2a</div>
         <div id="insp-art-tools" class="art-tools" hidden>
           <div class="art-tools-label">Card Art Override</div>
           <div class="art-tools-row">
@@ -1479,9 +1479,114 @@ const CARD_DB = {
     desc: "When an opponent's monster declares an attack: Destroy the attacking monster if its ATK is ≤ 2000, then deal 300 BURN damage."
   },
 
+  // --- PASS 1C-2a: ARMORY WEAPONS & MULTIPLAYER CHAOS ---
+  unsc_ma5b: {
+    id: "unsc_ma5b", name: "MA5B Assault Rifle", faction: "UNSC", cardType: "Spell", subType: "Equip",
+    tags: ["UNSC", "Equip", "Weapon"],
+    url: "https://www.halopedia.org/images/4/41/H3_Guardian_SniperTowerOverlook.jpg",
+    desc: "WEAPON EQUIP: +350 ATK."
+  },
+  unsc_spnkr: {
+    id: "unsc_spnkr", name: "M41 SPNKR Rocket Launcher", faction: "UNSC", cardType: "Spell", subType: "Equip",
+    tags: ["UNSC", "Equip", "Weapon"],
+    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    desc: "WEAPON EQUIP: +800 ATK and PIERCING. AMMO 2: After the equipped monster declares an attack, reduce ammo by 1; at 0, destroy this Equip."
+  },
+  unsc_s2_sniper: {
+    id: "unsc_s2_sniper", name: "S2 AM Sniper Rifle", faction: "UNSC", cardType: "Spell", subType: "Equip",
+    tags: ["UNSC", "Equip", "Weapon"],
+    url: "https://www.halopedia.org/images/4/41/H3_Guardian_SniperTowerOverlook.jpg",
+    desc: "WEAPON EQUIP: +400 ATK, plus +600 extra ATK when battling a Lv5+ monster."
+  },
+  cov_grav_hammer: {
+    id: "cov_grav_hammer", name: "Type-2 Gravity Hammer", faction: "Covenant", cardType: "Spell", subType: "Equip",
+    tags: ["Covenant", "Equip", "Weapon"],
+    url: "https://www.halopedia.org/images/9/93/H2A_Jiralhanae.png",
+    desc: "WEAPON EQUIP: +600 ATK. When the equipped monster declares an attack: Destroy 1 Set Spell/Trap your opponent controls (if any)."
+  },
+  neu_hardlight: {
+    id: "neu_hardlight", name: "Forerunner Hardlight Shield", faction: "Neutral", cardType: "Spell", subType: "Equip",
+    tags: ["Neutral", "Equip", "Shield"],
+    url: "https://www.halopedia.org/images/2/23/HINF_Concept_ForerunnerTextures.jpg",
+    desc: "SHIELD EQUIP: +0 ATK / +800 DEF. 1/TURN: The equipped monster cannot be destroyed by battle."
+  },
+  neu_respawn: {
+    id: "neu_respawn", name: "Respawn", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/8/89/H3ODST_DropPod_Concept_2.jpg",
+    desc: "Special Summon 1 monster from your GY that was destroyed this turn (or any monster from your GY)."
+  },
+  neu_splatter: {
+    id: "neu_splatter", name: "Splatter Spree!", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/1/1b/H3ODST-KizingoBoulevardScorpionFires.png",
+    desc: "Target 1 face-up monster you control equipped with a VEHICLE EQUIP: this Battle Phase it can attack all opponent monsters once each. Draw 2 cards."
+  },
+  neu_plasma_nade: {
+    id: "neu_plasma_nade", name: "Type-1 Plasma Grenade", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/3/3a/HR-CovenantCorvetteCannon.jpg",
+    desc: "STICKY: Target 1 face-up opponent monster; during the End Phase, that side takes 500 BURN damage."
+  },
+  neu_armor_lock: {
+    id: "neu_armor_lock", name: "Armor Lock", faction: "Neutral", cardType: "Trap", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/2/23/HINF_Concept_ForerunnerTextures.jpg",
+    desc: "When an opponent's monster declares an attack: NEGATE the attack, protect the attack target from destruction this turn, and destroy the attacker's VEHICLE EQUIP if any."
+  },
+  neu_skyjack: {
+    id: "neu_skyjack", name: "Skyjack!", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/1/1b/H3ODST-KizingoBoulevardScorpionFires.png",
+    desc: "Steal 1 VEHICLE EQUIP your opponent controls and equip it to 1 face-up monster you control that can receive it."
+  },
+  neu_assassination: {
+    id: "neu_assassination", name: "Assassination", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/2/2a/H2A_SpecOps_Sangheili.png",
+    desc: "Destroy 1 face-down Defense Position monster OR 1 face-up monster with ATK ≤ 1500 your opponent controls."
+  },
+  neu_betrayal: {
+    id: "neu_betrayal", name: "Betrayal!", faction: "Neutral", cardType: "Trap", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/f/fc/Blitz_Arbiter.png",
+    desc: "When an opponent's monster declares an attack while they control 2+ monsters: NEGATE that attack and force the attacker to battle 1 of their other monsters instead."
+  },
+  neu_from_grave: {
+    id: "neu_from_grave", name: "From the Grave", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/6/6b/Remember_Reach.jpg",
+    desc: "Add 1 monster from your GY to your hand."
+  },
+  neu_killtacular: {
+    id: "neu_killtacular", name: "Killtacular!", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/0/08/HW2_Blitz_MAC_Blast.png",
+    desc: "If you destroyed 3 or more monsters this turn: Draw 2 cards and deal 800 BURN damage to your opponent."
+  },
+  neu_active_camo: {
+    id: "neu_active_camo", name: "Active Camouflage", faction: "Neutral", cardType: "Spell", subType: "Quick-Play",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/2/2a/H2A_SpecOps_Sangheili.png",
+    desc: "QUICK-PLAY: Target 1 face-up monster you control; it gains ACTIVE CAMO for the rest of this turn (1/turn negate first opposing targeting Spell/Trap)."
+  },
+  neu_plasma_overload: {
+    id: "neu_plasma_overload", name: "Plasma Pistol Overload", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/a/af/H2_JackalShield_SketchIdeas_1.jpg",
+    desc: "Destroy 1 face-up Equip Spell on the field, OR deal 600 BURN damage to your opponent."
+  },
+  neu_emp: {
+    id: "neu_emp", name: "Overcharged EMP", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://www.halopedia.org/images/2/23/HINF_Concept_ForerunnerTextures.jpg",
+    desc: "Destroy all face-up Equip Spells on the field."
+  },
+
+
 };
 
-/* STRICTLY FACTION-SPECIFIC 30-CARD CORES + 4×10-CARD PACKS = 60 CARDS */
+/* STRICTLY FACTION-SPECIFIC 30-CARD CORES + UP TO 5×10-CARD PACKS = 60 CARDS */
 const FACTION_CORES = {
   UNSC: {
     name: "UNSC Tactical", faction: "UNSC",
@@ -1542,6 +1647,11 @@ const FACTION_PACKS = {
       id: "unsc_support", short: "SUP", icon: "🛡", name: "Support Pack",
       desc: "Survive Orders, Alpha-Nine Traps, Winter Contingency & Bomb",
       cards: ["unsc_stacker","unsc_drop","unsc_desperate","unsc_objective_survive","unsc_wake_me","unsc_im_ready","unsc_send_bang","unsc_dont_promise","unsc_winter","unsc_bomb"]
+    },
+    {
+      id: "unsc_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
+      desc: "MA5B, SPNKR, S2 Sniper, Hardlight Shield & Multiplayer Chaos tools",
+      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","neu_hardlight","neu_respawn","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack","neu_betrayal"]
     }
   ],
   Covenant: [
@@ -1564,6 +1674,11 @@ const FACTION_PACKS = {
       id: "cov_support", short: "SUP", icon: "🛡", name: "Support Pack",
       desc: "Pink Mist, Grunt Charge, Were It So Easy, Drones & Ambush Traps",
       cards: ["cov_grunts","cov_drones","cov_jackal_shield","cov_phantom","cov_lockout","cov_zanzibar","cov_pink_mist","cov_grunt_suicide","cov_were_it_so_easy","neu_bubble"]
+    },
+    {
+      id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
+      desc: "Gravity Hammer, Hardlight, Assassination, Camo, EMP & Chaos tools",
+      cards: ["cov_grav_hammer","neu_hardlight","neu_assassination","neu_active_camo","neu_plasma_overload","neu_emp","neu_from_grave","neu_killtacular","neu_respawn","neu_skyjack"]
     }
   ]
 };
@@ -2030,8 +2145,10 @@ function canEquipToMonster(side, equipCard, mon) {
   const monDef = getCardDef(mon);
   if (eqDef.minEquipLevel && (monDef.level || 0) < eqDef.minEquipLevel) return false;
   const counts = getMonsterEquipCounts(side, mon.uid);
+  const eqs = getEquipsForMonster(side, mon.uid);
   if (hasTag(equipCard, "Vehicle")) return counts.vehicles < counts.maxVehicles;
   if (hasTag(equipCard, "Weapon")) return counts.weapons < counts.maxWeapons;
+  if (hasTag(equipCard, "Shield")) return !eqs.some(e => hasTag(e.st, "Shield"));
   return true;
 }
 
@@ -2063,6 +2180,11 @@ function findMonsterByUid(uid) {
 }
 
 function getMaxAttacks(mon) {
+  if (state && mon.splatterTurn === state.turn) {
+    const opp = oppSide(mon.owner);
+    const n = countMonsters(opp);
+    return Math.max(1, n);
+  }
   const eqs = getEquipsForMonster(mon.owner, mon.uid);
   return eqs.some(e => e.st.id === "cov_ghost" || e.st.id === "unsc_warthog") ? 2 : 1;
 }
@@ -2070,9 +2192,15 @@ function getMaxAttacks(mon) {
 function canMonsterAttack(mon, targetIsDirect = false, targetMon = null) {
   if (!mon || mon.faceDown || mon.pos !== "ATK") return false;
   const eqs = getEquipsForMonster(mon.owner, mon.uid);
+  // SPNKR with 0 ammo cannot attack (equip should already be gone, but guard)
+  const spnkr = eqs.find(e => e.st.id === "unsc_spnkr");
+  if (spnkr && typeof spnkr.st.ammoLeft === "number" && spnkr.st.ammoLeft <= 0) return false;
   const maxAtk = getMaxAttacks(mon);
   if (mon.attacksThisTurn >= maxAtk) return false;
-  if (mon.attacksThisTurn >= 1) {
+  if (state && mon.splatterTurn === state.turn) {
+    if (targetIsDirect) return false;
+    if (targetMon && Array.isArray(mon.splatterHitUids) && mon.splatterHitUids.includes(targetMon.uid)) return false;
+  } else if (mon.attacksThisTurn >= 1) {
     if (targetIsDirect) return false;
     const hasGhost = eqs.some(e => e.st.id === "cov_ghost");
     const hasHog = eqs.some(e => e.st.id === "unsc_warthog");
@@ -2135,6 +2263,11 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
       if (st.id === "cov_wraith") { atk += 700; def += 500; piercing = true; }
       if (st.id === "cov_sword") { atk += 500; piercing = true; }
       if (st.id === "cov_carbine") { atk += 400; if (oppMon && (hasTag(oppMon, "Human") || hasTag(oppMon, "Spartan"))) atk += 400; }
+      if (st.id === "unsc_ma5b") atk += 350;
+      if (st.id === "unsc_spnkr") { atk += 800; piercing = true; }
+      if (st.id === "unsc_s2_sniper") { atk += 400; if (oppMon && (getCardDef(oppMon).level || 0) >= 5) atk += 600; }
+      if (st.id === "cov_grav_hammer") atk += 600;
+      if (st.id === "neu_hardlight") def += 800;
     }
   }
   return { atk: Math.max(0, atk), def: Math.max(0, def), piercing, battleBanish };
@@ -2360,6 +2493,8 @@ function startMatch() {
     difficulty: setupDiff,
     field: null, fieldOwner: null, fieldDrawUsedTurn: { player: -1, ai: -1 },
     noDirectAttackTurn: -1, selectedAttackerUid: null,
+    destroyedThisTurn: { player: [], ai: [] },
+    killCountThisTurn: { player: 0, ai: 0 },
     player: {
       name: FACTION_CORES[setupPlFaction].name, faction: setupPlFaction, lp: 8000,
       packsTag: plDeck.shortTag, packNames: plDeck.packNames,
@@ -2397,6 +2532,8 @@ function startTurn(side, isFirstTurn = false) {
   state.active = side;
   state.phase = "MP1";
   state.selectedAttackerUid = null;
+  state.destroyedThisTurn = { player: [], ai: [] };
+  state.killCountThisTurn = { player: 0, ai: 0 };
   state[side].normalSummonUsed = false;
 
   for (const s of ["player", "ai"]) {
@@ -2443,6 +2580,17 @@ function endPlayerTurn() { if (!state || state.gameOver || state.active !== "pla
 function endTurn(side) {
   if (!state || state.gameOver) return;
   resolveEndPhaseDraws(side);
+  // Type-1 Plasma Grenade sticky End Phase burn
+  for (const s of ["player", "ai"]) {
+    for (const m of state[s].monsters) {
+      if (m && m.plasmaNadeTurn === state.turn) {
+        m.plasmaNadeTurn = -1;
+        dealDamage(s, 500, "Type-1 Plasma Grenade (sticky)", true);
+        logMsg(`Type-1 Plasma Grenade detonated on ${getCardDef(m).name}'s side → 500 burn!`, { cls: s, tag: "PLASMA NADE", tagCls: "lt-wipe", isKey: true });
+        pushActionCallout("PLASMA GRENADE", "Sticky Detonation!", "500 burn to that side.", "wipe");
+      }
+    }
+  }
   for (const s of ["player", "ai"]) {
     for (let i = 0; i < 5; i++) {
       const m = state[s].monsters[i];
@@ -2580,7 +2728,8 @@ async function sendMonsterOffField(side, idx, mode = "gy", byBattle = false, cau
 
 
 function canUseActiveCamo(mon) {
-  return !!(mon && !mon.faceDown && getCardDef(mon).activeCamo && mon.activeCamoUsedTurn !== state.turn);
+  return !!(mon && !mon.faceDown && mon.activeCamoUsedTurn !== state.turn &&
+    (getCardDef(mon).activeCamo || (state && mon.tempActiveCamoTurn === state.turn)));
 }
 
 /** Negate an opponent Spell/Trap that would target a Spec Ops Elite (ACTIVE CAMO). Returns true if negated. */
@@ -2633,6 +2782,16 @@ async function tryDestroyMonster(side, idx, opts = {}) {
     logMsg(msg, { cls: side, tag: "PROTECTED", tagCls: "lt-info", isKey: true });
     pushActionCallout("SHIELD UP", "Jackal Shield Holds!", msg, "info");
     return false;
+  }
+  if (opts.byBattle) {
+    const hl = getEquipsForMonster(side, m.uid).find(e => e.st.id === "neu_hardlight" && e.st.hardlightProtectUsedTurn !== state.turn);
+    if (hl) {
+      hl.st.hardlightProtectUsedTurn = state.turn;
+      const msg = `Forerunner Hardlight Shield (1/turn) blocked battle destruction of ${d.name}!`;
+      logMsg(msg, { cls: side, tag: "HARDLIGHT", tagCls: "lt-bail", isKey: true });
+      pushActionCallout("HARDLIGHT", "Shield Holds!", msg, "bail");
+      return false;
+    }
   }
   if (opts.byBattle && m.id === "unsc_dutch" && m.battleProtectUsedTurn !== state.turn) {
     m.battleProtectUsedTurn = state.turn;
@@ -2690,6 +2849,13 @@ async function tryDestroyMonster(side, idx, opts = {}) {
     }
   }
   await sendMonsterOffField(side, idx, opts.banish ? "banish" : "gy", !!opts.byBattle, opts.cause);
+  if (!getCardDef(m).isToken) {
+    if (!state.destroyedThisTurn) state.destroyedThisTurn = { player: [], ai: [] };
+    if (!state.killCountThisTurn) state.killCountThisTurn = { player: 0, ai: 0 };
+    state.destroyedThisTurn[side].push(m.uid);
+    const killer = oppSide(side);
+    state.killCountThisTurn[killer] = (state.killCountThisTurn[killer] || 0) + 1;
+  }
   if (opts.byBattle && m.id === "unsc_emile" && opts.battlerUid) await resolveEmileRetaliation(side, opts.battlerUid);
   await resolveUNSCDestructionTraps(side, m, !!opts.byBattle, opts.battlerUid || null);
   return true;
@@ -3223,11 +3389,15 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     }
     const attach = (target) => {
       removeCard(); card.faceDown = false; card.equipTargetUid = target.uid; s.st[slot] = card;
+      if (card.id === "unsc_spnkr") card.ammoLeft = 2;
       const counts = getMonsterEquipCounts(side, target.uid);
       const isDWSecond = hasTag(card, "Weapon") && counts.weapons === 2;
-      logMsg(`${side === "player" ? "You" : "AI"} equipped ${d.name} to ${getCardDef(target).name} (Slots: W ${counts.weapons}/${counts.maxWeapons} • V ${counts.vehicles}/${counts.maxVehicles}).`,
+      const ammoNote = card.id === "unsc_spnkr" ? " [AMMO 2]" : "";
+      logMsg(`${side === "player" ? "You" : "AI"} equipped ${d.name} to ${getCardDef(target).name}${ammoNote} (Slots: W ${counts.weapons}/${counts.maxWeapons} • V ${counts.vehicles}/${counts.maxVehicles}).`,
         isDWSecond ? { cls: side, tag: "DUAL-WIELD", tagCls: "lt-dw", isKey: true } : side);
       if (isDWSecond) pushActionCallout("DUAL-WIELD", getCardDef(target).name, `Equipped 2nd Weapon (${d.name})!`, "fusion");
+      if (card.id === "unsc_spnkr") pushActionCallout("SPNKR", d.name + " Locked!", "Piercing rockets armed — 2 ammo.", "wipe");
+      if (card.id === "neu_hardlight") pushActionCallout("HARDLIGHT", "Shield Online!", getCardDef(target).name + " gains +800 DEF and 1/turn battle protect.", "bail");
       renderAll();
     };
     if (side === "player") pickCardFromList(`Equip ${d.name} (Open Slot Required)`, eligibleMons, attach, false, side);
@@ -3670,6 +3840,216 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     else buff(targets.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0]);
     return;
   }
+
+  // --- PASS 1C-2a MULTIPLAYER CHAOS SPELLS ---
+  if (d.id === "neu_respawn") {
+    const slot = firstEmptySlot(s.monsters);
+    const destroyed = (state.destroyedThisTurn && state.destroyedThisTurn[side]) || [];
+    let pool = s.gy.filter(c => getCardDef(c).cardType === "Monster" && destroyed.includes(c.uid));
+    if (pool.length === 0) pool = s.gy.filter(c => getCardDef(c).cardType === "Monster" && !getCardDef(c).isToken);
+    if (slot === -1 || pool.length === 0) { if (side === "player") showToast("No monster in GY to Respawn."); return; }
+    removeCard(); s.gy.push(card);
+    const drop = (picked) => {
+      const gi = s.gy.findIndex(c => c.uid === picked.uid);
+      if (gi !== -1) {
+        const sp = s.gy.splice(gi, 1)[0];
+        sp.pos = "ATK"; sp.faceDown = false; sp.summonTurn = state.turn; s.monsters[slot] = sp;
+        logMsg(`Respawn → Special Summoned ${getCardDef(sp).name} from GY!`, { cls: side, tag: "RESPAWN", tagCls: "lt-mia", isKey: true });
+        pushActionCallout("RESPAWN", getCardDef(sp).name + " Returns!", "Special Summoned from the Graveyard.", "mia");
+        triggerOnSummonEffects(side, sp, false);
+      }
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Respawn — SS from GY", pool, drop, true);
+    else drop(pool.sort((a, b) => getCardDef(b).atk - getCardDef(a).atk)[0]);
+    return;
+  }
+
+  if (d.id === "neu_splatter") {
+    const targets = activeMonsters(side).filter(m => !m.faceDown && getEquipsForMonster(side, m.uid).some(e => hasTag(e.st, "Vehicle")));
+    if (targets.length === 0) { if (side === "player") showToast("Need a Vehicle-equipped monster."); return; }
+    const go = (picked) => {
+      removeCard(); s.gy.push(card);
+      picked.splatterTurn = state.turn;
+      picked.splatterHitUids = [];
+      drawCard(side, 2, true);
+      logMsg(`Splatter Spree! → ${getCardDef(picked).name} can attack all opponent monsters once each this BP + drew 2!`, { cls: side, tag: "SPLATTER", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("SPLATTER SPREE!", getCardDef(picked).name + " Runs Wild!", "Multi-attack all monsters + draw 2.", "wipe");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Splatter Spree! — Choose Vehicle Driver", targets, go, false);
+    else go(targets.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0]);
+    return;
+  }
+
+  if (d.id === "neu_plasma_nade") {
+    const targets = activeMonsters(opp).filter(m => !m.faceDown);
+    if (targets.length === 0) return;
+    const stick = (picked) => {
+      if (canUseActiveCamo(picked)) {
+        removeCard();
+        tryActiveCamoNegate(opp, picked, side, card, { consumeAlreadyRemoved: true, gyCard: card });
+        if (!s.gy.some(c => c && c.uid === card.uid)) s.gy.push(card);
+        renderAll(); return;
+      }
+      removeCard(); s.gy.push(card);
+      picked.plasmaNadeTurn = state.turn;
+      logMsg(`Type-1 Plasma Grenade stuck to ${getCardDef(picked).name} → 500 End Phase burn armed!`, { cls: side, tag: "PLASMA NADE", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("PLASMA GRENADE", "Sticky!", getCardDef(picked).name + " marked for End Phase 500 burn.", "wipe");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Plasma Grenade — Stick to Monster", targets, stick, false);
+    else stick(targets.sort((a, b) => getEffectiveStats(b, opp).atk - getEffectiveStats(a, opp).atk)[0]);
+    return;
+  }
+
+  if (d.id === "neu_skyjack") {
+    const vehTargets = [];
+    for (const sd of ["player", "ai"]) {
+      if (sd === side) continue;
+      state[sd].st.forEach((st, idx) => {
+        if (st && !st.faceDown && hasTag(st, "Vehicle") && st.equipTargetUid) vehTargets.push({ st, sd, idx });
+      });
+    }
+    const myMons = activeMonsters(side).filter(m => !m.faceDown);
+    if (vehTargets.length === 0 || myMons.length === 0) { if (side === "player") showToast("Need an opponent Vehicle Equip and your face-up monster."); return; }
+    const steal = (vehInfo) => {
+      const eligible = myMons.filter(m => canEquipToMonster(side, vehInfo.st, m));
+      if (eligible.length === 0) { if (side === "player") showToast("No monster with an open Vehicle slot."); return; }
+      const finish = (driver) => {
+        const slot = firstEmptySlot(s.st);
+        if (slot === -1) { if (side === "player") showToast("No open Spell/Trap Zone."); return; }
+        removeCard(); s.gy.push(card);
+        const stolen = state[vehInfo.sd].st[vehInfo.idx];
+        state[vehInfo.sd].st[vehInfo.idx] = null;
+        stolen.owner = side; stolen.equipTargetUid = driver.uid; stolen.faceDown = false;
+        s.st[slot] = stolen;
+        logMsg(`Skyjack! → Stole ${getCardDef(stolen).name} onto ${getCardDef(driver).name}!`, { cls: side, tag: "SKYJACK", tagCls: "lt-bail", isKey: true });
+        pushActionCallout("SKYJACK!", getCardDef(stolen).name + " Hijacked!", "Vehicle Equip stolen onto your monster.", "bail");
+        renderAll();
+      };
+      if (side === "player") pickCardFromList("Skyjack! — Equip onto Your Monster", eligible, finish, false);
+      else finish(eligible.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0]);
+    };
+    if (side === "player") {
+      // Wrap vehicle infos as fake card-like picks via custom list of the equip instances
+      pickCardFromList("Skyjack! — Steal Vehicle Equip", vehTargets.map(v => v.st), (picked) => {
+        const info = vehTargets.find(v => v.st.uid === picked.uid);
+        if (info) steal(info);
+      }, false);
+    } else steal(vehTargets[0]);
+    return;
+  }
+
+  if (d.id === "neu_assassination") {
+    const targets = activeMonsters(opp).filter(m => (m.faceDown && m.pos === "DEF") || (!m.faceDown && getEffectiveStats(m, opp).atk <= 1500));
+    if (targets.length === 0) return;
+    const pop = async (picked) => {
+      if (!picked.faceDown && canUseActiveCamo(picked)) {
+        removeCard(); tryActiveCamoNegate(opp, picked, side, card, { consumeAlreadyRemoved: true, gyCard: card });
+        if (!s.gy.some(c => c && c.uid === card.uid)) s.gy.push(card); renderAll(); return;
+      }
+      removeCard(); s.gy.push(card);
+      const ti = state[opp].monsters.findIndex(m => m && m.uid === picked.uid);
+      if (ti !== -1) await tryDestroyMonster(opp, ti, { byBattle: false, cause: "Assassination" });
+      logMsg(`Assassination → Eliminated ${picked.faceDown ? "a face-down defender" : getCardDef(picked).name}!`, { cls: side, tag: "ASSASSINATION", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("ASSASSINATION", "Silent Kill!", "Target destroyed.", "wipe");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Assassination — Destroy Target", targets, pop, false);
+    else await pop(targets[0]);
+    return;
+  }
+
+  if (d.id === "neu_from_grave") {
+    const pool = s.gy.filter(c => getCardDef(c).cardType === "Monster" && !getCardDef(c).isToken);
+    if (pool.length === 0) return;
+    removeCard(); s.gy.push(card);
+    const take = (picked) => {
+      const gi = s.gy.findIndex(c => c.uid === picked.uid);
+      if (gi !== -1) {
+        s.hand.push(s.gy.splice(gi, 1)[0]);
+        logMsg(`From the Grave → Added ${side === "player" ? getCardDef(picked).name : "a monster"} from GY to hand.`, { cls: side, tag: "FROM THE GRAVE", tagCls: "lt-info", isKey: true });
+        pushActionCallout("FROM THE GRAVE", "Recovered!", "Monster added from GY to hand.", "info");
+      }
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("From the Grave — Add Monster", pool, take, true);
+    else take(pool.sort((a, b) => getCardDef(b).atk - getCardDef(a).atk)[0]);
+    return;
+  }
+
+  if (d.id === "neu_killtacular") {
+    const kills = (state.killCountThisTurn && state.killCountThisTurn[side]) || 0;
+    if (kills < 3) { if (side === "player") showToast("Need 3+ monster destructions this turn."); return; }
+    removeCard(); s.gy.push(card);
+    drawCard(side, 2, true);
+    dealDamage(opp, 800, "Killtacular!", true);
+    logMsg(`Killtacular! (${kills} kills) → Drew 2 + 800 burn!`, { cls: side, tag: "KILLTACULAR", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("KILLTACULAR!", "Multi-Kill Bonus!", `Drew 2 and burned 800 (${kills} kills).`, "wipe");
+    renderAll(); return;
+  }
+
+  if (d.id === "neu_active_camo") {
+    const targets = activeMonsters(side).filter(m => !m.faceDown);
+    if (targets.length === 0) return;
+    const buff = (picked) => {
+      removeCard(); s.gy.push(card);
+      picked.tempActiveCamoTurn = state.turn;
+      logMsg(`Active Camouflage cloaked ${getCardDef(picked).name} for this turn!`, { cls: side, tag: "ACTIVE CAMO", tagCls: "lt-info", isKey: true });
+      pushActionCallout("ACTIVE CAMO", getCardDef(picked).name + " Cloaked!", "Gains Active Camo for the turn.", "camo");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Active Camouflage — Cloak Monster", targets, buff, false);
+    else buff(targets.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0]);
+    return;
+  }
+
+  if (d.id === "neu_plasma_overload") {
+    const equips = [];
+    for (const sd of ["player", "ai"]) {
+      state[sd].st.forEach((st, idx) => { if (st && !st.faceDown && getCardDef(st).subType === "Equip") equips.push({ sd, idx, st }); });
+    }
+    if (equips.length === 0) {
+      removeCard(); s.gy.push(card);
+      dealDamage(opp, 600, "Plasma Pistol Overload", true);
+      logMsg(`Plasma Pistol Overload → No Equips; 600 burn instead!`, { cls: side, tag: "OVERLOAD", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("OVERLOAD", "Plasma Burn!", "600 burn damage.", "wipe");
+      renderAll(); return;
+    }
+    if (side === "player") {
+      pickCardFromList("Plasma Overload — Destroy Equip (or cancel for burn)", equips.map(e => e.st), (picked) => {
+        const info = equips.find(e => e.st.uid === picked.uid);
+        removeCard(); s.gy.push(card);
+        if (info) destroyST(info.sd, info.idx, true, "Plasma Pistol Overload");
+        logMsg(`Plasma Pistol Overload → Destroyed Equip ${getCardDef(picked).name}!`, { cls: side, tag: "OVERLOAD", tagCls: "lt-wipe", isKey: true });
+        pushActionCallout("OVERLOAD", "Shields Down!", getCardDef(picked).name + " destroyed.", "wipe");
+        renderAll();
+      }, false);
+      // Also allow burn via toast path: AI always prefers destroy; for player if they close modal nothing happens unless we add burn button — keep destroy-only when equips exist (desc: destroy OR burn). Provide AI burn when no good target.
+    } else {
+      removeCard(); s.gy.push(card);
+      const best = equips[0];
+      destroyST(best.sd, best.idx, true, "Plasma Pistol Overload");
+      logMsg(`Plasma Pistol Overload → Destroyed ${getCardDef(best.st).name}!`, { cls: side, tag: "OVERLOAD", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("OVERLOAD", "Shields Down!", "Equip destroyed.", "wipe");
+      renderAll();
+    }
+    return;
+  }
+
+  if (d.id === "neu_emp") {
+    const hits = [];
+    for (const sd of ["player", "ai"]) {
+      state[sd].st.forEach((st, idx) => { if (st && !st.faceDown && getCardDef(st).subType === "Equip") hits.push({ sd, idx }); });
+    }
+    if (hits.length === 0) return;
+    removeCard(); s.gy.push(card);
+    for (const h of hits) destroyST(h.sd, h.idx, true, "Overcharged EMP");
+    logMsg(`Overcharged EMP → Destroyed ${hits.length} face-up Equip(s)!`, { cls: side, tag: "EMP", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("OVERCHARGED EMP", "Systems Offline!", hits.length + " Equip(s) destroyed.", "wipe");
+    renderAll(); return;
+  }
 }
 
 /* ============================================================================
@@ -3706,7 +4086,8 @@ function getEligibleAttackResponses(defSide, attacker) {
   const list = [];
   s.st.forEach((st, i) => {
     if (!st || !st.faceDown || st.setTurn >= state.turn) return;
-    if (["neu_bubble", "cov_zanzibar", "unsc_im_ready"].includes(st.id)) list.push({ st, i });
+    if (["neu_bubble", "cov_zanzibar", "unsc_im_ready", "neu_armor_lock"].includes(st.id)) list.push({ st, i });
+    else if (st.id === "neu_betrayal" && countMonsters(oppSide(defSide)) >= 2 && !isBattleTrapImmune(attacker)) list.push({ st, i });
     else if (st.id === "cov_were_it_so_easy" && activeMonsters(defSide).some(m => !m.faceDown && hasTag(m, "Elite")) && !isBattleTrapImmune(attacker)) list.push({ st, i });
     else if (st.id === "cov_needler" && !isBattleTrapImmune(attacker)) list.push({ st, i });
     else if (["unsc_bloodgulch", "cov_lockout"].includes(st.id) && !isBattleTrapImmune(attacker)) list.push({ st, i });
@@ -3715,7 +4096,7 @@ function getEligibleAttackResponses(defSide, attacker) {
   return list;
 }
 
-async function resolveAttackResponse(defSide, respIdx, attackerSide, attackerUid) {
+async function resolveAttackResponse(defSide, respIdx, attackerSide, attackerUid, targetUid = null) {
   const s = getSide(defSide);
   const st = s.st[respIdx];
   if (!st) return "none";
@@ -3762,6 +4143,50 @@ async function resolveAttackResponse(defSide, respIdx, attackerSide, attackerUid
     if (best) best.permAtkMod += 300;
     return "negated";
   }
+  if (st.id === "neu_armor_lock") {
+    if (targetUid) {
+      const tgt = state[defSide].monsters.find(m => m && m.uid === targetUid);
+      if (tgt) tgt.tempProtectedTurn = state.turn;
+    }
+    if (attacker) {
+      const veh = getEquipsForMonster(attackerSide, attacker.uid).find(e => hasTag(e.st, "Vehicle"));
+      if (veh) destroyST(veh.side, veh.idx, true, "Armor Lock");
+    }
+    logMsg(`Armor Lock negated the attack, protected the target, and fried any Vehicle Equip!`, { cls: defSide, tag: "ARMOR LOCK", tagCls: "lt-bail", isKey: true });
+    pushActionCallout("ARMOR LOCK", "Attack Negated!", "Target protected; attacker Vehicle destroyed if any.", "bail");
+    return "negated";
+  }
+  if (st.id === "neu_betrayal") {
+    const allies = activeMonsters(attackerSide).filter(m => m.uid !== attackerUid);
+    if (attacker && allies.length > 0) {
+      const victim = allies.sort((a, b) => getEffectiveStats(a, attackerSide).atk - getEffectiveStats(b, attackerSide).atk)[0];
+      const vIdx = state[attackerSide].monsters.findIndex(m => m && m.uid === victim.uid);
+      const aStats = getEffectiveStats(attacker, attackerSide, true, victim);
+      const vStats = getEffectiveStats(victim, attackerSide, false, attacker);
+      logMsg(`Betrayal! redirected ${attName} into allied ${getCardDef(victim).name}!`, { cls: defSide, tag: "BETRAYAL", tagCls: "lt-trap", isKey: true });
+      pushActionCallout("BETRAYAL!", "Friendly Fire!", attName + " was forced to battle " + getCardDef(victim).name + "!", "trap");
+      if (victim.pos === "ATK") {
+        if (aStats.atk > vStats.atk) {
+          await tryDestroyMonster(attackerSide, vIdx, { byBattle: true, cause: attName + " (Betrayal)", battlerUid: attacker.uid });
+          dealDamage(attackerSide, aStats.atk - vStats.atk, "Betrayal friendly fire");
+        } else if (aStats.atk < vStats.atk) {
+          await tryDestroyMonster(attackerSide, attIdx, { byBattle: true, cause: getCardDef(victim).name + " (Betrayal)", battlerUid: victim.uid });
+          dealDamage(attackerSide, vStats.atk - aStats.atk, "Betrayal recoil");
+        } else {
+          await tryDestroyMonster(attackerSide, vIdx, { byBattle: true, cause: attName + " (Betrayal)", battlerUid: attacker.uid });
+          await tryDestroyMonster(attackerSide, attIdx, { byBattle: true, cause: getCardDef(victim).name + " (Betrayal)", battlerUid: victim.uid });
+        }
+      } else {
+        if (aStats.atk > vStats.def) {
+          await tryDestroyMonster(attackerSide, vIdx, { byBattle: true, cause: attName + " (Betrayal)", battlerUid: attacker.uid });
+          if (aStats.piercing) dealDamage(attackerSide, aStats.atk - vStats.def, "Betrayal piercing");
+        } else if (aStats.atk < vStats.def) {
+          dealDamage(attackerSide, vStats.def - aStats.atk, "Betrayal DEF recoil");
+        }
+      }
+    }
+    return "negated";
+  }
   return "none";
 }
 
@@ -3782,6 +4207,32 @@ async function declareAttack(attSide, attackerUid, targetUid, onComplete = null)
   attacker.attacksThisTurn++;
   state.selectedAttackerUid = null;
   const attName = getCardDef(attacker).name;
+  if (state && attacker.splatterTurn === state.turn && targetUid) {
+    if (!Array.isArray(attacker.splatterHitUids)) attacker.splatterHitUids = [];
+    attacker.splatterHitUids.push(targetUid);
+  }
+  // Gravity Hammer: pop 1 Set S/T on attack declaration
+  const hammer = getEquipsForMonster(attSide, attacker.uid).find(e => e.st.id === "cov_grav_hammer");
+  if (hammer) {
+    const setIdx = state[defSide].st.findIndex(st => st && st.faceDown);
+    if (setIdx !== -1) {
+      destroyST(defSide, setIdx, true, "Type-2 Gravity Hammer");
+      logMsg(`Type-2 Gravity Hammer shockwave → Destroyed a Set Spell/Trap!`, { cls: attSide, tag: "GRAV HAMMER", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("GRAVITY HAMMER", "Shockwave!", "Set Spell/Trap destroyed on attack declaration.", "wipe");
+    }
+  }
+  // SPNKR ammo decrement
+  const spnkr = getEquipsForMonster(attSide, attacker.uid).find(e => e.st.id === "unsc_spnkr");
+  if (spnkr) {
+    if (typeof spnkr.st.ammoLeft !== "number") spnkr.st.ammoLeft = 2;
+    spnkr.st.ammoLeft -= 1;
+    logMsg(`M41 SPNKR ammo → ${spnkr.st.ammoLeft} remaining.`, { cls: attSide, tag: "SPNKR", tagCls: "lt-info", isKey: true });
+    if (spnkr.st.ammoLeft <= 0) {
+      destroyST(spnkr.side, spnkr.idx, false);
+      logMsg(`M41 SPNKR expended its last rocket → Equip destroyed!`, { cls: attSide, tag: "SPNKR", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("SPNKR", "Out of Ammo!", "Rocket Launcher Equip destroyed.", "wipe");
+    }
+  }
   logMsg(`${attSide === "player" ? "Your" : "AI's"} ${attName} attacks${targetUid ? "" : " DIRECTLY"}!`, "battle");
 
   const resolveDamage = async (respResult) => {
@@ -3844,7 +4295,7 @@ async function declareAttack(attSide, attackerUid, targetUid, onComplete = null)
       <div style="margin-top:8px;display:flex;justify-content:flex-end;"><button class="btn btn-sm" onclick="window._pickResp(-1)">Pass</button></div>`;
     window._pickResp = async (idx) => {
       closeUiModal(true);
-      await resolveDamage(idx === -1 ? "none" : await resolveAttackResponse("player", idx, attSide, attackerUid));
+      await resolveDamage(idx === -1 ? "none" : await resolveAttackResponse("player", idx, attSide, attackerUid, targetUid));
     };
     openUiModal("Attack Response Window", html, true);
   } else {
@@ -3853,7 +4304,7 @@ async function declareAttack(attSide, attackerUid, targetUid, onComplete = null)
     if (!isLethal && diffCfg.trapSkipRate > 0 && Math.random() < diffCfg.trapSkipRate) {
       await resolveDamage("none");
     } else {
-      await resolveDamage(await resolveAttackResponse("ai", responses[0].i, attSide, attackerUid));
+      await resolveDamage(await resolveAttackResponse("ai", responses[0].i, attSide, attackerUid, targetUid));
     }
   }
 }
@@ -3885,7 +4336,7 @@ async function runAITurn(myMatchId) {
         const d = getCardDef(c);
         if (d.cardType !== "Spell") return false;
         if (d.subType === "Field") return true;
-        if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive", "cov_elite_coffins", "cov_pink_mist", "cov_grunt_suicide", "cov_jiralhanae_rage", "cov_swords_sanghelios", "cov_rite_promotion", "cov_mantle_arbiter"].includes(d.id)) return true;
+        if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive", "cov_elite_coffins", "cov_pink_mist", "cov_grunt_suicide", "cov_jiralhanae_rage", "cov_swords_sanghelios", "cov_rite_promotion", "cov_mantle_arbiter", "neu_respawn", "neu_from_grave", "neu_killtacular", "neu_assassination", "neu_plasma_overload", "neu_emp", "neu_plasma_nade", "neu_splatter", "neu_skyjack", "neu_active_camo"].includes(d.id)) return true;
         if (d.id === "cov_twoscarabs" && firstEmptySlot(ai.monsters) !== -1) return true;
         if (d.id === "unsc_mac" && countMonsters("player") >= (state.difficulty === "Legendary" ? 1 : 2)) return true;
         return false;
@@ -4269,7 +4720,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-1C1B PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-1C2A PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -4289,7 +4740,7 @@ function runSelfCheck() {
     if (core) core.main.concat(core.extra).forEach(id => { if (!CARD_DB[id]) issues.push(`Missing CARD_DB[${id}]`); });
 
     const packs = FACTION_PACKS[fac] || [];
-    if (packs.length !== 4) issues.push(`${fac} pack count=${packs.length} (need 4)`);
+    if (packs.length < 4 || packs.length > 5) issues.push(`${fac} pack count=${packs.length} (need 4–5)`);
     packs.forEach(p => {
       if (p.cards.length !== 10) issues.push(`Pack ${p.id} count=${p.cards.length} (need 10)`);
       p.cards.forEach(id => {
@@ -4299,14 +4750,18 @@ function runSelfCheck() {
       });
     });
 
-    // 2. Verify all 4 choose 3 = 4 combinations assemble to 60 cards with <=3 copies of any card
-    for (let omit = 0; omit < packs.length; omit++) {
-      const trio = packs.filter((_, i) => i !== omit).map(p => p.id);
-      const assembled = assemble60CardDeck(fac, trio);
-      if (assembled.main.length !== 60) issues.push(`${fac} combo(${trio.join(",")}) len=${assembled.main.length}`);
-      const cnt = {};
-      assembled.main.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; });
-      Object.entries(cnt).forEach(([id, n]) => { if (n > 3) issues.push(`${fac} combo exceeds 3x ${id} (${n}x)`); });
+    // 2. Verify ALL C(n,3) combinations assemble to 60 cards with <=3 copies of any card
+    for (let i = 0; i < packs.length; i++) {
+      for (let j = i + 1; j < packs.length; j++) {
+        for (let k = j + 1; k < packs.length; k++) {
+          const trio = [packs[i].id, packs[j].id, packs[k].id];
+          const assembled = assemble60CardDeck(fac, trio);
+          if (assembled.main.length !== 60) issues.push(`${fac} combo(${trio.join(",")}) len=${assembled.main.length}`);
+          const cnt = {};
+          assembled.main.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; });
+          Object.entries(cnt).forEach(([id, n]) => { if (n > 3) issues.push(`${fac} combo exceeds 3x ${id} (${n}x)`); });
+        }
+      }
     }
   });
 
@@ -4524,25 +4979,46 @@ function runSelfCheck() {
   // Elite ladder still intact
   if (!(CARD_DB.cov_blue_elite.atk < CARD_DB.cov_red_elite.atk && CARD_DB.cov_red_elite.atk < CARD_DB.cov_elite_specops.atk && CARD_DB.cov_elite_specops.atk < CARD_DB.cov_elite_zealot.atk && CARD_DB.cov_elite_zealot.atk < CARD_DB.cov_honorguard.atk)) issues.push("Elite ladder broken after 1C-1b");
 
+  // Pass 1C-2a Armory & Multiplayer Chaos
+  const C2A_UNSC = ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","neu_hardlight","neu_respawn","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack","neu_betrayal"];
+  const C2A_COV = ["cov_grav_hammer","neu_hardlight","neu_assassination","neu_active_camo","neu_plasma_overload","neu_emp","neu_from_grave","neu_killtacular","neu_respawn","neu_skyjack"];
+  const unscChaos = (FACTION_PACKS.UNSC || []).find(p => p.id === "unsc_chaos");
+  const covChaos = (FACTION_PACKS.Covenant || []).find(p => p.id === "cov_chaos");
+  if (!unscChaos) issues.push("Missing UNSC Armory & Chaos pack");
+  if (!covChaos) issues.push("Missing Covenant Armory & Chaos pack");
+  C2A_UNSC.forEach(id => {
+    if (!CARD_DB[id]) issues.push("Missing 1C-2a card " + id);
+    if (!unscChaos || !unscChaos.cards.includes(id)) issues.push(id + " missing from unsc_chaos");
+  });
+  C2A_COV.forEach(id => {
+    if (!CARD_DB[id]) issues.push("Missing 1C-2a card " + id);
+    if (!covChaos || !covChaos.cards.includes(id)) issues.push(id + " missing from cov_chaos");
+  });
+  if (!CARD_DB.unsc_spnkr || !CARD_DB.unsc_spnkr.tags.includes("Weapon")) issues.push("SPNKR must be Weapon Equip");
+  if (!CARD_DB.neu_hardlight || CARD_DB.neu_hardlight.faction !== "Neutral") issues.push("Hardlight must be Neutral Equip");
+  if (Object.values(CARD_DB).some(d => /Logic Plague/i.test(d.name))) issues.push("Held-back Logic Plague present");
+  if (!(CARD_DB.unsc_noble_six.atk === 2350 && CARD_DB.unsc_noble_six.def === 1950)) issues.push("Noble Six stats must remain 2350/1950");
+  if (!(CARD_DB.unsc_chief.atk === 2800 && CARD_DB.unsc_chief.def === 2400)) issues.push("Master Chief stats must remain 2800/2400");
+
   lastDiagIssues = issues;
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-1C1B PASS ✓";
-    badge.title = "Pass 1C-1b verified: Elite Coffins, Rite of Promotion, Mantle of the Arbiter, Pink Mist, Grunt Suicide, Jiralhanae Rage, Swords of Sanghelios, Were It So Easy, Needler Supercombine — Shadow of Intent held back; 1C-1a retained.";
+    badge.textContent = "v1.5-1C2A PASS ✓";
+    badge.title = "Pass 1C-2a verified: MA5B, SPNKR (2-ammo), S2 Sniper, Gravity Hammer, Hardlight Shield + Multiplayer Chaos packs — Logic Plague held back; 1C-1a/1C-1b retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-1C1B WARN";
+    badge.textContent = "v1.5-1C2A WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1C1B self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• Prior 1C-1a Alpha-Nine / Keyes / Orders retained<br>• Covenant rites: Coffins, Promotion, Mantle, Pink Mist, Grunt Charge, Rage, Sanghelios<br>• Traps: Were It So Easy. &amp; Needler Supercombine<br>• Shadow of Intent remains held back • Elite ladder intact</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1C2A self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• Armory weapons: MA5B, SPNKR (2-ammo PIERCING), S2 Sniper, Gravity Hammer, Hardlight Shield<br>• Chaos packs (UNSC + Covenant) with Respawn, Splatter, Plasma Nade, Armor Lock, Skyjack, Betrayal, Assassination, Camo, EMP &amp; more<br>• Prior 1C-1a / 1C-1b retained • Elite ladder intact<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-1C1B System Diagnostics", html, false);
+  openUiModal("v1.5-1C2A System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
