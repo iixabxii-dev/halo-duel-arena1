@@ -1,6 +1,6 @@
 # Halo TCG — Battle City Duel Arena
 
-A Halo-themed, Yu-Gi-Oh style 1v1 card duel in a single HTML file. You play **UNSC Tactical** against the **Covenant Armada**: pick a 60-card loadout from a faction core and selectable packs, then fight with monsters, weapon and vehicle equips, fusions, and an AI opponent on four difficulty tiers.
+A Halo-themed, Yu-Gi-Oh style 1v1 card duel in a single HTML file. Play **UNSC Tactical**, **Covenant Armada**, **Flood Infestation**, or **Sentinel Network**: pick a 60-card loadout from a faction core and selectable packs, then fight with monsters, weapon and vehicle equips, fusions, and an AI opponent on four difficulty tiers.
 
 ## Play locally
 
@@ -8,10 +8,11 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Version
 
-Current build: **v1.5-1C2B-ART PASS** (card art accuracy pass on top of 1C-2b).
+Current build: **v1.5-2A PASS** (Flood & Sentinel factions + UNSC/Covenant gap cards).
 
 ## Changelog
 
+- **v1.5-2A** — Flood Infestation & Sentinel Network playable factions (30-core + 5 packs). Halo Array Activation alternate win. UNSC Blue Team / gap roster and Covenant Ultra ladder slot. Flood lore weakness vs Flamethrower, Shotgun, and Sentinels.
 - **v1.5-1C2B-ART** — Audited default card art vs names; mismatched art swapped to Halopedia CDN images (or accurate icons). Live localStorage art overrides still win.
 - **v1.5-1C2B** — Combat Skulls (Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party), Legendary Quick-Play, and LASO Continuous Spell. Blind / Iron / IWHBYD excluded.
 - **v1.5-1C2A** — Armory weapons (MA5B, SPNKR, S2 Sniper, Gravity Hammer, Hardlight Shield) and Multiplayer Chaos packs (Respawn, Splatter Spree, Skyjack, Armor Lock, and more).
@@ -21,4 +22,4 @@ Current build: **v1.5-1C2B-ART PASS** (card art accuracy pass on top of 1C-2b).
 
 ## Roadmap
 
-Phase 1 micro-passes through **1C-2b are implemented** in this build. Phase 2 ideas (Flood, Halo Array Control, and presentation upgrades) remain in [docs/halo_tcg_v15_handoff.md](docs/halo_tcg_v15_handoff.md).
+Phase 1 through **1C-2b** and **Phase 2A** (Flood + Sentinel + gap cards) are implemented in this build. Optional Phase 2 polish (audio/VFX/print) remains in [docs/halo_tcg_v15_handoff.md](docs/halo_tcg_v15_handoff.md).
