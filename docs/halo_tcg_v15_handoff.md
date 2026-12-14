@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Passes **1C-1a → 1C-2b are implemented** in `index.html`, plus a **card art accuracy pass** (boot badge `v1.5-1C2B-ART PASS ✓`). This document remains the design source; Phase 2 items below are still future work.
+> **Status (repo):** Passes **1C-1a → 1C-2b** + art accuracy live on PR #3 (`cursor/halo-tcg-1c-passes-34c1`). **Phase 2A** (Flood Infestation + Sentinel Network + UNSC/Covenant gap cards) lives on branch `cursor/halo-flood-sentinel-factions-34c1` with boot badge `v1.5-2A2 PASS ✓`. Do **not** merge Phase 2A before PR #3. Remaining Phase 2 polish below is optional future work.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
@@ -111,9 +111,34 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
   2. **LASO (All Skulls On)** (Continuous Spell): Halves both players' current LP, doubles the original ATK of all monsters on the field, and prevents direct attacks on the turn it is activated.
 * **Boot Badge:** `v1.5-1C2B PASS ✓`.
 
-### Phase 2 (Later, After 1C-2b Is Verified)
-1. Re-introduce **Flood Infestation** (Option 1 Lore Weaknesses) and **Halo Array Control** (20-turn clock) as 60-card Core + Selectable Pack factions.
-2. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.
+### Phase 2A — Flood + Sentinel + Gap Cards (`v1.5-2A2 PASS ✓`)
+**Branch:** `cursor/halo-flood-sentinel-factions-34c1` (cut from `cursor/halo-tcg-1c-passes-34c1` / PR #3). Stacks on #3; do not merge #3 from this work.
+
+**Factions (4 total):** UNSC Tactical · Covenant Armada · **Flood Infestation** · **Sentinel Network**. Each: 30-card core + pick **3 of 5** packs (max 3 copies all C(5,3) combos).
+
+**Flood Infestation** (replaces shelved “Flood Infestation” docs plan name as a live faction):
+* Monsters: Infection Form Swarm (L1), Flood Swarmer Pod, Human/Elite Combat Forms, Captive Host, Carrier Form (on destroy → Infection tokens), Pure Forms (Stalker / Ranged / Tank), Flood Juggernaut (Halo 2), Proto-Gravemind Keyes, Gravemind (L10 boss).
+* Spells/Traps: Infestation, Spore Burst, Biomass, Dispersal Pod, The Library (Field), Infested High Charity (Field), trap *I Am a Monument to All Your Sins*, Outbreak Bloom.
+* Lore weakness: Flamethrower, M90 Shotgun, and Sentinel monsters gain bonus ATK vs Flood.
+
+**Sentinel Network** (replaces shelved “Halo Array Control”):
+* Monsters: Aggressor (L2), Constructor (L2 heal), Watcher, Protector (Halo 3), Sentinel Major, Super Sentinel, Sentinel Enforcer (L7 frontal shield 1/turn + claws), 343 Guilty Spark (boss).
+* Spells/Traps: Sentinel Beam, Containment Protocol, The Index, Quarantine Zone, trap *Protocol Dictates Action*, Assembler Code, Suppression Pulse, Facility Lockdown.
+* **Halo Array Activation** (Field): 20-turn counter alternate win for the controller (`tickHaloArray` → `endGame`).
+* Sentinels gain bonus ATK vs Flood.
+
+**Hierarchy (must hold):** Blue Elite < Red < Spec Ops < **Elite Ultra** < Zealot < Honor Guard < named/bosses. Noble Six + Blue Team (Fred-104 / Kelly-087 / Linda-058) never outclass Master Chief (2800/2400).
+
+**UNSC gap cards:** Marine Rifleman, Army Trooper, Mongoose Scout, Hornet Pilot, Lord Hood, Dr. Halsey, Fred/Kelly/Linda, BR55, M6D Magnum, M90 Shotgun (Flood bonus), Spartan Laser, Falcon, Elephant.
+
+**Covenant gap cards:** Grunt Heavy, Jackal Skirmisher, Yanme'e Drone Leader, Engineer, Prophets of Regret & Mercy, Elite Ranger, Elite Ultra, Jump Pack Brute, Brute Stalker, Plasma Rifle, Fuel Rod, Brute Shot, Beam Rifle, Spiker, Spectre, Shade, Delta Halo, Sanghelios.
+
+**Restored to packs in v1.5-2A2:** `unsc_desperate` (Vehicles; swapped pack Warthog already in core), `cov_twoscarabs` (Vehicles; swapped Hunters already in core), `cov_glassing` (Command; swapped Schism already in core).
+
+**Still skipped (in `CARD_DB` only):** `unsc_mia`, `cov_zanzibar`.
+
+### Phase 2 polish (optional, later)
+1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.
 
 ---
 
