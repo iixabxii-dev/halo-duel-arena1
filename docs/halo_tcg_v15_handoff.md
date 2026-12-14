@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Feature branch **`cursor/halo-tcg-2b2-rvb-decksize-34c1`** is **`v1.5-2B2`** (RvB Neutral pack + 40/50/60 decks + light band fixes), stacked on **`cursor/halo-tcg-2b1-famine-respawn-gy-34c1`** / PR #10. Main holds **`v1.5-2A9`** via PR #9. No ATK/DEF changes to existing cards; Honor Guard 2550 / Spec Ops 2100 / Elite ladder intact. Do **not** merge PR #10 or #11 unless Abraham asks.
+> **Status (repo):** Feature branch **`cursor/halo-tcg-2b2-rvb-decksize-34c1`** / PR #11 is **`v1.5-2B2`** (RvB Neutral pack + 40/50/60 decks + light band fixes). Main already has **`v1.5-2B1`** via merged PR #10. No ATK/DEF changes to existing cards; Honor Guard 2550 / Spec Ops 2100 / Elite ladder intact. Do **not** merge PR #11 unless Abraham asks.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
