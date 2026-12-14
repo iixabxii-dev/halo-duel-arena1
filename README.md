@@ -8,10 +8,11 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Version
 
-Current build: **v1.5-2A7 PASS** (Flood/Sentinel + balance soft-spots + restored 1C pack seats).
+Current build: **v1.5-2A8 PASS** (Covenant pack/effect tune — Cov vs Flood/Sen back into 46–54%).
 
 ## Changelog
 
+- **v1.5-2A8** — Covenant pack/effect tune: Elite Ranger restored (Lv4, vsFlood + Continuous ignition), EMP opp-Equips-only + seats in Vehicles/Support/Chaos, AI holds Glassing for Array (Flood purge still allowed). 1000/matchup: Cov vs Flood/Sen **46.8/46.8** (was 44.4/44.3). Diagnostics PASS (empty).
 - **v1.5-2A7** — Restored 1C pack seats required by boot diagnostics (UNSC Armory, Jiralhanae Rage, chaos Skulls + Legendary/LASO) without loosening checks; kept 2A6 EMP/Delta/Laser anti-Array seats.
 - **v1.5-2A6** — Soft-spot balance: UNSC anti-Array tech, Array T7 fire floor, first player draws on turn 1; 1000-game matrix re-run.
 - **v1.5-2A5** — Maw +1, Array-up Index/Maw AI, Covenant Flood/stall tech.

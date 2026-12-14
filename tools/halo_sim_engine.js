@@ -542,20 +542,22 @@
       const stSlots = state[opp(side)].st;
       let si = stSlots.findIndex(st => st && st.id === "sen_array");
       if (si < 0) si = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
-      if (si < 0 && d.id !== "neu_emp") si = stSlots.findIndex(Boolean);
+      // Hold Glassing/Overload for Continuous/Array — unless Flood purge opt-in.
+      if (si < 0 && d.id !== "neu_emp" && d.id !== "neu_plasma_overload") {
+        if (d.id === "cov_glassing" && opts && opts.glassingPurge) si = stSlots.findIndex(Boolean);
+        else if (d.id !== "cov_glassing") si = stSlots.findIndex(Boolean);
+      }
       if (d.id === "neu_emp") {
-        // Wipe face-up Equips everywhere, then 1 Continuous on opponent
-        const equipHits = [];
-        for (const sd of ["player", "ai"]) {
-          state[sd].st.forEach((st, idx) => {
-            if (st && !st.faceDown && defOf(db, st).subType === "Equip") equipHits.push({ sd, idx });
-          });
-        }
-        if (equipHits.length || si >= 0) {
-          for (const h of equipHits.sort((a, b) => b.idx - a.idx)) {
-            const gone = state[h.sd].st[h.idx];
-            state[h.sd].st[h.idx] = null;
-            state[h.sd].gy.push(gone);
+        // Opponent Equips only (v1.5-2A8), then 1 Continuous. Fire when Cont or opp Equip present.
+        const oppEquip = stSlots.some(st => st && !st.faceDown && defOf(db, st).subType === "Equip");
+        const worthIt = si >= 0 || oppEquip;
+        if (worthIt) {
+          for (let idx = stSlots.length - 1; idx >= 0; idx--) {
+            const st = stSlots[idx];
+            if (st && !st.faceDown && defOf(db, st).subType === "Equip") {
+              stSlots[idx] = null;
+              state[opp(side)].gy.push(st);
+            }
           }
           si = stSlots.findIndex(st => st && st.id === "sen_array");
           if (si < 0) si = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
@@ -574,6 +576,9 @@
         did = true;
       } else if (d.id === "cov_glassing" && state.field) {
         state.field = null; state.fieldOwner = null; did = true;
+      } else if (d.id === "cov_glassing" && opts && opts.glassingPurge) {
+        // Orbital purge with no backrow: still banish GY for burn
+        did = state[opp(side)].gy.some(c => defOf(db, c).cardType === "Monster");
       }
       if (d.id === "cov_glassing") {
         let burned = 0;
@@ -582,6 +587,7 @@
           if (gi >= 0) { state[opp(side)].banished.push(state[opp(side)].gy.splice(gi, 1)[0]); burned++; }
         }
         if (burned) deal(state, opp(side), burned * 200, "glassing");
+        if (burned && opts && opts.glassingPurge) did = true;
       }
       if (did) {
         state[side].hand.splice(handIdx, 1);
@@ -1123,27 +1129,34 @@
     }
 
     // Non-Sentinel: generic AI
-    // Prefer Delta Halo field vs Flood, else any Field
+    // Prefer Delta Halo field vs Flood (playField overwrites), else any empty-field play
     {
       const preferDelta = factionOf(state, side) === "Covenant" && (
         factionOf(state, opp(side)) === "Flood" || mons(state, opp(side)).some(m => hasTag(db, m, "Flood"))
       );
       let fi = preferDelta ? state[side].hand.findIndex(c => c.id === "cov_delta_halo") : -1;
-      if (fi < 0) fi = state[side].hand.findIndex(c => defOf(db, c) && defOf(db, c).subType === "Field");
-      if (fi >= 0) playField(state, db, side, fi);
+      if (fi >= 0 && (!state.field || state.field.id !== "cov_delta_halo")) playField(state, db, side, fi);
+      else if (!state.field) {
+        fi = state[side].hand.findIndex(c => defOf(db, c) && defOf(db, c).subType === "Field");
+        if (fi >= 0) playField(state, db, side, fi);
+      }
     }
-    // Covenant: Truth heresy vs face-up Continuous (Array)
+    // Covenant: Truth / Elite Ranger heresy vs face-up Continuous (prefer Array)
     if (factionOf(state, side) === "Covenant") {
-      const truth = mons(state, side).find(m => m.id === "cov_truth" && m.ignitionUsedTurn !== state.turn);
-      if (truth) {
-        const oi = state[opp(side)].st.findIndex(st => st && !st.faceDown && (st.id === "sen_array" || st.id === "sen_quarantine" || (defOf(db, st).subType === "Continuous")));
+      const heretics = mons(state, side).filter(m =>
+        (m.id === "cov_truth" || m.id === "cov_elite_ranger") && m.ignitionUsedTurn !== state.turn
+      );
+      for (const heretic of heretics) {
+        let oi = state[opp(side)].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+        if (oi < 0) oi = state[opp(side)].st.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
         if (oi >= 0) {
           const gone = state[opp(side)].st[oi];
           state[opp(side)].st[oi] = null;
           state[opp(side)].gy.push(gone);
-          truth.ignitionUsedTurn = state.turn;
-          state.telemetry.played.cov_truth = (state.telemetry.played.cov_truth || 0) + 1;
-          log(state, "Truth heresy " + gone.id);
+          heretic.ignitionUsedTurn = state.turn;
+          state.telemetry.played[heretic.id] = (state.telemetry.played[heretic.id] || 0) + 1;
+          log(state, heretic.id + " pop Continuous " + gone.id);
+          break;
         }
       }
     }
@@ -1171,11 +1184,23 @@
       }
     }
     let spells = 0;
-    // Covenant: prioritize Glassing / EMP / Plasma Overload before other spells
+    // Covenant: hold Glassing/Overload for face-up Continuous (Array); EMP also answers opp Equips.
+    // Vs Flood with no Continuous: still allow Glassing orbital purge (GY banish / field).
     if (factionOf(state, side) === "Covenant") {
-      for (const id of ["cov_glassing", "neu_emp", "neu_plasma_overload"]) {
-        const i = state[side].hand.findIndex(c => c.id === id);
-        if (i >= 0 && trySimpleSpell(state, db, side, i)) spells++;
+      const stSlots = state[opp(side)].st;
+      const oppHasCont = stSlots.some(st => st && !st.faceDown && (st.id === "sen_array" || defOf(db, st).subType === "Continuous"));
+      const oppHasEquip = stSlots.some(st => st && !st.faceDown && defOf(db, st).subType === "Equip");
+      const vsFlood = factionOf(state, opp(side)) === "Flood" || mons(state, opp(side)).some(m => hasTag(db, m, "Flood"));
+      if (oppHasCont || oppHasEquip) {
+        const order = oppHasCont ? ["neu_emp", "cov_glassing", "neu_plasma_overload"] : ["neu_emp"];
+        for (const id of order) {
+          if (id !== "neu_emp" && !oppHasCont) continue;
+          const i = state[side].hand.findIndex(c => c.id === id);
+          if (i >= 0 && trySimpleSpell(state, db, side, i)) spells++;
+        }
+      } else if (vsFlood) {
+        const i = state[side].hand.findIndex(c => c.id === "cov_glassing");
+        if (i >= 0 && trySimpleSpell(state, db, side, i, { glassingPurge: true })) spells++;
       }
     }
     // UNSC: prioritize EMP / Archer / Boom vs Array / Spark
@@ -1211,22 +1236,56 @@
         if (cost === 0 && emptySlot(state[side].monsters) === -1) continue;
         opts.push({ i, atk: d.atk || 0, cost, id: d.id });
       }
-      opts.sort((a, b) => b.atk - a.atk);
+      const vsFlood = factionOf(state, opp(side)) === "Flood" || mons(state, opp(side)).some(m => hasTag(db, m, "Flood"));
+      const vsSen = factionOf(state, opp(side)) === "Sentinel" || !!findArray(state, opp(side));
+      opts.sort((a, b) => {
+        const da = defOf(db, state[side].hand[a.i]);
+        const db_ = defOf(db, state[side].hand[b.i]);
+        const floodBoost = (d) => (vsFlood && (d.vsFloodBonus || d.banishesFloodByBattle) ? 200 : 0);
+        const senBoost = (d) => (vsSen && d.id === "cov_elite_ranger" ? 400 : (vsSen && d.id === "cov_truth" ? 300 : 0));
+        return (b.atk + floodBoost(db_) + senBoost(db_)) - (a.atk + floodBoost(da) + senBoost(da));
+      });
       if (opts.length) {
         const top = Math.max(0, ...mons(state, side).map(m => defOf(db, m).atk || 0));
-        if (opts[0].cost === 0 || opts[0].atk > top) summon(state, db, side, opts[0].i, "ATK");
+        if (opts[0].cost === 0 || opts[0].atk > top) {
+          const before = new Set(mons(state, side).map(m => m.uid));
+          summon(state, db, side, opts[0].i, "ATK");
+          // Same-turn Array answer if we just summoned Truth / Ranger
+          if (factionOf(state, side) === "Covenant") {
+            const summoned = mons(state, side).find(m =>
+              !before.has(m.uid) && (m.id === "cov_truth" || m.id === "cov_elite_ranger") && m.ignitionUsedTurn !== state.turn
+            );
+            if (summoned) {
+              let oi = state[opp(side)].st.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+              if (oi < 0) oi = state[opp(side)].st.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
+              if (oi >= 0) {
+                const gone = state[opp(side)].st[oi];
+                state[opp(side)].st[oi] = null;
+                state[opp(side)].gy.push(gone);
+                summoned.ignitionUsedTurn = state.turn;
+                state.telemetry.played[summoned.id] = (state.telemetry.played[summoned.id] || 0) + 1;
+                log(state, summoned.id + " post-summon pop " + gone.id);
+              }
+            }
+          }
+        }
       }
     }
-    // Prefer Flamer vs Flood before other equips
-    if (factionOf(state, side) === "UNSC" && (
+    // Prefer Flamer / Plasma Rifle vs Flood before other equips
+    if (
       factionOf(state, opp(side)) === "Flood" || mons(state, opp(side)).some(m => hasTag(db, m, "Flood"))
-    )) {
-      const fi = state[side].hand.findIndex(c => c.id === "unsc_flamer");
-      if (fi >= 0) {
+    ) {
+      const preferIds = factionOf(state, side) === "UNSC"
+        ? ["unsc_flamer"]
+        : (factionOf(state, side) === "Covenant" ? ["cov_plasma_rifle", "cov_fuel_rod", "cov_sword"] : []);
+      for (const pid of preferIds) {
+        const fi = state[side].hand.findIndex(c => c.id === pid);
+        if (fi < 0) continue;
         const targets = mons(state, side).filter(m => canEquip(state, db, side, state[side].hand[fi], m));
         if (targets.length) {
           targets.sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
           playEquip(state, db, side, fi, targets[0]);
+          break;
         }
       }
     }

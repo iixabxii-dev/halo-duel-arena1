@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Main carries Phase 2A through **`v1.5-2A7`**. Soft-spot balance (`v1.5-2A6`) landed via PR #8; **`v1.5-2A7`** restores 1C pack seats the boot diagnostics require (Armory, Jiralhanae Rage, chaos Skulls/Legendary/LASO) without loosening checks or changing ATK/DEF/rules. UNSC/Covenant proposed nerfs remain **report-only**. Do **not** merge feature PRs unless Abraham asks.
+> **Status (repo):** Feature branch **`cursor/restore-1c-pack-seats-34c1`** (PR #9) is **`v1.5-2A8`**: Covenant pack/effect tune on top of 2A7 pack-seat restore. Soft-spot balance (`v1.5-2A6`) is on main via PR #8. No ATK/DEF/rule changes to Honor Guard / Spec Ops / Elite ladder / Flood / UNSC stats / Sentinel Forerunner purity. Do **not** merge unless Abraham asks.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
@@ -151,6 +151,27 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
 ### Pack seat restore (`v1.5-2A7`)
 * Boot diagnostics require 1C pack membership again: `unsc_armory`; `cov_jiralhanae_rage`; chaos Legendary/LASO; UNSC chaos Tilt/Catch/Famine; Covenant chaos Cowbell/Black Eye/Mythic/Thunderstorm/Grunt Birthday; all eight Skulls somewhere in packs.
 * Kept 2A6 balance seats (EMP, Spartan Laser, Delta Halo, Glassing, Fuel Rod). Trimmed lowest-impact fillers from packs only: `unsc_kizingo`, `unsc_m6d`, `cov_spectre`, `cov_shade`, `cov_jump_brute`, `cov_skirmisher`, `cov_elite_ranger` (still in `CARD_DB`).
+
+### Covenant pack tune (`v1.5-2A8`, PR #9 — do not merge yet)
+* **Goal:** Cov vs Flood / Cov vs Sen into 46–54% (2A7 was 44.4 / 44.3).
+* **Pack seats (exact):**
+  * **Vehicles:** … `cov_grunt_heavy`, `cov_drone_leader`, `neu_emp` (trimmed `cov_brute_stalker`; restored EMP density for Array).
+  * **Support:** … `cov_elite_ranger`, `neu_active_camo`, `neu_killtacular`, `neu_emp` (Ranger in for Engineer; EMP in for Plasma Overload — Overload remains in Flood packs for 1C-2a).
+  * **Weapons / Command / Chaos:** unchanged from 2A7 (Glassing + Delta in Command; EMP + Glassing + Delta in Chaos; Legendary/LASO + 5 Cov Skulls).
+* **Effect / AI (no ATK/DEF):**
+  * Elite Ranger → **Lv4** 2050/1600, `vsFloodBonus`, Ignition pops 1 face-up Continuous (prefer Array); AI same-turn ignition after summon.
+  * Overcharged EMP → destroys **opponent** face-up Equips only, then 1 opponent Continuous (no self-strip of Wraith/Ghost when answering Array).
+  * Cov AI holds Glassing/Overload for face-up Continuous; still allows Glassing orbital GY purge vs Flood; prefers Delta field vs Flood; EMP not fired for own-only Equips.
+* **1000/matchup vs 2A7 (seed 42):**
+
+  | | UNSC | Cov | Flood | Sen |
+  |---|---:|---:|---:|---:|
+  | **UNSC** | 49.9 | 46.8 | 46.2 | 48.3 |
+  | **Cov** | 52.0 | 51.8 | **46.8** | **46.8** |
+  | **Flood** | 54.2 | 49.8 | 51.3 | 41.3 |
+  | **Sen** | 50.6 | 51.3 | 56.6 | 51.4 |
+
+  Array alt-win **26.0%**, avg fire **T12.4**, earliest **T7**, P1 WR **53.3%**. Headless Chrome diagnostics: **PASS ✓**, empty issues.
 
 ### Phase 2 polish (optional, later)
 1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.
