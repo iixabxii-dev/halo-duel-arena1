@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2C1]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2C2]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -572,96 +572,301 @@
     #sidebar { width: 100%; height: 270px; border-left: none; border-top: 1px solid var(--panel-border); }
   }
 
-  /* === PASS 2C1: DECK BUILDER + DECK CHEST === */
+  /* === PASS 2C2: DECK BUILDER + DECK CHEST (polished flow) === */
   #deck-builder {
     display: none; position: fixed; inset: 0; z-index: 80;
-    background: radial-gradient(ellipse at 30% 20%, rgba(14,40,70,0.95), #06090f 70%);
-    flex-direction: column;
+    background:
+      radial-gradient(ellipse at 18% 0%, rgba(34, 90, 140, 0.35), transparent 55%),
+      radial-gradient(ellipse at 82% 100%, rgba(20, 60, 40, 0.28), transparent 50%),
+      linear-gradient(180deg, #0a1018 0%, #06090f 100%);
+    flex-direction: column; color: #e2e8f0;
   }
   #deck-builder.show { display: flex; }
-  .db-hdr {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    padding: 10px 14px; border-bottom: 1px solid var(--panel-border); background: rgba(7,11,18,0.96);
+  .db2-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 18px; border-bottom: 1px solid rgba(148,163,184,0.18);
+    background: rgba(6,10,16,0.92); backdrop-filter: blur(8px);
   }
-  .db-hdr h2 { font-size: 15px; font-weight: 900; letter-spacing: 0.6px; color: #f8fafc; }
-  .db-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0; }
-  .db-pane { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-  .db-pane + .db-pane { border-left: 1px solid rgba(148,163,184,0.2); }
-  .db-toolbar {
-    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-    padding: 8px 10px; border-bottom: 1px solid rgba(148,163,184,0.14); background: rgba(8,12,20,0.7);
+  .db2-top h1 { margin: 0; font-size: 18px; font-weight: 900; letter-spacing: 0.8px; }
+  .db2-top .tag { margin-left: 8px; font-size: 10px; }
+  .db2-screen { display: none; flex: 1; min-height: 0; flex-direction: column; overflow: auto; }
+  .db2-screen.show { display: flex; }
+  .db2-wrap { width: min(1120px, 100%); margin: 0 auto; padding: 18px 16px 28px; }
+
+  /* Home / My Decks */
+  .db2-hero { margin-bottom: 16px; }
+  .db2-hero h2 { margin: 0 0 6px; font-size: 26px; font-weight: 900; letter-spacing: 0.4px; }
+  .db2-hero p { margin: 0; color: #94a3b8; font-size: 14px; line-height: 1.4; max-width: 52ch; }
+  .db2-tile-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px;
   }
-  .db-toolbar input[type="search"], .db-toolbar select, .db-toolbar input[type="text"] {
-    height: 28px; border-radius: 6px; border: 1px solid rgba(148,163,184,0.35);
-    background: rgba(2,6,23,0.9); color: #e2e8f0; padding: 0 8px; font-size: 11px;
+  .db2-deck-tile {
+    position: relative; text-align: left; border: 1px solid rgba(148,163,184,0.28);
+    border-radius: 14px; overflow: hidden; cursor: pointer; min-height: 168px;
+    background: #0f172a; color: #f8fafc; padding: 0; transition: transform .15s, border-color .15s;
   }
-  .db-toolbar input[type="search"] { flex: 1; min-width: 120px; }
-  .db-scroll { flex: 1; overflow: auto; padding: 8px 10px; }
-  .db-pool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 7px; }
-  .db-card {
-    text-align: left; padding: 7px; border-radius: 8px; cursor: pointer;
-    background: rgba(15,23,42,0.88); border: 1px solid rgba(148,163,184,0.28);
-    color: #e2e8f0; transition: border-color .12s, background .12s;
+  .db2-deck-tile:hover { transform: translateY(-2px); border-color: #38bdf8; }
+  .db2-deck-tile .art {
+    position: absolute; inset: 0; background-size: cover; background-position: center;
+    opacity: 0.38; filter: saturate(1.1);
   }
-  .db-card:hover { border-color: #38bdf8; background: rgba(30,41,59,0.95); }
-  .db-card.at-cap { opacity: 0.45; }
-  .db-card .nm { font-size: 11px; font-weight: 800; line-height: 1.25; }
-  .db-card .meta { font-size: 9.5px; color: #94a3b8; margin-top: 3px; }
-  .db-card .qty { float: right; font-size: 10px; font-weight: 900; color: #7dd3fc; }
-  .db-deck-list { display: flex; flex-direction: column; gap: 8px; }
-  .db-group-title { font-size: 11px; font-weight: 900; color: #7dd3fc; margin-bottom: 4px; letter-spacing: .4px; }
-  .db-deck-row {
-    display: flex; align-items: center; gap: 6px; padding: 5px 7px; border-radius: 6px;
-    background: rgba(15,23,42,0.75); border: 1px solid rgba(148,163,184,0.2); cursor: pointer;
+  .db2-deck-tile .scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(2,6,23,0.15) 0%, rgba(2,6,23,0.92) 72%);
   }
-  .db-deck-row:hover { border-color: #38bdf8; }
-  .db-deck-row .nm { flex: 1; font-size: 11px; font-weight: 700; }
-  .db-deck-row .cnt { font-size: 11px; font-weight: 900; color: #fde047; min-width: 22px; text-align: right; }
-  .db-status {
-    padding: 8px 10px; border-top: 1px solid rgba(148,163,184,0.16);
-    font-size: 11px; background: rgba(8,12,20,0.85);
+  .db2-deck-tile .body { position: relative; z-index: 1; padding: 14px; display: flex; flex-direction: column; height: 100%; min-height: 168px; }
+  .db2-deck-tile .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .db2-deck-tile img.emb { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; background: rgba(0,0,0,0.35); }
+  .db2-pill {
+    font-size: 10px; font-weight: 900; letter-spacing: .4px; padding: 3px 8px; border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.35); background: rgba(15,23,42,0.7);
   }
-  .db-status.ok { color: #86efac; }
-  .db-status.bad { color: #fecaca; }
-  .db-ratio {
-    display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 6px;
+  .db2-pill.ok { color: #86efac; border-color: rgba(74,222,128,0.45); }
+  .db2-pill.bad { color: #fca5a5; border-color: rgba(248,113,113,0.45); }
+  .db2-deck-tile .nm { margin-top: auto; font-size: 16px; font-weight: 900; line-height: 1.2; }
+  .db2-deck-tile .meta { margin-top: 4px; font-size: 12px; color: #cbd5e1; }
+  .db2-deck-tile.new-tile {
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px;
+    border-style: dashed; background: rgba(15,23,42,0.55); min-height: 168px;
   }
-  .db-bar-row { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #cbd5e1; }
-  .db-bar-track { flex: 1; height: 7px; border-radius: 999px; background: rgba(30,41,59,0.9); overflow: hidden; }
-  .db-bar-fill { height: 100%; border-radius: 999px; }
-  .db-bar-fill.m { background: linear-gradient(90deg,#38bdf8,#0284c7); }
-  .db-bar-fill.s { background: linear-gradient(90deg,#a78bfa,#7c3aed); }
-  .db-bar-fill.t { background: linear-gradient(90deg,#fbbf24,#d97706); }
-  .db-curve { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
-  .db-curve span {
-    font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+  .db2-deck-tile.new-tile .plus { font-size: 34px; font-weight: 300; color: #7dd3fc; line-height: 1; }
+  .db2-deck-tile.new-tile .nm { margin: 0; font-size: 15px; }
+
+  /* New deck wizard */
+  .db2-step-label { font-size: 12px; font-weight: 800; color: #7dd3fc; letter-spacing: .6px; margin-bottom: 8px; }
+  .db2-fac-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-bottom: 18px; }
+  @media (min-width: 900px) { .db2-fac-grid { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+  .db2-fac-card {
+    border: 1px solid rgba(148,163,184,0.28); border-radius: 14px; overflow: hidden; cursor: pointer;
+    background: #0f172a; text-align: left; padding: 0; color: #f8fafc; min-height: 190px; position: relative;
+    transition: border-color .15s, transform .15s;
+  }
+  .db2-fac-card:hover, .db2-fac-card.selected { border-color: #fde047; transform: translateY(-2px); }
+  .db2-fac-card .art { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .45; }
+  .db2-fac-card .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, rgba(2,6,23,0.95) 85%); }
+  .db2-fac-card .body { position: relative; z-index: 1; padding: 14px; display: flex; flex-direction: column; min-height: 190px; }
+  .db2-fac-card .nm { margin-top: auto; font-size: 16px; font-weight: 900; }
+  .db2-fac-card .blurb { margin-top: 4px; font-size: 12px; color: #cbd5e1; line-height: 1.35; }
+  .db2-size-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  .db2-size-card {
+    border: 1px solid rgba(148,163,184,0.28); border-radius: 12px; padding: 14px 12px; cursor: pointer;
+    background: rgba(15,23,42,0.85); text-align: center; color: #e2e8f0;
+  }
+  .db2-size-card.selected { border-color: #38bdf8; box-shadow: 0 0 0 1px rgba(56,189,248,0.35); }
+  .db2-size-card strong { display: block; font-size: 22px; font-weight: 900; }
+  .db2-size-card span { display: block; margin-top: 4px; font-size: 12px; color: #94a3b8; }
+  .db2-start-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .db2-start-btn {
+    border: 1px solid rgba(148,163,184,0.3); border-radius: 12px; padding: 14px; cursor: pointer;
+    background: rgba(15,23,42,0.9); color: #f8fafc; text-align: left;
+  }
+  .db2-start-btn strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .db2-start-btn span { font-size: 12px; color: #94a3b8; }
+  .db2-start-btn.primary { border-color: rgba(56,189,248,0.55); background: rgba(14, 80, 120, 0.35); }
+
+  /* Editor */
+  .db2-editor {
+    flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.75fr);
+  }
+  .db2-col { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+  .db2-col.deck-col {
+    border-left: 1px solid rgba(148,163,184,0.18); background: rgba(4,8,14,0.72);
+  }
+  .db2-ed-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 10px 12px; border-bottom: 1px solid rgba(148,163,184,0.14);
+  }
+  .db2-search {
+    flex: 1; min-width: 140px; height: 34px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.32);
+    background: rgba(2,6,23,0.9); color: #e2e8f0; padding: 0 14px; font-size: 13px;
+  }
+  .db2-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .db2-filter-pill {
+    height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.3);
+    background: rgba(15,23,42,0.8); color: #cbd5e1; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .db2-filter-pill.on { background: rgba(56,189,248,0.18); border-color: #38bdf8; color: #e0f2fe; }
+  .db2-more { display: none; padding: 0 12px 10px; gap: 6px; flex-wrap: wrap; }
+  .db2-more.open { display: flex; }
+  .db2-pool {
+    flex: 1; overflow: auto; padding: 12px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px;
+    align-content: start; align-items: start;
+  }
+  .db2-vcard {
+    position: relative; border-radius: 10px; overflow: hidden; cursor: pointer;
+    border: 1px solid rgba(148,163,184,0.25); background: #0b1220;
+    aspect-ratio: 5 / 7; width: 100%; min-height: 186px; height: auto;
+    align-self: start;
+    transition: transform .12s, border-color .12s, opacity .12s;
+  }
+  .db2-vcard:hover { transform: translateY(-2px); border-color: #7dd3fc; }
+  .db2-vcard.at-cap { opacity: 0.42; }
+  .db2-vcard .img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+  .db2-vcard .fade {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(2,6,23,0.05) 35%, rgba(2,6,23,0.92) 78%);
+  }
+  .db2-vcard .pips {
+    position: absolute; top: 7px; right: 7px; z-index: 2;
+    font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+    background: rgba(2,6,23,0.82); border: 1px solid rgba(125,211,252,0.5); color: #7dd3fc;
+  }
+  .db2-vcard .lv {
+    position: absolute; top: 7px; left: 7px; z-index: 2;
+    font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+    background: rgba(2,6,23,0.82); border: 1px solid rgba(253,224,71,0.45); color: #fde047;
+  }
+  .db2-vcard .foot {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 8px;
+  }
+  .db2-vcard .foot .nm { font-size: 12px; font-weight: 900; line-height: 1.2; }
+  .db2-vcard .foot .st { margin-top: 2px; font-size: 11px; color: #cbd5e1; font-weight: 700; }
+
+  .db2-deck-head { padding: 12px 14px 8px; border-bottom: 1px solid rgba(148,163,184,0.14); }
+  .db2-deck-name {
+    width: 100%; border: none; background: transparent; color: #f8fafc;
+    font-size: 16px; font-weight: 900; padding: 0; outline: none;
+  }
+  .db2-count-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .db2-count-big { font-size: 22px; font-weight: 900; letter-spacing: 0.3px; min-width: 72px; }
+  .db2-count-big.ok { color: #86efac; }
+  .db2-count-big.bad { color: #fde047; }
+  .db2-prog {
+    flex: 1; height: 10px; border-radius: 999px; background: rgba(30,41,59,0.95); overflow: hidden;
+    border: 1px solid rgba(148,163,184,0.2);
+  }
+  .db2-prog > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg,#38bdf8,#22c55e); transition: width .2s; }
+  .db2-prog.ok > i { background: linear-gradient(90deg,#22c55e,#86efac); }
+  .db2-banner {
+    margin: 8px 14px 0; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
+    background: rgba(127,29,29,0.35); border: 1px solid rgba(248,113,113,0.4); color: #fecaca;
+  }
+  .db2-banner.ok { background: rgba(20,83,45,0.3); border-color: rgba(74,222,128,0.4); color: #bbf7d0; }
+  .db2-hint {
+    display: inline-flex; align-items: center; margin: 6px 14px 0; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; color: #fde68a; border: 1px solid rgba(251,191,36,0.35);
+    background: rgba(69,26,3,0.45);
+  }
+  .db2-deck-scroll { flex: 1; overflow: auto; padding: 8px 10px 14px; }
+  .db2-group { margin-bottom: 8px; }
+  .db2-group-h {
+    width: 100%; display: flex; align-items: center; justify-content: space-between;
+    border: none; background: transparent; color: #7dd3fc; font-size: 11px; font-weight: 900;
+    letter-spacing: .5px; padding: 6px 4px; cursor: pointer;
+  }
+  .db2-row {
+    display: grid; grid-template-columns: 28px minmax(0,1fr) 34px 28px; gap: 6px; align-items: center;
+    padding: 4px; margin-bottom: 3px; border-radius: 7px; cursor: pointer;
+    background: rgba(15,23,42,0.72); border: 1px solid transparent;
+    transition: background .12s, border-color .12s;
+  }
+  .db2-row:hover { border-color: rgba(56,189,248,0.45); background: rgba(30,41,59,0.9); }
+  .db2-row.flash { animation: db2Flash .35s ease; }
+  .db2-row .ico {
+    width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center;
+    font-size: 10px; font-weight: 900; background: rgba(2,6,23,0.85); color: #fde047;
+  }
+  .db2-row .strip {
+    height: 28px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; gap: 6px;
+    background: #020617;
+  }
+  .db2-row .strip img { width: 40px; height: 28px; object-fit: cover; flex-shrink: 0; }
+  .db2-row .strip span { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 4px; }
+  .db2-row .xn { font-size: 12px; font-weight: 900; color: #fde047; text-align: right; }
+  .db2-row .rm {
+    width: 28px; height: 28px; border: none; border-radius: 6px; cursor: pointer;
+    background: rgba(127,29,29,0.35); color: #fecaca; font-weight: 900;
+  }
+  .db2-actions {
+    display: flex; gap: 8px; align-items: center; padding: 10px 12px;
+    border-top: 1px solid rgba(148,163,184,0.16); background: rgba(6,10,16,0.95);
+  }
+  .db2-menu { position: relative; }
+  .db2-menu-panel {
+    display: none; position: absolute; right: 0; bottom: 40px; min-width: 170px; z-index: 5;
+    background: #0f172a; border: 1px solid rgba(148,163,184,0.35); border-radius: 10px; padding: 6px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  .db2-menu-panel.open { display: grid; gap: 2px; }
+  .db2-menu-panel button {
+    text-align: left; border: none; background: transparent; color: #e2e8f0;
+    padding: 8px 10px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 700;
+  }
+  .db2-menu-panel button:hover { background: rgba(56,189,248,0.12); }
+  .db2-menu-panel button.danger { color: #fca5a5; }
+  .db2-stats {
+    margin: 6px 14px 0; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid rgba(148,163,184,0.2); background: rgba(15,23,42,0.55); display: none;
+  }
+  .db2-stats.open { display: block; }
+  .db2-stats .db-bar-row { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #cbd5e1; margin-top: 4px; }
+  .db2-stats .db-bar-track { flex: 1; height: 7px; border-radius: 999px; background: rgba(30,41,59,0.9); overflow: hidden; }
+  .db2-stats .db-bar-fill { height: 100%; border-radius: 999px; }
+  .db2-stats .db-bar-fill.m { background: linear-gradient(90deg,#38bdf8,#0284c7); }
+  .db2-stats .db-bar-fill.s { background: linear-gradient(90deg,#a78bfa,#7c3aed); }
+  .db2-stats .db-bar-fill.t { background: linear-gradient(90deg,#fbbf24,#d97706); }
+  .db2-curve { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .db2-curve span {
+    font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
     background: rgba(30,41,59,0.9); border: 1px solid rgba(148,163,184,0.3); color: #e2e8f0;
   }
-  .db-saved-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .db2-drawer-toggle { display: none; }
+  .db2-fly {
+    position: fixed; z-index: 120; pointer-events: none; width: 48px; height: 68px; border-radius: 6px;
+    background-size: cover; background-position: center; opacity: 0.9;
+    transition: transform .35s ease, opacity .35s ease;
+  }
+  @keyframes db2Flash {
+    0% { background: rgba(56,189,248,0.35); }
+    100% { background: rgba(15,23,42,0.72); }
+  }
+
+  /* Chest in setup */
+  .chest-tabs { display: flex; gap: 6px; margin: 6px 0 8px; }
+  .chest-tabs .btn { min-width: 88px; }
   #deck-chest-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-top: 6px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; margin-top: 4px;
   }
   .chest-card {
-    text-align: left; padding: 9px; border-radius: 9px; cursor: pointer;
-    background: rgba(15,23,42,0.9); border: 1px solid rgba(148,163,184,0.28); color: #e2e8f0;
+    position: relative; text-align: left; border-radius: 12px; overflow: hidden; cursor: pointer;
+    min-height: 120px; border: 1px solid rgba(148,163,184,0.28); color: #e2e8f0; padding: 0;
+    background: #0f172a;
   }
+  .chest-card .art { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: .35; }
+  .chest-card .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,6,23,.2), rgba(2,6,23,.92)); }
+  .chest-card .body { position: relative; z-index: 1; padding: 10px; min-height: 120px; display: flex; flex-direction: column; }
   .chest-card:hover { border-color: #38bdf8; }
-  .chest-card.selected { border-color: #4ade80; box-shadow: 0 0 0 1px rgba(74,222,128,0.35); }
-  .chest-card.illegal { opacity: 0.45; cursor: not-allowed; border-color: #f87171; }
+  .chest-card.selected { border-color: #4ade80; box-shadow: 0 0 0 1px rgba(74,222,128,0.4); }
+  .chest-card.illegal { opacity: 0.48; cursor: not-allowed; border-color: #f87171; }
   .chest-card .badge {
-    display: inline-block; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 999px;
-    margin-bottom: 4px; letter-spacing: .3px;
+    display: inline-block; font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+    letter-spacing: .3px;
   }
   .chest-card .badge.premade { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
   .chest-card .badge.custom { background: rgba(234,179,8,0.16); color: #fde047; border: 1px solid rgba(234,179,8,0.4); }
-  .chest-card .title { font-size: 12px; font-weight: 800; margin-top: 2px; }
-  .chest-card img { flex-shrink: 0; }
-  .chest-card .sub { font-size: 10px; color: #94a3b8; margin-top: 3px; }
-  .chest-card .why { font-size: 9.5px; color: #fca5a5; margin-top: 4px; }
+  .chest-card .title { margin-top: auto; font-size: 13px; font-weight: 900; line-height: 1.2; }
+  .chest-card .sub { font-size: 11px; color: #94a3b8; margin-top: 3px; }
+  .chest-card .why { font-size: 11px; color: #fca5a5; margin-top: 4px; }
   .setup-mode-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+
   @media (max-width: 900px) {
-    .db-body { grid-template-columns: 1fr; }
-    .db-pane + .db-pane { border-left: none; border-top: 1px solid rgba(148,163,184,0.2); max-height: 45vh; }
+    .db2-editor { grid-template-columns: 1fr; }
+    .db2-col.deck-col {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 85; max-height: 48vh;
+      border-left: none; border-top: 1px solid rgba(148,163,184,0.25);
+      transform: translateY(calc(100% - 56px)); transition: transform .22s ease;
+      border-radius: 14px 14px 0 0;
+    }
+    .db2-col.deck-col.open { transform: translateY(0); }
+    .db2-drawer-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      width: 100%; border: none; background: rgba(8,12,20,0.96); color: #e2e8f0;
+      padding: 12px 14px; font-size: 13px; font-weight: 900; cursor: pointer;
+    }
+    .db2-pool { padding-bottom: 70px; }
   }
 
 </style>
@@ -671,13 +876,13 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 2C1 • DECK BUILDER</span>
+      <span class="tag">PASS 2C2 • DECK BUILDER UX</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2C1 CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2C2 CHECK...</span>
       <button class="btn btn-sm btn-primary" onclick="openDeckBuilder()">Deck Builder</button>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
@@ -833,65 +1038,97 @@
 <div id="action-popover"></div>
 
 
-<!-- PASS 2C1: DECK BUILDER -->
+<!-- PASS 2C2: DECK BUILDER (guided flow) -->
 <div id="deck-builder">
-  <div class="db-hdr">
-    <h2>⚔ DECK BUILDER <span class="tag" style="margin-left:8px;">v1.5-2C1</span></h2>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-      <input id="db-deck-name" type="text" value="My Custom Deck" style="height:28px;min-width:140px;border-radius:6px;border:1px solid rgba(148,163,184,0.35);background:rgba(2,6,23,0.9);color:#e2e8f0;padding:0 8px;font-size:11px;">
-      <select id="db-faction" onchange="dbSetFaction(this.value)"></select>
-      <select id="db-size" onchange="dbSetSize(+this.value)">
-        <option value="60">60 Standard</option>
-        <option value="50">50 Quick</option>
-        <option value="40">40 Quick</option>
-      </select>
-      <button class="btn btn-xs" onclick="dbStartFromPremade()">Start from Premade</button>
-      <button class="btn btn-xs btn-primary" onclick="dbSaveDeck()">Save</button>
-      <button class="btn btn-xs" onclick="dbDuplicateDeck()">Duplicate</button>
-      <button class="btn btn-xs" onclick="dbRenameDeck()">Rename</button>
-      <button class="btn btn-xs btn-danger" onclick="dbDeleteDeck()">Delete</button>
-      <button class="btn btn-xs" onclick="dbExportCode()">Export Code</button>
-      <button class="btn btn-xs" onclick="dbImportCode()">Import Code</button>
-      <button class="btn btn-xs" onclick="dbClearDeck()">Clear</button>
-      <button class="btn btn-sm" onclick="closeDeckBuilder()">✕ Close</button>
+  <div class="db2-top">
+    <h1>DECK BUILDER <span class="tag">v1.5-2C2</span></h1>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button class="btn" id="db2-back-btn" onclick="db2Back()">← Back</button>
+      <button class="btn" onclick="closeDeckBuilder()">Close</button>
     </div>
   </div>
-  <div class="db-body">
-    <div class="db-pane">
-      <div class="db-toolbar">
-        <input id="db-search" type="search" placeholder="Search cards…" oninput="renderDeckBuilder()">
-        <select id="db-filter-fac" onchange="renderDeckBuilder()">
-          <option value="all">All Factions</option>
-          <option value="faction">Deck Faction</option>
-          <option value="Neutral">Neutral</option>
-        </select>
-        <select id="db-filter-type" onchange="renderDeckBuilder()">
-          <option value="all">All Types</option>
-          <option value="Monster">Monster</option>
-          <option value="Spell">Spell</option>
-          <option value="Trap">Trap</option>
-        </select>
-        <select id="db-filter-level" onchange="renderDeckBuilder()">
-          <option value="all">All Levels</option>
-          <option value="1-4">Lv 1–4</option>
-          <option value="5-6">Lv 5–6 (1 Trib)</option>
-          <option value="7+">Lv 7+ (2 Trib)</option>
-        </select>
-        <select id="db-filter-pack" onchange="renderDeckBuilder()">
-          <option value="all">All Sources</option>
-          <option value="core">Core</option>
-        </select>
+
+  <!-- Step 1: My Decks -->
+  <div id="db2-screen-home" class="db2-screen">
+    <div class="db2-wrap">
+      <div class="db2-hero">
+        <h2>My Decks</h2>
+        <p>Build a faction deck, save it to your chest, then take it into battle from Loadout.</p>
       </div>
-      <div id="db-pool" class="db-scroll"></div>
+      <div id="db2-home-grid" class="db2-tile-grid"></div>
     </div>
-    <div class="db-pane">
-      <div class="db-toolbar">
-        <strong style="font-size:12px;color:#fde047;">CURRENT DECK</strong>
-        <span id="db-count-pill" class="counter-pill">0 / 60</span>
-        <button class="btn btn-xs" style="margin-left:auto;" onclick="dbUseInMatch()" id="db-use-btn" disabled>Use in Match</button>
+  </div>
+
+  <!-- Step 2: New Deck -->
+  <div id="db2-screen-new" class="db2-screen">
+    <div class="db2-wrap">
+      <div class="db2-hero">
+        <div class="db2-step-label">STEP 2 · NEW DECK</div>
+        <h2>Choose your faction</h2>
+        <p>Pick a faction and deck size, then start empty or from a premade shell.</p>
       </div>
-      <div id="db-deck" class="db-scroll"></div>
-      <div id="db-status" class="db-status bad">Empty deck</div>
+      <div id="db2-fac-grid" class="db2-fac-grid"></div>
+      <div class="db2-step-label">DECK SIZE</div>
+      <div id="db2-size-row" class="db2-size-row"></div>
+      <div class="db2-step-label">STARTING LIST</div>
+      <div class="db2-start-row">
+        <button type="button" class="db2-start-btn" onclick="db2BeginEditor('empty')">
+          <strong>Start empty</strong>
+          <span>Blank main deck — add cards yourself.</span>
+        </button>
+        <button type="button" class="db2-start-btn primary" onclick="db2BeginEditor('premade')">
+          <strong>Start from premade</strong>
+          <span>Load the recommended core + packs for this size.</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Editor -->
+  <div id="db2-screen-editor" class="db2-screen">
+    <div class="db2-editor">
+      <div class="db2-col">
+        <div class="db2-ed-bar">
+          <input id="db2-search" class="db2-search" type="search" placeholder="Search cards…" oninput="db2OnFilter()">
+          <div class="db2-pills" id="db2-type-pills"></div>
+          <div class="db2-pills" id="db2-level-pills"></div>
+          <button type="button" class="db2-filter-pill" id="db2-more-toggle" onclick="db2ToggleMore()">More filters</button>
+        </div>
+        <div class="db2-more" id="db2-more-filters"></div>
+        <div class="db2-pool" id="db2-pool"></div>
+      </div>
+      <div class="db2-col deck-col" id="db2-deck-col">
+        <button type="button" class="db2-drawer-toggle" id="db2-drawer-toggle" onclick="db2ToggleDrawer()">
+          <span id="db2-drawer-label">Deck · 0 / 60</span>
+          <span>▲</span>
+        </button>
+        <div class="db2-deck-head">
+          <input id="db2-deck-name" class="db2-deck-name" maxlength="48" onchange="db2RenameInline()" oninput="db2MarkDirty()" placeholder="Deck name">
+          <div class="db2-count-row">
+            <div id="db2-count-big" class="db2-count-big">0 / 60</div>
+            <div id="db2-prog" class="db2-prog"><i id="db2-prog-fill"></i></div>
+          </div>
+        </div>
+        <div id="db2-banner" class="db2-banner" style="display:none;"></div>
+        <div id="db2-hint" class="db2-hint" style="display:none;"></div>
+        <button type="button" class="db2-group-h" style="padding:8px 14px;" onclick="db2ToggleStats()">Deck stats ▾</button>
+        <div id="db2-stats" class="db2-stats"></div>
+        <div class="db2-deck-scroll" id="db2-deck-scroll"></div>
+        <div class="db2-actions">
+          <button class="btn btn-primary" onclick="db2Save()">Save</button>
+          <button class="btn" onclick="db2Done()">Done</button>
+          <div class="db2-menu" style="margin-left:auto;">
+            <button class="btn" onclick="db2ToggleMenu()">⋯</button>
+            <div id="db2-menu-panel" class="db2-menu-panel">
+              <button type="button" onclick="db2MenuAction('rename')">Rename</button>
+              <button type="button" onclick="db2MenuAction('duplicate')">Duplicate</button>
+              <button type="button" onclick="db2MenuAction('export')">Export code</button>
+              <button type="button" onclick="db2MenuAction('import')">Import code</button>
+              <button type="button" class="danger" onclick="db2MenuAction('delete')">Delete</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -900,7 +1137,7 @@
 <div id="setup-modal" class="modal-backdrop show">
   <div class="modal-box setup-wide">
     <div class="modal-head">
-      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2C1]</h3>
+      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2C2]</h3>
       <button class="modal-close" onclick="closeSetupModal()">✕</button>
     </div>
     <div class="modal-body">
@@ -918,6 +1155,7 @@
             <button class="btn btn-xs btn-primary" onclick="openDeckBuilder()">Open Deck Builder</button>
           </div>
         </div>
+        <div id="chest-tabs" class="chest-tabs"></div>
         <div id="deck-chest-grid"></div>
         <div id="chest-selection-note" style="font-size:11px;color:#94a3b8;margin-top:6px;"></div>
       </div>
@@ -3666,23 +3904,54 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
 }
 
 /* ============================================================================
-   4b. PASS 2C1 — DECK LEGALITY, PREMADES, CHEST, BUILDER (localStorage)
+   4b. PASS 2C2 — DECK BUILDER UX + 2C1 LEGALITY/CHEST (localStorage)
    ============================================================================ */
 const DECK_STORAGE_KEY = "halo_tcg_v15_custom_decks_v1";
 const HELD_BACK_BUILDER = ["Shadow of Intent", "Tell 'Em to Make It Count", "Logic Plague"];
 const EXCLUDED_SKULL_NAMES = ["Blind", "Iron", "IWHBYD", "Blind Skull", "Iron Skull", "IWHBYD Skull"];
+const DECK_DRAFT_KEY = "halo_tcg_v15_deck_builder_draft_v1";
+const DB2_FACTION_BLURBS = {
+  UNSC: "Midrange Spartans & vehicles",
+  Covenant: "Elite ladder & glassing pressure",
+  Flood: "Tokens & infection engine",
+  Sentinel: "Array alt-win & hardlight control"
+};
+const DB2_FACTION_ART = {
+  UNSC: "unsc_reach",
+  Covenant: "cov_highcharity",
+  Flood: "fld_library",
+  Sentinel: "sen_quarantine"
+};
+const DB2_SIZE_LABELS = {
+  40: "Quick",
+  50: "Quick",
+  60: "Standard"
+};
 
 let dbState = {
+  screen: "home", // home | new | editor
   faction: "UNSC",
   size: 60,
   name: "My Custom Deck",
-  counts: {}, // id -> qty
+  counts: {},
   editingId: null,
-  dirty: false
+  dirty: false,
+  typeFilter: "all",
+  levelFilter: "all",
+  packFilter: "all",
+  rvbOnly: false,
+  moreOpen: false,
+  statsOpen: false,
+  groupsOpen: { Monster: true, Spell: true, Trap: true },
+  drawerOpen: false,
+  menuOpen: false,
+  newFaction: "UNSC",
+  newSize: 60
 };
 let setupPlDeckMode = "chest"; // chest | packs
 let setupPlChestKey = null; // "premade:..." | "custom:..."
 let setupPlCustomDeck = null; // { faction, size, main, extra, name, key }
+let setupChestTab = "mine"; // mine | premade
 
 function cardMaxCopies(id) {
   const d = CARD_DB[id];
@@ -3921,62 +4190,272 @@ function cardSourcePackIds(cardId, faction) {
   return hits;
 }
 
+function db2FactionArtUrl(faction) {
+  const key = DB2_FACTION_ART[faction] || "default";
+  return (ASSETS.backdrops && (ASSETS.backdrops[key] || ASSETS.backdrops.default)) || "";
+}
+
+function db2ShortLegality(v, total, size) {
+  if (!v) return "Invalid deck";
+  if (v.ok) return "Legal deck";
+  const e0 = (v.errors && v.errors[0]) || "Illegal deck";
+  if (/need|short|fewer|under|cards?/i.test(e0) || total < size) {
+    const need = Math.max(0, size - total);
+    if (need > 0) return `Need ${need} more card${need === 1 ? "" : "s"}`;
+  }
+  if (/over|too many|exceed/i.test(e0) && total > size) return `${total - size} over capacity`;
+  if (/respawn/i.test(e0)) return "Max 1 Respawn";
+  if (/copy|max/i.test(e0)) return e0.length > 42 ? e0.slice(0, 40) + "…" : e0;
+  if (/faction|sentinel|rvb|neutral|pure/i.test(e0)) return e0.length > 42 ? e0.slice(0, 40) + "…" : e0;
+  return e0.length > 48 ? e0.slice(0, 46) + "…" : e0;
+}
+
+function db2SoftHint(v) {
+  if (!v || !v.warnings || !v.warnings.length) return "";
+  const w = v.warnings[0];
+  if (/monster|ratio|50|spell|trap|curve|level/i.test(w)) {
+    return w.length > 56 ? w.slice(0, 54) + "…" : w;
+  }
+  return "";
+}
+
+function db2SaveDraft() {
+  try {
+    const payload = {
+      faction: dbState.faction,
+      size: dbState.size,
+      name: dbState.name,
+      counts: dbState.counts,
+      editingId: dbState.editingId,
+      dirty: dbState.dirty,
+      updatedAt: Date.now()
+    };
+    localStorage.setItem(DECK_DRAFT_KEY, JSON.stringify(payload));
+  } catch (_) {}
+}
+
+function db2LoadDraft() {
+  try {
+    const raw = localStorage.getItem(DECK_DRAFT_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (_) {
+    return null;
+  }
+}
+
+function db2ClearDraft() {
+  try { localStorage.removeItem(DECK_DRAFT_KEY); } catch (_) {}
+}
+
+function db2ShowScreen(name) {
+  dbState.screen = name;
+  ["home", "new", "editor"].forEach(s => {
+    const el = document.getElementById("db2-screen-" + s);
+    if (el) el.classList.toggle("show", s === name);
+  });
+  const back = document.getElementById("db2-back-btn");
+  if (back) back.style.visibility = name === "home" ? "hidden" : "visible";
+}
+
 function openDeckBuilder(seed) {
   hideHoverPopout();
-  document.getElementById("setup-modal").classList.remove("show");
-  const facSel = document.getElementById("db-faction");
-  facSel.innerHTML = ["UNSC", "Covenant", "Flood", "Sentinel"].map(f =>
-    `<option value="${f}">${FACTION_CORES[f].name}</option>`).join("");
+  const setup = document.getElementById("setup-modal");
+  if (setup) setup.classList.remove("show");
+  document.getElementById("deck-builder").classList.add("show");
+  dbState.menuOpen = false;
+  dbState.drawerOpen = false;
+  dbState.moreOpen = false;
+  dbState.statsOpen = false;
+  dbState.typeFilter = "all";
+  dbState.levelFilter = "all";
+  dbState.packFilter = "all";
+  dbState.rvbOnly = false;
+
   if (seed) {
     dbState.faction = seed.faction;
     dbState.size = seed.size;
     dbState.name = seed.name || "Custom Deck";
     dbState.counts = mainToCounts(seed.main || []);
     dbState.editingId = seed.id || null;
-  } else if (!Object.keys(dbState.counts).length) {
-    dbState.faction = setupPlFaction || "UNSC";
-    dbState.size = setupDeckSize || 60;
-    dbState.name = "My Custom Deck";
-    dbState.editingId = null;
+    dbState.dirty = false;
+    db2ShowScreen("editor");
+    renderDeckBuilder();
+    return;
   }
-  document.getElementById("db-faction").value = dbState.faction;
-  document.getElementById("db-size").value = String(dbState.size);
-  document.getElementById("db-deck-name").value = dbState.name;
-  // pack filter options
-  const packSel = document.getElementById("db-filter-pack");
-  const packs = getFactionPackList(dbState.faction);
-  packSel.innerHTML = `<option value="all">All Sources</option><option value="core">Core</option>` +
-    packs.map(p => `<option value="${p.id}">${p.icon} ${p.name}</option>`).join("");
-  document.getElementById("deck-builder").classList.add("show");
-  renderDeckBuilder();
+
+  db2ShowScreen("home");
+  renderDb2Home();
 }
 
 function closeDeckBuilder() {
+  db2SaveDraft();
   document.getElementById("deck-builder").classList.remove("show");
   hideHoverPopout();
+  const panel = document.getElementById("db2-menu-panel");
+  if (panel) panel.classList.remove("open");
+}
+
+function db2Back() {
+  if (dbState.screen === "editor") {
+    db2SaveDraft();
+    db2ShowScreen("home");
+    renderDb2Home();
+    return;
+  }
+  if (dbState.screen === "new") {
+    db2ShowScreen("home");
+    renderDb2Home();
+  }
+}
+
+function renderDb2Home() {
+  const grid = document.getElementById("db2-home-grid");
+  if (!grid) return;
+  const customs = loadCustomDecks();
+  const tiles = customs.map(d => {
+    const v = validateDeckList(d);
+    const art = db2FactionArtUrl(d.faction);
+    const emb = ASSETS.emblems[d.faction] || ASSETS.emblems.Neutral;
+    const legal = v.ok;
+    return `<button type="button" class="db2-deck-tile" onclick="db2OpenSaved('${d.id}')">
+      <div class="art" style="background-image:url('${art}')"></div>
+      <div class="scrim"></div>
+      <div class="body">
+        <div class="row">
+          <img class="emb" src="${emb}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+          <span class="db2-pill ${legal ? "ok" : "bad"}">${legal ? "LEGAL" : "ILLEGAL"}</span>
+        </div>
+        <div class="nm">${escapeHtml(d.name)}</div>
+        <div class="meta">${escapeHtml(FACTION_CORES[d.faction].name)} · ${d.size} cards${legal ? "" : " · " + escapeHtml(db2ShortLegality(v, d.main.length, d.size))}</div>
+      </div>
+    </button>`;
+  });
+  tiles.push(`<button type="button" class="db2-deck-tile new-tile" onclick="db2GoNew()">
+    <span class="plus">+</span>
+    <span class="nm">New Deck</span>
+  </button>`);
+  grid.innerHTML = tiles.join("");
+}
+
+function db2GoNew() {
+  dbState.newFaction = setupPlFaction || dbState.faction || "UNSC";
+  dbState.newSize = setupDeckSize || dbState.size || 60;
+  db2ShowScreen("new");
+  renderDb2New();
+}
+
+function renderDb2New() {
+  const facGrid = document.getElementById("db2-fac-grid");
+  const sizeRow = document.getElementById("db2-size-row");
+  if (!facGrid || !sizeRow) return;
+  facGrid.innerHTML = ["UNSC", "Covenant", "Flood", "Sentinel"].map(f => {
+    const art = db2FactionArtUrl(f);
+    const emb = ASSETS.emblems[f];
+    const sel = dbState.newFaction === f ? "selected" : "";
+    return `<button type="button" class="db2-fac-card ${sel}" onclick="db2PickFaction('${f}')">
+      <div class="art" style="background-image:url('${art}')"></div>
+      <div class="scrim"></div>
+      <div class="body">
+        <img class="emb" src="${emb}" alt="" style="width:36px;height:36px;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.35);" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+        <div class="nm">${escapeHtml(FACTION_CORES[f].name)}</div>
+        <div class="blurb">${escapeHtml(DB2_FACTION_BLURBS[f])}</div>
+      </div>
+    </button>`;
+  }).join("");
+  sizeRow.innerHTML = [40, 50, 60].map(sz => {
+    const sel = dbState.newSize === sz ? "selected" : "";
+    return `<button type="button" class="db2-size-card ${sel}" onclick="db2PickSize(${sz})">
+      <strong>${sz}</strong>
+      <span>${DB2_SIZE_LABELS[sz]}</span>
+    </button>`;
+  }).join("");
+}
+
+function db2PickFaction(f) {
+  dbState.newFaction = f;
+  renderDb2New();
+}
+
+function db2PickSize(sz) {
+  dbState.newSize = sz;
+  renderDb2New();
+}
+
+function db2BeginEditor(mode) {
+  dbState.faction = dbState.newFaction;
+  dbState.size = dbState.newSize;
+  dbState.editingId = null;
+  dbState.dirty = true;
+  dbState.name = FACTION_CORES[dbState.faction].name + " " + dbState.size;
+  if (mode === "premade") {
+    const p = buildPremadeDeck(dbState.faction, dbState.size);
+    dbState.counts = mainToCounts(p.main);
+    dbState.name = p.name + " (Edit)";
+  } else {
+    dbState.counts = {};
+  }
+  db2ShowScreen("editor");
+  renderDeckBuilder();
+  db2SaveDraft();
+}
+
+function db2OpenSaved(id) {
+  const d = loadCustomDecks().find(x => x.id === id);
+  if (!d) { showToast("Deck not found"); return; }
+  dbState.faction = d.faction;
+  dbState.size = d.size;
+  dbState.name = d.name;
+  dbState.counts = mainToCounts(d.main || []);
+  dbState.editingId = d.id;
+  dbState.dirty = false;
+  db2ShowScreen("editor");
+  renderDeckBuilder();
 }
 
 function dbSetFaction(fac) {
   dbState.faction = fac;
-  // strip illegal cards
   Object.keys(dbState.counts).forEach(id => {
     if (!isBuildableCard(id, fac)) delete dbState.counts[id];
   });
-  const packSel = document.getElementById("db-filter-pack");
-  const packs = getFactionPackList(fac);
-  packSel.innerHTML = `<option value="all">All Sources</option><option value="core">Core</option>` +
-    packs.map(p => `<option value="${p.id}">${p.icon} ${p.name}</option>`).join("");
   dbState.dirty = true;
   renderDeckBuilder();
+  db2SaveDraft();
 }
 
 function dbSetSize(sz) {
   dbState.size = sz;
   dbState.dirty = true;
   renderDeckBuilder();
+  db2SaveDraft();
 }
 
-function dbAddCard(id) {
+function db2FlyAdd(fromEl) {
+  if (!fromEl) return;
+  try {
+    const r = fromEl.getBoundingClientRect();
+    const deckCol = document.getElementById("db2-deck-col");
+    const t = deckCol ? deckCol.getBoundingClientRect() : { left: window.innerWidth - 80, top: 120 };
+    const fly = document.createElement("div");
+    fly.className = "db2-fly";
+    const bg = fromEl.querySelector(".img");
+    if (bg && bg.src) fly.style.backgroundImage = `url('${bg.src}')`;
+    else fly.style.background = "#1e293b";
+    fly.style.left = r.left + "px";
+    fly.style.top = r.top + "px";
+    fly.style.transform = "translate(0,0) scale(1)";
+    document.body.appendChild(fly);
+    requestAnimationFrame(() => {
+      const dx = (t.left + 40) - r.left;
+      const dy = (t.top + 40) - r.top;
+      fly.style.transform = `translate(${dx}px, ${dy}px) scale(0.35)`;
+      fly.style.opacity = "0";
+    });
+    setTimeout(() => fly.remove(), 380);
+  } catch (_) {}
+}
+
+function dbAddCard(id, ev) {
   const cur = dbState.counts[id] || 0;
   const max = cardMaxCopies(id);
   const total = deckCountsToMain(dbState.counts).length;
@@ -3985,7 +4464,15 @@ function dbAddCard(id) {
   if (total >= dbState.size) { showToast("Deck is full (" + dbState.size + ")."); return; }
   dbState.counts[id] = cur + 1;
   dbState.dirty = true;
+  if (ev && ev.currentTarget) db2FlyAdd(ev.currentTarget);
   renderDeckBuilder();
+  db2SaveDraft();
+  const row = document.querySelector(`.db2-row[data-id="${id}"]`);
+  if (row) {
+    row.classList.remove("flash");
+    void row.offsetWidth;
+    row.classList.add("flash");
+  }
 }
 
 function dbRemoveCard(id) {
@@ -3994,19 +4481,22 @@ function dbRemoveCard(id) {
   if (dbState.counts[id] <= 0) delete dbState.counts[id];
   dbState.dirty = true;
   renderDeckBuilder();
+  db2SaveDraft();
 }
 
 function dbClearDeck() {
   dbState.counts = {};
   dbState.dirty = true;
   renderDeckBuilder();
+  db2SaveDraft();
 }
 
 function dbCurrentDeckObj() {
+  const nameEl = document.getElementById("db2-deck-name");
   const main = deckCountsToMain(dbState.counts);
   return {
     id: dbState.editingId,
-    name: (document.getElementById("db-deck-name").value || "Custom Deck").trim(),
+    name: ((nameEl && nameEl.value) || dbState.name || "Custom Deck").trim(),
     faction: dbState.faction,
     size: dbState.size,
     main,
@@ -4014,94 +4504,278 @@ function dbCurrentDeckObj() {
   };
 }
 
+function db2MarkDirty() {
+  const nameEl = document.getElementById("db2-deck-name");
+  if (nameEl) dbState.name = nameEl.value;
+  dbState.dirty = true;
+  db2SaveDraft();
+}
+
+function db2RenameInline() {
+  const nameEl = document.getElementById("db2-deck-name");
+  if (!nameEl) return;
+  dbState.name = (nameEl.value || "Custom Deck").trim();
+  dbState.dirty = true;
+  db2SaveDraft();
+}
+
+function db2OnFilter() { renderDeckBuilder(); }
+
+function db2SetTypeFilter(v) {
+  dbState.typeFilter = v;
+  renderDeckBuilder();
+}
+
+function db2SetLevelFilter(v) {
+  dbState.levelFilter = v;
+  renderDeckBuilder();
+}
+
+function db2ToggleMore() {
+  dbState.moreOpen = !dbState.moreOpen;
+  const more = document.getElementById("db2-more-filters");
+  const tog = document.getElementById("db2-more-toggle");
+  if (more) more.classList.toggle("open", dbState.moreOpen);
+  if (tog) tog.classList.toggle("on", dbState.moreOpen);
+  if (dbState.moreOpen) db2RenderMoreFilters();
+}
+
+function db2RenderMoreFilters() {
+  const more = document.getElementById("db2-more-filters");
+  if (!more) return;
+  const packs = getFactionPackList(dbState.faction);
+  const packOpts = [{ id: "all", name: "All sources" }, { id: "core", name: "Core" }]
+    .concat(packs.map(p => ({ id: p.id, name: (p.icon ? p.icon + " " : "") + p.name })));
+  more.innerHTML = packOpts.map(p =>
+    `<button type="button" class="db2-filter-pill ${dbState.packFilter === p.id ? "on" : ""}" onclick="db2SetPackFilter('${p.id}')">${escapeHtml(p.name)}</button>`
+  ).join("") +
+    `<button type="button" class="db2-filter-pill ${dbState.rvbOnly ? "on" : ""}" onclick="db2ToggleRvb()">RvB only</button>`;
+}
+
+function db2SetPackFilter(id) {
+  dbState.packFilter = id;
+  db2RenderMoreFilters();
+  renderDeckBuilder();
+}
+
+function db2ToggleRvb() {
+  dbState.rvbOnly = !dbState.rvbOnly;
+  db2RenderMoreFilters();
+  renderDeckBuilder();
+}
+
+function db2ToggleStats() {
+  dbState.statsOpen = !dbState.statsOpen;
+  const el = document.getElementById("db2-stats");
+  if (el) el.classList.toggle("open", dbState.statsOpen);
+  if (dbState.statsOpen) db2RenderStats();
+}
+
+function db2RenderStats() {
+  const el = document.getElementById("db2-stats");
+  if (!el) return;
+  const v = validateDeckList(dbCurrentDeckObj());
+  el.innerHTML = `
+    <div class="db-bar-row"><span>M ${(v.shares.mr * 100).toFixed(0)}%</span><div class="db-bar-track"><div class="db-bar-fill m" style="width:${Math.min(100, v.shares.mr * 100)}%"></div></div><span>~50%</span></div>
+    <div class="db-bar-row"><span>S ${(v.shares.sr * 100).toFixed(0)}%</span><div class="db-bar-track"><div class="db-bar-fill s" style="width:${Math.min(100, v.shares.sr * 100)}%"></div></div><span>~30%</span></div>
+    <div class="db-bar-row"><span>T ${(v.shares.tr * 100).toFixed(0)}%</span><div class="db-bar-track"><div class="db-bar-fill t" style="width:${Math.min(100, v.shares.tr * 100)}%"></div></div><span>~20%</span></div>
+    <div class="db2-curve">
+      <span>Lv1–4: ${v.curve.low}</span><span>Lv5–6: ${v.curve.mid}</span><span>Lv7+: ${v.curve.high}</span>
+      <span>Spells: ${v.curve.spells}</span><span>Traps: ${v.curve.traps}</span>
+    </div>`;
+}
+
+function db2ToggleGroup(key) {
+  dbState.groupsOpen[key] = !dbState.groupsOpen[key];
+  renderDeckBuilder();
+}
+
+function db2ToggleDrawer() {
+  dbState.drawerOpen = !dbState.drawerOpen;
+  const col = document.getElementById("db2-deck-col");
+  if (col) col.classList.toggle("open", dbState.drawerOpen);
+}
+
+function db2ToggleMenu() {
+  dbState.menuOpen = !dbState.menuOpen;
+  const panel = document.getElementById("db2-menu-panel");
+  if (panel) panel.classList.toggle("open", dbState.menuOpen);
+}
+
+function db2MenuAction(act) {
+  dbState.menuOpen = false;
+  const panel = document.getElementById("db2-menu-panel");
+  if (panel) panel.classList.remove("open");
+  if (act === "rename") dbRenameDeck();
+  else if (act === "duplicate") dbDuplicateDeck();
+  else if (act === "export") dbExportCode();
+  else if (act === "import") dbImportCode();
+  else if (act === "delete") dbDeleteDeck();
+}
+
 function renderDeckBuilder() {
-  const q = (document.getElementById("db-search").value || "").trim().toLowerCase();
-  const facF = document.getElementById("db-filter-fac").value;
-  const typeF = document.getElementById("db-filter-type").value;
-  const lvlF = document.getElementById("db-filter-level").value;
-  const packF = document.getElementById("db-filter-pack").value;
+  if (dbState.screen !== "editor") return;
+  const searchEl = document.getElementById("db2-search");
+  const q = ((searchEl && searchEl.value) || "").trim().toLowerCase();
+  const typeF = dbState.typeFilter;
+  const lvlF = dbState.levelFilter;
+  const packF = dbState.packFilter;
+
+  // Type pills
+  const typePills = document.getElementById("db2-type-pills");
+  if (typePills) {
+    const types = [
+      ["all", "All"], ["Monster", "Monsters"], ["Spell", "Spells"], ["Trap", "Traps"]
+    ];
+    typePills.innerHTML = types.map(([v, lab]) =>
+      `<button type="button" class="db2-filter-pill ${typeF === v ? "on" : ""}" onclick="db2SetTypeFilter('${v}')">${lab}</button>`
+    ).join("");
+  }
+  const lvlPills = document.getElementById("db2-level-pills");
+  if (lvlPills) {
+    const lvls = [
+      ["all", "Any Lv"], ["1-4", "1–4"], ["5-6", "5–6"], ["7+", "7+"]
+    ];
+    lvlPills.innerHTML = lvls.map(([v, lab]) =>
+      `<button type="button" class="db2-filter-pill ${lvlF === v ? "on" : ""}" onclick="db2SetLevelFilter('${v}')">${lab}</button>`
+    ).join("");
+  }
+  if (dbState.moreOpen) db2RenderMoreFilters();
+
   const pool = listBuildablePool(dbState.faction).filter(id => {
     const d = CARD_DB[id];
-    if (facF === "faction" && d.faction !== dbState.faction) return false;
-    if (facF === "Neutral" && d.faction !== "Neutral") return false;
+    // Default: chosen faction + Neutral only (listBuildablePool already does this)
     if (typeF !== "all" && d.cardType !== typeF) return false;
     if (q && !d.name.toLowerCase().includes(q) && !(d.desc || "").toLowerCase().includes(q)) return false;
-    if (lvlF !== "all" && d.cardType === "Monster") {
+    if (lvlF !== "all") {
+      if (d.cardType !== "Monster") return false;
       const lv = d.level || 0;
       if (lvlF === "1-4" && !(lv >= 1 && lv <= 4)) return false;
       if (lvlF === "5-6" && !(lv >= 5 && lv <= 6)) return false;
       if (lvlF === "7+" && lv < 7) return false;
-    } else if (lvlF !== "all" && d.cardType !== "Monster") return false;
+    }
     if (packF !== "all") {
       const src = cardSourcePackIds(id, dbState.faction);
       if (!src.includes(packF)) return false;
     }
+    if (dbState.rvbOnly) {
+      const src = cardSourcePackIds(id, dbState.faction);
+      if (!src.includes("neu_rvb")) return false;
+    }
     return true;
   });
-  const total = deckCountsToMain(dbState.counts).length;
-  document.getElementById("db-pool").innerHTML = `<div class="db-pool-grid">${pool.map(id => {
-    const d = CARD_DB[id];
-    const qty = dbState.counts[id] || 0;
-    const max = cardMaxCopies(id);
-    const atCap = qty >= max || total >= dbState.size;
-    const stats = d.cardType === "Monster" ? `Lv${d.level || 0} • ${d.atk}/${d.def}` : (d.subType || d.cardType);
-    return `<button class="db-card ${atCap && qty === 0 ? "at-cap" : ""}" data-hover-id="${id}" onclick="dbAddCard('${id}')">
-      <span class="qty">${qty}/${max}</span>
-      <div class="nm">${escapeHtml(d.name)}</div>
-      <div class="meta">${d.faction} • ${stats}</div>
-    </button>`;
-  }).join("")}</div>`;
 
-  const main = deckCountsToMain(dbState.counts);
+  const total = deckCountsToMain(dbState.counts).length;
+  const poolEl = document.getElementById("db2-pool");
+  if (poolEl) {
+    poolEl.innerHTML = pool.map(id => {
+      const d = CARD_DB[id];
+      const qty = dbState.counts[id] || 0;
+      const max = cardMaxCopies(id);
+      const atCap = qty >= max || total >= dbState.size;
+      const art = getCardArtUrl(d) || "";
+      const stats = d.cardType === "Monster"
+        ? `${d.atk}/${d.def}`
+        : (d.subType || d.cardType);
+      const lv = d.cardType === "Monster" ? (d.level || 0) : (d.cardType === "Spell" ? "S" : "T");
+      return `<button type="button" class="db2-vcard ${atCap ? "at-cap" : ""}" data-hover-id="${id}" onclick="dbAddCard('${id}', event)">
+        ${art ? `<img class="img" src="${art}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">` : ""}
+        <div class="fade"></div>
+        <span class="lv">${lv}</span>
+        <span class="pips">${qty}/${max}</span>
+        <div class="foot">
+          <div class="nm">${escapeHtml(d.name)}</div>
+          <div class="st">${escapeHtml(stats)}</div>
+        </div>
+      </button>`;
+    }).join("") || `<div style="grid-column:1/-1;color:#94a3b8;font-size:13px;padding:12px;">No cards match these filters.</div>`;
+  }
+
   const groups = { Monster: [], Spell: [], Trap: [] };
   Object.entries(dbState.counts).forEach(([id, n]) => {
     const d = CARD_DB[id];
     if (!d) return;
     (groups[d.cardType] || groups.Spell).push({ id, n, d });
   });
-  const renderG = (label, arr) => {
+  const renderG = (key, label, arr) => {
     arr.sort((a, b) => a.d.name.localeCompare(b.d.name));
     const tot = arr.reduce((s, x) => s + x.n, 0);
-    return `<div><div class="db-group-title">${label} (${tot})</div>${arr.map(x =>
-      `<div class="db-deck-row" data-hover-id="${x.id}" onclick="dbRemoveCard('${x.id}')">
-        <span class="nm">${escapeHtml(x.d.name)}</span>
-        <span class="cnt">×${x.n}</span>
-      </div>`).join("") || `<div style="font-size:11px;color:#64748b;">None</div>`}</div>`;
+    const open = dbState.groupsOpen[key] !== false;
+    const rows = open ? (arr.map(x => {
+      const art = getCardArtUrl(x.d) || "";
+      const ico = x.d.cardType === "Monster" ? String(x.d.level || 0) : (x.d.cardType === "Spell" ? "S" : "T");
+      return `<div class="db2-row" data-id="${x.id}" data-hover-id="${x.id}" onclick="dbRemoveCard('${x.id}')">
+        <div class="ico">${ico}</div>
+        <div class="strip">${art ? `<img src="${art}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">` : ""}<span>${escapeHtml(x.d.name)}</span></div>
+        <div class="xn">×${x.n}</div>
+        <button type="button" class="rm" onclick="event.stopPropagation();dbRemoveCard('${x.id}')">−</button>
+      </div>`;
+    }).join("") || `<div style="font-size:11px;color:#64748b;padding:4px 6px;">None</div>`) : "";
+    return `<div class="db2-group">
+      <button type="button" class="db2-group-h" onclick="db2ToggleGroup('${key}')">${label} (${tot}) ${open ? "▾" : "▸"}</button>
+      ${rows}
+    </div>`;
   };
-  document.getElementById("db-deck").innerHTML = `<div class="db-deck-list">${renderG("Monsters", groups.Monster)}${renderG("Spells", groups.Spell)}${renderG("Traps", groups.Trap)}</div>`;
+  const scroll = document.getElementById("db2-deck-scroll");
+  if (scroll) {
+    scroll.innerHTML = renderG("Monster", "Monsters", groups.Monster)
+      + renderG("Spell", "Spells", groups.Spell)
+      + renderG("Trap", "Traps", groups.Trap);
+  }
+
+  const nameEl = document.getElementById("db2-deck-name");
+  if (nameEl && document.activeElement !== nameEl) nameEl.value = dbState.name;
 
   const v = validateDeckList(dbCurrentDeckObj());
-  const pill = document.getElementById("db-count-pill");
-  pill.textContent = `${total} / ${dbState.size}`;
-  pill.className = "counter-pill" + (total === dbState.size ? "" : " invalid");
-  const st = document.getElementById("db-status");
-  const shareRows = `
-    <div class="db-ratio">
-      <div class="db-bar-row"><span>M ${(v.shares.mr * 100).toFixed(0)}%</span><div class="db-bar-track"><div class="db-bar-fill m" style="width:${Math.min(100, v.shares.mr * 100)}%"></div></div><span>~50%</span></div>
-      <div class="db-bar-row"><span>S ${(v.shares.sr * 100).toFixed(0)}%</span><div class="db-bar-track"><div class="db-bar-fill s" style="width:${Math.min(100, v.shares.sr * 100)}%"></div></div><span>~30%</span></div>
-      <div class="db-bar-row"><span>T ${(v.shares.tr * 100).toFixed(0)}%</span><div class="db-bar-track"><div class="db-bar-fill t" style="width:${Math.min(100, v.shares.tr * 100)}%"></div></div><span>~20%</span></div>
-    </div>
-    <div class="db-curve">
-      <span>Lv1–4: ${v.curve.low}</span><span>Lv5–6: ${v.curve.mid}</span><span>Lv7+: ${v.curve.high}</span>
-      <span>Spells: ${v.curve.spells}</span><span>Traps: ${v.curve.traps}</span>
-    </div>`;
-  if (v.ok) {
-    st.className = "db-status ok";
-    st.innerHTML = `✓ Legal ${dbState.faction} ${dbState.size}-card deck` +
-      (v.warnings.length ? `<div style="color:#fde047;margin-top:4px;">⚠ ${v.warnings.map(escapeHtml).join(" · ")}</div>` : "") + shareRows;
-  } else {
-    st.className = "db-status bad";
-    st.innerHTML = `✗ ${v.errors.map(escapeHtml).join(" · ")}` +
-      (v.warnings.length ? `<div style="color:#fde047;margin-top:4px;">⚠ ${v.warnings.map(escapeHtml).join(" · ")}</div>` : "") + shareRows;
+  const countBig = document.getElementById("db2-count-big");
+  if (countBig) {
+    countBig.textContent = `${total} / ${dbState.size}`;
+    countBig.className = "db2-count-big " + (total === dbState.size && v.ok ? "ok" : "bad");
   }
-  document.getElementById("db-use-btn").disabled = !v.ok;
-  bindHoverTargets(document.getElementById("db-pool"));
-  bindHoverTargets(document.getElementById("db-deck"));
+  const prog = document.getElementById("db2-prog");
+  const fill = document.getElementById("db2-prog-fill");
+  const pct = Math.min(100, (total / dbState.size) * 100);
+  if (fill) fill.style.width = pct + "%";
+  if (prog) prog.classList.toggle("ok", total === dbState.size && v.ok);
+
+  const banner = document.getElementById("db2-banner");
+  if (banner) {
+    const msg = db2ShortLegality(v, total, dbState.size);
+    banner.style.display = "block";
+    banner.className = "db2-banner" + (v.ok ? " ok" : "");
+    banner.textContent = msg;
+  }
+  const hint = document.getElementById("db2-hint");
+  if (hint) {
+    const h = db2SoftHint(v);
+    if (h && v.ok) {
+      hint.style.display = "inline-flex";
+      hint.textContent = h;
+    } else if (h && !v.ok && total === dbState.size) {
+      hint.style.display = "inline-flex";
+      hint.textContent = h;
+    } else {
+      hint.style.display = "none";
+    }
+  }
+
+  const drawerLabel = document.getElementById("db2-drawer-label");
+  if (drawerLabel) drawerLabel.textContent = `Deck · ${total} / ${dbState.size}`;
+  const col = document.getElementById("db2-deck-col");
+  if (col) col.classList.toggle("open", !!dbState.drawerOpen);
+
+  if (dbState.statsOpen) db2RenderStats();
+
+  bindHoverTargets(document.getElementById("db2-pool"));
+  bindHoverTargets(document.getElementById("db2-deck-scroll"));
+  db2BindLongPress(document.getElementById("db2-pool"));
+  db2BindLongPress(document.getElementById("db2-deck-scroll"));
 }
 
 function dbInspectInst(cardId) {
   return { id: cardId, uid: "db_" + cardId, faceDown: false, owner: "player", pos: "ATK", equips: [] };
 }
+
 function bindHoverTargets(root) {
   if (!root) return;
   root.querySelectorAll("[data-hover-id]").forEach(el => {
@@ -4122,40 +4796,93 @@ function bindHoverTargets(root) {
   });
 }
 
-function dbSaveDeck() {
+function db2BindLongPress(root) {
+  if (!root) return;
+  root.querySelectorAll("[data-hover-id]").forEach(el => {
+    if (el._db2lp) return;
+    el._db2lp = true;
+    let timer = null;
+    el.addEventListener("touchstart", (e) => {
+      const id = el.getAttribute("data-hover-id");
+      timer = setTimeout(() => {
+        if (id && CARD_DB[id]) inspectCard(dbInspectInst(id), "player");
+      }, 420);
+    }, { passive: true });
+    const clear = () => { if (timer) { clearTimeout(timer); timer = null; } };
+    el.addEventListener("touchend", clear);
+    el.addEventListener("touchmove", clear);
+    el.addEventListener("touchcancel", clear);
+  });
+}
+
+function dbSaveDeck() { return db2Save(); }
+
+function db2Save() {
   const deck = dbCurrentDeckObj();
   const v = validateDeckList(deck);
-  if (!v.ok) { showToast("Fix legality before saving: " + v.errors[0]); return; }
+  if (!v.ok) { showToast("Fix legality before saving: " + db2ShortLegality(v, deck.main.length, deck.size)); return; }
   const saved = upsertCustomDeck(deck);
   dbState.editingId = saved.id;
   dbState.name = saved.name;
   dbState.dirty = false;
+  db2ClearDraft();
   showToast("Saved “" + saved.name + "”");
   renderDeckChest();
+  renderDeckBuilder();
+}
+
+function db2Done() {
+  if (dbState.dirty) {
+    const deck = dbCurrentDeckObj();
+    const v = validateDeckList(deck);
+    if (v.ok) {
+      const saved = upsertCustomDeck(deck);
+      dbState.editingId = saved.id;
+      dbState.name = saved.name;
+      dbState.dirty = false;
+      db2ClearDraft();
+      showToast("Saved “" + saved.name + "”");
+      renderDeckChest();
+    } else {
+      db2SaveDraft();
+      showToast("Draft kept — " + db2ShortLegality(v, deck.main.length, deck.size));
+    }
+  }
+  db2ShowScreen("home");
+  renderDb2Home();
 }
 
 function dbDuplicateDeck() {
   const deck = dbCurrentDeckObj();
   deck.id = null;
   deck.name = (deck.name || "Deck") + " Copy";
-  document.getElementById("db-deck-name").value = deck.name;
+  const nameEl = document.getElementById("db2-deck-name");
+  if (nameEl) nameEl.value = deck.name;
+  dbState.name = deck.name;
   const saved = upsertCustomDeck(deck);
   dbState.editingId = saved.id;
+  dbState.dirty = false;
   showToast("Duplicated as “" + saved.name + "”");
   renderDeckChest();
+  renderDeckBuilder();
 }
 
 function dbRenameDeck() {
-  const name = prompt("Deck name:", document.getElementById("db-deck-name").value || "Custom Deck");
+  const cur = (document.getElementById("db2-deck-name") || {}).value || dbState.name || "Custom Deck";
+  const name = prompt("Deck name:", cur);
   if (!name) return;
-  document.getElementById("db-deck-name").value = name.trim();
   dbState.name = name.trim();
+  const nameEl = document.getElementById("db2-deck-name");
+  if (nameEl) nameEl.value = dbState.name;
   if (dbState.editingId) {
     const deck = dbCurrentDeckObj();
     upsertCustomDeck(deck);
     showToast("Renamed");
     renderDeckChest();
   }
+  dbState.dirty = true;
+  db2SaveDraft();
+  renderDeckBuilder();
 }
 
 function dbDeleteDeck() {
@@ -4163,18 +4890,23 @@ function dbDeleteDeck() {
   if (!confirm("Delete this saved deck?")) return;
   deleteCustomDeck(dbState.editingId);
   dbState.editingId = null;
+  dbState.counts = {};
+  dbState.dirty = false;
+  db2ClearDraft();
   showToast("Deleted");
   renderDeckChest();
+  db2ShowScreen("home");
+  renderDb2Home();
 }
 
 function dbStartFromPremade() {
   const p = buildPremadeDeck(dbState.faction, dbState.size);
   dbState.counts = mainToCounts(p.main);
   dbState.name = p.name + " (Edit)";
-  document.getElementById("db-deck-name").value = dbState.name;
   dbState.editingId = null;
   dbState.dirty = true;
   renderDeckBuilder();
+  db2SaveDraft();
   showToast("Loaded premade as starting point");
 }
 
@@ -4210,10 +4942,10 @@ function dbDoImport() {
   dbState.name = res.deck.name;
   dbState.counts = mainToCounts(res.deck.main);
   dbState.editingId = null;
-  document.getElementById("db-faction").value = dbState.faction;
-  document.getElementById("db-size").value = String(dbState.size);
-  document.getElementById("db-deck-name").value = dbState.name;
-  dbSetFaction(dbState.faction);
+  dbState.dirty = true;
+  db2ShowScreen("editor");
+  renderDeckBuilder();
+  db2SaveDraft();
   showToast("Imported “" + dbState.name + "”");
 }
 
@@ -4249,6 +4981,11 @@ function setPlDeckMode(mode) {
   buildSetupPickers();
 }
 
+function setChestTab(tab) {
+  setupChestTab = tab === "premade" ? "premade" : "mine";
+  renderDeckChest();
+}
+
 function selectChestDeck(key) {
   const all = [...listPremadeDecks(), ...loadCustomDecks().map(d => ({
     key: "custom:" + d.id, kind: "custom", id: d.id, name: d.name, faction: d.faction, size: d.size, main: d.main, extra: d.extra || factionExtraIds(d.faction)
@@ -4270,7 +5007,6 @@ function selectChestDeck(key) {
   };
   setupPlFaction = hit.faction;
   setupDeckSize = hit.size;
-  // Align pack picker defaults for display if user switches modes
   const need = requiredPackCount();
   setupPlPacks = getPremadePackIds(hit.faction, hit.size).slice(0, need);
   buildSetupPickers();
@@ -4279,7 +5015,12 @@ function selectChestDeck(key) {
 function renderDeckChest() {
   const grid = document.getElementById("deck-chest-grid");
   if (!grid) return;
-  const showPremades = listPremadeDecks();
+  const tabs = document.getElementById("chest-tabs");
+  if (tabs) {
+    tabs.innerHTML = `
+      <button type="button" class="btn btn-xs ${setupChestTab === "mine" ? "btn-toggle-on" : ""}" onclick="setChestTab('mine')">My Decks</button>
+      <button type="button" class="btn btn-xs ${setupChestTab === "premade" ? "btn-toggle-on" : ""}" onclick="setChestTab('premade')">Premade</button>`;
+  }
   const customs = loadCustomDecks().map(d => ({
     key: "custom:" + d.id,
     kind: "custom",
@@ -4290,36 +5031,45 @@ function renderDeckChest() {
     main: d.main,
     extra: d.extra || factionExtraIds(d.faction)
   }));
-  const cards = [...showPremades, ...customs];
+  const cards = setupChestTab === "premade" ? listPremadeDecks() : customs;
   grid.innerHTML = cards.map(d => {
     const v = validateDeckList(d);
     const selected = setupPlChestKey === d.key;
     const illegal = !v.ok;
     const badge = d.kind === "premade" ? "premade" : "custom";
     const emb = ASSETS.emblems[d.faction] || ASSETS.emblems.Neutral;
+    const art = db2FactionArtUrl(d.faction);
+    const why = illegal ? db2ShortLegality(v, (d.main || []).length, d.size) : "";
     return `<button type="button" class="chest-card ${selected ? "selected" : ""} ${illegal ? "illegal" : ""}" ${illegal ? "disabled" : `onclick="selectChestDeck('${d.key}')"`}>
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-        <span class="badge ${badge}">${badge === "premade" ? "PREMADE" : "CUSTOM"}</span>
-        <img src="${emb}" alt="" style="width:18px;height:18px;object-fit:contain;border-radius:3px;" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+      <div class="art" style="background-image:url('${art}')"></div>
+      <div class="scrim"></div>
+      <div class="body">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <span class="badge ${badge}">${badge === "premade" ? "PREMADE" : "CUSTOM"}</span>
+          <img src="${emb}" alt="" style="width:18px;height:18px;object-fit:contain;border-radius:3px;" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <div class="title">${escapeHtml(d.name)}</div>
+        <div class="sub">${escapeHtml(FACTION_CORES[d.faction].name)} · ${d.size} cards</div>
+        ${illegal ? `<div class="why">${escapeHtml(why || "Illegal")}</div>` : ""}
       </div>
-      <div class="title">${escapeHtml(d.name)}</div>
-      <div class="sub">${escapeHtml(FACTION_CORES[d.faction].name)} • ${d.size} cards</div>
-      ${illegal ? `<div class="why">${escapeHtml(v.errors[0] || "Illegal")}</div>` : ""}
     </button>`;
-  }).join("") || `<div style="font-size:12px;color:#94a3b8;">No decks yet — open Deck Builder to create one.</div>`;
+  }).join("") || `<div style="font-size:12px;color:#94a3b8;">${setupChestTab === "mine" ? "No custom decks yet — open Deck Builder to create one." : "No premades available."}</div>`;
 
-  document.getElementById("btn-chest-mode-chest").classList.toggle("btn-toggle-on", setupPlDeckMode === "chest");
-  document.getElementById("btn-chest-mode-packs").classList.toggle("btn-toggle-on", setupPlDeckMode === "packs");
+  const btnChest = document.getElementById("btn-chest-mode-chest");
+  const btnPacks = document.getElementById("btn-chest-mode-packs");
+  if (btnChest) btnChest.classList.toggle("btn-toggle-on", setupPlDeckMode === "chest");
+  if (btnPacks) btnPacks.classList.toggle("btn-toggle-on", setupPlDeckMode === "packs");
   const note = document.getElementById("chest-selection-note");
-  if (setupPlDeckMode === "chest" && setupPlCustomDeck) {
-    note.textContent = `Selected: ${setupPlCustomDeck.name} (${setupPlCustomDeck.faction}, ${setupPlCustomDeck.size}). AI still uses premade pack decks.`;
-  } else if (setupPlDeckMode === "packs") {
-    note.textContent = "Pack Picker mode — assemble from core + selectable packs.";
-  } else {
-    note.textContent = "Pick a Premade or Custom deck from the chest (or switch to Pack Picker).";
+  if (note) {
+    if (setupPlDeckMode === "chest" && setupPlCustomDeck) {
+      note.textContent = `Selected: ${setupPlCustomDeck.name} (${setupPlCustomDeck.faction}, ${setupPlCustomDeck.size}). AI still uses premade pack decks.`;
+    } else if (setupPlDeckMode === "packs") {
+      note.textContent = "Pack Picker mode — assemble from core + selectable packs.";
+    } else {
+      note.textContent = "Pick a Premade or Custom deck from the chest (or switch to Pack Picker).";
+    }
   }
 
-  // Hide/show pack UI for player
   const plPacks = document.getElementById("pl-packs-grid");
   const presetRow = plPacks && plPacks.previousElementSibling;
   if (setupPlDeckMode === "chest") {
@@ -8375,7 +9125,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2C1 PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2C2 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -8937,7 +9687,7 @@ function runSelfCheck() {
     try { closeUiModal(true); } catch (_) {}
   }
 
-  // Pass 2C1: Deck Builder legality + premade decks + export/import round-trip
+  // Pass 2C2/2C1: Deck Builder legality + premade decks + export/import round-trip
   if (typeof validateDeckList !== "function" || typeof exportDeckCode !== "function" || typeof importDeckCode !== "function") {
     issues.push("Missing Deck Builder legality/export helpers");
   } else {
@@ -8983,21 +9733,21 @@ function runSelfCheck() {
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2C1 PASS ✓";
-    badge.title = "Pass 2C1: Deck Builder + Deck Chest; Array fire hardening from 2B3; prior 2B2 RvB/deck-size/band retained.";
+    badge.textContent = "v1.5-2C2 PASS ✓";
+    badge.title = "Pass 2C2: Polished Deck Builder UX + Deck Chest; legality/save/export from 2C1; Array fire from 2B3; prior 2B2 retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2C1 WARN";
+    badge.textContent = "v1.5-2C2 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2C1 self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2C1: Deck Builder + Deck Chest (premade/custom, localStorage, export/import codes)<br>• Legality: exact 40/50/60, maxCopies, faction+Neutral (Sentinel Forerunner-pure, no RvB), held-back/excluded blocked<br>• Soft ~50/30/20 ratio warnings + level curve; all premades legal; export↔import identical<br>• Prior 2B3: Array fire hardening — tryFire rechecks + LOCK UI + mandatory Array victory<br>• Prior 2B2: Red vs Blue Neutral pack; deck size picker; Flood/Sen band AI/pack nudges<br>• Prior 2B1: Famine duration, stalemate DRAW, Respawn cores, GY viewer<br>• Array Continuous both-Standby ticks; win at 20; never before turn 7</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2C2 self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2C2: Deck Builder UX redesign (My Decks → faction/size → art-grid editor + slim list; Deck Chest tabs)<br>• v1.5-2C1: Legality/save/export unchanged — exact 40/50/60, maxCopies, faction purity, premades, share codes<br>• Soft ~50/30/20 + curve tucked under Deck stats; short legality banner<br>• Prior 2B3: Array fire hardening — tryFire rechecks + LOCK UI + mandatory Array victory<br>• Prior 2B2: Red vs Blue Neutral pack; deck size picker; Flood/Sen band AI/pack nudges<br>• Prior 2B1: Famine duration, stalemate DRAW, Respawn cores, GY viewer<br>• Array Continuous both-Standby ticks; win at 20; never before turn 7</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2C1 System Diagnostics", html, false);
+  openUiModal("v1.5-2C2 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }

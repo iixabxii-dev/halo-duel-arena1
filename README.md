@@ -8,10 +8,11 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Version
 
-Current build: **v1.5-2C1 PASS** (Deck Builder + Deck Chest on top of 2B3 Array fire fix). Stacked on PR #11 — do not merge until owner OK.
+Current build: **v1.5-2C2 PASS** (polished Deck Builder UX on top of 2C1 legality + 2B3 Array fire fix). Stacked on PR #11 — do not merge until owner OK.
 
 ## Changelog
 
+- **v1.5-2C2** — Deck Builder UX redesign (Abraham feedback): guided My Decks → faction/size wizard → art-grid editor with slim Hearthstone-style deck list; reduced filters; Deck Chest My Decks/Premade tabs; mobile drawer. Presentation only — legality/save/export/diagnostics unchanged. Headless Chrome PASS.
 - **v1.5-2C1** — Deck Builder tab (searchable/filterable pool, live legality 40/50/60 + maxCopies + faction purity, soft ~50/30/20 + curve, localStorage save/rename/duplicate/delete, premade seed, base64 export/import). Deck Chest at duel setup (Premade + Custom; illegal decks greyed; AI stays on premade pack decks). Diagnostics: all premades legal + export/import identity. No card-stat changes. Headless Chrome PASS.
 - **v1.5-2B3** — Array alt-win hardening: centralized `tryFireHaloArray` rechecks early-20 holds as soon as turn ≥7 (Standby + turn boundaries + mid-turn advances); on-card/HUD counter with LOCK until Turn 7; mandatory Array victory modal; regression diags for human+AI tick/Index/early-hold/destroy. No ATK/DEF or Array rule changes. Headless Chrome PASS.
 - **v1.5-2B2** — Red vs Blue Neutral 10-card pack (UNSC/Covenant/Flood only; Sentinel stays Forerunner-pure); deck size picker 60 Standard / 50 & 40 Quick Play; AI matches player size; Flood Legacy `neu_emp`→`neu_armor_lock` + Flood holds EMP/biomass until Array ≥8 vs Sen + softer Spark snipe + Sen Lockdown priority vs Flood. 1000@60 + 500@40/50 matrices in handoff. Diagnostics PASS (empty).

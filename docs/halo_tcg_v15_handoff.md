@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Feature branch **`cursor/halo-tcg-2c1-deck-builder-34c1`** is **`v1.5-2C1`** (Deck Builder + Deck Chest), stacked on **`cursor/halo-tcg-2b2-rvb-decksize-34c1`** / PR #11 (`v1.5-2B3` Array fire fix + 2B2). Main has **`v1.5-2B1`** via merged PR #10. No ATK/DEF changes in 2C1. Do **not** merge unless Abraham asks.
+> **Status (repo):** Feature branch **`cursor/halo-tcg-2c1-deck-builder-34c1`** is **`v1.5-2C2`** (Deck Builder UX polish on 2C1 legality/Chest), stacked on **`cursor/halo-tcg-2b2-rvb-decksize-34c1`** / PR #11 (`v1.5-2B3` Array fire fix + 2B2). Main has **`v1.5-2B1`** via merged PR #10. No ATK/DEF or card changes in 2C2. Do **not** merge unless Abraham asks.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
