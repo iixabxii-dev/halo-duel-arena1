@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1C-1a]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 1C-1b]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -538,13 +538,13 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 1C-1a • ALPHA-NINE &amp; ORDERS</span>
+      <span class="tag">PASS 1C-1b • COVENANT RITES</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-1C1A CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-1C1B CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -644,7 +644,7 @@
           <img id="insp-img" class="card-img" referrerpolicy="no-referrer" loading="lazy" alt="">
         </div>
         <div id="insp-name">Hover or click any card</div>
-        <div id="insp-meta">Halo TCG v1.5 — Pass 1C-1a</div>
+        <div id="insp-meta">Halo TCG v1.5 — Pass 1C-1b</div>
         <div id="insp-art-tools" class="art-tools" hidden>
           <div class="art-tools-label">Card Art Override</div>
           <div class="art-tools-row">
@@ -1423,6 +1423,61 @@ const CARD_DB = {
     url: "https://www.halopedia.org/images/a/af/Reach-Concept-Autumn-Depart.jpg",
     desc: "When you take battle damage: Special Summon 1 Lv ≤ 4 UNSC monster from your Deck, then end the Battle Phase."
   },
+  // --- PASS 1C-1b: REMAINING COVENANT SPELLS & TRAPS ---
+  cov_elite_coffins: {
+    id: "cov_elite_coffins", name: "Elite Coffins", faction: "Covenant", cardType: "Spell", subType: "Normal",
+    tags: ["Covenant"],
+    url: "https://www.halopedia.org/images/2/2a/H2A_SpecOps_Sangheili.png",
+    desc: "Special Summon 1 Lv ≤ 4 Elite monster from your Deck in face-up Attack Position."
+  },
+  cov_rite_promotion: {
+    id: "cov_rite_promotion", name: "Rite of Promotion", faction: "Covenant", cardType: "Spell", subType: "Normal",
+    tags: ["Covenant"],
+    url: "https://www.halopedia.org/images/5/54/HTMCC-HR_Zealot_BXR.png",
+    desc: "Tribute 1 face-up Elite you control; Special Summon 1 Elite from your Deck whose Level is exactly 1 or 2 higher than the Tributed monster."
+  },
+  cov_mantle_arbiter: {
+    id: "cov_mantle_arbiter", name: "Mantle of the Arbiter", faction: "Covenant", cardType: "Spell", subType: "Normal",
+    tags: ["Covenant"],
+    url: "https://www.halopedia.org/images/f/fc/Blitz_Arbiter.png", crop: "crop-blitz-framed",
+    desc: "Tribute 1 face-up Elite you control; Special Summon The Arbiter from your hand, Deck, or GY."
+  },
+  cov_pink_mist: {
+    id: "cov_pink_mist", name: "Fear the Pink Mist", faction: "Covenant", cardType: "Spell", subType: "Normal",
+    tags: ["Covenant"],
+    url: "https://www.halopedia.org/images/3/3a/HR-CovenantCorvetteCannon.jpg",
+    desc: "Destroy 1 face-up opponent monster with DEF ≤ 1500, then deal 300 BURN damage."
+  },
+  cov_grunt_suicide: {
+    id: "cov_grunt_suicide", name: "Grunt Suicide Charge", faction: "Covenant", cardType: "Spell", subType: "Normal",
+    tags: ["Covenant"],
+    url: "https://www.halopedia.org/images/9/97/HW2_Blitz_Marines.png",
+    desc: "Tribute 1 face-up Grunt you control; destroy 1 face-up opponent monster with ATK ≤ 2000, then deal 400 BURN damage."
+  },
+  cov_jiralhanae_rage: {
+    id: "cov_jiralhanae_rage", name: "Jiralhanae Rage", faction: "Covenant", cardType: "Spell", subType: "Quick-Play",
+    tags: ["Covenant"],
+    url: "https://www.halopedia.org/images/9/93/H2A_Jiralhanae.png",
+    desc: "QUICK-PLAY: Target 1 face-up Brute you control; it gains +800 ATK this turn."
+  },
+  cov_swords_sanghelios: {
+    id: "cov_swords_sanghelios", name: "Swords of Sanghelios", faction: "Covenant", cardType: "Spell", subType: "Normal",
+    tags: ["Covenant"],
+    url: "https://www.halopedia.org/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
+    desc: "Target 1 face-up Elite you control; it gains +500 ATK this turn, and if it does not have DUAL-WIELD, it can equip a 2nd Weapon Equip this turn as if it had DUAL-WIELD."
+  },
+  cov_were_it_so_easy: {
+    id: "cov_were_it_so_easy", name: "Were It So Easy.", faction: "Covenant", cardType: "Trap", subType: "Normal",
+    tags: ["Covenant"],
+    url: "https://www.halopedia.org/images/f/fc/Blitz_Arbiter.png", crop: "crop-blitz-framed",
+    desc: "When an opponent's monster declares an attack while you control a face-up Elite: NEGATE the attack, and if you do, destroy the attacking monster."
+  },
+  cov_needler: {
+    id: "cov_needler", name: "Needler Supercombine", faction: "Covenant", cardType: "Trap", subType: "Normal",
+    tags: ["Covenant"],
+    url: "https://www.halopedia.org/images/a/af/H2_JackalShield_SketchIdeas_1.jpg",
+    desc: "When an opponent's monster declares an attack: Destroy the attacking monster if its ATK is ≤ 2000, then deal 300 BURN damage."
+  },
 
 };
 
@@ -1492,23 +1547,23 @@ const FACTION_PACKS = {
   Covenant: [
     {
       id: "cov_vehicles", short: "VEH", icon: "🛸", name: "Vehicles Pack",
-      desc: "Type-26 Wraith Mortars, Ghost, Banshee, Choppers, Brute Minors & Scarab",
-      cards: ["cov_brute_minor","cov_brute_minor","cov_hunters","cov_scarab","cov_ghost","cov_banshee","cov_chopper","cov_chopper","cov_wraith","cov_wraith"]
+      desc: "Wraith, Ghost, Banshee, Chopper, Brute Minors, Hunters, Scarab & Two Scarabs",
+      cards: ["cov_brute_minor","cov_brute_minor","cov_hunters","cov_scarab","cov_ghost","cov_banshee","cov_chopper","cov_wraith","cov_wraith","cov_twoscarabs"]
     },
     {
       id: "cov_weapons", short: "WPN", icon: "⚔", name: "Weapons Pack",
-      desc: "Spec Ops & Zealot Dual-Wield, Tartarus Armory, Swords & Carbines",
-      cards: ["cov_elite_specops","cov_elite_specops","cov_elite_zealot","cov_jackal_shield","cov_tartarus","cov_sword","cov_sword","cov_carbine","cov_carbine","cov_firebomb"]
+      desc: "Spec Ops, Zealot, Tartarus, Coffins, Rite, Needler & Armory gear",
+      cards: ["cov_elite_specops","cov_elite_zealot","cov_jackal_shield","cov_tartarus","cov_sword","cov_carbine","cov_firebomb","cov_elite_coffins","cov_rite_promotion","cov_needler"]
     },
     {
       id: "cov_command", short: "CMD", icon: "★", name: "Command Pack",
-      desc: "Arbiter, Prophet of Truth, Brute Chieftain, Zealot & Glassing",
-      cards: ["cov_arbiter","cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_elite_zealot","cov_schism","cov_highcharity","cov_twoscarabs","cov_glassing"]
+      desc: "Arbiter Mantle, Sanghelios, Truth, Rage, Schism & Glassing",
+      cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_schism","cov_highcharity","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_jiralhanae_rage"]
     },
     {
       id: "cov_support", short: "SUP", icon: "🛡", name: "Support Pack",
-      desc: "Drone Swarms, Jackal Shields, Grunts, Drop Ships & Ambush Traps",
-      cards: ["cov_grunts","cov_drones","cov_drones","cov_jackal_shield","cov_phantom","cov_twoscarabs","cov_lockout","cov_zanzibar","neu_bubble","neu_bubble"]
+      desc: "Pink Mist, Grunt Charge, Were It So Easy, Drones & Ambush Traps",
+      cards: ["cov_grunts","cov_drones","cov_jackal_shield","cov_phantom","cov_lockout","cov_zanzibar","cov_pink_mist","cov_grunt_suicide","cov_were_it_so_easy","neu_bubble"]
     }
   ]
 };
@@ -1965,7 +2020,8 @@ function getMonsterEquipCounts(side, monUid) {
     if (hasTag(e.st, "Vehicle")) vehicles++;
     else if (hasTag(e.st, "Weapon")) weapons++;
   }
-  return { weapons, vehicles, maxWeapons: d && d.dualWield ? 2 : 1, maxVehicles: 1 };
+  const tempDW = !!(state && mon && typeof mon.tempDualWieldTurn === "number" && mon.tempDualWieldTurn === state.turn);
+  return { weapons, vehicles, maxWeapons: d && (d.dualWield || tempDW) ? 2 : 1, maxVehicles: 1 };
 }
 
 function canEquipToMonster(side, equipCard, mon) {
@@ -3469,6 +3525,151 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     pushActionCallout("ARCHER SALVO", "Missiles Away!", `${burn} burn damage` + (stIdx !== -1 ? " and backrow destroyed." : "."), "wipe");
     renderAll(); return;
   }
+
+  // --- PASS 1C-1b COVENANT RITES ---
+  if (d.id === "cov_elite_coffins") {
+    const slot = firstEmptySlot(s.monsters);
+    const pool = s.deck.filter(c => getCardDef(c).cardType === "Monster" && hasTag(c, "Elite") && (getCardDef(c).level || 0) <= 4);
+    if (slot === -1 || pool.length === 0) return;
+    removeCard(); s.gy.push(card);
+    const picked = pool.sort((a, b) => getCardDef(b).atk - getCardDef(a).atk)[0];
+    const di = s.deck.findIndex(c => c.uid === picked.uid);
+    if (di !== -1) {
+      const sp = s.deck.splice(di, 1)[0]; shuffle(s.deck);
+      sp.pos = "ATK"; sp.faceDown = false; sp.summonTurn = state.turn; s.monsters[slot] = sp;
+      logMsg(`Elite Coffins → Special Summoned ${getCardDef(sp).name} from Deck!`, { cls: side, tag: "COFFINS", tagCls: "lt-info", isKey: true });
+      pushActionCallout("ELITE COFFINS", getCardDef(sp).name + " Deployed!", "Lv≤4 Elite Special Summoned from Deck.", "info");
+      triggerOnSummonEffects(side, sp, false);
+    }
+    renderAll(); return;
+  }
+
+  if (d.id === "cov_rite_promotion") {
+    const tributes = activeMonsters(side).filter(m => !m.faceDown && hasTag(m, "Elite"));
+    if (tributes.length === 0) return;
+    const tryPromote = async (trib) => {
+      const lv = getCardDef(trib).level || 4;
+      const pool = s.deck.filter(c => getCardDef(c).cardType === "Monster" && hasTag(c, "Elite") && [lv + 1, lv + 2].includes(getCardDef(c).level || 0));
+      const slotAfter = true;
+      if (pool.length === 0) { if (side === "player") showToast("No valid higher Elite in Deck."); return; }
+      removeCard(); s.gy.push(card);
+      const ti = state[side].monsters.findIndex(m => m && m.uid === trib.uid);
+      if (ti !== -1) await sendMonsterOffField(side, ti, "gy", false, "Rite of Promotion");
+      const slot = firstEmptySlot(s.monsters);
+      if (slot === -1) { renderAll(); return; }
+      const picked = pool.sort((a, b) => getCardDef(b).atk - getCardDef(a).atk)[0];
+      const di = s.deck.findIndex(c => c.uid === picked.uid);
+      if (di !== -1) {
+        const sp = s.deck.splice(di, 1)[0]; shuffle(s.deck);
+        sp.pos = "ATK"; sp.faceDown = false; sp.summonTurn = state.turn; s.monsters[slot] = sp;
+        logMsg(`Rite of Promotion → Tributed ${getCardDef(trib).name} to summon ${getCardDef(sp).name}!`, { cls: side, tag: "RITE", tagCls: "lt-fusion", isKey: true });
+        pushActionCallout("RITE OF PROMOTION", getCardDef(sp).name + " Ascends!", "Elite promoted from Deck.", "fusion");
+        triggerOnSummonEffects(side, sp, true);
+      }
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Rite of Promotion — Tribute Elite", tributes, tryPromote, false);
+    else await tryPromote(tributes.sort((a, b) => getCardDef(a).atk - getCardDef(b).atk)[0]);
+    return;
+  }
+
+  if (d.id === "cov_mantle_arbiter") {
+    const tributes = activeMonsters(side).filter(m => !m.faceDown && hasTag(m, "Elite") && m.id !== "cov_arbiter");
+    const pool = [...s.hand, ...s.deck, ...s.gy].filter(c => c.id === "cov_arbiter");
+    if (tributes.length === 0 || pool.length === 0 || firstEmptySlot(s.monsters) === -1 && tributes.length < 1) return;
+    const go = async (trib) => {
+      removeCard(); s.gy.push(card);
+      const ti = state[side].monsters.findIndex(m => m && m.uid === trib.uid);
+      if (ti !== -1) await sendMonsterOffField(side, ti, "gy", false, "Mantle of the Arbiter");
+      const slot = firstEmptySlot(s.monsters);
+      if (slot === -1) { renderAll(); return; }
+      let picked = pool[0];
+      let from = "hand";
+      let i = s.hand.findIndex(c => c.uid === picked.uid);
+      if (i !== -1) picked = s.hand.splice(i, 1)[0];
+      else { i = s.deck.findIndex(c => c.id === "cov_arbiter"); if (i !== -1) { picked = s.deck.splice(i, 1)[0]; shuffle(s.deck); from = "Deck"; }
+        else { i = s.gy.findIndex(c => c.id === "cov_arbiter"); if (i !== -1) { picked = s.gy.splice(i, 1)[0]; from = "GY"; } else { renderAll(); return; } } }
+      picked.pos = "ATK"; picked.faceDown = false; picked.summonTurn = state.turn; s.monsters[slot] = picked;
+      logMsg(`Mantle of the Arbiter → Tributed ${getCardDef(trib).name} to summon The Arbiter from ${from}!`, { cls: side, tag: "MANTLE", tagCls: "lt-fusion", isKey: true });
+      pushActionCallout("MANTLE", "The Arbiter Arrives!", `Special Summoned from ${from}.`, "fusion");
+      triggerOnSummonEffects(side, picked, true);
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Mantle of the Arbiter — Tribute Elite", tributes, go, false);
+    else await go(tributes[0]);
+    return;
+  }
+
+  if (d.id === "cov_pink_mist") {
+    const targets = activeMonsters(opp).filter(m => !m.faceDown && getEffectiveStats(m, opp).def <= 1500);
+    if (targets.length === 0) return;
+    const pop = async (picked) => {
+      if (canUseActiveCamo(picked)) {
+        removeCard(); tryActiveCamoNegate(opp, picked, side, card, { consumeAlreadyRemoved: true, gyCard: card });
+        if (!s.gy.some(c => c && c.uid === card.uid)) s.gy.push(card); renderAll(); return;
+      }
+      removeCard(); s.gy.push(card);
+      const ti = state[opp].monsters.findIndex(m => m && m.uid === picked.uid);
+      if (ti !== -1) await tryDestroyMonster(opp, ti, { byBattle: false, cause: "Fear the Pink Mist" });
+      dealDamage(opp, 300, "Fear the Pink Mist", true);
+      logMsg(`Fear the Pink Mist → Destroyed ${getCardDef(picked).name} + 300 burn!`, { cls: side, tag: "PINK MIST", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("PINK MIST", "Needler Storm!", `${getCardDef(picked).name} shredded.`, "wipe");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Fear the Pink Mist — DEF≤1500", targets, pop, false);
+    else await pop(targets[0]);
+    return;
+  }
+
+  if (d.id === "cov_grunt_suicide") {
+    const grunts = activeMonsters(side).filter(m => !m.faceDown && hasTag(m, "Grunt"));
+    const targets = activeMonsters(opp).filter(m => !m.faceDown && getEffectiveStats(m, opp).atk <= 2000);
+    if (grunts.length === 0 || targets.length === 0) return;
+    const go = async (grunt) => {
+      const picked = targets.sort((a, b) => getEffectiveStats(b, opp).atk - getEffectiveStats(a, opp).atk)[0];
+      removeCard(); s.gy.push(card);
+      const gi = state[side].monsters.findIndex(m => m && m.uid === grunt.uid);
+      if (gi !== -1) await sendMonsterOffField(side, gi, "gy", false, "Grunt Suicide Charge");
+      if (canUseActiveCamo(picked)) { tryActiveCamoNegate(opp, picked, side, card, { consumeAlreadyRemoved: true }); renderAll(); return; }
+      const ti = state[opp].monsters.findIndex(m => m && m.uid === picked.uid);
+      if (ti !== -1) await tryDestroyMonster(opp, ti, { byBattle: false, cause: "Grunt Suicide Charge" });
+      dealDamage(opp, 400, "Grunt Suicide Charge", true);
+      logMsg(`Grunt Suicide Charge → Sacrificed ${getCardDef(grunt).name} to destroy ${getCardDef(picked).name} + 400 burn!`, { cls: side, tag: "SUICIDE", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("SUICIDE CHARGE", "For the Covenant!", "Grunt sacrificed for a kill + burn.", "wipe");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Grunt Suicide Charge — Tribute Grunt", grunts, go, false);
+    else await go(grunts[0]);
+    return;
+  }
+
+  if (d.id === "cov_jiralhanae_rage") {
+    const targets = activeMonsters(side).filter(m => !m.faceDown && hasTag(m, "Brute"));
+    if (targets.length === 0) return;
+    const buff = (picked) => {
+      removeCard(); s.gy.push(card); picked.tempAtkMod += 800;
+      logMsg(`Jiralhanae Rage empowered ${getCardDef(picked).name} → +800 ATK this turn!`, { cls: side, tag: "RAGE", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("JIRALHANAE RAGE", getCardDef(picked).name + " Enraged!", "+800 ATK this turn.", "wipe");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Jiralhanae Rage — Buff Brute", targets, buff, false);
+    else buff(targets.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0]);
+    return;
+  }
+
+  if (d.id === "cov_swords_sanghelios") {
+    const targets = activeMonsters(side).filter(m => !m.faceDown && hasTag(m, "Elite"));
+    if (targets.length === 0) return;
+    const buff = (picked) => {
+      removeCard(); s.gy.push(card); picked.tempAtkMod += 500; picked.tempDualWieldTurn = state.turn;
+      logMsg(`Swords of Sanghelios blessed ${getCardDef(picked).name} → +500 ATK and temporary Dual-Wield this turn!`, { cls: side, tag: "SANGHELIOS", tagCls: "lt-dw", isKey: true });
+      pushActionCallout("SWORDS OF SANGHELIOS", getCardDef(picked).name + " Honored!", "+500 ATK + Dual-Wield this turn.", "fusion");
+      renderAll();
+    };
+    if (side === "player") pickCardFromList("Swords of Sanghelios — Buff Elite", targets, buff, false);
+    else buff(targets.sort((a, b) => getEffectiveStats(b, side).atk - getEffectiveStats(a, side).atk)[0]);
+    return;
+  }
 }
 
 /* ============================================================================
@@ -3506,6 +3707,8 @@ function getEligibleAttackResponses(defSide, attacker) {
   s.st.forEach((st, i) => {
     if (!st || !st.faceDown || st.setTurn >= state.turn) return;
     if (["neu_bubble", "cov_zanzibar", "unsc_im_ready"].includes(st.id)) list.push({ st, i });
+    else if (st.id === "cov_were_it_so_easy" && activeMonsters(defSide).some(m => !m.faceDown && hasTag(m, "Elite")) && !isBattleTrapImmune(attacker)) list.push({ st, i });
+    else if (st.id === "cov_needler" && !isBattleTrapImmune(attacker)) list.push({ st, i });
     else if (["unsc_bloodgulch", "cov_lockout"].includes(st.id) && !isBattleTrapImmune(attacker)) list.push({ st, i });
     else if (st.id === "unsc_bomb" && atkVal >= 2000 && !isBattleTrapImmune(attacker)) list.push({ st, i });
   });
@@ -3540,6 +3743,18 @@ async function resolveAttackResponse(defSide, respIdx, attackerSide, attackerUid
       const atk = getEffectiveStats(state[attackerSide].monsters[attIdx], attackerSide).atk;
       if (atk <= 2000) await tryDestroyMonster(attackerSide, attIdx, { byBattle: false, cause: d.name });
     }
+    return "negated";
+  }
+  if (st.id === "cov_were_it_so_easy") {
+    if (attIdx !== -1) await tryDestroyMonster(attackerSide, attIdx, { byBattle: false, cause: d.name });
+    return "negated";
+  }
+  if (st.id === "cov_needler") {
+    if (attIdx !== -1) {
+      const atk = getEffectiveStats(state[attackerSide].monsters[attIdx], attackerSide).atk;
+      if (atk <= 2000) await tryDestroyMonster(attackerSide, attIdx, { byBattle: false, cause: d.name });
+    }
+    dealDamage(attackerSide, 300, "Needler Supercombine", true);
     return "negated";
   }
   if (st.id === "cov_zanzibar") {
@@ -3670,7 +3885,7 @@ async function runAITurn(myMatchId) {
         const d = getCardDef(c);
         if (d.cardType !== "Spell") return false;
         if (d.subType === "Field") return true;
-        if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive"].includes(d.id)) return true;
+        if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive", "cov_elite_coffins", "cov_pink_mist", "cov_grunt_suicide", "cov_jiralhanae_rage", "cov_swords_sanghelios", "cov_rite_promotion", "cov_mantle_arbiter"].includes(d.id)) return true;
         if (d.id === "cov_twoscarabs" && firstEmptySlot(ai.monsters) !== -1) return true;
         if (d.id === "unsc_mac" && countMonsters("player") >= (state.difficulty === "Legendary" ? 1 : 2)) return true;
         return false;
@@ -4054,7 +4269,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-1C1A PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-1C1B PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -4298,25 +4513,36 @@ function runSelfCheck() {
   ["unsc_romeo","unsc_mickey"].forEach(id => { if (!IGNITION_LABELS[id]) issues.push("Missing Ignition for " + id); });
   if (Object.values(CARD_DB).some(d => /Tell 'Em to Make It Count/i.test(d.name))) issues.push("Held-back Tell Em present");
 
+  const C1B = ["cov_elite_coffins","cov_rite_promotion","cov_mantle_arbiter","cov_pink_mist","cov_grunt_suicide","cov_jiralhanae_rage","cov_swords_sanghelios","cov_were_it_so_easy","cov_needler"];
+  const covPackCards2 = (FACTION_PACKS.Covenant || []).flatMap(p => p.cards);
+  C1B.forEach(id => {
+    if (!CARD_DB[id]) issues.push("Missing 1C-1b card " + id);
+    else if (CARD_DB[id].faction !== "Covenant") issues.push(id + " must be Covenant");
+    if (!covPackCards2.includes(id)) issues.push(id + " missing from Covenant packs");
+  });
+  if (Object.values(CARD_DB).some(d => /Shadow of Intent/i.test(d.name))) issues.push("Held-back Shadow of Intent present");
+  // Elite ladder still intact
+  if (!(CARD_DB.cov_blue_elite.atk < CARD_DB.cov_red_elite.atk && CARD_DB.cov_red_elite.atk < CARD_DB.cov_elite_specops.atk && CARD_DB.cov_elite_specops.atk < CARD_DB.cov_elite_zealot.atk && CARD_DB.cov_elite_zealot.atk < CARD_DB.cov_honorguard.atk)) issues.push("Elite ladder broken after 1C-1b");
+
   lastDiagIssues = issues;
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-1C1A PASS ✓";
-    badge.title = "Pass 1C-1a verified: Alpha-Nine (Buck/Rookie/Romeo/Mickey/Dutch), Keyes command, Chips Dubbo, Reach/Mombasa fields, Armory/Warthog Run/Survive/Headshot/Spear/Archer, and UNSC order traps — plus all 1B-3 rules.";
+    badge.textContent = "v1.5-1C1B PASS ✓";
+    badge.title = "Pass 1C-1b verified: Elite Coffins, Rite of Promotion, Mantle of the Arbiter, Pink Mist, Grunt Suicide, Jiralhanae Rage, Swords of Sanghelios, Were It So Easy, Needler Supercombine — Shadow of Intent held back; 1C-1a retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-1C1A WARN";
+    badge.textContent = "v1.5-1C1B WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1C1A self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• Prior 1B-3 Elite ladder, Noble Six, preview fix &amp; live art retained<br>• Alpha-Nine ODSTs + Keyes command wired into UNSC packs<br>• Reach/Mombasa Fields, Armory, Warthog Run, Survive, Headshot, Spear, Archer<br>• Wake Me / I'm Ready / With a Bang / Don't Make a Promise / Winter Contingency<br>• Tell 'Em to Make It Count remains held back</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-1C1B self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• Prior 1C-1a Alpha-Nine / Keyes / Orders retained<br>• Covenant rites: Coffins, Promotion, Mantle, Pink Mist, Grunt Charge, Rage, Sanghelios<br>• Traps: Were It So Easy. &amp; Needler Supercombine<br>• Shadow of Intent remains held back • Elite ladder intact</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-1C1A System Diagnostics", html, false);
+  openUiModal("v1.5-1C1B System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
