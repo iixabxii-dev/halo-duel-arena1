@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Passes **1C-1a → 1C-2b** + art on PR #3; Phase 2A Flood/Sentinel on PR #4 (`cursor/halo-flood-sentinel-factions-34c1`). **PR #5** (`cursor/halo-tcg-balance-pass-34c1`) badge **`v1.5-2A6`**: soft-spot pass — UNSC anti-Array/Sentinel answers (no UNSC ATK/DEF bumps), Array fire window + T7 hard floor, first player draws on turn 1; 1000 games/matchup. UNSC/Covenant proposed nerfs remain **report-only**. Do **not** merge.
+> **Status (repo):** Main carries Phase 2A through **`v1.5-2A7`**. Soft-spot balance (`v1.5-2A6`) landed via PR #8; **`v1.5-2A7`** restores 1C pack seats the boot diagnostics require (Armory, Jiralhanae Rage, chaos Skulls/Legendary/LASO) without loosening checks or changing ATK/DEF/rules. UNSC/Covenant proposed nerfs remain **report-only**. Do **not** merge feature PRs unless Abraham asks.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
@@ -142,11 +142,15 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
 * **Batch runner:** `node tools/run_balance_batch.mjs --games 1000 --out tools/balance_results_tuned.json`
 * Does **not** patch playable `index.html` until Abraham approves the proposed nerf/buff list from the A/B toggles.
 
-### Phase 2A balance soft-spot pass (`v1.5-2A6` on PR #5)
+### Phase 2A balance soft-spot pass (`v1.5-2A6`, on main via PR #8)
 * **First player:** draws 1 on turn 1 (starting hand still 5; Battle Phase still blocked on turn 1).
 * **Array:** Index +4 / Maw +1 / Spark L4 1200/1900 / both-Standby ticks / win at 20; **cannot fire before turn 7**; Spark/Ark prefer Index once Array is up; Index·Maw banish; Sentinel decks Forerunner-pure.
-* **UNSC anti-Array (no monster ATK/DEF changes):** Kat pops Continuous; EMP destroys Continuous after Equips; Spartan Laser on-equip Continuous cut; Boom Headshot hits Forerunner/Sentinel DEF≤2000; EMP in Vehicles + Armory; Archer prefers Continuous; Chief + Blue Team `vsFloodBonus` (Chief also banishes Flood by battle).
-* **Covenant:** EMP seat in Support; Delta Halo also in Command (kept prior vsFlood Elite ladder / Glassing / Truth heresy).
+* **UNSC anti-Array (no monster ATK/DEF changes):** Kat pops Continuous; EMP destroys Continuous after Equips; Spartan Laser on-equip Continuous cut; Boom Headshot hits Forerunner/Sentinel DEF≤2000; EMP in Vehicles + Armory chaos; Archer prefers Continuous; Chief + Blue Team `vsFloodBonus` (Chief also banishes Flood by battle).
+* **Covenant:** EMP + Glassing + Delta Halo in chaos; Delta Halo also in Command (kept prior vsFlood Elite ladder / Glassing / Truth heresy).
+
+### Pack seat restore (`v1.5-2A7`)
+* Boot diagnostics require 1C pack membership again: `unsc_armory`; `cov_jiralhanae_rage`; chaos Legendary/LASO; UNSC chaos Tilt/Catch/Famine; Covenant chaos Cowbell/Black Eye/Mythic/Thunderstorm/Grunt Birthday; all eight Skulls somewhere in packs.
+* Kept 2A6 balance seats (EMP, Spartan Laser, Delta Halo, Glassing, Fuel Rod). Trimmed lowest-impact fillers from packs only: `unsc_kizingo`, `unsc_m6d`, `cov_spectre`, `cov_shade`, `cov_jump_brute`, `cov_skirmisher`, `cov_elite_ranger` (still in `CARD_DB`).
 
 ### Phase 2 polish (optional, later)
 1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.

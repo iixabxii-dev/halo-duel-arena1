@@ -1415,8 +1415,8 @@
   UNSC: [
     {
       id: "unsc_vehicles", short: "VEH", icon: "🚙", name: "Vehicles Pack",
-      desc: "Armor, Reach/Mombasa, Warthog Run, Overcharged EMP, Archer & Desperate Measures",
-      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","neu_emp","unsc_archer"]
+      desc: "Armor, Reach/Mombasa, Warthog Run, Armory, Overcharged EMP, Archer & Desperate Measures",
+      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_armory","unsc_reach","unsc_mombasa","unsc_warthog_run","neu_emp","unsc_archer"]
     },
     {
       id: "unsc_weapons", short: "WPN", icon: "🔫", name: "Weapons Pack",
@@ -1435,35 +1435,35 @@
     },
     {
       id: "unsc_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Magnum, Spartan Laser, Overcharged EMP, Combat Skulls, Legendary & LASO",
-      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_m6d","unsc_spartan_laser","neu_emp","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch"]
+      desc: "MA5B/SPNKR/S2, Spartan Laser, EMP, Tilt/Catch/Famine Skulls, Legendary & LASO",
+      cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_spartan_laser","neu_emp","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_famine"]
     }
   ],
   Covenant: [
     {
       id: "cov_vehicles", short: "VEH", icon: "🛸", name: "Vehicles Pack",
-      desc: "Brute Minor, Two Scarabs, Spectre/Shade, Jump Pack Brute & vehicles",
-      cards: ["cov_brute_minor","cov_twoscarabs","cov_scarab","cov_ghost","cov_banshee","cov_chopper","cov_wraith","cov_spectre","cov_shade","cov_jump_brute"]
+      desc: "Brute Minor, Two Scarabs, vehicles, Grunt Heavy, Drone Leader & Brute Stalker",
+      cards: ["cov_brute_minor","cov_twoscarabs","cov_scarab","cov_ghost","cov_banshee","cov_chopper","cov_wraith","cov_grunt_heavy","cov_drone_leader","cov_brute_stalker"]
     },
     {
       id: "cov_weapons", short: "WPN", icon: "⚔", name: "Weapons Pack",
-      desc: "Spec Ops, Ultra, Zealot, Tartarus, Coffins, Rite, Plasma & Needler",
+      desc: "Spec Ops, Ultra, Zealot, Jackal Shield, Tartarus, Coffins, Rite, Plasma, Fuel Rod & Needler",
       cards: ["cov_elite_specops","cov_elite_ultra","cov_elite_zealot","cov_jackal_shield","cov_tartarus","cov_elite_coffins","cov_rite_promotion","cov_plasma_rifle","cov_fuel_rod","cov_needler"]
     },
     {
       id: "cov_command", short: "CMD", icon: "★", name: "Command Pack",
-      desc: "Prophets, Chieftain, Mantle, Glassing Protocol & Sanghelios rites",
+      desc: "Prophets, Chieftain, Mantle, Glassing Protocol, Sanghelios rites & Delta Halo",
       cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_delta_halo"]
     },
     {
       id: "cov_support", short: "SUP", icon: "🛡", name: "Support Pack",
-      desc: "Drones, Engineer, Skirmisher, Ranger, Stalker, EMP & finishers",
-      cards: ["cov_drones","cov_skirmisher","cov_engineer","cov_drone_leader","cov_grunt_heavy","cov_brute_stalker","cov_elite_ranger","cov_pink_mist","cov_grunt_suicide","neu_emp"]
+      desc: "Drones, Engineer, Jiralhanae Rage, Were It So Easy, Gravity Hammer, Camo, Overload & Killtacular",
+      cards: ["cov_drones","cov_engineer","cov_pink_mist","cov_grunt_suicide","cov_jiralhanae_rage","cov_were_it_so_easy","cov_grav_hammer","neu_active_camo","neu_plasma_overload","neu_killtacular"]
     },
     {
       id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Gravity Hammer, EMP/Plasma overload, Glassing, Were It So Easy, Delta Halo vs Flood/stall",
-      cards: ["cov_grav_hammer","neu_active_camo","neu_legendary","neu_emp","neu_plasma_overload","cov_glassing","cov_were_it_so_easy","cov_delta_halo","neu_skull_mythic","neu_killtacular"]
+      desc: "Legendary + LASO, Cowbell/Black Eye/Mythic/Thunderstorm/Grunt Birthday Skulls, EMP, Glassing & Delta Halo",
+      cards: ["neu_legendary","neu_laso","neu_skull_cowbell","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","neu_emp","cov_glassing","cov_delta_halo"]
     }
   ],
   Flood: [
@@ -1527,5 +1527,5 @@
   Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
   Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
 };
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A6' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A7' };
 });
