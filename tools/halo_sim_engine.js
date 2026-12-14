@@ -24,25 +24,51 @@
     return db;
   }
 
-  function packTrios(FACTION_PACKS, faction) {
-    const packs = (FACTION_PACKS[faction] || []).map(p => p.id);
+  function packCombos(packIds, n) {
     const out = [];
-    for (let i = 0; i < packs.length; i++)
-      for (let j = i + 1; j < packs.length; j++)
-        for (let k = j + 1; k < packs.length; k++)
-          out.push([packs[i], packs[j], packs[k]]);
+    const rec = (start, acc) => {
+      if (acc.length === n) { out.push(acc.slice()); return; }
+      for (let i = start; i < packIds.length; i++) { acc.push(packIds[i]); rec(i + 1, acc); acc.pop(); }
+    };
+    rec(0, []);
     return out;
   }
 
-  function assemble60(FACTION_CORES, FACTION_PACKS, faction, packIds) {
+  function packListFor(data, faction) {
+    if (typeof data.getFactionPackList === "function") return data.getFactionPackList(faction);
+    const base = (data.FACTION_PACKS[faction] || []).slice();
+    if (faction !== "Sentinel" && data.RVB_PACK && !base.some(p => p.id === "neu_rvb")) base.push(data.RVB_PACK);
+    return base;
+  }
+
+  function packTrios(FACTION_PACKS, faction, data) {
+    const packs = (data ? packListFor(data, faction) : (FACTION_PACKS[faction] || [])).map(p => p.id);
+    return packCombos(packs, 3);
+  }
+
+  function packPicks(data, faction, deckSize) {
+    const preset = (data.DECK_SIZE_PRESETS && data.DECK_SIZE_PRESETS[deckSize]) || { packs: 3, coreKey: "main", coreLen: 30 };
+    const packs = packListFor(data, faction).map(p => p.id);
+    return packCombos(packs, preset.packs);
+  }
+
+  function assemble60(FACTION_CORES, FACTION_PACKS, faction, packIds, data, deckSize) {
+    return assembleDeck(FACTION_CORES, FACTION_PACKS, faction, packIds, data, deckSize || 60);
+  }
+
+  function assembleDeck(FACTION_CORES, FACTION_PACKS, faction, packIds, data, deckSize) {
+    const size = deckSize || 60;
+    const preset = (data && data.DECK_SIZE_PRESETS && data.DECK_SIZE_PRESETS[size]) || { packs: 3, coreKey: "main", coreLen: 30 };
     const core = FACTION_CORES[faction];
-    const all = FACTION_PACKS[faction] || [];
+    const all = data ? packListFor(data, faction) : (FACTION_PACKS[faction] || []);
     const picked = packIds.map(id => all.find(p => p.id === id)).filter(Boolean);
-    if (!core || picked.length !== 3) throw new Error("bad deck " + faction);
+    if (!core || picked.length !== preset.packs) throw new Error("bad deck " + faction + " size=" + size);
+    const coreCards = (core[preset.coreKey] || core.main).slice();
     return {
-      main: [...core.main, ...picked.flatMap(p => p.cards)],
+      main: [...coreCards, ...picked.flatMap(p => p.cards)],
       extra: [...(core.extra || [])],
       packIds: packIds.slice(),
+      deckSize: size,
       shortTag: picked.map(p => p.short).join(" • ")
     };
   }
@@ -240,23 +266,28 @@
     const { CARD_DB, FACTION_CORES, FACTION_PACKS } = data;
     const db = opts.db || CARD_DB;
     const rnd = mulberry32(opts.seed >>> 0);
-    const pl = assemble60(FACTION_CORES, FACTION_PACKS, opts.plFaction, opts.plPacks);
-    const ai = assemble60(FACTION_CORES, FACTION_PACKS, opts.aiFaction, opts.aiPacks);
+    const deckSize = opts.deckSize || 60;
+    const pl = assembleDeck(FACTION_CORES, FACTION_PACKS, opts.plFaction, opts.plPacks, data, deckSize);
+    const ai = assembleDeck(FACTION_CORES, FACTION_PACKS, opts.aiFaction, opts.aiPacks, data, deckSize);
     let uid = 1;
     const state = {
       turn: 1, active: opts.first || "player", phase: "MP1", gameOver: false,
       winner: null, winReason: null, first: opts.first || "player",
-      field: null, fieldOwner: null,
+      field: null, fieldOwner: null, deckSize,
+      sheilaUsedThisDuel: false, noAttacksUntilEndPhaseOf: null,
       stalemateIdleTurns: 0, _activityThisTurn: false,
       log: opts.recordLog ? [] : null,
       telemetry: {
         played: {}, banished: 0, destroyed: 0, tokensSpawned: 0, infestations: 0,
         bossSummons: 0, tributes: 0, fusions: 0, arrayWin: false, arrayTurn: null,
-        t1Brick: { player: false, ai: false }, stalemateDraw: false
+        t1Brick: { player: false, ai: false }, stalemateDraw: false, deckOut: false,
+        rvbInPl: false, rvbInAi: false
       },
       player: sideState("player", opts.plFaction, pl, db, rnd, () => uid++),
       ai: sideState("ai", opts.aiFaction, ai, db, rnd, () => uid++)
     };
+    state.telemetry.rvbInPl = (opts.plPacks || []).includes("neu_rvb");
+    state.telemetry.rvbInAi = (opts.aiPacks || []).includes("neu_rvb");
     // opening hands: both 5 for parity sims (Normal AI); legendary uses 6 for second — keep both 5 unless opts
     const handPl = opts.handSizePlayer || 5;
     const handAi = opts.handSizeAi || 5;
@@ -321,6 +352,7 @@
     let drew = 0;
     for (let i = 0; i < n; i++) {
       if (state[side].deck.length === 0) {
+        if (state.telemetry) state.telemetry.deckOut = true;
         end(state, opp(side), "deck_out");
         return;
       }
@@ -425,6 +457,10 @@
     if (d.id === "sen_enforcer" && state.field) def += 400;
     if (equipsFor(state, side, mon.uid).some(e => e.st.id === "sen_lure")) def += 300;
     if (equipsFor(state, side, mon.uid).some(e => e.st.id === "sen_beam")) { atk += 300; def += 400; }
+    if (equipsFor(state, side, mon.uid).some(e => e.st.id === "neu_rvb_tucker_sword")) { atk += 500; piercing = true; }
+    if (equipsFor(state, side, mon.uid).some(e => e.st.id === "neu_rvb_sheila")) atk += 500;
+    if (equipsFor(state, side, mon.uid).some(e => e.st.id === "neu_rvb_grifball")) atk += 400;
+    if (mon.texAtkPenaltyUntil != null && state.turn <= mon.texAtkPenaltyUntil) atk -= 500;
     if (state.field) {
       const f = state.field.id;
       if (f === "fld_library" && hasTag(db, mon, "Flood")) atk += 300;
@@ -480,6 +516,16 @@
     if (!equip || !mon || mon.faceDown) return false;
     const d = defOf(db, equip);
     if (d._simDisabled) return false;
+    if (d.minEquipLevel && (defOf(db, mon).level || 0) < d.minEquipLevel) return false;
+    // Curse equips target opponent monsters
+    if (d.equipToOpponent || d.curseEquip) {
+      if (mon.owner === side) return false;
+      // mon.owner may be unset — infer from board
+      const onSelf = state[side].monsters.some(m => m && m.uid === mon.uid);
+      if (onSelf) return false;
+      return !equipsFor(state, opp(side), mon.uid).some(e => e.st.id === equip.id)
+        && !equipsFor(state, side, mon.uid).some(e => e.st.id === equip.id);
+    }
     const eqs = equipsFor(state, side, mon.uid);
     let w = 0, v = 0;
     for (const e of eqs) {
@@ -489,6 +535,7 @@
     const maxW = defOf(db, mon).dualWield ? 2 : 1;
     if (hasTag(db, equip, "Vehicle")) return v < 1;
     if (hasTag(db, equip, "Weapon")) return w < maxW;
+    if (d.grifball || d.tauntEquip) return true;
     return eqs.length < 2;
   }
 
@@ -871,7 +918,11 @@
   function tryBattleTrap(state, db, defSide, atkMon) {
     const out = { endBp: false, destroyedAtk: false, atkMul: 1 };
     const slots = state[defSide].st;
-    const preference = ["sen_valhalla", "neu_bubble", "sen_sandtrap", "sen_lockdown", "sen_guardian", "neu_armor_lock", "unsc_im_ready", "cov_zanzibar"];
+    const vsFloodAtk = hasTag(db, atkMon, "Flood") || factionOf(state, opp(defSide)) === "Flood";
+    // v1.5-2B2: Why Are We Here? Continuous attack lock; Lockdown jumps ahead vs Flood
+    const preference = vsFloodAtk
+      ? ["neu_rvb_why_here", "sen_lockdown", "sen_valhalla", "neu_bubble", "sen_sandtrap", "sen_guardian", "neu_armor_lock", "unsc_im_ready", "cov_zanzibar"]
+      : ["neu_rvb_why_here", "sen_valhalla", "neu_bubble", "sen_sandtrap", "sen_lockdown", "sen_guardian", "neu_armor_lock", "unsc_im_ready", "cov_zanzibar"];
     let pick = -1;
     for (const id of preference) {
       pick = slots.findIndex(st => st && st.faceDown && st.id === id && (st.setTurn == null || st.setTurn < state.turn));
@@ -879,6 +930,15 @@
     }
     if (pick < 0) return out;
     const st = slots[pick];
+    // Why Are We Here? stays on field (Continuous) until controller's next End Phase
+    if (st.id === "neu_rvb_why_here") {
+      st.faceDown = false;
+      state.noAttacksUntilEndPhaseOf = defSide;
+      state.telemetry.played[st.id] = (state.telemetry.played[st.id] || 0) + 1;
+      log(state, `${defSide} trap why_here lock`);
+      out.endBp = true;
+      return out;
+    }
     slots[pick] = null;
     st.faceDown = false;
     state[defSide].gy.push(st);
@@ -903,13 +963,17 @@
   function battle(state, db, side, atkMon, targetMon) {
     if (state.gameOver) return;
     if (state.bpEndedTurn === state.turn) return;
+    if (state.noAttacksUntilEndPhaseOf) return; // Why Are We Here? global attack lock
     if (atkMon.summonTurn === state.turn && state.turn === 1) return; // no attack T1 handled outside
     {
       const aDefGate = defOf(db, atkMon);
       // Elite Ranger: cannot attack the turn it is Normal Summoned (jetpack/EVA settle)
       if ((aDefGate.noAttackOnSummonTurn || atkMon.id === "cov_elite_ranger") && atkMon.summonTurn === state.turn) return;
+      // Church's Sniper Rifle curse
+      if (equipsFor(state, side, atkMon.uid).some(e => e.st.id === "neu_rvb_church_rifle")) return;
     }
-    if (atkMon.attacksThisTurn >= 1) return;
+    if (atkMon.attacksThisTurn >= 1 && !(defOf(db, atkMon).multiAttackAll || atkMon.id === "neu_rvb_tex")) return;
+    if ((defOf(db, atkMon).multiAttackAll || atkMon.id === "neu_rvb_tex") && atkMon.attacksThisTurn >= Math.max(1, mons(state, opp(side)).length)) return;
     atkMon.attacksThisTurn++;
     noteActivity(state);
     // Battle traps on declaration (defending side)
@@ -1295,10 +1359,13 @@
       }
     }
     // Flood: prioritize EMP / Spore / Overload vs Array; Biomass ignition shorts Continuous
+    // v1.5-2B2: vs Sentinel, hold until Array counters ≥8
     if (factionOf(state, side) === "Flood") {
       const stSlots = state[opp(side)].st;
       const oppHasCont = stSlots.some(st => st && !st.faceDown && (st.id === "sen_array" || defOf(db, st).subType === "Continuous"));
-      if (oppHasCont) {
+      const arr = findArray(state, opp(side));
+      const vsSenHold = factionOf(state, opp(side)) === "Sentinel" && arr && (arr.arrayCounters || 0) < 8;
+      if (oppHasCont && !vsSenHold) {
         for (const id of ["neu_emp", "fld_spore", "neu_plasma_overload"]) {
           const i = state[side].hand.findIndex(c => c.id === id);
           if (i >= 0 && trySimpleSpell(state, db, side, i)) spells++;
@@ -1410,9 +1477,23 @@
         const c = state[side].hand[i];
         const d = defOf(db, c);
         if (!d || d.subType !== "Equip") continue;
-        const targets = mons(state, side).filter(m => canEquip(state, db, side, c, m));
+        const curse = !!(d.equipToOpponent || d.curseEquip);
+        let targets = curse
+          ? mons(state, opp(side)).filter(m => canEquip(state, db, side, c, m))
+          : mons(state, side).filter(m => canEquip(state, db, side, c, m));
         if (!targets.length) continue;
-        targets.sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+        if (c.id === "neu_rvb_church_rifle") {
+          targets = [
+            targets.find(m => m.id === "sen_spark"),
+            targets.find(m => m.id === "sen_enforcer"),
+            ...targets.sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0))
+          ].filter(Boolean);
+          // unique
+          const seen = new Set();
+          targets = targets.filter(m => { if (seen.has(m.uid)) return false; seen.add(m.uid); return true; });
+        } else {
+          targets.sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+        }
         if (playEquip(state, db, side, i, targets[0])) { played = true; break; }
       }
       if (!played) break;
@@ -1423,21 +1504,31 @@
     if (state.turn > 1) {
       state.phase = "BP";
       for (const attacker of mons(state, side).slice()) {
-        if (state.gameOver) break;
+        if (state.gameOver || state.noAttacksUntilEndPhaseOf) break;
         if (!state[side].monsters.some(m => m && m.uid === attacker.uid)) continue;
-        const enemies = mons(state, opp(side));
-        if (!enemies.length) { battle(state, db, side, attacker, null); continue; }
-        const myAtk = effStats(state, db, attacker, side, true, null).atk;
-        const killable = enemies.filter(pm => {
-          const st = effStats(state, db, pm, opp(side), false, attacker);
-          const val = pm.pos === "DEF" ? st.def : st.atk;
-          return myAtk > val;
-        }).sort((a, b) => {
-          const floodVsSen = factionOf(state, side) === "Flood" && factionOf(state, opp(side)) === "Sentinel";
-          const score = (m) => (m.id === "sen_spark" ? (floodVsSen ? 12000 : 5000) : 0) + (m.id === "sen_enforcer" ? (floodVsSen ? 2000 : 800) : 0) + (defOf(db, m).atk || 0);
-          return score(b) - score(a);
-        });
-        if (killable.length) battle(state, db, side, attacker, killable[0]);
+        const isTex = attacker.id === "neu_rvb_tex" || !!(defOf(db, attacker).multiAttackAll);
+        let sweeps = 0;
+        while (sweeps < (isTex ? 5 : 1)) {
+          sweeps++;
+          if (state.gameOver || state.noAttacksUntilEndPhaseOf) break;
+          if (!state[side].monsters.some(m => m && m.uid === attacker.uid)) break;
+          const enemies = mons(state, opp(side));
+          if (!enemies.length) { battle(state, db, side, attacker, null); break; }
+          const myAtk = effStats(state, db, attacker, side, true, null).atk;
+          const killable = enemies.filter(pm => {
+            const st = effStats(state, db, pm, opp(side), false, attacker);
+            const val = pm.pos === "DEF" ? st.def : st.atk;
+            return myAtk > val;
+          }).sort((a, b) => {
+            const floodVsSen = factionOf(state, side) === "Flood" && factionOf(state, opp(side)) === "Sentinel";
+            // v1.5-2B2: soften Spark sniping so Array race can breathe
+            const score = (m) => (m.id === "sen_spark" ? (floodVsSen ? 5500 : 5000) : 0) + (m.id === "sen_enforcer" ? (floodVsSen ? 1200 : 800) : 0) + (defOf(db, m).atk || 0);
+            return score(b) - score(a);
+          });
+          if (!killable.length) break;
+          battle(state, db, side, attacker, killable[0]);
+          if (!isTex) break;
+        }
       }
     }
   }
@@ -1466,6 +1557,17 @@
       if (state.gameOver) break;
       aiTurn(state, db, state.active);
       if (state.gameOver) break;
+      // Why Are We Here?: unlock + destroy on controller's End Phase
+      if (state.noAttacksUntilEndPhaseOf === state.active) {
+        const wi = state[state.active].st.findIndex(st => st && !st.faceDown && st.id === "neu_rvb_why_here");
+        if (wi >= 0) {
+          const gone = state[state.active].st[wi];
+          state[state.active].st[wi] = null;
+          state[state.active].gy.push(gone);
+        }
+        state.noAttacksUntilEndPhaseOf = null;
+        log(state, "why_here faded");
+      }
       // Stalemate: 10 consecutive turns with no draw / attack / LP change → DRAW
       if (!state._activityThisTurn) {
         state.stalemateIdleTurns = (state.stalemateIdleTurns || 0) + 1;
@@ -1493,6 +1595,7 @@
     const db = applyPatches(data.CARD_DB, patches);
     const factions = config.factions || ["UNSC", "Covenant", "Flood", "Sentinel"];
     const gamesPerMatchup = config.gamesPerMatchup || 50;
+    const deckSize = config.deckSize || 60;
     const recordLogs = config.recordLogs || 0;
     const matrix = {};
     const firstWins = { first: 0, second: 0, games: 0 };
@@ -1505,6 +1608,8 @@
     const arrayPlanSamples = [];
     const logs = [];
     let stalemateDraws = 0;
+    let deckOuts = 0;
+    const rvbStats = { withPickGames: 0, withPickWins: 0, withoutPickGames: 0, withoutPickWins: 0, playedGames: 0, playedWins: 0 };
     let seed = config.seed || 1;
     let total = 0;
 
@@ -1513,18 +1618,18 @@
       for (const af of factions) matrix[pf][af] = { wins: 0, losses: 0, games: 0, turns: 0 };
     }
 
-    const trios = {};
-    for (const f of factions) trios[f] = packTrios(data.FACTION_PACKS, f);
+    const picks = {};
+    for (const f of factions) picks[f] = packPicks(data, f, deckSize);
 
     for (const pf of factions) {
       for (const af of factions) {
         for (let g = 0; g < gamesPerMatchup; g++) {
-          const plPacks = trios[pf][g % trios[pf].length];
-          const aiPacks = trios[af][(g * 3) % trios[af].length];
+          const plPacks = picks[pf][g % picks[pf].length];
+          const aiPacks = picks[af][(g * 3) % picks[af].length];
           const first = (g % 2 === 0) ? "player" : "ai";
           const st = runGame({ ...data, CARD_DB: db }, {
             plFaction: pf, aiFaction: af, plPacks, aiPacks, first,
-            seed: seed++, patches: [], db,
+            seed: seed++, patches: [], db, deckSize,
             recordLog: logs.length < recordLogs
           });
           total++;
@@ -1541,20 +1646,36 @@
           if (st.winner === "player") cell.wins++;
           else if (st.winner === "ai") cell.losses++;
           if (st.winReason === "stalemate_draw" || st.telemetry.stalemateDraw) stalemateDraws++;
+          if (st.winReason === "deck_out" || st.telemetry.deckOut) deckOuts++;
+
+          const plHasRvb = (plPacks || []).includes("neu_rvb");
+          const playerWon = st.winner === "player";
+          if (pf !== "Sentinel") {
+            if (plHasRvb) {
+              rvbStats.withPickGames++;
+              if (playerWon) rvbStats.withPickWins++;
+            } else {
+              rvbStats.withoutPickGames++;
+              if (playerWon) rvbStats.withoutPickWins++;
+            }
+          }
+          const rvbPlayed = Object.keys(st.telemetry.played || {}).some(id => id.startsWith("neu_rvb_"));
+          if (rvbPlayed && plHasRvb) {
+            rvbStats.playedGames++;
+            if (playerWon) rvbStats.playedWins++;
+          }
 
           // card impact
           const deckIds = new Set([
-            ...assemble60(data.FACTION_CORES, data.FACTION_PACKS, pf, plPacks).main,
-            ...assemble60(data.FACTION_CORES, data.FACTION_PACKS, af, aiPacks).main
+            ...assembleDeck(data.FACTION_CORES, data.FACTION_PACKS, pf, plPacks, data, deckSize).main,
+            ...assembleDeck(data.FACTION_CORES, data.FACTION_PACKS, af, aiPacks, data, deckSize).main
           ]);
           const played = st.telemetry.played;
-          const playerWon = st.winner === "player";
           for (const id of deckIds) {
             if (!cardGames[id]) cardGames[id] = { baselineGames: 0, baselineWins: 0, playedGames: 0, playedWins: 0 };
             cardGames[id].baselineGames++;
-            // baseline from perspective of player faction owning the card copies — approximate: if card in player deck
           }
-          const plDeck = new Set(assemble60(data.FACTION_CORES, data.FACTION_PACKS, pf, plPacks).main);
+          const plDeck = new Set(assembleDeck(data.FACTION_CORES, data.FACTION_PACKS, pf, plPacks, data, deckSize).main);
           for (const id of plDeck) {
             if (!cardGames[id]) cardGames[id] = { baselineGames: 0, baselineWins: 0, playedGames: 0, playedWins: 0 };
             cardGames[id].baselineGames++;
@@ -1633,6 +1754,7 @@
 
     return {
       totalGames: total,
+      deckSize,
       patchesOn: !!config.patchesOn,
       patches,
       winMatrix,
@@ -1644,6 +1766,18 @@
       arrayEarliestFire: arrayStats.earliest,
       stalemateDrawRate: total ? stalemateDraws / total : 0,
       stalemateDraws,
+      deckOutRate: total ? deckOuts / total : 0,
+      deckOuts,
+      rvbImpact: {
+        pickRate: (rvbStats.withPickGames + rvbStats.withoutPickGames)
+          ? rvbStats.withPickGames / (rvbStats.withPickGames + rvbStats.withoutPickGames) : 0,
+        wrWithPick: rvbStats.withPickGames ? rvbStats.withPickWins / rvbStats.withPickGames : null,
+        wrWithoutPick: rvbStats.withoutPickGames ? rvbStats.withoutPickWins / rvbStats.withoutPickGames : null,
+        wrWhenPlayed: rvbStats.playedGames ? rvbStats.playedWins / rvbStats.playedGames : null,
+        withPickGames: rvbStats.withPickGames,
+        withoutPickGames: rvbStats.withoutPickGames,
+        playedGames: rvbStats.playedGames
+      },
       sentinelWinBreakdown: sentinelWins,
       floodStats,
       impactTop: impact.slice(0, 25),
@@ -1655,7 +1789,7 @@
   }
 
   return {
-    applyPatches, packTrios, assemble60, hypGeom, hypAtLeast, analyzeOpening,
-    guardrailAudit, runGame, runBatch, mulberry32, requiredTributes
+    applyPatches, packTrios, packPicks, packCombos, assemble60, assembleDeck, hypGeom, hypAtLeast, analyzeOpening,
+    guardrailAudit, runGame, runBatch, mulberry32, requiredTributes, packListFor
   };
 });

@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Feature branch **`cursor/halo-tcg-2b1-famine-respawn-gy-34c1`** is **`v1.5-2B1`** (Famine duration + stalemate DRAW, Respawn in all cores, GY viewer). Main holds **`v1.5-2A9`** via PR #9. No Flood/UNSC/Sentinel ATK/DEF or Array rule changes; Honor Guard 2550 / Spec Ops 2100 / Elite ladder intact. Do **not** merge unless Abraham asks.
+> **Status (repo):** Feature branch **`cursor/halo-tcg-2b2-rvb-decksize-34c1`** is **`v1.5-2B2`** (RvB Neutral pack + 40/50/60 decks + light band fixes), stacked on **`cursor/halo-tcg-2b1-famine-respawn-gy-34c1`** / PR #10. Main holds **`v1.5-2A9`** via PR #9. No ATK/DEF changes to existing cards; Honor Guard 2550 / Spec Ops 2100 / Elite ladder intact. Do **not** merge PR #10 or #11 unless Abraham asks.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
@@ -198,6 +198,24 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
 
   2A9 refs: UNSC 49.9/47.4/46.2/48.3 · Cov 50.8/51.0/49.6/46.5 · Flood 53.5/48.3/49.6/51.4 · Sen 50.6/51.4/47.2/51.4.
   Array alt-win **23.9%**, avg fire **T12.7**, earliest **T7**, P1 WR **53.8%**, stalemate DRAW rate **0%** (0/16000). Headless Chrome: **PASS ✓**, empty issues.
+
+### Red vs Blue + deck sizes + band (`v1.5-2B2` — stacked on #10; do not merge yet)
+* **Red vs Blue Neutral pack** (`neu_rvb`, 10 cards): draftable by **UNSC / Covenant / Flood only** (Sentinel stays 100% Forerunner). Cards: Looks More Like a Puma; Worst Throw Ever; Church's Sniper Rifle (curse); Church – Alpha Ghost; Caboose – Friendly Fire (L4 1900/1000); Tucker's Energy Sword; Sheila (M808V, Vehicle, OPD destroy); Agent Texas (L6 2450/2000, under Chief); Why Are We Here? (Continuous attack lock); Grifball. Alternates held: It's Not Pink…, Grifball Court.
+* **Deck size picker:** **60** Standard = 30 main core + **3** packs; **50** Quick = 30 main + **2** packs; **40** Quick = **20** quick core + **2** packs. Keeps ~50/30/20 type ratios intent, max-copies, faction purity, all combos valid. Deck-out still loses. AI uses the same size the player chose. Diagnostics validate all three sizes.
+* **Light non-stat band (vs 2B1 Sen/Flood 43.8 & Cov/Sen 45.7):** Flood Legacy pack `neu_emp`→`neu_armor_lock`; Flood AI holds EMP/biomass until Array counters ≥8 vs Sentinel; Flood Spark snipe softened in sim; Sentinel Lockdown trap priority vs Flood; Cov Truth/Ranger summon bias kept. No ATK/DEF changes.
+* **1000/matchup @60 (seed 42, RvB in UNSC/Cov/Flood pack rotation):**
+
+  | | UNSC | Cov | Flood | Sen |
+  |---|---:|---:|---:|---:|
+  | **UNSC** | 49.9 | 47.4 | 47.4 | 48.2 |
+  | **Cov** | 53.1 | 52.7 | 49.5 | **46.1** |
+  | **Flood** | 54.5 | 47.9 | 50.2 | **50.9** |
+  | **Sen** | 50.3 | 55.7 | **46.9** | 51.4 |
+
+  Array alt-win **24.4%**, avg fire **T12.7**, earliest **T7**, P1 WR **54.0%**, deck-out **0%**, stalemate **0%**. RvB pick rate **50%** among non-Sen seats; WR with pick **51.3%** vs without **48.3%**; when an RvB card is played **52.1%**.
+* **500/matchup @50:** Sen/Flood **50.6**, Flood/Sen **47.2**, Cov/Sen **40.8**; Array **26.7%** T12.2 T7; P1 **54.1%**; deck-out **0.30%**; RvB pick **33.2%**, WR with/without **51.6/48.7**.
+* **500/matchup @40:** Sen/Flood **40.2**, Flood/Sen **50.4**, Cov/Sen **48.2**; Array **23.5%** T13.2 T7; P1 **53.2%**; deck-out **1.63%**; RvB pick **33.2%**, WR with/without **54.8/49.2**.
+* Headless Chrome: **v1.5-2B2 PASS ✓**, empty issues. Screenshots: `/opt/cursor/artifacts/diag_pass_2b2.png`, `rvb_pack_picker_2b2.png`, `rvb_card_tex_2b2.png`.
 
 ### Phase 2 polish (optional, later)
 1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.

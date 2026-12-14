@@ -1,0 +1,4239 @@
+{
+  "meta": {
+    "gamesPerMatchup": 500,
+    "seed": 42,
+    "deckSize": 40,
+    "badge": "v1.5-2B2",
+    "note": "v1.5-2B2: Red vs Blue Neutral pack (UNSC/Cov/Flood); selectable 40/50/60 decks; light Sen/Flood & Cov/Sen AI band fixes (Flood holds EMP/biomass until Array≥6; Sen Lockdown priority vs Flood). No ATK/DEF changes.",
+    "v13eTargets": {
+      "arrayAccessFirst": 0.427,
+      "arrayAccessSecond": 0.493,
+      "arrayAccessT3First": 0.552,
+      "arrayAccessT3Second": 0.607,
+      "firingWindow": "turns 7-9 (~51% parity)"
+    }
+  },
+  "guardrails": {
+    "issues": [
+      {
+        "rule": "lv4_1900_cap",
+        "id": "cov_red_elite",
+        "name": "Red Elite",
+        "atk": 1950,
+        "note": "Drawback-free Level 4 ATK > 1900"
+      },
+      {
+        "rule": "1tribute_band",
+        "id": "cov_honorguard",
+        "name": "Honor Guard",
+        "atk": 2550,
+        "level": 6,
+        "note": "1-tribute band target 2100-2450"
+      },
+      {
+        "rule": "2800_ace_ceiling",
+        "id": "cov_scarab",
+        "name": "Type-47 Scarab",
+        "atk": 3000,
+        "note": "Only Chief&Cortana / Arbiter&Shipmaster / Gravemind(apex) may exceed 2800"
+      },
+      {
+        "rule": "lv4_1900_cap_soft",
+        "id": "cov_elite_specops",
+        "name": "Elite Spec Ops",
+        "atk": 2100,
+        "note": "Level 4 >1900 but desc may include drawback — review"
+      },
+      {
+        "rule": "2800_ace_ceiling",
+        "id": "cov_scarab_token",
+        "name": "Scarab Token",
+        "atk": 3000,
+        "note": "Only Chief&Cortana / Arbiter&Shipmaster / Gravemind(apex) may exceed 2800"
+      },
+      {
+        "rule": "lv4_1900_cap_soft",
+        "id": "cov_elite_ranger",
+        "name": "Elite Ranger",
+        "atk": 2050,
+        "note": "Level 4 >1900 but desc may include drawback — review"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "UNSC",
+        "packs": "unsc_vehicles+unsc_weapons+unsc_command",
+        "value": 0.067,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "UNSC",
+        "packs": "unsc_vehicles+unsc_weapons+unsc_chaos",
+        "value": 0.55,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "UNSC",
+        "packs": "unsc_vehicles+unsc_weapons+unsc_chaos",
+        "value": 0.067,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "UNSC",
+        "packs": "unsc_vehicles+unsc_command+unsc_chaos",
+        "value": 0.5,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "UNSC",
+        "packs": "unsc_vehicles+unsc_command+unsc_chaos",
+        "value": 0.067,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "UNSC",
+        "packs": "unsc_vehicles+unsc_support+unsc_chaos",
+        "value": 0.35,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "UNSC",
+        "packs": "unsc_vehicles+unsc_support+unsc_chaos",
+        "value": 0.5,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "UNSC",
+        "packs": "unsc_weapons+unsc_command+unsc_chaos",
+        "value": 0.433,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "UNSC",
+        "packs": "unsc_weapons+unsc_command+unsc_chaos",
+        "value": 0.067,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "UNSC",
+        "packs": "unsc_weapons+unsc_support+unsc_chaos",
+        "value": 0.433,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_weapons+cov_command",
+        "value": 0.45,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_weapons+cov_command",
+        "value": 0.05,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_weapons+cov_support",
+        "value": 0.5,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_weapons+cov_support",
+        "value": 0.067,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_weapons+cov_chaos",
+        "value": 0.55,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_weapons+cov_chaos",
+        "value": 0.05,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_command+cov_support",
+        "value": 0.5,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_command+cov_support",
+        "value": 0.05,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_command+cov_chaos",
+        "value": 0.55,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_command+cov_chaos",
+        "value": 0.033,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_support+cov_chaos",
+        "value": 0.35,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_support+cov_chaos",
+        "value": 0.6,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Covenant",
+        "packs": "cov_vehicles+cov_support+cov_chaos",
+        "value": 0.05,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Covenant",
+        "packs": "cov_weapons+cov_command+cov_support",
+        "value": 0.467,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Covenant",
+        "packs": "cov_weapons+cov_command+cov_support",
+        "value": 0.067,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Covenant",
+        "packs": "cov_weapons+cov_command+cov_chaos",
+        "value": 0.517,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Covenant",
+        "packs": "cov_weapons+cov_command+cov_chaos",
+        "value": 0.05,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Covenant",
+        "packs": "cov_weapons+cov_support+cov_chaos",
+        "value": 0.367,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Covenant",
+        "packs": "cov_weapons+cov_support+cov_chaos",
+        "value": 0.567,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Covenant",
+        "packs": "cov_weapons+cov_support+cov_chaos",
+        "value": 0.067,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Covenant",
+        "packs": "cov_command+cov_support+cov_chaos",
+        "value": 0.567,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Covenant",
+        "packs": "cov_command+cov_support+cov_chaos",
+        "value": 0.05,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_accel+sen_skulls",
+        "value": 0.283,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_accel+sen_skulls",
+        "value": 0.65,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_accel+sen_skulls",
+        "value": 0.067,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_accel+sen_fortress",
+        "value": 0.267,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_accel+sen_fortress",
+        "value": 0.583,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_accel+sen_patrol",
+        "value": 0.367,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_accel+sen_patrol",
+        "value": 0.567,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_accel+sen_patrol",
+        "value": 0.067,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_skulls+sen_fortress",
+        "value": 0.283,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_skulls+sen_fortress",
+        "value": 0.567,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_skulls+sen_patrol",
+        "value": 0.55,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_traps",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_skulls+sen_patrol",
+        "value": 0.067,
+        "note": "Trap share far from ~20%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_fortress+sen_patrol",
+        "value": 0.367,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Sentinel",
+        "packs": "sen_defense+sen_fortress+sen_patrol",
+        "value": 0.483,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Sentinel",
+        "packs": "sen_accel+sen_skulls+sen_fortress",
+        "value": 0.183,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Sentinel",
+        "packs": "sen_accel+sen_skulls+sen_fortress",
+        "value": 0.65,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Sentinel",
+        "packs": "sen_accel+sen_skulls+sen_patrol",
+        "value": 0.283,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Sentinel",
+        "packs": "sen_accel+sen_skulls+sen_patrol",
+        "value": 0.633,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Sentinel",
+        "packs": "sen_accel+sen_fortress+sen_patrol",
+        "value": 0.267,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Sentinel",
+        "packs": "sen_accel+sen_fortress+sen_patrol",
+        "value": 0.567,
+        "note": "Spell share far from ~30%"
+      },
+      {
+        "rule": "type_ratio_monsters",
+        "faction": "Sentinel",
+        "packs": "sen_skulls+sen_fortress+sen_patrol",
+        "value": 0.283,
+        "note": "Monster share far from ~50%"
+      },
+      {
+        "rule": "type_ratio_spells",
+        "faction": "Sentinel",
+        "packs": "sen_skulls+sen_fortress+sen_patrol",
+        "value": 0.55,
+        "note": "Spell share far from ~30%"
+      }
+    ],
+    "comps": [
+      {
+        "faction": "UNSC",
+        "packs": [
+          "unsc_vehicles",
+          "unsc_weapons",
+          "unsc_command"
+        ],
+        "m": 0.5333333333333333,
+        "s": 0.4,
+        "t": 0.06666666666666667,
+        "counts": {
+          "m": 32,
+          "s": 24,
+          "t": 4
+        }
+      },
+      {
+        "faction": "UNSC",
+        "packs": [
+          "unsc_vehicles",
+          "unsc_weapons",
+          "unsc_support"
+        ],
+        "m": 0.45,
+        "s": 0.4,
+        "t": 0.15,
+        "counts": {
+          "m": 27,
+          "s": 24,
+          "t": 9
+        }
+      },
+      {
+        "faction": "UNSC",
+        "packs": [
+          "unsc_vehicles",
+          "unsc_weapons",
+          "unsc_chaos"
+        ],
+        "m": 0.38333333333333336,
+        "s": 0.55,
+        "t": 0.06666666666666667,
+        "counts": {
+          "m": 23,
+          "s": 33,
+          "t": 4
+        }
+      },
+      {
+        "faction": "UNSC",
+        "packs": [
+          "unsc_vehicles",
+          "unsc_command",
+          "unsc_support"
+        ],
+        "m": 0.5,
+        "s": 0.35,
+        "t": 0.15,
+        "counts": {
+          "m": 30,
+          "s": 21,
+          "t": 9
+        }
+      },
+      {
+        "faction": "UNSC",
+        "packs": [
+          "unsc_vehicles",
+          "unsc_command",
+          "unsc_chaos"
+        ],
+        "m": 0.43333333333333335,
+        "s": 0.5,
+        "t": 0.06666666666666667,
+        "counts": {
+          "m": 26,
+          "s": 30,
+          "t": 4
+        }
+      },
+      {
+        "faction": "UNSC",
+        "packs": [
+          "unsc_vehicles",
+          "unsc_support",
+          "unsc_chaos"
+        ],
+        "m": 0.35,
+        "s": 0.5,
+        "t": 0.15,
+        "counts": {
+          "m": 21,
+          "s": 30,
+          "t": 9
+        }
+      },
+      {
+        "faction": "UNSC",
+        "packs": [
+          "unsc_weapons",
+          "unsc_command",
+          "unsc_support"
+        ],
+        "m": 0.5666666666666667,
+        "s": 0.2833333333333333,
+        "t": 0.15,
+        "counts": {
+          "m": 34,
+          "s": 17,
+          "t": 9
+        }
+      },
+      {
+        "faction": "UNSC",
+        "packs": [
+          "unsc_weapons",
+          "unsc_command",
+          "unsc_chaos"
+        ],
+        "m": 0.5,
+        "s": 0.43333333333333335,
+        "t": 0.06666666666666667,
+        "counts": {
+          "m": 30,
+          "s": 26,
+          "t": 4
+        }
+      },
+      {
+        "faction": "UNSC",
+        "packs": [
+          "unsc_weapons",
+          "unsc_support",
+          "unsc_chaos"
+        ],
+        "m": 0.4166666666666667,
+        "s": 0.43333333333333335,
+        "t": 0.15,
+        "counts": {
+          "m": 25,
+          "s": 26,
+          "t": 9
+        }
+      },
+      {
+        "faction": "UNSC",
+        "packs": [
+          "unsc_command",
+          "unsc_support",
+          "unsc_chaos"
+        ],
+        "m": 0.4666666666666667,
+        "s": 0.38333333333333336,
+        "t": 0.15,
+        "counts": {
+          "m": 28,
+          "s": 23,
+          "t": 9
+        }
+      },
+      {
+        "faction": "Covenant",
+        "packs": [
+          "cov_vehicles",
+          "cov_weapons",
+          "cov_command"
+        ],
+        "m": 0.5,
+        "s": 0.45,
+        "t": 0.05,
+        "counts": {
+          "m": 30,
+          "s": 27,
+          "t": 3
+        }
+      },
+      {
+        "faction": "Covenant",
+        "packs": [
+          "cov_vehicles",
+          "cov_weapons",
+          "cov_support"
+        ],
+        "m": 0.43333333333333335,
+        "s": 0.5,
+        "t": 0.06666666666666667,
+        "counts": {
+          "m": 26,
+          "s": 30,
+          "t": 4
+        }
+      },
+      {
+        "faction": "Covenant",
+        "packs": [
+          "cov_vehicles",
+          "cov_weapons",
+          "cov_chaos"
+        ],
+        "m": 0.4,
+        "s": 0.55,
+        "t": 0.05,
+        "counts": {
+          "m": 24,
+          "s": 33,
+          "t": 3
+        }
+      },
+      {
+        "faction": "Covenant",
+        "packs": [
+          "cov_vehicles",
+          "cov_command",
+          "cov_support"
+        ],
+        "m": 0.45,
+        "s": 0.5,
+        "t": 0.05,
+        "counts": {
+          "m": 27,
+          "s": 30,
+          "t": 3
+        }
+      },
+      {
+        "faction": "Covenant",
+        "packs": [
+          "cov_vehicles",
+          "cov_command",
+          "cov_chaos"
+        ],
+        "m": 0.4166666666666667,
+        "s": 0.55,
+        "t": 0.03333333333333333,
+        "counts": {
+          "m": 25,
+          "s": 33,
+          "t": 2
+        }
+      },
+      {
+        "faction": "Covenant",
+        "packs": [
+          "cov_vehicles",
+          "cov_support",
+          "cov_chaos"
+        ],
+        "m": 0.35,
+        "s": 0.6,
+        "t": 0.05,
+        "counts": {
+          "m": 21,
+          "s": 36,
+          "t": 3
+        }
+      },
+      {
+        "faction": "Covenant",
+        "packs": [
+          "cov_weapons",
+          "cov_command",
+          "cov_support"
+        ],
+        "m": 0.4666666666666667,
+        "s": 0.4666666666666667,
+        "t": 0.06666666666666667,
+        "counts": {
+          "m": 28,
+          "s": 28,
+          "t": 4
+        }
+      },
+      {
+        "faction": "Covenant",
+        "packs": [
+          "cov_weapons",
+          "cov_command",
+          "cov_chaos"
+        ],
+        "m": 0.43333333333333335,
+        "s": 0.5166666666666667,
+        "t": 0.05,
+        "counts": {
+          "m": 26,
+          "s": 31,
+          "t": 3
+        }
+      },
+      {
+        "faction": "Covenant",
+        "packs": [
+          "cov_weapons",
+          "cov_support",
+          "cov_chaos"
+        ],
+        "m": 0.36666666666666664,
+        "s": 0.5666666666666667,
+        "t": 0.06666666666666667,
+        "counts": {
+          "m": 22,
+          "s": 34,
+          "t": 4
+        }
+      },
+      {
+        "faction": "Covenant",
+        "packs": [
+          "cov_command",
+          "cov_support",
+          "cov_chaos"
+        ],
+        "m": 0.38333333333333336,
+        "s": 0.5666666666666667,
+        "t": 0.05,
+        "counts": {
+          "m": 23,
+          "s": 34,
+          "t": 3
+        }
+      },
+      {
+        "faction": "Flood",
+        "packs": [
+          "fld_swarm",
+          "fld_pure",
+          "fld_ambush"
+        ],
+        "m": 0.48333333333333334,
+        "s": 0.35,
+        "t": 0.16666666666666666,
+        "counts": {
+          "m": 29,
+          "s": 21,
+          "t": 10
+        }
+      },
+      {
+        "faction": "Flood",
+        "packs": [
+          "fld_swarm",
+          "fld_pure",
+          "fld_apex"
+        ],
+        "m": 0.5333333333333333,
+        "s": 0.31666666666666665,
+        "t": 0.15,
+        "counts": {
+          "m": 32,
+          "s": 19,
+          "t": 9
+        }
+      },
+      {
+        "faction": "Flood",
+        "packs": [
+          "fld_swarm",
+          "fld_pure",
+          "fld_legacy"
+        ],
+        "m": 0.4666666666666667,
+        "s": 0.36666666666666664,
+        "t": 0.16666666666666666,
+        "counts": {
+          "m": 28,
+          "s": 22,
+          "t": 10
+        }
+      },
+      {
+        "faction": "Flood",
+        "packs": [
+          "fld_swarm",
+          "fld_ambush",
+          "fld_apex"
+        ],
+        "m": 0.5166666666666667,
+        "s": 0.3333333333333333,
+        "t": 0.15,
+        "counts": {
+          "m": 31,
+          "s": 20,
+          "t": 9
+        }
+      },
+      {
+        "faction": "Flood",
+        "packs": [
+          "fld_swarm",
+          "fld_ambush",
+          "fld_legacy"
+        ],
+        "m": 0.45,
+        "s": 0.38333333333333336,
+        "t": 0.16666666666666666,
+        "counts": {
+          "m": 27,
+          "s": 23,
+          "t": 10
+        }
+      },
+      {
+        "faction": "Flood",
+        "packs": [
+          "fld_swarm",
+          "fld_apex",
+          "fld_legacy"
+        ],
+        "m": 0.5,
+        "s": 0.35,
+        "t": 0.15,
+        "counts": {
+          "m": 30,
+          "s": 21,
+          "t": 9
+        }
+      },
+      {
+        "faction": "Flood",
+        "packs": [
+          "fld_pure",
+          "fld_ambush",
+          "fld_apex"
+        ],
+        "m": 0.55,
+        "s": 0.35,
+        "t": 0.1,
+        "counts": {
+          "m": 33,
+          "s": 21,
+          "t": 6
+        }
+      },
+      {
+        "faction": "Flood",
+        "packs": [
+          "fld_pure",
+          "fld_ambush",
+          "fld_legacy"
+        ],
+        "m": 0.48333333333333334,
+        "s": 0.4,
+        "t": 0.11666666666666667,
+        "counts": {
+          "m": 29,
+          "s": 24,
+          "t": 7
+        }
+      },
+      {
+        "faction": "Flood",
+        "packs": [
+          "fld_pure",
+          "fld_apex",
+          "fld_legacy"
+        ],
+        "m": 0.5333333333333333,
+        "s": 0.36666666666666664,
+        "t": 0.1,
+        "counts": {
+          "m": 32,
+          "s": 22,
+          "t": 6
+        }
+      },
+      {
+        "faction": "Flood",
+        "packs": [
+          "fld_ambush",
+          "fld_apex",
+          "fld_legacy"
+        ],
+        "m": 0.5166666666666667,
+        "s": 0.38333333333333336,
+        "t": 0.1,
+        "counts": {
+          "m": 31,
+          "s": 23,
+          "t": 6
+        }
+      },
+      {
+        "faction": "Sentinel",
+        "packs": [
+          "sen_defense",
+          "sen_accel",
+          "sen_skulls"
+        ],
+        "m": 0.2833333333333333,
+        "s": 0.65,
+        "t": 0.06666666666666667,
+        "counts": {
+          "m": 17,
+          "s": 39,
+          "t": 4
+        }
+      },
+      {
+        "faction": "Sentinel",
+        "packs": [
+          "sen_defense",
+          "sen_accel",
+          "sen_fortress"
+        ],
+        "m": 0.26666666666666666,
+        "s": 0.5833333333333334,
+        "t": 0.15,
+        "counts": {
+          "m": 16,
+          "s": 35,
+          "t": 9
+        }
+      },
+      {
+        "faction": "Sentinel",
+        "packs": [
+          "sen_defense",
+          "sen_accel",
+          "sen_patrol"
+        ],
+        "m": 0.36666666666666664,
+        "s": 0.5666666666666667,
+        "t": 0.06666666666666667,
+        "counts": {
+          "m": 22,
+          "s": 34,
+          "t": 4
+        }
+      },
+      {
+        "faction": "Sentinel",
+        "packs": [
+          "sen_defense",
+          "sen_skulls",
+          "sen_fortress"
+        ],
+        "m": 0.2833333333333333,
+        "s": 0.5666666666666667,
+        "t": 0.15,
+        "counts": {
+          "m": 17,
+          "s": 34,
+          "t": 9
+        }
+      },
+      {
+        "faction": "Sentinel",
+        "packs": [
+          "sen_defense",
+          "sen_skulls",
+          "sen_patrol"
+        ],
+        "m": 0.38333333333333336,
+        "s": 0.55,
+        "t": 0.06666666666666667,
+        "counts": {
+          "m": 23,
+          "s": 33,
+          "t": 4
+        }
+      },
+      {
+        "faction": "Sentinel",
+        "packs": [
+          "sen_defense",
+          "sen_fortress",
+          "sen_patrol"
+        ],
+        "m": 0.36666666666666664,
+        "s": 0.48333333333333334,
+        "t": 0.15,
+        "counts": {
+          "m": 22,
+          "s": 29,
+          "t": 9
+        }
+      },
+      {
+        "faction": "Sentinel",
+        "packs": [
+          "sen_accel",
+          "sen_skulls",
+          "sen_fortress"
+        ],
+        "m": 0.18333333333333332,
+        "s": 0.65,
+        "t": 0.16666666666666666,
+        "counts": {
+          "m": 11,
+          "s": 39,
+          "t": 10
+        }
+      },
+      {
+        "faction": "Sentinel",
+        "packs": [
+          "sen_accel",
+          "sen_skulls",
+          "sen_patrol"
+        ],
+        "m": 0.2833333333333333,
+        "s": 0.6333333333333333,
+        "t": 0.08333333333333333,
+        "counts": {
+          "m": 17,
+          "s": 38,
+          "t": 5
+        }
+      },
+      {
+        "faction": "Sentinel",
+        "packs": [
+          "sen_accel",
+          "sen_fortress",
+          "sen_patrol"
+        ],
+        "m": 0.26666666666666666,
+        "s": 0.5666666666666667,
+        "t": 0.16666666666666666,
+        "counts": {
+          "m": 16,
+          "s": 34,
+          "t": 10
+        }
+      },
+      {
+        "faction": "Sentinel",
+        "packs": [
+          "sen_skulls",
+          "sen_fortress",
+          "sen_patrol"
+        ],
+        "m": 0.2833333333333333,
+        "s": 0.55,
+        "t": 0.16666666666666666,
+        "counts": {
+          "m": 17,
+          "s": 33,
+          "t": 10
+        }
+      }
+    ]
+  },
+  "openingSummary": {
+    "UNSC": {
+      "n": 15,
+      "brick1": 0.12646796594165016,
+      "brick2": 0.08250723829671196,
+      "arrayAccess1": 0,
+      "arrayAccess2": 0,
+      "arrayAccessT3_1": 0,
+      "arrayAccessT3_2": 0,
+      "arrayOnly1": 0,
+      "arrayOnly2": 0
+    },
+    "Covenant": {
+      "n": 15,
+      "brick1": 0.222177541914384,
+      "brick2": 0.16097214623530418,
+      "arrayAccess1": 0,
+      "arrayAccess2": 0,
+      "arrayAccessT3_1": 0,
+      "arrayAccessT3_2": 0,
+      "arrayOnly1": 0,
+      "arrayOnly2": 0
+    },
+    "Flood": {
+      "n": 15,
+      "brick1": 0.12668295826190562,
+      "brick2": 0.08107977844819945,
+      "arrayAccess1": 0,
+      "arrayAccess2": 0,
+      "arrayAccessT3_1": 0,
+      "arrayAccessT3_2": 0,
+      "arrayOnly1": 0,
+      "arrayOnly2": 0
+    },
+    "Sentinel": {
+      "n": 10,
+      "brick1": 0.3696821315242368,
+      "brick2": 0.2997237115658168,
+      "arrayAccess1": 0.6802987197724037,
+      "arrayAccess2": 0.750141153299048,
+      "arrayAccessT3_1": 0.8060961103995158,
+      "arrayAccessT3_2": 0.8506465035257603,
+      "arrayOnly1": 0.23717948717948717,
+      "arrayOnly2": 0.2807692307692307
+    }
+  },
+  "openingsSample": [
+    {
+      "faction": "Sentinel",
+      "packs": [
+        "sen_defense",
+        "sen_accel"
+      ],
+      "first": {
+        "handSize": 5,
+        "N": 40,
+        "monsterShare": 0.3,
+        "spellShare": 0.625,
+        "trapShare": 0.075,
+        "equipShare": 0.125,
+        "turn1StarterOdds": 0.6939611676453782,
+        "brickRate": 0.3060388323546218,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.03093579409368883,
+        "arrayEngineCopies": 9,
+        "arrayInHandOdds": 0.2371794871794872,
+        "arrayAccessOdds": 0.7417797352007879,
+        "arrayAccessByCard": {
+          "sen_array": 0.2371794871794872,
+          "sen_spark": 0.2371794871794872,
+          "sen_ark": 0.2371794871794872,
+          "sen_index": 0.3375506072874494
+        },
+        "aceOdds": {
+          "sen_spark": 0.2371794871794872,
+          "sen_array": 0.2371794871794872
+        },
+        "typeCounts": {
+          "monsters": 12,
+          "spells": 25,
+          "traps": 3,
+          "equips": 5,
+          "starters": 8,
+          "bosses": 0
+        }
+      },
+      "second": {
+        "handSize": 6,
+        "N": 40,
+        "monsterShare": 0.3,
+        "spellShare": 0.625,
+        "trapShare": 0.075,
+        "equipShare": 0.125,
+        "turn1StarterOdds": 0.7639129007550061,
+        "brickRate": 0.23608709924499394,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.028019112229638543,
+        "arrayEngineCopies": 9,
+        "arrayInHandOdds": 0.28076923076923077,
+        "arrayAccessOdds": 0.8081792318634423,
+        "arrayAccessByCard": {
+          "sen_array": 0.28076923076923077,
+          "sen_spark": 0.28076923076923077,
+          "sen_ark": 0.28076923076923077,
+          "sen_index": 0.39433198380566803
+        },
+        "aceOdds": {
+          "sen_spark": 0.28076923076923077,
+          "sen_array": 0.28076923076923077
+        },
+        "typeCounts": {
+          "monsters": 12,
+          "spells": 25,
+          "traps": 3,
+          "equips": 5,
+          "starters": 8,
+          "bosses": 0
+        }
+      },
+      "t3first": {
+        "handSize": 7,
+        "N": 40,
+        "monsterShare": 0.3,
+        "spellShare": 0.625,
+        "trapShare": 0.075,
+        "equipShare": 0.125,
+        "turn1StarterOdds": 0.8194628064597104,
+        "brickRate": 0.18053719354028963,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.02328675424650657,
+        "arrayEngineCopies": 9,
+        "arrayInHandOdds": 0.3230769230769231,
+        "arrayAccessOdds": 0.8589553175466488,
+        "arrayAccessByCard": {
+          "sen_array": 0.3230769230769231,
+          "sen_spark": 0.3230769230769231,
+          "sen_ark": 0.3230769230769231,
+          "sen_index": 0.4477732793522267
+        },
+        "aceOdds": {
+          "sen_spark": 0.3230769230769231,
+          "sen_array": 0.3230769230769231
+        },
+        "typeCounts": {
+          "monsters": 12,
+          "spells": 25,
+          "traps": 3,
+          "equips": 5,
+          "starters": 8,
+          "bosses": 0
+        }
+      },
+      "t3second": {
+        "handSize": 8,
+        "N": 40,
+        "monsterShare": 0.3,
+        "spellShare": 0.625,
+        "trapShare": 0.075,
+        "equipShare": 0.125,
+        "turn1StarterOdds": 0.863229398833114,
+        "brickRate": 0.136770601166886,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.018100405716504786,
+        "arrayEngineCopies": 9,
+        "arrayInHandOdds": 0.3641025641025641,
+        "arrayAccessOdds": 0.8974220491248355,
+        "arrayAccessByCard": {
+          "sen_array": 0.3641025641025641,
+          "sen_spark": 0.3641025641025641,
+          "sen_ark": 0.3641025641025641,
+          "sen_index": 0.49797570850202433
+        },
+        "aceOdds": {
+          "sen_spark": 0.3641025641025641,
+          "sen_array": 0.3641025641025641
+        },
+        "typeCounts": {
+          "monsters": 12,
+          "spells": 25,
+          "traps": 3,
+          "equips": 5,
+          "starters": 8,
+          "bosses": 0
+        }
+      }
+    },
+    {
+      "faction": "Sentinel",
+      "packs": [
+        "sen_defense",
+        "sen_skulls"
+      ],
+      "first": {
+        "handSize": 5,
+        "N": 40,
+        "monsterShare": 0.325,
+        "spellShare": 0.6,
+        "trapShare": 0.075,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.6939611676453782,
+        "brickRate": 0.3060388323546218,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.03718951745267535,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.2371794871794872,
+        "arrayAccessOdds": 0.6393113761534813,
+        "arrayAccessByCard": {
+          "sen_array": 0.2371794871794872,
+          "sen_spark": 0.2371794871794872,
+          "sen_ark": 0.125,
+          "sen_index": 0.2371794871794872
+        },
+        "aceOdds": {
+          "sen_spark": 0.2371794871794872,
+          "sen_array": 0.2371794871794872
+        },
+        "typeCounts": {
+          "monsters": 13,
+          "spells": 24,
+          "traps": 3,
+          "equips": 6,
+          "starters": 8,
+          "bosses": 0
+        }
+      },
+      "second": {
+        "handSize": 6,
+        "N": 40,
+        "monsterShare": 0.325,
+        "spellShare": 0.6,
+        "trapShare": 0.075,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.7639129007550061,
+        "brickRate": 0.23608709924499394,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.031172525909368014,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.28076923076923077,
+        "arrayAccessOdds": 0.7114491009227851,
+        "arrayAccessByCard": {
+          "sen_array": 0.28076923076923077,
+          "sen_spark": 0.28076923076923077,
+          "sen_ark": 0.15,
+          "sen_index": 0.28076923076923077
+        },
+        "aceOdds": {
+          "sen_spark": 0.28076923076923077,
+          "sen_array": 0.28076923076923077
+        },
+        "typeCounts": {
+          "monsters": 13,
+          "spells": 24,
+          "traps": 3,
+          "equips": 6,
+          "starters": 8,
+          "bosses": 0
+        }
+      },
+      "t3first": {
+        "handSize": 7,
+        "N": 40,
+        "monsterShare": 0.325,
+        "spellShare": 0.6,
+        "trapShare": 0.075,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.8194628064597104,
+        "brickRate": 0.18053719354028963,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.023931373621776098,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.3230769230769231,
+        "arrayAccessOdds": 0.770856638968094,
+        "arrayAccessByCard": {
+          "sen_array": 0.3230769230769231,
+          "sen_spark": 0.3230769230769231,
+          "sen_ark": 0.175,
+          "sen_index": 0.3230769230769231
+        },
+        "aceOdds": {
+          "sen_spark": 0.3230769230769231,
+          "sen_array": 0.3230769230769231
+        },
+        "typeCounts": {
+          "monsters": 13,
+          "spells": 24,
+          "traps": 3,
+          "equips": 6,
+          "starters": 8,
+          "bosses": 0
+        }
+      },
+      "t3second": {
+        "handSize": 8,
+        "N": 40,
+        "monsterShare": 0.325,
+        "spellShare": 0.6,
+        "trapShare": 0.075,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.863229398833114,
+        "brickRate": 0.136770601166886,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.01714986544707907,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.3641025641025641,
+        "arrayAccessOdds": 0.8194628064597104,
+        "arrayAccessByCard": {
+          "sen_array": 0.3641025641025641,
+          "sen_spark": 0.3641025641025641,
+          "sen_ark": 0.2,
+          "sen_index": 0.3641025641025641
+        },
+        "aceOdds": {
+          "sen_spark": 0.3641025641025641,
+          "sen_array": 0.3641025641025641
+        },
+        "typeCounts": {
+          "monsters": 13,
+          "spells": 24,
+          "traps": 3,
+          "equips": 6,
+          "starters": 8,
+          "bosses": 0
+        }
+      }
+    },
+    {
+      "faction": "Sentinel",
+      "packs": [
+        "sen_defense",
+        "sen_fortress"
+      ],
+      "first": {
+        "handSize": 5,
+        "N": 40,
+        "monsterShare": 0.3,
+        "spellShare": 0.5,
+        "trapShare": 0.2,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.6939611676453782,
+        "brickRate": 0.3060388323546218,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.04263777947988475,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.2371794871794872,
+        "arrayAccessOdds": 0.6393113761534813,
+        "arrayAccessByCard": {
+          "sen_array": 0.2371794871794872,
+          "sen_spark": 0.2371794871794872,
+          "sen_ark": 0.125,
+          "sen_index": 0.2371794871794872
+        },
+        "aceOdds": {
+          "sen_spark": 0.2371794871794872,
+          "sen_array": 0.2371794871794872
+        },
+        "typeCounts": {
+          "monsters": 12,
+          "spells": 20,
+          "traps": 8,
+          "equips": 6,
+          "starters": 8,
+          "bosses": 0
+        }
+      },
+      "second": {
+        "handSize": 6,
+        "N": 40,
+        "monsterShare": 0.3,
+        "spellShare": 0.5,
+        "trapShare": 0.2,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.7639129007550061,
+        "brickRate": 0.23608709924499394,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.03754787175839808,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.28076923076923077,
+        "arrayAccessOdds": 0.7114491009227851,
+        "arrayAccessByCard": {
+          "sen_array": 0.28076923076923077,
+          "sen_spark": 0.28076923076923077,
+          "sen_ark": 0.15,
+          "sen_index": 0.28076923076923077
+        },
+        "aceOdds": {
+          "sen_spark": 0.28076923076923077,
+          "sen_array": 0.28076923076923077
+        },
+        "typeCounts": {
+          "monsters": 12,
+          "spells": 20,
+          "traps": 8,
+          "equips": 6,
+          "starters": 8,
+          "bosses": 0
+        }
+      },
+      "t3first": {
+        "handSize": 7,
+        "N": 40,
+        "monsterShare": 0.3,
+        "spellShare": 0.5,
+        "trapShare": 0.2,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.8194628064597104,
+        "brickRate": 0.18053719354028963,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.030349246603116574,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.3230769230769231,
+        "arrayAccessOdds": 0.770856638968094,
+        "arrayAccessByCard": {
+          "sen_array": 0.3230769230769231,
+          "sen_spark": 0.3230769230769231,
+          "sen_ark": 0.175,
+          "sen_index": 0.3230769230769231
+        },
+        "aceOdds": {
+          "sen_spark": 0.3230769230769231,
+          "sen_array": 0.3230769230769231
+        },
+        "typeCounts": {
+          "monsters": 12,
+          "spells": 20,
+          "traps": 8,
+          "equips": 6,
+          "starters": 8,
+          "bosses": 0
+        }
+      },
+      "t3second": {
+        "handSize": 8,
+        "N": 40,
+        "monsterShare": 0.3,
+        "spellShare": 0.5,
+        "trapShare": 0.2,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.863229398833114,
+        "brickRate": 0.136770601166886,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.02295141056750964,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.3641025641025641,
+        "arrayAccessOdds": 0.8194628064597104,
+        "arrayAccessByCard": {
+          "sen_array": 0.3641025641025641,
+          "sen_spark": 0.3641025641025641,
+          "sen_ark": 0.2,
+          "sen_index": 0.3641025641025641
+        },
+        "aceOdds": {
+          "sen_spark": 0.3641025641025641,
+          "sen_array": 0.3641025641025641
+        },
+        "typeCounts": {
+          "monsters": 12,
+          "spells": 20,
+          "traps": 8,
+          "equips": 6,
+          "starters": 8,
+          "bosses": 0
+        }
+      }
+    },
+    {
+      "faction": "Sentinel",
+      "packs": [
+        "sen_defense",
+        "sen_patrol"
+      ],
+      "first": {
+        "handSize": 5,
+        "N": 40,
+        "monsterShare": 0.45,
+        "spellShare": 0.475,
+        "trapShare": 0.075,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.7834281650071123,
+        "brickRate": 0.21657183499288768,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.016787029944924682,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.2371794871794872,
+        "arrayAccessOdds": 0.6393113761534813,
+        "arrayAccessByCard": {
+          "sen_array": 0.2371794871794872,
+          "sen_spark": 0.2371794871794872,
+          "sen_ark": 0.125,
+          "sen_index": 0.2371794871794872
+        },
+        "aceOdds": {
+          "sen_spark": 0.2371794871794872,
+          "sen_array": 0.2371794871794872
+        },
+        "typeCounts": {
+          "monsters": 18,
+          "spells": 19,
+          "traps": 3,
+          "equips": 6,
+          "starters": 10,
+          "bosses": 0
+        }
+      },
+      "second": {
+        "handSize": 6,
+        "N": 40,
+        "monsterShare": 0.45,
+        "spellShare": 0.475,
+        "trapShare": 0.075,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.8453058321479373,
+        "brickRate": 0.1546941678520627,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.010524492103439472,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.28076923076923077,
+        "arrayAccessOdds": 0.7114491009227851,
+        "arrayAccessByCard": {
+          "sen_array": 0.28076923076923077,
+          "sen_spark": 0.28076923076923077,
+          "sen_ark": 0.15,
+          "sen_index": 0.28076923076923077
+        },
+        "aceOdds": {
+          "sen_spark": 0.28076923076923077,
+          "sen_array": 0.28076923076923077
+        },
+        "typeCounts": {
+          "monsters": 18,
+          "spells": 19,
+          "traps": 3,
+          "equips": 6,
+          "starters": 10,
+          "bosses": 0
+        }
+      },
+      "t3first": {
+        "handSize": 7,
+        "N": 40,
+        "monsterShare": 0.45,
+        "spellShare": 0.475,
+        "trapShare": 0.075,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.8908041168103087,
+        "brickRate": 0.10919588318969131,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.0059568022416319625,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.3230769230769231,
+        "arrayAccessOdds": 0.770856638968094,
+        "arrayAccessByCard": {
+          "sen_array": 0.3230769230769231,
+          "sen_spark": 0.3230769230769231,
+          "sen_ark": 0.175,
+          "sen_index": 0.3230769230769231
+        },
+        "aceOdds": {
+          "sen_spark": 0.3230769230769231,
+          "sen_array": 0.3230769230769231
+        },
+        "typeCounts": {
+          "monsters": 18,
+          "spells": 19,
+          "traps": 3,
+          "equips": 6,
+          "starters": 10,
+          "bosses": 0
+        }
+      },
+      "t3second": {
+        "handSize": 8,
+        "N": 40,
+        "monsterShare": 0.45,
+        "spellShare": 0.475,
+        "trapShare": 0.075,
+        "equipShare": 0.15,
+        "turn1StarterOdds": 0.9238937783829425,
+        "brickRate": 0.07610622161705749,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.003098120745179569,
+        "arrayEngineCopies": 7,
+        "arrayInHandOdds": 0.3641025641025641,
+        "arrayAccessOdds": 0.8194628064597104,
+        "arrayAccessByCard": {
+          "sen_array": 0.3641025641025641,
+          "sen_spark": 0.3641025641025641,
+          "sen_ark": 0.2,
+          "sen_index": 0.3641025641025641
+        },
+        "aceOdds": {
+          "sen_spark": 0.3641025641025641,
+          "sen_array": 0.3641025641025641
+        },
+        "typeCounts": {
+          "monsters": 18,
+          "spells": 19,
+          "traps": 3,
+          "equips": 6,
+          "starters": 10,
+          "bosses": 0
+        }
+      }
+    },
+    {
+      "faction": "Sentinel",
+      "packs": [
+        "sen_accel",
+        "sen_skulls"
+      ],
+      "first": {
+        "handSize": 5,
+        "N": 40,
+        "monsterShare": 0.175,
+        "spellShare": 0.725,
+        "trapShare": 0.1,
+        "equipShare": 0.075,
+        "turn1StarterOdds": 0.5066442961179803,
+        "brickRate": 0.49335570388201966,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.01917149943465733,
+        "arrayEngineCopies": 9,
+        "arrayInHandOdds": 0.2371794871794872,
+        "arrayAccessOdds": 0.7417797352007879,
+        "arrayAccessByCard": {
+          "sen_array": 0.2371794871794872,
+          "sen_spark": 0.2371794871794872,
+          "sen_ark": 0.2371794871794872,
+          "sen_index": 0.3375506072874494
+        },
+        "aceOdds": {
+          "sen_spark": 0.2371794871794872,
+          "sen_array": 0.2371794871794872
+        },
+        "typeCounts": {
+          "monsters": 7,
+          "spells": 29,
+          "traps": 4,
+          "equips": 3,
+          "starters": 5,
+          "bosses": 0
+        }
+      },
+      "second": {
+        "handSize": 6,
+        "N": 40,
+        "monsterShare": 0.175,
+        "spellShare": 0.725,
+        "trapShare": 0.1,
+        "equipShare": 0.075,
+        "turn1StarterOdds": 0.5771236823868403,
+        "brickRate": 0.4228763176131597,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.022476930371667217,
+        "arrayEngineCopies": 9,
+        "arrayInHandOdds": 0.28076923076923077,
+        "arrayAccessOdds": 0.8081792318634423,
+        "arrayAccessByCard": {
+          "sen_array": 0.28076923076923077,
+          "sen_spark": 0.28076923076923077,
+          "sen_ark": 0.28076923076923077,
+          "sen_index": 0.39433198380566803
+        },
+        "aceOdds": {
+          "sen_spark": 0.28076923076923077,
+          "sen_array": 0.28076923076923077
+        },
+        "typeCounts": {
+          "monsters": 7,
+          "spells": 29,
+          "traps": 4,
+          "equips": 3,
+          "starters": 5,
+          "bosses": 0
+        }
+      },
+      "t3first": {
+        "handSize": 7,
+        "N": 40,
+        "monsterShare": 0.175,
+        "spellShare": 0.725,
+        "trapShare": 0.1,
+        "equipShare": 0.075,
+        "turn1StarterOdds": 0.6393113761534813,
+        "brickRate": 0.3606886238465187,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.02440108005123485,
+        "arrayEngineCopies": 9,
+        "arrayInHandOdds": 0.3230769230769231,
+        "arrayAccessOdds": 0.8589553175466488,
+        "arrayAccessByCard": {
+          "sen_array": 0.3230769230769231,
+          "sen_spark": 0.3230769230769231,
+          "sen_ark": 0.3230769230769231,
+          "sen_index": 0.4477732793522267
+        },
+        "aceOdds": {
+          "sen_spark": 0.3230769230769231,
+          "sen_array": 0.3230769230769231
+        },
+        "typeCounts": {
+          "monsters": 7,
+          "spells": 29,
+          "traps": 4,
+          "equips": 3,
+          "starters": 5,
+          "bosses": 0
+        }
+      },
+      "t3second": {
+        "handSize": 8,
+        "N": 40,
+        "monsterShare": 0.175,
+        "spellShare": 0.725,
+        "trapShare": 0.1,
+        "equipShare": 0.075,
+        "turn1StarterOdds": 0.6939611676453782,
+        "brickRate": 0.3060388323546218,
+        "bossInHandOdds": 0,
+        "equipFloodRisk": 0.025015784148911084,
+        "arrayEngineCopies": 9,
+        "arrayInHandOdds": 0.3641025641025641,
+        "arrayAccessOdds": 0.8974220491248355,
+        "arrayAccessByCard": {
+          "sen_array": 0.3641025641025641,
+          "sen_spark": 0.3641025641025641,
+          "sen_ark": 0.3641025641025641,
+          "sen_index": 0.49797570850202433
+        },
+        "aceOdds": {
+          "sen_spark": 0.3641025641025641,
+          "sen_array": 0.3641025641025641
+        },
+        "typeCounts": {
+          "monsters": 7,
+          "spells": 29,
+          "traps": 4,
+          "equips": 3,
+          "starters": 5,
+          "bosses": 0
+        }
+      }
+    }
+  ],
+  "baseline": {
+    "totalGames": 8000,
+    "deckSize": 40,
+    "patchesOn": false,
+    "patches": [],
+    "winMatrix": {
+      "UNSC": {
+        "UNSC": {
+          "games": 500,
+          "winRate": 0.554,
+          "avgTurns": 11.098
+        },
+        "Covenant": {
+          "games": 500,
+          "winRate": 0.442,
+          "avgTurns": 10.07
+        },
+        "Flood": {
+          "games": 500,
+          "winRate": 0.46,
+          "avgTurns": 10.57
+        },
+        "Sentinel": {
+          "games": 500,
+          "winRate": 0.498,
+          "avgTurns": 13.604
+        }
+      },
+      "Covenant": {
+        "UNSC": {
+          "games": 500,
+          "winRate": 0.592,
+          "avgTurns": 10.292
+        },
+        "Covenant": {
+          "games": 500,
+          "winRate": 0.482,
+          "avgTurns": 9.418
+        },
+        "Flood": {
+          "games": 500,
+          "winRate": 0.552,
+          "avgTurns": 9.764
+        },
+        "Sentinel": {
+          "games": 500,
+          "winRate": 0.482,
+          "avgTurns": 14.932
+        }
+      },
+      "Flood": {
+        "UNSC": {
+          "games": 500,
+          "winRate": 0.58,
+          "avgTurns": 10.464
+        },
+        "Covenant": {
+          "games": 500,
+          "winRate": 0.468,
+          "avgTurns": 10.352
+        },
+        "Flood": {
+          "games": 500,
+          "winRate": 0.512,
+          "avgTurns": 11.066
+        },
+        "Sentinel": {
+          "games": 500,
+          "winRate": 0.504,
+          "avgTurns": 16.244
+        }
+      },
+      "Sentinel": {
+        "UNSC": {
+          "games": 500,
+          "winRate": 0.49,
+          "avgTurns": 14.224
+        },
+        "Covenant": {
+          "games": 500,
+          "winRate": 0.462,
+          "avgTurns": 16.354
+        },
+        "Flood": {
+          "games": 500,
+          "winRate": 0.402,
+          "avgTurns": 15.5
+        },
+        "Sentinel": {
+          "games": 500,
+          "winRate": 0.506,
+          "avgTurns": 11.802
+        }
+      }
+    },
+    "firstPlayerWR": 0.531875,
+    "avgTurns": 12.234625,
+    "t1BrickRate": 0.369,
+    "arrayAltWinRate": 0.23525,
+    "arrayAvgTurn": 13.231668437832093,
+    "arrayEarliestFire": 7,
+    "stalemateDrawRate": 0,
+    "stalemateDraws": 0,
+    "deckOutRate": 0.01625,
+    "deckOuts": 130,
+    "rvbImpact": {
+      "pickRate": 0.332,
+      "wrWithPick": 0.5476907630522089,
+      "wrWithoutPick": 0.49201596806387227,
+      "wrWhenPlayed": 0.5575432319618366,
+      "withPickGames": 1992,
+      "withoutPickGames": 4008,
+      "playedGames": 1677
+    },
+    "sentinelWinBreakdown": {
+      "array": 1882,
+      "lp": 52,
+      "other": 1,
+      "gamesAsWinner": 1935,
+      "gamesPlayed": 3500
+    },
+    "floodStats": {
+      "tokens": 5479,
+      "infestations": 795,
+      "games": 3500
+    },
+    "impactTop": [
+      {
+        "id": "neu_plasma_overload",
+        "name": "Plasma Pistol Overload",
+        "faction": "Neutral",
+        "baselineWR": 0.17995226730310263,
+        "playedWR": 0.7848101265822784,
+        "delta": 0.6048578592791758,
+        "playedGames": 79,
+        "baselineGames": 2095
+      },
+      {
+        "id": "cov_tartarus",
+        "name": "Tartarus – Chieftain of the Brutes",
+        "faction": "Covenant",
+        "baselineWR": 0.17159763313609466,
+        "playedWR": 0.7678571428571429,
+        "delta": 0.5962595097210482,
+        "playedGames": 56,
+        "baselineGames": 2028
+      },
+      {
+        "id": "unsc_carter",
+        "name": "Carter-A259 (Noble One)",
+        "faction": "UNSC",
+        "baselineWR": 0.18981481481481483,
+        "playedWR": 0.7857142857142857,
+        "delta": 0.5958994708994709,
+        "playedGames": 84,
+        "baselineGames": 1728
+      },
+      {
+        "id": "cov_twoscarabs",
+        "name": "I Count Two Scarabs!",
+        "faction": "Covenant",
+        "baselineWR": 0.20363288718929254,
+        "playedWR": 0.7817258883248731,
+        "delta": 0.5780930011355806,
+        "playedGames": 197,
+        "baselineGames": 2092
+      },
+      {
+        "id": "unsc_spartan_laser",
+        "name": "Spartan Laser",
+        "faction": "UNSC",
+        "baselineWR": 0.1594272076372315,
+        "playedWR": 0.696551724137931,
+        "delta": 0.5371245165006995,
+        "playedGames": 145,
+        "baselineGames": 2095
+      },
+      {
+        "id": "cov_mercy",
+        "name": "Prophet of Mercy",
+        "faction": "Covenant",
+        "baselineWR": 0.16898148148148148,
+        "playedWR": 0.7058823529411765,
+        "delta": 0.536900871459695,
+        "playedGames": 34,
+        "baselineGames": 1728
+      },
+      {
+        "id": "cov_elite_ranger",
+        "name": "Elite Ranger",
+        "faction": "Covenant",
+        "baselineWR": 0.14864300626304802,
+        "playedWR": 0.6548223350253807,
+        "delta": 0.5061793287623326,
+        "playedGames": 197,
+        "baselineGames": 2395
+      },
+      {
+        "id": "fld_juggernaut",
+        "name": "Flood Juggernaut",
+        "faction": "Flood",
+        "baselineWR": 0.17981749865807836,
+        "playedWR": 0.6846846846846847,
+        "delta": 0.5048671860266063,
+        "playedGames": 222,
+        "baselineGames": 3726
+      },
+      {
+        "id": "cov_banshee",
+        "name": "Type-26 Banshee",
+        "faction": "Covenant",
+        "baselineWR": 0.20363288718929254,
+        "playedWR": 0.7039473684210527,
+        "delta": 0.5003144812317601,
+        "playedGames": 152,
+        "baselineGames": 2092
+      },
+      {
+        "id": "unsc_spnkr",
+        "name": "M41 SPNKR Rocket Launcher",
+        "faction": "UNSC",
+        "baselineWR": 0.1594272076372315,
+        "playedWR": 0.6575342465753424,
+        "delta": 0.4981070389381109,
+        "playedGames": 146,
+        "baselineGames": 2095
+      },
+      {
+        "id": "cov_regret",
+        "name": "Prophet of Regret",
+        "faction": "Covenant",
+        "baselineWR": 0.16898148148148148,
+        "playedWR": 0.6666666666666666,
+        "delta": 0.4976851851851851,
+        "playedGames": 27,
+        "baselineGames": 1728
+      },
+      {
+        "id": "cov_scarab",
+        "name": "Type-47 Scarab",
+        "faction": "Covenant",
+        "baselineWR": 0.20363288718929254,
+        "playedWR": 0.6973684210526315,
+        "delta": 0.493735533863339,
+        "playedGames": 76,
+        "baselineGames": 2092
+      },
+      {
+        "id": "cov_chopper",
+        "name": "Type-25 Brute Chopper",
+        "faction": "Covenant",
+        "baselineWR": 0.20363288718929254,
+        "playedWR": 0.6973684210526315,
+        "delta": 0.493735533863339,
+        "playedGames": 152,
+        "baselineGames": 2092
+      },
+      {
+        "id": "unsc_scorpion",
+        "name": "M808B Scorpion Tank",
+        "faction": "UNSC",
+        "baselineWR": 0.14483747609942638,
+        "playedWR": 0.6301369863013698,
+        "delta": 0.48529951020194345,
+        "playedGames": 146,
+        "baselineGames": 2092
+      },
+      {
+        "id": "cov_elite_zealot",
+        "name": "Elite Zealot",
+        "faction": "Covenant",
+        "baselineWR": 0.17159763313609466,
+        "playedWR": 0.651685393258427,
+        "delta": 0.48008776012233234,
+        "playedGames": 89,
+        "baselineGames": 2028
+      },
+      {
+        "id": "fld_gravemind",
+        "name": "The Gravemind",
+        "faction": "Flood",
+        "baselineWR": 0.18763636363636363,
+        "playedWR": 0.6657963446475196,
+        "delta": 0.478159981011156,
+        "playedGames": 383,
+        "baselineGames": 5500
+      },
+      {
+        "id": "cov_rtas",
+        "name": "Shipmaster Rtas 'Vadum",
+        "faction": "Covenant",
+        "baselineWR": 0.19163636363636363,
+        "playedWR": 0.6614420062695925,
+        "delta": 0.4698056426332289,
+        "playedGames": 319,
+        "baselineGames": 5500
+      },
+      {
+        "id": "unsc_jorge",
+        "name": "Jorge-052 (Noble Five)",
+        "faction": "UNSC",
+        "baselineWR": 0.18981481481481483,
+        "playedWR": 0.6576576576576577,
+        "delta": 0.4678428428428429,
+        "playedGames": 111,
+        "baselineGames": 1728
+      },
+      {
+        "id": "cov_arbiter",
+        "name": "The Arbiter",
+        "faction": "Covenant",
+        "baselineWR": 0.19163636363636363,
+        "playedWR": 0.658008658008658,
+        "delta": 0.46637229437229444,
+        "playedGames": 231,
+        "baselineGames": 5500
+      },
+      {
+        "id": "cov_honorguard",
+        "name": "Honor Guard",
+        "faction": "Covenant",
+        "baselineWR": 0.19163636363636363,
+        "playedWR": 0.6559633027522935,
+        "delta": 0.4643269391159299,
+        "playedGames": 436,
+        "baselineGames": 5500
+      },
+      {
+        "id": "cov_elite_ultra",
+        "name": "Elite Ultra",
+        "faction": "Covenant",
+        "baselineWR": 0.17159763313609466,
+        "playedWR": 0.6307692307692307,
+        "delta": 0.4591715976331361,
+        "playedGames": 65,
+        "baselineGames": 2028
+      },
+      {
+        "id": "cov_wraith",
+        "name": "Type-26 Wraith",
+        "faction": "Covenant",
+        "baselineWR": 0.20363288718929254,
+        "playedWR": 0.6623376623376623,
+        "delta": 0.4587047751483698,
+        "playedGames": 154,
+        "baselineGames": 2092
+      },
+      {
+        "id": "cov_fuel_rod",
+        "name": "Fuel Rod Gun",
+        "faction": "Covenant",
+        "baselineWR": 0.17159763313609466,
+        "playedWR": 0.6289308176100629,
+        "delta": 0.4573331844739682,
+        "playedGames": 159,
+        "baselineGames": 2028
+      },
+      {
+        "id": "fld_monument",
+        "name": "A Monument to All Your Sins",
+        "faction": "Flood",
+        "baselineWR": 0.18763636363636363,
+        "playedWR": 0.6398537477148081,
+        "delta": 0.4522173840784445,
+        "playedGames": 547,
+        "baselineGames": 5500
+      },
+      {
+        "id": "fld_infested_hc",
+        "name": "Infested High Charity",
+        "faction": "Flood",
+        "baselineWR": 0.17981749865807836,
+        "playedWR": 0.6273885350318471,
+        "delta": 0.4475710363737687,
+        "playedGames": 314,
+        "baselineGames": 3726
+      }
+    ],
+    "impactBottom": [
+      {
+        "id": "sen_quarantine",
+        "name": "Quarantine Zone",
+        "faction": "Sentinel",
+        "baselineWR": 0.1690909090909091,
+        "playedWR": 0.17647058823529413,
+        "delta": 0.007379679144385032,
+        "playedGames": 391,
+        "baselineGames": 5500
+      },
+      {
+        "id": "neu_rvb_why_here",
+        "name": "Why Are We Here?",
+        "faction": "Neutral",
+        "baselineWR": 0.27384538152610444,
+        "playedWR": 0.332089552238806,
+        "delta": 0.05824417071270155,
+        "playedGames": 268,
+        "baselineGames": 3984
+      },
+      {
+        "id": "neu_rvb_church",
+        "name": "Church – Alpha Ghost",
+        "faction": "Neutral",
+        "baselineWR": 0.27384538152610444,
+        "playedWR": 0.43444730077120824,
+        "delta": 0.1606019192451038,
+        "playedGames": 389,
+        "baselineGames": 3984
+      },
+      {
+        "id": "neu_rvb_church_rifle",
+        "name": "Church's Sniper Rifle",
+        "faction": "Neutral",
+        "baselineWR": 0.27384538152610444,
+        "playedWR": 0.48057259713701433,
+        "delta": 0.2067272156109099,
+        "playedGames": 489,
+        "baselineGames": 3984
+      },
+      {
+        "id": "unsc_im_ready",
+        "name": "I'm Ready! How 'Bout You?!",
+        "faction": "UNSC",
+        "baselineWR": 0.11774530271398748,
+        "playedWR": 0.3275862068965517,
+        "delta": 0.20984090418256424,
+        "playedGames": 116,
+        "baselineGames": 2395
+      },
+      {
+        "id": "sen_watcher",
+        "name": "Watcher Sentinel",
+        "faction": "Sentinel",
+        "baselineWR": 0.15043478260869564,
+        "playedWR": 0.38222222222222224,
+        "delta": 0.2317874396135266,
+        "playedGames": 225,
+        "baselineGames": 2300
+      },
+      {
+        "id": "neu_skull_catch",
+        "name": "Skull: Catch",
+        "faction": "Neutral",
+        "baselineWR": 0.1701904595491875,
+        "playedWR": 0.4104979811574697,
+        "delta": 0.24030752160828223,
+        "playedGames": 743,
+        "baselineGames": 5723
+      },
+      {
+        "id": "sen_valhalla",
+        "name": "Valhalla — Orbital Defense",
+        "faction": "Sentinel",
+        "baselineWR": 0.1690909090909091,
+        "playedWR": 0.41273584905660377,
+        "delta": 0.24364493996569467,
+        "playedGames": 424,
+        "baselineGames": 5500
+      },
+      {
+        "id": "sen_constructor",
+        "name": "Constructor Sentinel",
+        "faction": "Sentinel",
+        "baselineWR": 0.15341772151898733,
+        "playedWR": 0.4,
+        "delta": 0.2465822784810127,
+        "playedGames": 430,
+        "baselineGames": 3950
+      },
+      {
+        "id": "neu_respawn",
+        "name": "Respawn",
+        "faction": "Neutral",
+        "baselineWR": 0.2495625,
+        "playedWR": 0.4983378664249018,
+        "delta": 0.2487753664249018,
+        "playedGames": 3309,
+        "baselineGames": 16000
+      },
+      {
+        "id": "neu_bubble",
+        "name": "Bubble Shield",
+        "faction": "Neutral",
+        "baselineWR": 0.2495625,
+        "playedWR": 0.5,
+        "delta": 0.2504375,
+        "playedGames": 2950,
+        "baselineGames": 16000
+      },
+      {
+        "id": "neu_skull_mythic",
+        "name": "Skull: Mythic",
+        "faction": "Neutral",
+        "baselineWR": 0.15488295105225822,
+        "playedWR": 0.4093567251461988,
+        "delta": 0.25447377409394056,
+        "playedGames": 513,
+        "baselineGames": 4229
+      },
+      {
+        "id": "unsc_cortana",
+        "name": "Cortana",
+        "faction": "UNSC",
+        "baselineWR": 0.17763636363636365,
+        "playedWR": 0.432967032967033,
+        "delta": 0.25533066933066934,
+        "playedGames": 455,
+        "baselineGames": 5500
+      },
+      {
+        "id": "neu_laso",
+        "name": "LASO (All Skulls On)",
+        "faction": "Neutral",
+        "baselineWR": 0.162344057780696,
+        "playedWR": 0.4213564213564214,
+        "delta": 0.2590123635757254,
+        "playedGames": 693,
+        "baselineGames": 6092
+      },
+      {
+        "id": "unsc_mombasa",
+        "name": "Planet Earth – New Mombasa",
+        "faction": "UNSC",
+        "baselineWR": 0.14483747609942638,
+        "playedWR": 0.4064516129032258,
+        "delta": 0.2616141368037994,
+        "playedGames": 155,
+        "baselineGames": 2092
+      },
+      {
+        "id": "unsc_rifleman",
+        "name": "Marine Rifleman",
+        "faction": "UNSC",
+        "baselineWR": 0.17763636363636365,
+        "playedWR": 0.44064386317907445,
+        "delta": 0.2630074995427108,
+        "playedGames": 497,
+        "baselineGames": 5500
+      },
+      {
+        "id": "fld_captive",
+        "name": "Flood Captive Host",
+        "faction": "Flood",
+        "baselineWR": 0.15152963671128106,
+        "playedWR": 0.41530054644808745,
+        "delta": 0.2637709097368064,
+        "playedGames": 183,
+        "baselineGames": 2092
+      },
+      {
+        "id": "neu_armor_lock",
+        "name": "Armor Lock",
+        "faction": "Neutral",
+        "baselineWR": 0.1699468085106383,
+        "playedWR": 0.44214876033057854,
+        "delta": 0.2722019518199402,
+        "playedGames": 242,
+        "baselineGames": 3760
+      },
+      {
+        "id": "neu_skull_blackeye",
+        "name": "Skull: Black Eye",
+        "faction": "Neutral",
+        "baselineWR": 0.16454323664949852,
+        "playedWR": 0.43854748603351956,
+        "delta": 0.274004249384021,
+        "playedGames": 358,
+        "baselineGames": 3689
+      },
+      {
+        "id": "unsc_mickey",
+        "name": "Mickey",
+        "faction": "UNSC",
+        "baselineWR": 0.17504930966469429,
+        "playedWR": 0.45185185185185184,
+        "delta": 0.27680254218715755,
+        "playedGames": 135,
+        "baselineGames": 2028
+      },
+      {
+        "id": "neu_skull_tilt",
+        "name": "Skull: Tilt",
+        "faction": "Neutral",
+        "baselineWR": 0.1701904595491875,
+        "playedWR": 0.4512372634643377,
+        "delta": 0.2810468039151502,
+        "playedGames": 687,
+        "baselineGames": 5723
+      },
+      {
+        "id": "unsc_army",
+        "name": "Army Trooper",
+        "faction": "UNSC",
+        "baselineWR": 0.17763636363636365,
+        "playedWR": 0.4598698481561822,
+        "delta": 0.28223348451981856,
+        "playedGames": 461,
+        "baselineGames": 5500
+      },
+      {
+        "id": "neu_skull_famine",
+        "name": "Skull: Famine",
+        "faction": "Neutral",
+        "baselineWR": 0.1703949185307926,
+        "playedWR": 0.45286885245901637,
+        "delta": 0.28247393392822373,
+        "playedGames": 976,
+        "baselineGames": 7242
+      },
+      {
+        "id": "unsc_hornet",
+        "name": "Hornet Pilot",
+        "faction": "UNSC",
+        "baselineWR": 0.11774530271398748,
+        "playedWR": 0.40106951871657753,
+        "delta": 0.28332421600259006,
+        "playedGames": 187,
+        "baselineGames": 2395
+      },
+      {
+        "id": "unsc_kat",
+        "name": "Kat-B320 (Noble Two)",
+        "faction": "UNSC",
+        "baselineWR": 0.18981481481481483,
+        "playedWR": 0.47368421052631576,
+        "delta": 0.28386939571150094,
+        "playedGames": 114,
+        "baselineGames": 1728
+      }
+    ],
+    "arrayPlanSamples": [
+      {
+        "pl": "UNSC",
+        "ai": "Sentinel",
+        "winner": "ai",
+        "reason": "halo_array",
+        "turns": 27,
+        "plan": [
+          "T2 ai: play Array",
+          "T2 ai: play Ark",
+          "T2 ai: Ark search sen_index",
+          "T2 ai: Index +4",
+          "T2 ai: Index +4",
+          "T2 ai: set neu_bubble",
+          "T4 ai: Ark search sen_index",
+          "T4 ai: Index +4",
+          "T6 ai: Ark search sen_spark",
+          "T6 ai: summon Spark DEF",
+          "T6 ai: Spark advance +1",
+          "T6 ai: Monitor Safeguard",
+          "T6 ai: equip Hardlight",
+          "T8 ai: Ark search sen_array",
+          "T8 ai: play Array (post-search)",
+          "T8 ai: Monitor Safeguard",
+          "T8 ai: summon Enforcer DEF",
+          "T10 ai: Ark search sen_aggressor",
+          "T10 ai: summon sen_aggressor DEF",
+          "T12 ai: Ark search sen_aggressor",
+          "T12 ai: summon sen_aggressor DEF",
+          "T14 ai: Ark deploy token",
+          "T16 ai: Ark deploy token",
+          "T18 ai: Ark deploy token",
+          "T20 ai: Ark deploy token",
+          "T20 ai: equip Lure",
+          "T20 ai: summon sen_watcher DEF",
+          "T22 ai: Ark deploy token",
+          "T22 ai: summon sen_protector DEF",
+          "T24 ai: Maw +1"
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "Sentinel",
+        "winner": "player",
+        "reason": "pierce",
+        "turns": 36,
+        "plan": [
+          "T1 ai: play Array",
+          "T1 ai: Index +4",
+          "T1 ai: summon sen_protector DEF",
+          "T3 ai: play Array",
+          "T3 ai: equip Hardlight",
+          "T9 ai: summon sen_aggressor DEF",
+          "T11 ai: summon sen_aggressor DEF",
+          "T13 ai: summon sen_major DEF",
+          "T17 ai: play Ark",
+          "T17 ai: Ark search sen_spark",
+          "T17 ai: summon Spark DEF",
+          "T17 ai: Spark search sen_index",
+          "T17 ai: set sen_valhalla",
+          "T19 ai: Ark search sen_spark",
+          "T19 ai: summon sen_spark DEF",
+          "T21 ai: play Quarantine",
+          "T21 ai: Ark deploy token",
+          "T21 ai: equip Hardlight",
+          "T23 ai: Ark deploy token",
+          "T23 ai: summon sen_constructor DEF",
+          "T25 ai: Ark deploy token",
+          "T25 ai: summon Enforcer DEF",
+          "T27 ai: Ark deploy token",
+          "T27 ai: summon Enforcer DEF",
+          "T29 ai: Ark deploy token",
+          "T29 ai: summon sen_major DEF",
+          "T31 ai: Ark deploy token",
+          "T31 ai: summon sen_constructor DEF",
+          "T33 ai: Ark deploy token",
+          "T35 ai: Ark deploy token"
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "Sentinel",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 7,
+        "plan": [
+          "T2 ai: play Array",
+          "T2 ai: Maw +1",
+          "T2 ai: summon sen_aggressor DEF",
+          "T2 ai: set sen_valhalla",
+          "T4 ai: summon sen_protector DEF"
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "Sentinel",
+        "winner": "ai",
+        "reason": "halo_array",
+        "turns": 20,
+        "plan": [
+          "T7 ai: set neu_bubble",
+          "T9 ai: summon Spark DEF",
+          "T9 ai: Spark search sen_array",
+          "T9 ai: play Array (post-search)",
+          "T9 ai: Index +4",
+          "T9 ai: equip Lure",
+          "T9 ai: equip Hardlight",
+          "T9 ai: set sen_sandtrap",
+          "T11 ai: Spark search sen_index",
+          "T11 ai: Index +4",
+          "T11 ai: summon sen_super DEF",
+          "T11 ai: set sen_protocol",
+          "T13 ai: Maw +1",
+          "T13 ai: summon sen_major DEF",
+          "T19 ai: summon sen_protector DEF"
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "Sentinel",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 9,
+        "plan": [
+          "T2 ai: play Array",
+          "T2 ai: Index +4",
+          "T4 ai: summon sen_aggressor DEF",
+          "T4 ai: set sen_valhalla",
+          "T6 ai: equip Lure",
+          "T6 ai: summon sen_constructor DEF"
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "Sentinel",
+        "winner": "ai",
+        "reason": "halo_array",
+        "turns": 12,
+        "plan": [
+          "T1 ai: summon sen_aggressor DEF",
+          "T5 ai: play Ark",
+          "T5 ai: Ark search sen_array",
+          "T5 ai: play Array (post-search)",
+          "T5 ai: set sen_sandtrap",
+          "T7 ai: play Quarantine",
+          "T7 ai: Ark search sen_index",
+          "T7 ai: Index +4",
+          "T7 ai: set neu_bubble",
+          "T9 ai: Ark search sen_index",
+          "T9 ai: summon Spark DEF",
+          "T9 ai: Spark search sen_index",
+          "T9 ai: Index +4",
+          "T9 ai: Index +4",
+          "T9 ai: Monitor Safeguard",
+          "T9 ai: set sen_lockdown",
+          "T11 ai: Ark search sen_spark",
+          "T11 ai: summon Spark DEF",
+          "T11 ai: Spark advance +1",
+          "T11 ai: Monitor Safeguard",
+          "T11 ai: set sen_lockdown"
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "Sentinel",
+        "winner": "ai",
+        "reason": "halo_array",
+        "turns": 11,
+        "plan": [
+          "T2 ai: play Ark",
+          "T2 ai: Ark search sen_array",
+          "T2 ai: play Array (post-search)",
+          "T2 ai: set neu_bubble",
+          "T4 ai: Ark search sen_index",
+          "T4 ai: Index +4",
+          "T6 ai: Ark search sen_index",
+          "T6 ai: Index +4",
+          "T8 ai: Ark search sen_spark",
+          "T8 ai: summon Spark DEF",
+          "T8 ai: Spark advance +1",
+          "T8 ai: Monitor Safeguard",
+          "T8 ai: equip Hardlight",
+          "T10 ai: Ark search sen_spark",
+          "T10 ai: Spark advance +1",
+          "T10 ai: Maw +1",
+          "T10 ai: summon sen_major DEF"
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "Sentinel",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 6,
+        "plan": [
+          "T1 ai: play Array"
+        ]
+      }
+    ],
+    "logs": [
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_vehicles",
+          "unsc_weapons"
+        ],
+        "aiPacks": [
+          "unsc_vehicles",
+          "unsc_weapons"
+        ],
+        "first": "player",
+        "winner": "ai",
+        "reason": "direct",
+        "turns": 8,
+        "lp": [
+          0,
+          7500
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player field Planet Earth – New Mombasa"
+          },
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player summons The Rookie"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "ai summons Marine Rifleman"
+          },
+          {
+            "turn": 4,
+            "active": "ai",
+            "msg": "ai summons ODST Drop Squad"
+          },
+          {
+            "turn": 5,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 6,
+            "active": "ai",
+            "msg": "ai summons Army Trooper"
+          },
+          {
+            "turn": 8,
+            "active": "ai",
+            "msg": "ai summons Romeo"
+          },
+          {
+            "turn": 8,
+            "active": "ai",
+            "msg": "END ai via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_vehicles",
+          "unsc_command"
+        ],
+        "aiPacks": [
+          "unsc_vehicles",
+          "unsc_chaos"
+        ],
+        "first": "ai",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 10,
+        "lp": [
+          8000,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "ai",
+            "msg": "ai summons ODST Drop Squad"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "famine tick → 2"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "famine tick → 1"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 6,
+            "active": "player",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "famine tick → 0"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "famine duration ended"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "ai summons Marine Rifleman"
+          },
+          {
+            "turn": 10,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_vehicles",
+          "unsc_support"
+        ],
+        "aiPacks": [
+          "unsc_weapons",
+          "unsc_support"
+        ],
+        "first": "player",
+        "winner": "ai",
+        "reason": "direct",
+        "turns": 12,
+        "lp": [
+          0,
+          8000
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player field Planet Reach – Fall of the Fortress"
+          },
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player summons Foehammer (Echo 419)"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "ai summons Hornet Pilot"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "player trap unsc_im_ready"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "player summons Dr. Catherine Halsey"
+          },
+          {
+            "turn": 5,
+            "active": "player",
+            "msg": "player summons Marine Rifleman"
+          },
+          {
+            "turn": 6,
+            "active": "ai",
+            "msg": "ai summons Dutch"
+          },
+          {
+            "turn": 7,
+            "active": "player",
+            "msg": "player summons Cortana"
+          },
+          {
+            "turn": 9,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 9,
+            "active": "player",
+            "msg": "ai trap unsc_im_ready"
+          },
+          {
+            "turn": 12,
+            "active": "ai",
+            "msg": "ai summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 12,
+            "active": "ai",
+            "msg": "END ai via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_vehicles",
+          "unsc_chaos"
+        ],
+        "aiPacks": [
+          "unsc_command",
+          "unsc_support"
+        ],
+        "first": "ai",
+        "winner": "ai",
+        "reason": "direct",
+        "turns": 7,
+        "lp": [
+          0,
+          8000
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "ai",
+            "msg": "ai summons ODST Drop Squad"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "ai summons Noble Six (Spartan-B312)"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "player summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "ai summons ODST Drop Squad"
+          },
+          {
+            "turn": 6,
+            "active": "player",
+            "msg": "player summons Foehammer (Echo 419)"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "ai summons Hornet Pilot"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "END ai via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_vehicles",
+          "neu_rvb"
+        ],
+        "aiPacks": [
+          "unsc_support",
+          "unsc_chaos"
+        ],
+        "first": "player",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 7,
+        "lp": [
+          8000,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "ai summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "player summons Marine Rifleman"
+          },
+          {
+            "turn": 7,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_weapons",
+          "unsc_command"
+        ],
+        "aiPacks": [
+          "unsc_vehicles",
+          "unsc_weapons"
+        ],
+        "first": "ai",
+        "winner": "ai",
+        "reason": "direct",
+        "turns": 7,
+        "lp": [
+          0,
+          7500
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "ai",
+            "msg": "ai summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "player summons Marine Rifleman"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "ai summons UNSC Marine Squad"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "player summons Cortana"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "ai summons Sgt. John Forge"
+          },
+          {
+            "turn": 6,
+            "active": "player",
+            "msg": "player summons Dutch"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "ai respawn UNSC Marine Squad"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "ai summons Mickey"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "END ai via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_weapons",
+          "unsc_support"
+        ],
+        "aiPacks": [
+          "unsc_vehicles",
+          "unsc_chaos"
+        ],
+        "first": "player",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 11,
+        "lp": [
+          8000,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player summons UNSC Marine Squad"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "player summons Army Trooper"
+          },
+          {
+            "turn": 5,
+            "active": "player",
+            "msg": "player summons Cortana"
+          },
+          {
+            "turn": 7,
+            "active": "player",
+            "msg": "ai trap neu_bubble"
+          },
+          {
+            "turn": 9,
+            "active": "player",
+            "msg": "player summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 11,
+            "active": "player",
+            "msg": "player summons Romeo"
+          },
+          {
+            "turn": 11,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_weapons",
+          "unsc_chaos"
+        ],
+        "aiPacks": [
+          "unsc_weapons",
+          "unsc_support"
+        ],
+        "first": "ai",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 10,
+        "lp": [
+          8000,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "ai",
+            "msg": "ai summons Mongoose Scout"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "player summons Romeo"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "ai summons Marine Rifleman"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "player summons UNSC Marine Squad"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "ai summons Dutch"
+          },
+          {
+            "turn": 6,
+            "active": "player",
+            "msg": "ai trap unsc_im_ready"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "ai summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 8,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 10,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_weapons",
+          "neu_rvb"
+        ],
+        "aiPacks": [
+          "unsc_command",
+          "unsc_support"
+        ],
+        "first": "player",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 13,
+        "lp": [
+          7600,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player summons Gunnery Sgt. Edward Buck"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "ai summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "player summons UNSC Marine Squad"
+          },
+          {
+            "turn": 4,
+            "active": "ai",
+            "msg": "ai summons UNSC Marine Squad"
+          },
+          {
+            "turn": 5,
+            "active": "player",
+            "msg": "player summons Dutch"
+          },
+          {
+            "turn": 5,
+            "active": "player",
+            "msg": "ai trap neu_bubble"
+          },
+          {
+            "turn": 6,
+            "active": "ai",
+            "msg": "ai summons Fred-104"
+          },
+          {
+            "turn": 6,
+            "active": "ai",
+            "msg": "player trap why_here lock"
+          },
+          {
+            "turn": 7,
+            "active": "player",
+            "msg": "why_here faded"
+          },
+          {
+            "turn": 8,
+            "active": "ai",
+            "msg": "player trap neu_bubble"
+          },
+          {
+            "turn": 9,
+            "active": "player",
+            "msg": "player summons Agent Texas (Tex)"
+          },
+          {
+            "turn": 10,
+            "active": "ai",
+            "msg": "ai summons PFC Chips Dubbo"
+          },
+          {
+            "turn": 11,
+            "active": "player",
+            "msg": "player respawn UNSC Marine Squad"
+          },
+          {
+            "turn": 12,
+            "active": "ai",
+            "msg": "ai summons Captain Jacob Keyes"
+          },
+          {
+            "turn": 13,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_command",
+          "unsc_support"
+        ],
+        "aiPacks": [
+          "unsc_support",
+          "unsc_chaos"
+        ],
+        "first": "ai",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 10,
+        "lp": [
+          7025,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "ai",
+            "msg": "ai summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "player summons UNSC Marine Squad"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "ai summons Lord Terrence Hood"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "player respawn UNSC Marine Squad"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "player summons Jorge-052 (Noble Five)"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "ai trap unsc_im_ready"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "ai summons Cortana"
+          },
+          {
+            "turn": 6,
+            "active": "player",
+            "msg": "player summons UNSC Marine Squad"
+          },
+          {
+            "turn": 8,
+            "active": "player",
+            "msg": "player summons Marine Rifleman"
+          },
+          {
+            "turn": 10,
+            "active": "player",
+            "msg": "player summons Hornet Pilot"
+          },
+          {
+            "turn": 10,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_command",
+          "unsc_chaos"
+        ],
+        "aiPacks": [
+          "unsc_vehicles",
+          "unsc_weapons"
+        ],
+        "first": "player",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 7,
+        "lp": [
+          7900,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player summons Jun-A266 (Noble Three)"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "ai summons Spartan-III Recon"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "player summons UNSC Marine Squad"
+          },
+          {
+            "turn": 4,
+            "active": "ai",
+            "msg": "ai summons Mickey"
+          },
+          {
+            "turn": 5,
+            "active": "player",
+            "msg": "player summons Army Trooper"
+          },
+          {
+            "turn": 6,
+            "active": "ai",
+            "msg": "ai summons Cortana"
+          },
+          {
+            "turn": 7,
+            "active": "player",
+            "msg": "player summons Cortana"
+          },
+          {
+            "turn": 7,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_command",
+          "neu_rvb"
+        ],
+        "aiPacks": [
+          "unsc_vehicles",
+          "unsc_chaos"
+        ],
+        "first": "ai",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 8,
+        "lp": [
+          8000,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "ai",
+            "msg": "ai summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "player summons Caboose – Friendly Fire"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "ai summons ODST Drop Squad"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "player summons Fred-104"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "ai summons Foehammer (Echo 419)"
+          },
+          {
+            "turn": 6,
+            "active": "player",
+            "msg": "player summons PFC Chips Dubbo"
+          },
+          {
+            "turn": 8,
+            "active": "player",
+            "msg": "player summons Captain Jacob Keyes"
+          },
+          {
+            "turn": 8,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_support",
+          "unsc_chaos"
+        ],
+        "aiPacks": [
+          "unsc_weapons",
+          "unsc_support"
+        ],
+        "first": "player",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 13,
+        "lp": [
+          7800,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "ai summons Mickey"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "player trap unsc_im_ready"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "player summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 4,
+            "active": "ai",
+            "msg": "ai summons The Rookie"
+          },
+          {
+            "turn": 5,
+            "active": "player",
+            "msg": "player summons Lord Terrence Hood"
+          },
+          {
+            "turn": 6,
+            "active": "ai",
+            "msg": "ai summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 7,
+            "active": "player",
+            "msg": "player summons UNSC Marine Squad"
+          },
+          {
+            "turn": 8,
+            "active": "ai",
+            "msg": "ai respawn Sgt. Avery Johnson"
+          },
+          {
+            "turn": 8,
+            "active": "ai",
+            "msg": "ai summons Fred-104"
+          },
+          {
+            "turn": 9,
+            "active": "player",
+            "msg": "player summons Dr. Catherine Halsey"
+          },
+          {
+            "turn": 10,
+            "active": "ai",
+            "msg": "ai summons Dr. Catherine Halsey"
+          },
+          {
+            "turn": 11,
+            "active": "player",
+            "msg": "player summons Master Chief (Spartan-117)"
+          },
+          {
+            "turn": 13,
+            "active": "player",
+            "msg": "player summons Cortana"
+          },
+          {
+            "turn": 13,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_support",
+          "neu_rvb"
+        ],
+        "aiPacks": [
+          "unsc_command",
+          "unsc_support"
+        ],
+        "first": "ai",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 8,
+        "lp": [
+          7700,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "ai",
+            "msg": "ai summons ODST Drop Squad"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "player summons Marine Rifleman"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "ai summons Marine Rifleman"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "player summons Fred-104"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "ai respawn ODST Drop Squad"
+          },
+          {
+            "turn": 6,
+            "active": "player",
+            "msg": "player respawn Marine Rifleman"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "ai summons Hornet Pilot"
+          },
+          {
+            "turn": 8,
+            "active": "player",
+            "msg": "player summons Army Trooper"
+          },
+          {
+            "turn": 8,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_chaos",
+          "neu_rvb"
+        ],
+        "aiPacks": [
+          "unsc_support",
+          "unsc_chaos"
+        ],
+        "first": "player",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 15,
+        "lp": [
+          8000,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player summons Caboose – Friendly Fire"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "ai summons Hornet Pilot"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "player summons Fred-104"
+          },
+          {
+            "turn": 4,
+            "active": "ai",
+            "msg": "famine tick → 2"
+          },
+          {
+            "turn": 4,
+            "active": "ai",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 4,
+            "active": "ai",
+            "msg": "ai summons Marine Rifleman"
+          },
+          {
+            "turn": 5,
+            "active": "player",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 5,
+            "active": "player",
+            "msg": "ai trap unsc_im_ready"
+          },
+          {
+            "turn": 6,
+            "active": "ai",
+            "msg": "famine tick → 1"
+          },
+          {
+            "turn": 6,
+            "active": "ai",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 7,
+            "active": "player",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 8,
+            "active": "ai",
+            "msg": "famine tick → 0"
+          },
+          {
+            "turn": 8,
+            "active": "ai",
+            "msg": "famine duration ended"
+          },
+          {
+            "turn": 11,
+            "active": "player",
+            "msg": "player summons Marine Rifleman"
+          },
+          {
+            "turn": 12,
+            "active": "ai",
+            "msg": "ai summons UNSC Marine Squad"
+          },
+          {
+            "turn": 12,
+            "active": "ai",
+            "msg": "player trap neu_bubble"
+          },
+          {
+            "turn": 15,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_vehicles",
+          "unsc_weapons"
+        ],
+        "aiPacks": [
+          "unsc_vehicles",
+          "unsc_weapons"
+        ],
+        "first": "ai",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 18,
+        "lp": [
+          1450,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "player field Planet Earth – New Mombasa"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "ai summons Army Trooper"
+          },
+          {
+            "turn": 9,
+            "active": "ai",
+            "msg": "ai summons Dutch"
+          },
+          {
+            "turn": 11,
+            "active": "ai",
+            "msg": "ai summons Romeo"
+          },
+          {
+            "turn": 12,
+            "active": "player",
+            "msg": "player summons UNSC Marine Squad"
+          },
+          {
+            "turn": 14,
+            "active": "player",
+            "msg": "player summons Foehammer (Echo 419)"
+          },
+          {
+            "turn": 16,
+            "active": "player",
+            "msg": "player summons Master Chief (Spartan-117)"
+          },
+          {
+            "turn": 17,
+            "active": "ai",
+            "msg": "ai summons Foehammer (Echo 419)"
+          },
+          {
+            "turn": 18,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 18,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_vehicles",
+          "unsc_command"
+        ],
+        "aiPacks": [
+          "unsc_vehicles",
+          "unsc_chaos"
+        ],
+        "first": "player",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 15,
+        "lp": [
+          8000,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "ai field Planet Reach – Fall of the Fortress"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "ai summons ODST Drop Squad"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "ai trap neu_bubble"
+          },
+          {
+            "turn": 4,
+            "active": "ai",
+            "msg": "ai summons UNSC Marine Squad"
+          },
+          {
+            "turn": 6,
+            "active": "ai",
+            "msg": "ai summons Foehammer (Echo 419)"
+          },
+          {
+            "turn": 7,
+            "active": "player",
+            "msg": "player summons Jorge-052 (Noble Five)"
+          },
+          {
+            "turn": 9,
+            "active": "player",
+            "msg": "player summons Captain Jacob Keyes"
+          },
+          {
+            "turn": 11,
+            "active": "player",
+            "msg": "player summons Carter-A259 (Noble One)"
+          },
+          {
+            "turn": 12,
+            "active": "ai",
+            "msg": "ai summons ODST Drop Squad"
+          },
+          {
+            "turn": 15,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_vehicles",
+          "unsc_support"
+        ],
+        "aiPacks": [
+          "unsc_weapons",
+          "unsc_support"
+        ],
+        "first": "ai",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 8,
+        "lp": [
+          7400,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "ai",
+            "msg": "ai summons UNSC Marine Squad"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "ai summons Hornet Pilot"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "ai trap neu_bubble"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "ai summons Fred-104"
+          },
+          {
+            "turn": 6,
+            "active": "player",
+            "msg": "player summons Foehammer (Echo 419)"
+          },
+          {
+            "turn": 8,
+            "active": "player",
+            "msg": "player summons Dr. Catherine Halsey"
+          },
+          {
+            "turn": 8,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_vehicles",
+          "unsc_chaos"
+        ],
+        "aiPacks": [
+          "unsc_command",
+          "unsc_support"
+        ],
+        "first": "player",
+        "winner": "ai",
+        "reason": "direct",
+        "turns": 8,
+        "lp": [
+          0,
+          8000
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "player",
+            "msg": "player summons ODST Drop Squad"
+          },
+          {
+            "turn": 2,
+            "active": "ai",
+            "msg": "ai summons Captain Jacob Keyes"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "player summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 3,
+            "active": "player",
+            "msg": "ai trap unsc_im_ready"
+          },
+          {
+            "turn": 4,
+            "active": "ai",
+            "msg": "ai summons Noble Six (Spartan-B312)"
+          },
+          {
+            "turn": 5,
+            "active": "player",
+            "msg": "player summons UNSC Marine Squad"
+          },
+          {
+            "turn": 6,
+            "active": "ai",
+            "msg": "ai summons PFC Chips Dubbo"
+          },
+          {
+            "turn": 7,
+            "active": "player",
+            "msg": "player summons UNSC Marine Squad"
+          },
+          {
+            "turn": 8,
+            "active": "ai",
+            "msg": "ai summons ODST Drop Squad"
+          },
+          {
+            "turn": 8,
+            "active": "ai",
+            "msg": "END ai via direct"
+          }
+        ]
+      },
+      {
+        "pl": "UNSC",
+        "ai": "UNSC",
+        "plPacks": [
+          "unsc_vehicles",
+          "neu_rvb"
+        ],
+        "aiPacks": [
+          "unsc_support",
+          "unsc_chaos"
+        ],
+        "first": "ai",
+        "winner": "player",
+        "reason": "direct",
+        "turns": 10,
+        "lp": [
+          8000,
+          0
+        ],
+        "arrayPlan": [],
+        "log": [
+          {
+            "turn": 1,
+            "active": "ai",
+            "msg": "ai summons Cortana"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 2,
+            "active": "player",
+            "msg": "player summons Sgt. Avery Johnson"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "famine tick → 2"
+          },
+          {
+            "turn": 3,
+            "active": "ai",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 4,
+            "active": "player",
+            "msg": "player summons Army Trooper"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "famine tick → 1"
+          },
+          {
+            "turn": 5,
+            "active": "ai",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 6,
+            "active": "player",
+            "msg": "famine: no draw"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "famine tick → 0"
+          },
+          {
+            "turn": 7,
+            "active": "ai",
+            "msg": "famine duration ended"
+          },
+          {
+            "turn": 8,
+            "active": "player",
+            "msg": "player summons Marine Rifleman"
+          },
+          {
+            "turn": 10,
+            "active": "player",
+            "msg": "player field Planet Reach – Fall of the Fortress"
+          },
+          {
+            "turn": 10,
+            "active": "player",
+            "msg": "END player via direct"
+          }
+        ]
+      }
+    ],
+    "bossSummonRate": null
+  },
+  "reportedOnlyPatches": [
+    {
+      "id": "cov_honorguard",
+      "atk": 2550,
+      "proposedAtk": 2450,
+      "applied": false,
+      "reason": "Prior proposal: 1-tribute band 2100-2450 — KEEP 2550 per Abraham"
+    },
+    {
+      "id": "cov_elite_specops",
+      "atk": 2100,
+      "proposedAtk": 1900,
+      "applied": false,
+      "reason": "Prior proposal: Lv4 cap snap — KEEP 2100 per Abraham"
+    },
+    {
+      "id": "cov_scarab",
+      "atk": 3000,
+      "proposedAtk": 2800,
+      "applied": false,
+      "reason": "Prior proposal: boss ceiling — KEEP unchanged per Abraham"
+    },
+    {
+      "id": "cov_scarab_token",
+      "atk": 3000,
+      "proposedAtk": 2600,
+      "applied": false,
+      "reason": "Prior proposal — KEEP unchanged"
+    },
+    {
+      "id": "cov_red_elite",
+      "atk": 1950,
+      "proposedAtk": 1900,
+      "applied": false,
+      "reason": "Prior Lv4 1900-cap proposal — report only"
+    }
+  ],
+  "archiveABToggles": [
+    {
+      "id": "sen_index",
+      "note": "rules",
+      "applied": false,
+      "reason": "Index +4 restored for 9–12 fire window; AI plays as soon as Array is up"
+    },
+    {
+      "id": "sen_maw",
+      "note": "rules",
+      "applied": true,
+      "reason": "APPLIED: Maw advance +1 (was +2); AI plays as soon as Array is up"
+    },
+    {
+      "id": "fld_carrier",
+      "note": "tokens",
+      "applied": false,
+      "reason": "If Flood swarm overperforms: Carrier SS 1 token instead of 2"
+    },
+    {
+      "id": "sen_spark",
+      "note": "protection",
+      "applied": true,
+      "reason": "APPLIED: Accel Safeguard x1; Hardlight→Enforcer; trap cap 1; Spark prefers Index search when Array up; 3rd Array restored to accel"
+    },
+    {
+      "id": "first_player_t1_draw",
+      "note": "rules",
+      "applied": true,
+      "reason": "APPLIED v1.5-2A6: first player draws 1 on turn 1; BP still blocked on turn 1"
+    },
+    {
+      "id": "unsc_anti_array",
+      "note": "effects",
+      "applied": true,
+      "reason": "APPLIED: Kat→Continuous; EMP→Continuous; Laser on-equip Continuous; Boom hits Forerunner DEF≤2000; EMP in UNSC Armory pack"
+    }
+  ]
+}
