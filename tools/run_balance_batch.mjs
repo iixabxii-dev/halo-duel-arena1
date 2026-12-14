@@ -37,8 +37,8 @@ const REPORTED_ONLY_PATCHES = [
 
 /** Optional A/B toggles within archive rules (not applied unless --ab). */
 const ARCHIVE_AB_TOGGLES = [
-  { id: "sen_index", note: "rules", applied: true, reason: "APPLIED: Index +3 (was +4); AI delays until T4+" },
-  { id: "sen_maw", note: "rules", applied: false, reason: "Maw stays +2; early AI removal-only. Flip to +1 if earliest <7." },
+  { id: "sen_index", note: "rules", applied: false, reason: "Index +4 restored for 9–12 fire window; AI plays as soon as Array is up" },
+  { id: "sen_maw", note: "rules", applied: true, reason: "APPLIED: Maw advance +1 (was +2); AI plays as soon as Array is up" },
   { id: "fld_carrier", note: "tokens", applied: false, reason: "If Flood swarm overperforms: Carrier SS 1 token instead of 2" },
   { id: "sen_spark", note: "protection", applied: true, reason: "APPLIED: Accel Safeguard x1; no Array in accel; Hardlight→Enforcer; trap cap 1" },
 ];
@@ -133,6 +133,7 @@ for (const a of factions) {
   console.log(line);
 }
 console.log("\nArray alt-win rate:", baseline.arrayAltWinRate, "avgTurn:", baseline.arrayAvgTurn, "earliest:", baseline.arrayEarliestFire);
+console.log("First-player WR:", baseline.firstPlayerWR);
 console.log("Sentinel win breakdown:", JSON.stringify(baseline.sentinelWinBreakdown));
 console.log("Sentinel opening arrayAccess 1st/2nd:", openSum.Sentinel?.arrayAccess1?.toFixed(3), openSum.Sentinel?.arrayAccess2?.toFixed(3));
 console.log("Sentinel T3 arrayAccess 1st/2nd:", openSum.Sentinel?.arrayAccessT3_1?.toFixed(3), openSum.Sentinel?.arrayAccessT3_2?.toFixed(3));

@@ -336,7 +336,13 @@
       }
     }
     state[side].monsters[idx] = null;
-    state[side].gy.push(m);
+    if (opts && opts.banish) {
+      state[side].banished = state[side].banished || [];
+      state[side].banished.push(m);
+      state.telemetry.banished++;
+    } else {
+      state[side].gy.push(m);
+    }
     state.telemetry.destroyed++;
     if (d.id === "fld_carrier" && opts && opts.byBattle) {
       spawnTokens(state, side, db, 2);
@@ -390,6 +396,10 @@
       if (f === "fld_library" && hasTag(db, mon, "Flood")) atk += 300;
       if (f === "fld_infested_hc") { if (hasTag(db, mon, "Flood")) atk += 200; else atk -= 200; }
       if (f === "sen_ark" && (hasTag(db, mon, "Sentinel") || hasTag(db, mon, "Forerunner"))) def += 400;
+      if (f === "cov_delta_halo") {
+        if (hasTag(db, mon, "Covenant")) atk += 300;
+        if (hasTag(db, mon, "Flood")) atk -= 300;
+      }
       if (f === "cov_sanghelios" && hasTag(db, mon, "Elite")) { atk += 300; def += 300; }
       if (f === "cov_highcharity" && hasTag(db, mon, "Covenant")) atk += 300;
       if ((f === "unsc_autumn" || f === "unsc_reach") && hasTag(db, mon, "UNSC")) { atk += 200; def += 200; }
@@ -404,10 +414,16 @@
       if (isAttacking && oppMon && hasTag(db, oppMon, "Flood")) {
         if (st.id === "unsc_flamer" || st.id === "unsc_m90") atk += 700;
         if (st.id === "sen_beam") atk += 600;
+        if (st.id === "cov_plasma_rifle") atk += 500;
+        if (st.id === "cov_sword") atk += 400;
+        if (st.id === "cov_fuel_rod") atk += 300;
       }
     }
-    if (isAttacking && oppMon && hasTag(db, oppMon, "Flood") && (d.vsFloodBonus || hasTag(db, mon, "Sentinel"))) {
+    if (isAttacking && oppMon && hasTag(db, oppMon, "Flood") && (d.vsFloodBonus || hasTag(db, mon, "Sentinel") || d.banishesFloodByBattle)) {
       atk += d.id === "sen_enforcer" ? 600 : (d.id === "sen_major" || d.id === "sen_super" ? 500 : 400);
+    }
+    if (isAttacking && oppMon && hasTag(db, oppMon, "Flood") && d.banishesFloodByBattle) {
+      // flag consumed in battle()
     }
     return { atk, def, piercing };
   }
@@ -509,7 +525,37 @@
     if (d._simDisabled) return false;
     // simplified effects
     let did = false;
-    if (["fld_spore", "sen_containment", "sen_pulse", "unsc_mac", "cov_glassing", "neu_legendary"].includes(d.id)) {
+    if (d.id === "cov_glassing" || d.id === "neu_emp" || d.id === "neu_plasma_overload") {
+      // Prefer popping Array / Continuous, then any S/T
+      const stSlots = state[opp(side)].st;
+      let si = stSlots.findIndex(st => st && st.id === "sen_array");
+      if (si < 0) si = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
+      if (si < 0) si = stSlots.findIndex(Boolean);
+      if (si >= 0) {
+        const gone = stSlots[si];
+        stSlots[si] = null;
+        state[opp(side)].gy.push(gone);
+        state.telemetry.played[d.id] = (state.telemetry.played[d.id] || 0) + 1;
+        did = true;
+      } else if (d.id === "cov_glassing" && state.field) {
+        state.field = null; state.fieldOwner = null; did = true;
+      }
+      if (d.id === "cov_glassing") {
+        let burned = 0;
+        for (let k = 0; k < 3; k++) {
+          const gi = state[opp(side)].gy.findIndex(c => defOf(db, c).cardType === "Monster");
+          if (gi >= 0) { state[opp(side)].banished.push(state[opp(side)].gy.splice(gi, 1)[0]); burned++; }
+        }
+        if (burned) deal(state, opp(side), burned * 200, "glassing");
+      }
+      if (did) {
+        state[side].hand.splice(handIdx, 1);
+        state[side].gy.push(c);
+        state.telemetry.played[d.id] = (state.telemetry.played[d.id] || 0) + 1;
+        return true;
+      }
+    }
+    if (["fld_spore", "sen_containment", "sen_pulse", "unsc_mac", "neu_legendary"].includes(d.id)) {
       const oppM = mons(state, opp(side)).slice().sort((a, b) => {
         const score = (m) => (m.id === "sen_spark" ? 10000 : 0) + (m.id === "sen_enforcer" ? 500 : 0) + (defOf(db, m).atk || 0);
         return score(b) - score(a);
@@ -577,7 +623,7 @@
       state[side].hand.splice(handIdx, 1);
       state[side].banished = state[side].banished || [];
       state[side].banished.push(c);
-      advanceArray(state, side, 3, "index");
+      advanceArray(state, side, 4, "index");
       draw(state, side, 1, db);
       state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
       state.telemetry.indexPlays = (state.telemetry.indexPlays || 0) + 1;
@@ -588,7 +634,7 @@
       state[side].banished = state[side].banished || [];
       state[side].banished.push(c);
       const forceRemove = !!(opts && opts.mawRemove);
-      if (!forceRemove && findArray(state, side)) advanceArray(state, side, 2, "maw");
+      if (!forceRemove && findArray(state, side)) advanceArray(state, side, 1, "maw");
       else if (!forceRemove && findArray(state, opp(side))) {
         const oa = findArray(state, opp(side));
         oa.arrayDelayCounters = (oa.arrayDelayCounters || 0) + 2;
@@ -735,8 +781,10 @@
     if (targetMon.id === "fld_infection_token" || defOf(db, targetMon).fragileBiomass) a = { ...a, piercing: true };
     const aIdx = state[side].monsters.findIndex(m => m && m.uid === atkMon.uid);
     const tIdx = state[opp(side)].monsters.findIndex(m => m && m.uid === targetMon.uid);
+    const aDef = defOf(db, atkMon);
+    const banishFlood = !!(aDef && aDef.banishesFloodByBattle && hasTag(db, targetMon, "Flood"));
     if (a.atk > tVal) {
-      destroyMon(state, opp(side), tIdx, db, { byBattle: true });
+      destroyMon(state, opp(side), tIdx, db, { byBattle: true, banish: banishFlood });
       if (tPos === "ATK") deal(state, opp(side), a.atk - tVal, "battle");
       else if (a.piercing) deal(state, opp(side), a.atk - tVal, "pierce");
     } else if (a.atk < tVal && tPos === "ATK") {
@@ -744,7 +792,7 @@
       deal(state, side, tVal - a.atk, "battle");
     } else if (a.atk === tVal && tPos === "ATK") {
       destroyMon(state, side, aIdx, db, { byBattle: true });
-      destroyMon(state, opp(side), tIdx, db, { byBattle: true });
+      destroyMon(state, opp(side), tIdx, db, { byBattle: true, banish: banishFlood });
     } else if (a.atk < tVal && tPos === "DEF") {
       // attacker survives, no damage unless reverse
     }
@@ -868,20 +916,22 @@
       const i = state[side].hand.findIndex(c => c.id === "sen_array");
       if (i >= 0 && trySimpleSpell(state, db, side, i)) { spells++; push("play Array (post-search)"); }
     }
-    // 8) Index when Array up — delay until T4+
-    if (findArray(state, side) && state.turn >= 4) {
-      const i = state[side].hand.findIndex(c => c.id === "sen_index");
-      if (i >= 0 && trySimpleSpell(state, db, side, i)) { spells++; push("Index +3"); }
-    }
-    // 9) Maw +2 when Array up (T4+); earlier only as removal if pressured
+    // 8) Index as soon as Array is face-up (play all available copies)
     if (findArray(state, side)) {
-      const i = state[side].hand.findIndex(c => c.id === "sen_maw");
-      if (i >= 0) {
-        if (state.turn >= 4) {
-          if (trySimpleSpell(state, db, side, i)) { spells++; push("Maw +2"); }
-        } else if (state[side].lp <= 5000 || countM(state, side) <= 1) {
-          if (trySimpleSpell(state, db, side, i, { mawRemove: true })) { spells++; push("Maw remove"); }
-        }
+      for (let n = 0; n < 3; n++) {
+        const i = state[side].hand.findIndex(c => c.id === "sen_index");
+        if (i < 0) break;
+        if (trySimpleSpell(state, db, side, i)) { spells++; push("Index +4"); }
+        else break;
+      }
+    }
+    // 9) Maw +1 as soon as Array is face-up (play all available)
+    if (findArray(state, side)) {
+      for (let n = 0; n < 3; n++) {
+        const i = state[side].hand.findIndex(c => c.id === "sen_maw");
+        if (i < 0) break;
+        if (trySimpleSpell(state, db, side, i)) { spells++; push("Maw +1"); }
+        else break;
       }
     }
     // 10) Monitor Safeguard when pressured (not every turn — Spark must remain killable)
@@ -998,16 +1048,44 @@
     }
 
     // Non-Sentinel: generic AI
-    for (let i = 0; i < state[side].hand.length; i++) {
-      const d = defOf(db, state[side].hand[i]);
-      if (d && d.subType === "Field") { playField(state, db, side, i); break; }
+    // Prefer Delta Halo field vs Flood, else any Field
+    {
+      const preferDelta = factionOf(state, side) === "Covenant" && (
+        factionOf(state, opp(side)) === "Flood" || mons(state, opp(side)).some(m => hasTag(db, m, "Flood"))
+      );
+      let fi = preferDelta ? state[side].hand.findIndex(c => c.id === "cov_delta_halo") : -1;
+      if (fi < 0) fi = state[side].hand.findIndex(c => defOf(db, c) && defOf(db, c).subType === "Field");
+      if (fi >= 0) playField(state, db, side, fi);
+    }
+    // Covenant: Truth heresy vs face-up Continuous (Array)
+    if (factionOf(state, side) === "Covenant") {
+      const truth = mons(state, side).find(m => m.id === "cov_truth" && m.ignitionUsedTurn !== state.turn);
+      if (truth) {
+        const oi = state[opp(side)].st.findIndex(st => st && !st.faceDown && (st.id === "sen_array" || st.id === "sen_quarantine" || (defOf(db, st).subType === "Continuous")));
+        if (oi >= 0) {
+          const gone = state[opp(side)].st[oi];
+          state[opp(side)].st[oi] = null;
+          state[opp(side)].gy.push(gone);
+          truth.ignitionUsedTurn = state.turn;
+          state.telemetry.played.cov_truth = (state.telemetry.played.cov_truth || 0) + 1;
+          log(state, "Truth heresy " + gone.id);
+        }
+      }
     }
     let spells = 0;
+    // Covenant: prioritize Glassing / EMP / Plasma Overload before other spells
+    if (factionOf(state, side) === "Covenant") {
+      for (const id of ["cov_glassing", "neu_emp", "neu_plasma_overload"]) {
+        const i = state[side].hand.findIndex(c => c.id === id);
+        if (i >= 0 && trySimpleSpell(state, db, side, i)) spells++;
+      }
+    }
     for (let guard = 0; guard < 6 && spells < 3; guard++) {
       let played = false;
       for (let i = 0; i < state[side].hand.length; i++) {
         const d = defOf(db, state[side].hand[i]);
         if (!d || d.cardType !== "Spell" || d.subType === "Equip" || d.subType === "Field") continue;
+        if (["cov_glassing", "neu_emp", "neu_plasma_overload"].includes(d.id)) continue;
         if (trySimpleSpell(state, db, side, i)) { spells++; played = true; break; }
       }
       if (!played) break;

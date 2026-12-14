@@ -548,7 +548,7 @@
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A4 CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A5 CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -1095,9 +1095,9 @@ const CARD_DB = {
   },
   cov_red_elite: {
     id: "cov_red_elite", name: "Red Elite", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 1950, def: 1600, tags: ["Covenant", "Elite"],
+    level: 4, atk: 1950, def: 1600, tags: ["Covenant", "Elite"], vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/2/20/RedEliteHale1.jpg", crop: "crop-blitz-framed",
-    desc: "Sangheili Major — slightly stronger than Blue Elite on the Covenant power ladder."
+    desc: "Sangheili Major — slightly stronger than Blue Elite on the Covenant power ladder. +400 ATK when attacking Flood."
   },
   cov_brute: {
     id: "cov_brute", name: "Brute Captain", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
@@ -1107,9 +1107,9 @@ const CARD_DB = {
   },
   cov_honorguard: {
     id: "cov_honorguard", name: "Honor Guard", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 6, atk: 2550, def: 2100, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 6, atk: 2550, def: 2100, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
-    desc: "1 Tribute. Strongest standard Elite (just below named characters & bosses). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). All other face-up Elite monsters you control gain +300 ATK. 1/TURN: If this card would be destroyed by battle, it is not destroyed.",
+    desc: "1 Tribute. Strongest standard Elite (just below named characters & bosses). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). All other face-up Elite monsters you control gain +300 ATK. 1/TURN: If this card would be destroyed by battle, it is not destroyed. +400 ATK when attacking Flood.",
     quote: "\"For the High Council!\""
   },
   cov_hunters: {
@@ -1127,9 +1127,9 @@ const CARD_DB = {
   },
   cov_arbiter: {
     id: "cov_arbiter", name: "The Arbiter", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 8, atk: 2800, def: 2300, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 8, atk: 2800, def: 2300, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true, banishesFloodByBattle: true,
     url: "https://halo.wiki.gallery/images/f/fc/Blitz_Arbiter.png", crop: "crop-blitz-framed",
-    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). FUSION material for Arbiter & Shipmaster.",
+    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). FUSION material for Arbiter & Shipmaster. +400 ATK vs Flood; Flood destroyed by this card's battle are banished (Delta Halo purge).",
     quote: "\"Were it so easy.\""
   },
   cov_scarab: {
@@ -1142,18 +1142,18 @@ const CARD_DB = {
   // --- PASS 1B-2b: EXPANDED COVENANT RANKS & BRUTES ---
   cov_elite_specops: {
     id: "cov_elite_specops", name: "Elite Spec Ops", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 2100, def: 1650, tags: ["Covenant", "Elite"], dualWield: true, activeCamo: true,
+    level: 4, atk: 2100, def: 1650, tags: ["Covenant", "Elite"], dualWield: true, activeCamo: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/2/2a/H2A_SpecOps_Sangheili.png",
     altUrls: ["https://www.halopedia.org/images/c/c7/HTMCC-HR_SpecOps_Elite_Portrait.png"], crop: "crop-portrait",
-    desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). ACTIVE CAMO: Once per turn, the first opponent's Spell/Trap that would target this card is negated, and that Spell/Trap is destroyed.",
+    desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). ACTIVE CAMO: Once per turn, the first opponent's Spell/Trap that would target this card is negated, and that Spell/Trap is destroyed. +400 ATK when attacking Flood.",
     quote: "\"Leave no trace of them.\""
   },
   cov_elite_zealot: {
     id: "cov_elite_zealot", name: "Elite Zealot", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 6, atk: 2450, def: 1900, tags: ["Covenant", "Elite"], dualWield: true, piercing: true,
+    level: 6, atk: 2450, def: 1900, tags: ["Covenant", "Elite"], dualWield: true, piercing: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/5/54/HTMCC-HR_Zealot_BXR.png",
     altUrls: ["https://halo.wiki.gallery/images/0/00/HR_Sangheili_Zealot_Screenshot.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. Mid-ladder Elite above Spec Ops. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage.",
+    desc: "1 Tribute. Mid-ladder Elite above Spec Ops. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage. +400 ATK when attacking Flood.",
     quote: "\"For the glory of the Covenant!\""
   },
   cov_jackal_shield: {
@@ -1192,7 +1192,7 @@ const CARD_DB = {
     level: 5, atk: 1400, def: 2100, tags: ["Covenant", "Prophet"],
     url: "https://halo.wiki.gallery/images/b/b5/HTMCC-H2A_Truth_3.png",
     altUrls: ["https://www.halopedia.org/images/e/ed/Truth_close.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. 1/TURN IGNITION: Add 1 Covenant Spell or Trap from your Deck to your hand.",
+    desc: "1 Tribute. 1/TURN IGNITION: Add 1 Covenant Spell or Trap from your Deck to your hand, OR destroy 1 face-up Continuous Spell your opponent controls (heresy against the Journey — hits Array stalls).",
     quote: "\"The Great Journey awaits the faithful.\""
   },
   cov_drones: {
@@ -1283,7 +1283,7 @@ const CARD_DB = {
     id: "cov_sword", name: "Energy Sword", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Weapon"],
     url: "https://halo.wiki.gallery/images/2/26/H2-EnergySword.jpg", crop: "crop-blitz-framed",
-    desc: "WEAPON EQUIP: +500 ATK and PIERCING."
+    desc: "WEAPON EQUIP: +500 ATK and PIERCING. Extra +400 ATK when battling Flood."
   },
 
   // --- COVENANT TRAPS ---
@@ -1867,7 +1867,7 @@ const CARD_DB = {
     id: "sen_index", name: "The Activation Index", faction: "Sentinel", cardType: "Spell", subType: "Normal",
     tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
     url: "https://halo.wiki.gallery/images/7/73/Miranda_and_the_Index.png",
-    desc: "While you control Halo Array — Firing Sequence: advance YOUR Array +3, draw 1. Banish this card on resolution (anti-recursion). [A/B: was +4]"
+    desc: "While you control Halo Array — Firing Sequence: advance YOUR Array +4, draw 1. Banish this card on resolution (anti-recursion)."
   },
   sen_quarantine: {
     id: "sen_quarantine", name: "Quarantine Zone", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
@@ -1879,7 +1879,7 @@ const CARD_DB = {
     id: "sen_maw", name: "The Maw", faction: "Sentinel", cardType: "Spell", subType: "Quick-Play",
     tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
     url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
-    desc: "Quick-Play: Advance YOUR Array +2 OR destroy 1 face-up opponent monster. Banish on resolution. (Delay mode: +2 Delay Counters on opponent's Array if any.)"
+    desc: "Quick-Play: Advance YOUR Array +1 OR destroy 1 face-up opponent monster. Banish on resolution. (Delay mode: +2 Delay Counters on opponent's Array if any.) [A/B: was +2]"
   },
   sen_delta: {
     id: "sen_delta", name: "Delta Halo", faction: "Sentinel", cardType: "Spell", subType: "Normal",
@@ -2114,9 +2114,9 @@ const CARD_DB = {
   },
   cov_elite_ultra: {
     id: "cov_elite_ultra", name: "Elite Ultra", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 5, atk: 2275, def: 1800, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 5, atk: 2275, def: 1800, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/7/73/H2A_Sangheili_Ultra_2.png",
-    desc: "1 Tribute. Between Spec Ops and Zealot on the Elite ladder (Blue < Red < Spec Ops < Ultra < Zealot < Honor Guard). DUAL-WIELD."
+    desc: "1 Tribute. Between Spec Ops and Zealot on the Elite ladder (Blue < Red < Spec Ops < Ultra < Zealot < Honor Guard). DUAL-WIELD. +400 ATK when attacking Flood."
   },
   cov_jump_brute: {
     id: "cov_jump_brute", name: "Jump Pack Brute", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
@@ -2132,9 +2132,9 @@ const CARD_DB = {
   },
   cov_plasma_rifle: {
     id: "cov_plasma_rifle", name: "Plasma Rifle", faction: "Covenant", cardType: "Spell", subType: "Equip",
-    tags: ["Covenant", "Equip", "Weapon"],
+    tags: ["Covenant", "Equip", "Weapon"], vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/9/91/HCEA_Plasma_Rifle.png",
-    desc: "WEAPON EQUIP: +350 ATK."
+    desc: "WEAPON EQUIP: +350 ATK. Extra +500 ATK when battling Flood (cauterizing plasma)."
   },
   cov_fuel_rod: {
     id: "cov_fuel_rod", name: "Fuel Rod Gun", faction: "Covenant", cardType: "Spell", subType: "Equip",
@@ -2176,7 +2176,7 @@ const CARD_DB = {
     id: "cov_delta_halo", name: "Delta Halo", faction: "Covenant", cardType: "Spell", subType: "Field",
     tags: ["Covenant"],
     url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
-    desc: "FIELD: Covenant monsters gain +200 ATK. Flood monsters lose 200 ATK."
+    desc: "FIELD: Covenant monsters gain +300 ATK. Flood monsters lose 300 ATK (Quarantine Zone pressure)."
   },
   cov_sanghelios: {
     id: "cov_sanghelios", name: "Sanghelios", faction: "Covenant", cardType: "Spell", subType: "Field",
@@ -2282,8 +2282,8 @@ const FACTION_PACKS = {
     },
     {
       id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Gravity Hammer, Skulls, Legendary, LASO & Active Camo",
-      cards: ["cov_grav_hammer","neu_active_camo","neu_legendary","neu_laso","neu_skull_cowbell","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","neu_killtacular"]
+      desc: "Gravity Hammer, EMP/Plasma overload, Glassing, Were It So Easy, Delta Halo vs Flood/stall",
+      cards: ["cov_grav_hammer","neu_active_camo","neu_legendary","neu_emp","neu_plasma_overload","cov_glassing","cov_were_it_so_easy","cov_delta_halo","neu_skull_mythic","neu_killtacular"]
     }
   ],
   Flood: [
@@ -3038,6 +3038,9 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
         if (st.id === "unsc_flamer") atk += 700;
         if (st.id === "unsc_m90") atk += 700;
         if (st.id === "sen_beam") atk += 600;
+        if (st.id === "cov_plasma_rifle") atk += 500;
+        if (st.id === "cov_sword") atk += 400;
+        if (st.id === "cov_fuel_rod") atk += 300;
       }
       if (d.banishesFloodByBattle) battleBanish = true;
     }
@@ -3056,8 +3059,8 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
       }
       if (state.field.id === "sen_ark" && (hasTag(mon, "Sentinel") || hasTag(mon, "Forerunner"))) def += 400;
       if (state.field.id === "cov_delta_halo") {
-        if (hasTag(mon, "Covenant")) atk += 200;
-        if (hasTag(mon, "Flood")) atk -= 200;
+        if (hasTag(mon, "Covenant")) atk += 300;
+        if (hasTag(mon, "Flood")) atk -= 300;
       }
       if (state.field.id === "cov_sanghelios" && hasTag(mon, "Elite")) { atk += 300; def += 300; }
     }
@@ -3069,7 +3072,7 @@ function getEffectiveStats(mon, side, isAttacking = false, oppMon = null) {
       if (st.id === "unsc_spartan_laser") { atk += 900; piercing = true; }
       if (st.id === "unsc_falcon") atk += 500;
       if (st.id === "unsc_elephant") { atk += 600; def += 500; }
-      if (st.id === "cov_plasma_rifle") atk += 350;
+      if (st.id === "cov_plasma_rifle") atk += 350; // Flood bonus applied in attacker lore block
       if (st.id === "cov_fuel_rod") { atk += 700; piercing = true; }
       if (st.id === "cov_brute_shot") { atk += 500; if (hasTag(mon, "Brute")) atk += 200; }
       if (st.id === "cov_beam_rifle") { atk += 450; if (oppMon && (getCardDef(oppMon).level || 0) >= 5) atk += 600; }
@@ -4108,7 +4111,7 @@ const IGNITION_LABELS = {
   unsc_kat: "★ Kat Ignition: Destroy Opp Equip/Field",
   unsc_jun: "★ Jun Ignition: 400 Sniper Burn",
   unsc_jorge: "★ Jorge Ignition: Tribute → Banish",
-  cov_truth: "★ Truth Ignition: Search Covenant S/T",
+  cov_truth: "★ Truth: Search Cov S/T OR pop Continuous",
   unsc_romeo: "★ Romeo Ignition: 400 Sniper Burn",
   unsc_mickey: "★ Mickey Ignition: Pop Set S/T",
   sen_constructor: "★ Constructor: Repair Ally +400 DEF / +400 LP",
@@ -4160,7 +4163,11 @@ function canActivateIgnition(side, mon) {
   if (mon.id === "unsc_romeo") return true;
   if (mon.id === "unsc_mickey") return state[opp].st.some(st => st && st.faceDown);
   if (mon.id === "unsc_jorge") return getJorgeTargets(side).length > 0;
-  if (mon.id === "cov_truth") return getTruthTargets(side).length > 0;
+  if (mon.id === "cov_truth") {
+    const o = oppSide(side);
+    const hasCont = state[o].st.some(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+    return getTruthTargets(side).length > 0 || hasCont;
+  }
   if (mon.id === "sen_constructor") return activeMonsters(side).some(m => m.uid !== mon.uid && !m.faceDown && hasTag(m, "Sentinel"));
   if (mon.id === "unsc_halsey") return true;
   if (mon.id === "cov_engineer") return true;
@@ -4301,26 +4308,69 @@ async function activateMonsterIgnition(side, monUid) {
     if (side === "player") pickIgnitionTarget("Jorge-052 — Tribute Self to Banish 1 Target", targets, resolveJorge);
     else await resolveJorge(pickJorgeTargetAI(targets, mon));
   } else if (mon.id === "cov_truth") {
+    const opp = oppSide(side);
+    const contIdx = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
     const targets = getTruthTargets(side);
-    if (targets.length === 0) return;
-    const takeTruth = (picked) => {
-      if (!state || state.gameOver || mon.ignitionUsedTurn === state.turn) return;
+    const doHeresy = () => {
+      const i = state[opp].st.findIndex(st => st && !st.faceDown && getCardDef(st).subType === "Continuous");
+      if (i === -1) return false;
+      mon.ignitionUsedTurn = state.turn;
+      destroyST(opp, i, true, "Prophet of Truth — Heresy");
+      logMsg(`Prophet of Truth denounced a Continuous Spell!`, { cls: side, tag: "HERESY", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("IGNITION", "Heresy Purged!", "Destroyed a face-up Continuous Spell.", "wipe");
+      renderAll();
+      return true;
+    };
+    // AI: purge Array Continuous first; otherwise search tech
+    if (side === "ai") {
+      if (contIdx !== -1 && (state[opp].st[contIdx].id === "sen_array" || state[opp].st[contIdx].id === "sen_quarantine" || targets.length === 0)) {
+        doHeresy();
+        return;
+      }
+      if (!targets.length) { if (contIdx !== -1) doHeresy(); return; }
+      const hasSetTrap = s.st.some(st => st && st.faceDown && getCardDef(st).cardType === "Trap");
+      const trap = targets.find(c => getCardDef(c).cardType === "Trap");
+      const glass = targets.find(c => c.id === "cov_glassing" || c.id === "neu_emp" || c.id === "neu_plasma_overload");
+      const equip = targets.find(c => getCardDef(c).subType === "Equip" && activeMonsters(side).some(m => canEquipToMonster(side, c, m)));
+      const picked = glass || ((!hasSetTrap && trap) || equip || trap || targets[0]);
       const di = s.deck.findIndex(c => c.uid === picked.uid);
       if (di === -1) return;
       mon.ignitionUsedTurn = state.turn;
       s.hand.push(s.deck.splice(di, 1)[0]); shuffle(s.deck);
-      const what = side === "player" ? getCardDef(picked).name : `a Covenant ${getCardDef(picked).cardType}`;
-      const msg = `Prophet of Truth (Ignition) decreed a search → Added ${what} from Deck to hand.`;
-      logMsg(msg, { cls: side, tag: "SEARCH", tagCls: "lt-info", isKey: true });
-      pushActionCallout("IGNITION", "Prophet of Truth Decrees!", msg, "info");
+      logMsg(`Prophet of Truth searched a Covenant Spell/Trap.`, { cls: side, tag: "SEARCH", tagCls: "lt-info", isKey: true });
+      renderAll();
+      return;
+    }
+    if (!targets.length) { if (contIdx !== -1) doHeresy(); return; }
+    const heresyProxy = contIdx !== -1 ? { uid: "__truth_heresy__", id: "cov_truth", __heresy: true } : null;
+    const list = heresyProxy ? [heresyProxy, ...targets] : targets;
+    const takeTruth = (picked) => {
+      if (!state || state.gameOver || mon.ignitionUsedTurn === state.turn) return;
+      if (picked && picked.__heresy) { doHeresy(); return; }
+      const di = s.deck.findIndex(c => c.uid === picked.uid);
+      if (di === -1) return;
+      mon.ignitionUsedTurn = state.turn;
+      s.hand.push(s.deck.splice(di, 1)[0]); shuffle(s.deck);
+      logMsg(`Prophet of Truth (Ignition) → Added ${getCardDef(picked).name} from Deck to hand.`, { cls: side, tag: "SEARCH", tagCls: "lt-info", isKey: true });
+      pushActionCallout("IGNITION", "Prophet of Truth Decrees!", getCardDef(picked).name, "info");
       renderAll();
     };
-    if (side === "player") pickCardFromList("Prophet of Truth — Search 1 Covenant Spell/Trap", targets, takeTruth, false);
-    else {
-      const hasSetTrap = s.st.some(st => st && st.faceDown && getCardDef(st).cardType === "Trap");
-      const trap = targets.find(c => getCardDef(c).cardType === "Trap");
-      const equip = targets.find(c => getCardDef(c).subType === "Equip" && activeMonsters(side).some(m => canEquipToMonster(side, c, m)));
-      takeTruth((!hasSetTrap && trap) || equip || trap || targets[0]);
+    // Inject a displayable pick row for heresy
+    if (heresyProxy) {
+      window._pickListCard = (uid) => {
+        const found = list.find(c => c.uid === uid);
+        closeUiModal(true);
+        if (found) takeTruth(found);
+      };
+      const html = `<div class="card-list-grid">` +
+        `<div class="card-pick-item" onclick="window._pickListCard('__truth_heresy__')"><strong>Destroy Continuous Spell</strong><span style="font-size:10px;color:#fde047;">Heresy — pop Array / Continuous</span></div>` +
+        targets.map(c => {
+          const d = getCardDef(c);
+          return `<div class="card-pick-item" data-hover-id="${c.id}" onclick="window._pickListCard('${c.uid}')"><strong>${escapeHtml(d.name)}</strong><span style="font-size:10px;color:#fde047;">${d.subType || d.cardType}</span></div>`;
+        }).join("") + `</div>`;
+      openUiModal("Prophet of Truth — Search or Heresy", html, false);
+    } else {
+      pickCardFromList("Prophet of Truth — Search 1 Covenant Spell/Trap", targets, takeTruth, false);
     }
   } else if (mon.id === "sen_constructor") {
     const allies = activeMonsters(side).filter(m => m.uid !== mon.uid && !m.faceDown && hasTag(m, "Sentinel"));
@@ -4746,10 +4796,10 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     if (!findHaloArrayCard(side)) { if (side === "player") showToast("You need Halo Array — Firing Sequence face-up."); return; }
     removeCard();
     s.banished.push(card); // anti-recursion: banish on resolution
-    advanceHaloArray(side, 3, "The Activation Index");
+    advanceHaloArray(side, 4, "The Activation Index");
     drawCard(side, 1, true);
-    logMsg(`The Activation Index → Array +3, draw 1, banished on resolution.`, { cls: side, tag: "INDEX", tagCls: "lt-fusion", isKey: true });
-    pushActionCallout("INDEX", "Array +3!", "Banished on resolution.", "fusion");
+    logMsg(`The Activation Index → Array +4, draw 1, banished on resolution.`, { cls: side, tag: "INDEX", tagCls: "lt-fusion", isKey: true });
+    pushActionCallout("INDEX", "Array +4!", "Banished on resolution.", "fusion");
     renderAll(); return;
   }
   if (d.id === "sen_maw") {
@@ -4759,7 +4809,7 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
     const myArr = findHaloArrayCard(side);
     // Prefer advance if Array up; else destroy; delay mode if opp has Array and we already advanced this turn heavily
     if (myArr) {
-      advanceHaloArray(side, 2, "The Maw");
+      advanceHaloArray(side, 1, "The Maw");
     } else if (oppArr) {
       oppArr.arrayDelayCounters = (oppArr.arrayDelayCounters || 0) + 2;
       logMsg(`The Maw delay mode → +2 Delay Counters on opponent's Array.`, { cls: side, tag: "MAW", tagCls: "lt-wipe", isKey: true });
@@ -5898,24 +5948,22 @@ async function runSentinelArrayPlan(side, spellCap, tried) {
     }
   }
 
-  // 8) Activation Index when Array is up — delay until T4+ (anti T4–6 fires)
-  if (findHaloArrayCard(side) && used < spellCap && state.turn >= 4) {
+  // 8) Activation Index as soon as Array is face-up — play all copies in hand
+  while (findHaloArrayCard(side) && used < spellCap) {
     const idx = s.hand.find(c => c.id === "sen_index" && !tried.has(c.uid));
-    if (idx) {
-      await activateSpell(side, idx.uid, "hand");
-      mark(idx.uid);
-      logMsg(`AI Array Plan → Activation Index (+3).`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
-    }
+    if (!idx) break;
+    await activateSpell(side, idx.uid, "hand");
+    mark(idx.uid);
+    logMsg(`AI Array Plan → Activation Index (+4).`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
   }
 
-  // 9) Maw +2 when Array up (T4+ only — early Maw held to avoid T4–6 fires)
-  if (findHaloArrayCard(side) && used < spellCap && state.turn >= 4) {
+  // 9) Maw +1 as soon as Array is face-up — play all copies in hand
+  while (findHaloArrayCard(side) && used < spellCap) {
     const maw = s.hand.find(c => c.id === "sen_maw" && !tried.has(c.uid));
-    if (maw) {
-      await activateSpell(side, maw.uid, "hand");
-      mark(maw.uid);
-      logMsg(`AI Array Plan → The Maw Array advance (+2).`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
-    }
+    if (!maw) break;
+    await activateSpell(side, maw.uid, "hand");
+    mark(maw.uid);
+    logMsg(`AI Array Plan → The Maw Array advance (+1).`, { cls: side, tag: "ARRAY PLAN", tagCls: "lt-fusion", isKey: true });
   }
 
   // 10) Protect Spark: Monitor Safeguard when pressured (keep Spark killable as the answer)
@@ -6467,7 +6515,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2A4 PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2A5 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -6831,21 +6879,21 @@ function runSelfCheck() {
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2A4 PASS ✓";
+    badge.textContent = "v1.5-2A5 PASS ✓";
     badge.title = "Pass 2A3 (Flood/Forerunner v1.4 archive) verified: card art accuracy (Halopedia CDN defaults; localStorage overrides win) + 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; prior 1C content retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2A4 WARN";
+    badge.textContent = "v1.5-2A5 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A4 self-diagnostic checks passed!</div>
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A5 self-diagnostic checks passed!</div>
        <div style="font-size:12px;color:#cbd5e1;">• Phase 2A3: Flood + Halo Array (Forerunner) v1.4 archive rebuild<br>• Array Continuous both-Standby +20 win; Gravemind 3500 apex exception<br>• UNSC Blue Team / Covenant Ultra gap cards • Flood lore weakness (Flamer/Shotgun/Sentinel)<br>• Card art accuracy pass retained<br>• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2A4 System Diagnostics", html, false);
+  openUiModal("v1.5-2A5 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }

@@ -277,9 +277,9 @@
   },
   cov_red_elite: {
     id: "cov_red_elite", name: "Red Elite", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 1950, def: 1600, tags: ["Covenant", "Elite"],
+    level: 4, atk: 1950, def: 1600, tags: ["Covenant", "Elite"], vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/2/20/RedEliteHale1.jpg", crop: "crop-blitz-framed",
-    desc: "Sangheili Major — slightly stronger than Blue Elite on the Covenant power ladder."
+    desc: "Sangheili Major — slightly stronger than Blue Elite on the Covenant power ladder. +400 ATK when attacking Flood."
   },
   cov_brute: {
     id: "cov_brute", name: "Brute Captain", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
@@ -289,9 +289,9 @@
   },
   cov_honorguard: {
     id: "cov_honorguard", name: "Honor Guard", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 6, atk: 2550, def: 2100, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 6, atk: 2550, def: 2100, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
-    desc: "1 Tribute. Strongest standard Elite (just below named characters & bosses). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). All other face-up Elite monsters you control gain +300 ATK. 1/TURN: If this card would be destroyed by battle, it is not destroyed.",
+    desc: "1 Tribute. Strongest standard Elite (just below named characters & bosses). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). All other face-up Elite monsters you control gain +300 ATK. 1/TURN: If this card would be destroyed by battle, it is not destroyed. +400 ATK when attacking Flood.",
     quote: "\"For the High Council!\""
   },
   cov_hunters: {
@@ -309,9 +309,9 @@
   },
   cov_arbiter: {
     id: "cov_arbiter", name: "The Arbiter", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 8, atk: 2800, def: 2300, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 8, atk: 2800, def: 2300, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true, banishesFloodByBattle: true,
     url: "https://halo.wiki.gallery/images/f/fc/Blitz_Arbiter.png", crop: "crop-blitz-framed",
-    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). FUSION material for Arbiter & Shipmaster.",
+    desc: "2 Tributes. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). FUSION material for Arbiter & Shipmaster. +400 ATK vs Flood; Flood destroyed by this card's battle are banished (Delta Halo purge).",
     quote: "\"Were it so easy.\""
   },
   cov_scarab: {
@@ -324,18 +324,18 @@
   // --- PASS 1B-2b: EXPANDED COVENANT RANKS & BRUTES ---
   cov_elite_specops: {
     id: "cov_elite_specops", name: "Elite Spec Ops", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 2100, def: 1650, tags: ["Covenant", "Elite"], dualWield: true, activeCamo: true,
+    level: 4, atk: 2100, def: 1650, tags: ["Covenant", "Elite"], dualWield: true, activeCamo: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/2/2a/H2A_SpecOps_Sangheili.png",
     altUrls: ["https://www.halopedia.org/images/c/c7/HTMCC-HR_SpecOps_Elite_Portrait.png"], crop: "crop-portrait",
-    desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). ACTIVE CAMO: Once per turn, the first opponent's Spell/Trap that would target this card is negated, and that Spell/Trap is destroyed.",
+    desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). ACTIVE CAMO: Once per turn, the first opponent's Spell/Trap that would target this card is negated, and that Spell/Trap is destroyed. +400 ATK when attacking Flood.",
     quote: "\"Leave no trace of them.\""
   },
   cov_elite_zealot: {
     id: "cov_elite_zealot", name: "Elite Zealot", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 6, atk: 2450, def: 1900, tags: ["Covenant", "Elite"], dualWield: true, piercing: true,
+    level: 6, atk: 2450, def: 1900, tags: ["Covenant", "Elite"], dualWield: true, piercing: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/5/54/HTMCC-HR_Zealot_BXR.png",
     altUrls: ["https://halo.wiki.gallery/images/0/00/HR_Sangheili_Zealot_Screenshot.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. Mid-ladder Elite above Spec Ops. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage.",
+    desc: "1 Tribute. Mid-ladder Elite above Spec Ops. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage. +400 ATK when attacking Flood.",
     quote: "\"For the glory of the Covenant!\""
   },
   cov_jackal_shield: {
@@ -374,7 +374,7 @@
     level: 5, atk: 1400, def: 2100, tags: ["Covenant", "Prophet"],
     url: "https://halo.wiki.gallery/images/b/b5/HTMCC-H2A_Truth_3.png",
     altUrls: ["https://www.halopedia.org/images/e/ed/Truth_close.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. 1/TURN IGNITION: Add 1 Covenant Spell or Trap from your Deck to your hand.",
+    desc: "1 Tribute. 1/TURN IGNITION: Add 1 Covenant Spell or Trap from your Deck to your hand, OR destroy 1 face-up Continuous Spell your opponent controls (heresy against the Journey — hits Array stalls).",
     quote: "\"The Great Journey awaits the faithful.\""
   },
   cov_drones: {
@@ -465,7 +465,7 @@
     id: "cov_sword", name: "Energy Sword", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Weapon"],
     url: "https://halo.wiki.gallery/images/2/26/H2-EnergySword.jpg", crop: "crop-blitz-framed",
-    desc: "WEAPON EQUIP: +500 ATK and PIERCING."
+    desc: "WEAPON EQUIP: +500 ATK and PIERCING. Extra +400 ATK when battling Flood."
   },
 
   // --- COVENANT TRAPS ---
@@ -1049,7 +1049,7 @@
     id: "sen_index", name: "The Activation Index", faction: "Sentinel", cardType: "Spell", subType: "Normal",
     tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
     url: "https://halo.wiki.gallery/images/7/73/Miranda_and_the_Index.png",
-    desc: "While you control Halo Array — Firing Sequence: advance YOUR Array +3, draw 1. Banish this card on resolution (anti-recursion). [A/B: was +4]"
+    desc: "While you control Halo Array — Firing Sequence: advance YOUR Array +4, draw 1. Banish this card on resolution (anti-recursion)."
   },
   sen_quarantine: {
     id: "sen_quarantine", name: "Quarantine Zone", faction: "Sentinel", cardType: "Spell", subType: "Continuous",
@@ -1061,7 +1061,7 @@
     id: "sen_maw", name: "The Maw", faction: "Sentinel", cardType: "Spell", subType: "Quick-Play",
     tags: ["Sentinel", "Forerunner", "Array"], banishesOnResolve: true,
     url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
-    desc: "Quick-Play: Advance YOUR Array +2 OR destroy 1 face-up opponent monster. Banish on resolution. (Delay mode: +2 Delay Counters on opponent's Array if any.)"
+    desc: "Quick-Play: Advance YOUR Array +1 OR destroy 1 face-up opponent monster. Banish on resolution. (Delay mode: +2 Delay Counters on opponent's Array if any.) [A/B: was +2]"
   },
   sen_delta: {
     id: "sen_delta", name: "Delta Halo", faction: "Sentinel", cardType: "Spell", subType: "Normal",
@@ -1296,9 +1296,9 @@
   },
   cov_elite_ultra: {
     id: "cov_elite_ultra", name: "Elite Ultra", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 5, atk: 2275, def: 1800, tags: ["Covenant", "Elite"], dualWield: true,
+    level: 5, atk: 2275, def: 1800, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/7/73/H2A_Sangheili_Ultra_2.png",
-    desc: "1 Tribute. Between Spec Ops and Zealot on the Elite ladder (Blue < Red < Spec Ops < Ultra < Zealot < Honor Guard). DUAL-WIELD."
+    desc: "1 Tribute. Between Spec Ops and Zealot on the Elite ladder (Blue < Red < Spec Ops < Ultra < Zealot < Honor Guard). DUAL-WIELD. +400 ATK when attacking Flood."
   },
   cov_jump_brute: {
     id: "cov_jump_brute", name: "Jump Pack Brute", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
@@ -1314,9 +1314,9 @@
   },
   cov_plasma_rifle: {
     id: "cov_plasma_rifle", name: "Plasma Rifle", faction: "Covenant", cardType: "Spell", subType: "Equip",
-    tags: ["Covenant", "Equip", "Weapon"],
+    tags: ["Covenant", "Equip", "Weapon"], vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/9/91/HCEA_Plasma_Rifle.png",
-    desc: "WEAPON EQUIP: +350 ATK."
+    desc: "WEAPON EQUIP: +350 ATK. Extra +500 ATK when battling Flood (cauterizing plasma)."
   },
   cov_fuel_rod: {
     id: "cov_fuel_rod", name: "Fuel Rod Gun", faction: "Covenant", cardType: "Spell", subType: "Equip",
@@ -1358,7 +1358,7 @@
     id: "cov_delta_halo", name: "Delta Halo", faction: "Covenant", cardType: "Spell", subType: "Field",
     tags: ["Covenant"],
     url: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
-    desc: "FIELD: Covenant monsters gain +200 ATK. Flood monsters lose 200 ATK."
+    desc: "FIELD: Covenant monsters gain +300 ATK. Flood monsters lose 300 ATK (Quarantine Zone pressure)."
   },
   cov_sanghelios: {
     id: "cov_sanghelios", name: "Sanghelios", faction: "Covenant", cardType: "Spell", subType: "Field",
@@ -1462,8 +1462,8 @@
     },
     {
       id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
-      desc: "Gravity Hammer, Skulls, Legendary, LASO & Active Camo",
-      cards: ["cov_grav_hammer","neu_active_camo","neu_legendary","neu_laso","neu_skull_cowbell","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","neu_killtacular"]
+      desc: "Gravity Hammer, EMP/Plasma overload, Glassing, Were It So Easy, Delta Halo vs Flood/stall",
+      cards: ["cov_grav_hammer","neu_active_camo","neu_legendary","neu_emp","neu_plasma_overload","cov_glassing","cov_were_it_so_easy","cov_delta_halo","neu_skull_mythic","neu_killtacular"]
     }
   ],
   Flood: [
@@ -1527,5 +1527,5 @@
   Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
   Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
 };
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A4' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A5' };
 });
