@@ -514,6 +514,24 @@
   }
   .card-pick-item:hover { border-color: #38bdf8; background: rgba(30, 41, 59, 0.95); }
   .card-pick-item.picked { border-color: #4ade80; background: rgba(34, 197, 94, 0.18); }
+  .gy-view-item {
+    padding: 8px; border-radius: 8px; border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.88); cursor: pointer; display: flex; gap: 10px; align-items: center;
+  }
+  .gy-view-item:hover { border-color: #38bdf8; background: rgba(30, 41, 59, 0.95); }
+  .gy-view-thumb {
+    width: 48px; height: 48px; border-radius: 6px; object-fit: cover; flex-shrink: 0;
+    background: rgba(2, 6, 23, 0.85); border: 1px solid rgba(148, 163, 184, 0.25);
+  }
+  .gy-view-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .gy-view-meta strong { font-size: 12px; color: #f1f5f9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gy-view-meta span { font-size: 10px; color: #94a3b8; }
+  .famine-counter {
+    position: absolute; top: 4px; right: 4px; z-index: 3;
+    font-size: 10px; font-weight: 900; padding: 2px 6px; border-radius: 999px;
+    background: rgba(127, 29, 29, 0.92); border: 1px solid #f87171; color: #fecaca;
+    pointer-events: none;
+  }
 
   /* Error Banner */
   #error-banner {
@@ -548,7 +566,7 @@
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A9 CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2B1 CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -1525,8 +1543,9 @@ const CARD_DB = {
   neu_respawn: {
     id: "neu_respawn", name: "Respawn", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
+    maxCopies: 1,
     url: "https://halo.wiki.gallery/images/9/90/HumanSpawn.jpg",
-    desc: "Special Summon 1 monster from your GY that was destroyed this turn (or any monster from your GY)."
+    desc: "Special Summon 1 monster from your GY that was destroyed this turn (or any monster from your GY). (Max 1 copy per deck — shared spawn beacon.)"
   },
   neu_splatter: {
     id: "neu_splatter", name: "Splatter Spree!", faction: "Neutral", cardType: "Spell", subType: "Normal",
@@ -1618,7 +1637,7 @@ const CARD_DB = {
     id: "neu_skull_famine", name: "Skull: Famine", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous"],
     url: "https://halo.wiki.gallery/images/c/c1/Halo_3_Famine_Skull.png", crop: "crop-skull",
-    desc: "CONTINUOUS SPELL (SKULL — FAMINE): While face-up, both players draw 1 fewer card during their Draw Phase (minimum 0)."
+    desc: "CONTINUOUS SPELL (SKULL — FAMINE): While face-up, both players draw 1 fewer card during their Draw Phase (minimum 0). During your 3rd Standby Phase after activation, destroy this card (turn counter shown on the card)."
   },
   neu_skull_blackeye: {
     id: "neu_skull_blackeye", name: "Skull: Black Eye", faction: "Neutral", cardType: "Spell", subType: "Continuous",
@@ -2200,7 +2219,7 @@ const FACTION_CORES = {
       "unsc_chief","unsc_chief",
       "unsc_luck","unsc_pelican",
       "unsc_falcon","unsc_elephant",
-      "unsc_mac","unsc_amber","unsc_autumn","unsc_drop","unsc_warthog","unsc_flamer","unsc_sniper",
+      "unsc_mac","unsc_amber","unsc_autumn","neu_respawn","unsc_warthog","unsc_flamer","unsc_sniper",
       "neu_bubble","unsc_bomb","unsc_bloodgulch","unsc_bloodgulch"
     ],
     extra: ["unsc_chief_cortana"]
@@ -2213,7 +2232,7 @@ const FACTION_CORES = {
       "cov_brute","cov_honorguard","cov_hunters",
       "cov_rtas","cov_rtas","cov_arbiter","cov_scarab",
       "cov_schism","cov_schism","cov_phantom","cov_phantom",
-      "cov_highcharity","cov_firebomb","cov_sword","cov_carbine",
+      "cov_highcharity","neu_respawn","cov_sword","cov_carbine",
       "cov_beam_rifle","cov_spiker","cov_brute_shot",
       "cov_lockout","cov_sanghelios","cov_delta_halo","neu_bubble"
     ],
@@ -2221,13 +2240,13 @@ const FACTION_CORES = {
   },
   Flood: {
     name: "Flood Infestation", faction: "Flood",
-    main: ["fld_infection", "fld_infection", "fld_infection", "fld_human_combat", "fld_human_combat", "fld_human_combat", "fld_elite_combat", "fld_elite_combat", "fld_elite_combat", "fld_carrier", "fld_carrier", "fld_carrier", "fld_stalker", "fld_stalker", "fld_ranged", "fld_ranged", "fld_tank", "fld_tank", "fld_proto_keyes", "fld_gravemind", "fld_library", "fld_library", "fld_monument", "fld_monument", "fld_floodgate", "fld_floodgate", "fld_spore_ambush", "fld_spore_ambush", "neu_bubble", "neu_bubble"],
+    main: ["fld_infection", "fld_infection", "fld_infection", "fld_human_combat", "fld_human_combat", "fld_human_combat", "fld_elite_combat", "fld_elite_combat", "fld_elite_combat", "fld_carrier", "fld_carrier", "fld_carrier", "fld_stalker", "fld_stalker", "fld_ranged", "fld_ranged", "fld_tank", "fld_tank", "fld_proto_keyes", "fld_gravemind", "fld_library", "fld_library", "fld_monument", "fld_monument", "fld_floodgate", "neu_respawn", "fld_spore_ambush", "fld_spore_ambush", "neu_bubble", "neu_bubble"],
     extra: []
   },
   Sentinel: {
     name: "Halo Array (Forerunner)", faction: "Sentinel",
-    // v1.5 defense pass: 1 Enforcer / 1 Valhalla in core (pack headroom); Mythic + Pulse fill seats
-    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher", "neu_skull_mythic", "sen_pulse"],
+    // v1.5 defense pass: 1 Enforcer / 1 Valhalla in core (pack headroom); Mythic + Respawn (Neutral) fill seats
+    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher", "neu_skull_mythic", "neu_respawn"],
     extra: []
   }
 };
@@ -2311,7 +2330,7 @@ const FACTION_PACKS = {
     {
       id: "fld_legacy", short: "LEG", icon: "🏚", name: "Infestation Legacy",
       desc: "Juggernaut, Infested High Charity, Spore Burst & Infestation",
-      cards: ["fld_juggernaut", "fld_juggernaut", "fld_infested_hc", "fld_spore", "fld_infestation", "neu_emp", "neu_plasma_overload", "neu_from_grave", "neu_respawn", "fld_biomass"]
+      cards: ["fld_juggernaut", "fld_juggernaut", "fld_infested_hc", "fld_spore", "fld_infestation", "neu_emp", "neu_plasma_overload", "neu_from_grave", "fld_biomass", "fld_biomass"]
     }
   ],
   Sentinel: [
@@ -2865,6 +2884,30 @@ function tickHaloArrayStandby() {
   }
 }
 
+/** Skull: Famine — controller's Standby countdown; destroys on 3rd Standby after activation. */
+function tickFamineStandby(controllerSide) {
+  if (!state || state.gameOver) return;
+  for (let i = 0; i < 5; i++) {
+    const st = state[controllerSide].st[i];
+    if (!st || st.faceDown || st.id !== "neu_skull_famine") continue;
+    const left = typeof st.famineStandbysLeft === "number" ? st.famineStandbysLeft : 3;
+    st.famineStandbysLeft = left - 1;
+    logMsg(`Skull: Famine — controller Standby tick → ${st.famineStandbysLeft} remaining (self-destruct at 0).`, {
+      cls: controllerSide, tag: "FAMINE", tagCls: "lt-wipe", isKey: true
+    });
+    if (st.famineStandbysLeft <= 0) {
+      destroyST(controllerSide, i, true, "Skull: Famine (duration ended)");
+      pushActionCallout("FAMINE ENDED", "Skull Destroyed", "Famine exhausted its 3 Standby duration.", "wipe");
+    }
+  }
+}
+
+function noteDuelActivity(_kind) {
+  if (!state || state.gameOver) return;
+  state._activityThisTurn = true;
+  state.stalemateIdleTurns = 0;
+}
+
 
 function getEquipsForMonster(side, monUid) {
   if (!state || !monUid) return [];
@@ -3263,16 +3306,20 @@ function openDecklistPreview(who) {
 
 function drawCard(side, count = 1, silent = false) {
   const s = getSide(side);
+  let drew = 0;
   for (let i = 0; i < count; i++) {
     if (s.deck.length === 0) { endGame(oppSide(side), `${side === "player" ? "Player" : "AI"} decked out!`); return; }
     s.hand.push(s.deck.pop());
+    drew++;
     if (!silent) logMsg(`${side === "player" ? "You" : "AI"} drew 1 card.`, side);
   }
+  if (drew > 0) noteDuelActivity("draw");
 }
 
 function dealDamage(targetSide, amount, reason = "", isKey = false) {
   if (!state || state.gameOver || amount <= 0) return;
   state[targetSide].lp = Math.max(0, state[targetSide].lp - amount);
+  noteDuelActivity("lp");
   logMsg(`${targetSide === "player" ? "Player" : "AI"} took ${amount} damage (${reason || "Battle"}) → LP: ${state[targetSide].lp}`,
     { cls: "battle", tag: isKey ? "DAMAGE" : "", tagCls: "lt-wipe", isKey: isKey || amount >= 1500 });
   if (isBattleDamageReason(reason)) {
@@ -3347,13 +3394,14 @@ function startMatch() {
     noDirectAttackTurn: -1, selectedAttackerUid: null,
     destroyedThisTurn: { player: [], ai: [] },
     killCountThisTurn: { player: 0, ai: 0 },
+    stalemateIdleTurns: 0, _activityThisTurn: false,
     player: {
       name: FACTION_CORES[setupPlFaction].name, faction: setupPlFaction, lp: 8000,
       packsTag: plDeck.shortTag, packNames: plDeck.packNames,
       deck: shuffle(plDeck.main.map(id => mkCard(id, "player"))),
       extra: plDeck.extra.map(id => mkCard(id, "player")),
       hand: [], monsters: [null, null, null, null, null], st: [null, null, null, null, null],
-      gy: [], banished: [], mia: [], normalSummonUsed: false
+      gy: [], banished: [], mia: [], normalSummonUsed: false, faminePlayed: false
     },
     ai: {
       name: FACTION_CORES[setupAiFaction].name, faction: setupAiFaction, lp: 8000,
@@ -3361,7 +3409,7 @@ function startMatch() {
       deck: shuffle(aiDeck.main.map(id => mkCard(id, "ai"))),
       extra: aiDeck.extra.map(id => mkCard(id, "ai")),
       hand: [], monsters: [null, null, null, null, null], st: [null, null, null, null, null],
-      gy: [], banished: [], mia: [], normalSummonUsed: false
+      gy: [], banished: [], mia: [], normalSummonUsed: false, faminePlayed: false
     }
   };
 
@@ -3396,16 +3444,21 @@ function startTurn(side, isFirstTurn = false) {
   // Standby Array ticks skip the absolute first turn of the match (nothing is live yet).
   // Draw Phase: BOTH players draw 1 on their first turn (v1.5-2A9 first-player parity rule).
   // Battle Phase still blocked on turn === 1.
+  state._activityThisTurn = false;
   if (!isFirstTurn) {
     tickHaloArrayStandby();
+    if (state.gameOver) return;
+    tickFamineStandby(side);
     if (state.gameOver) return;
   }
   {
     let drawN = 1;
     if (hasFaceUpST("neu_skull_famine")) {
       drawN = Math.max(0, drawN - 1);
-      logMsg(`Skull: Famine → Draw Phase reduced by 1 (drawing ${drawN}).`, { tag: "FAMINE", tagCls: "lt-wipe", isKey: true });
-      if (drawN === 0) pushActionCallout("FAMINE", "No Draw!", "Draw Phase draw reduced to 0.", "wipe");
+      const fam = [...state.player.st, ...state.ai.st].find(st => st && !st.faceDown && st.id === "neu_skull_famine");
+      const left = fam && typeof fam.famineStandbysLeft === "number" ? fam.famineStandbysLeft : "?";
+      logMsg(`Skull: Famine → Draw Phase reduced by 1 (drawing ${drawN}; counter ${left}).`, { tag: "FAMINE", tagCls: "lt-wipe", isKey: true });
+      if (drawN === 0) pushActionCallout("FAMINE", "No Draw!", `Draw Phase reduced to 0 (Standbys left: ${left}).`, "wipe");
     }
     if (drawN > 0) drawCard(side, drawN);
     if (state.gameOver) return;
@@ -3472,12 +3525,33 @@ function endTurn(side) {
       }
     }
   }
+  if (state.gameOver) return;
+  // Stalemate safeguard: 10 consecutive turns with no draw / attack / LP change → DRAW
+  if (!state._activityThisTurn) {
+    state.stalemateIdleTurns = (state.stalemateIdleTurns || 0) + 1;
+    if (state.stalemateIdleTurns >= 10) {
+      endGame(null, "Stalemate — no draws, attacks, or LP changes for 10 consecutive turns. Duel ends in a DRAW.");
+      return;
+    }
+  } else {
+    state.stalemateIdleTurns = 0;
+  }
   startTurn(oppSide(side), false);
 }
 
 function endGame(winnerSide, reason) {
   if (!state || state.gameOver) return;
   state.gameOver = true;
+  state.winner = winnerSide;
+  if (winnerSide == null) {
+    logMsg(`DRAW: ${reason}`, { tag: "STALEMATE", tagCls: "lt-wipe", isKey: true });
+    pushActionCallout("STALEMATE DRAW", "Duel Ends in a Draw", reason, "wipe");
+    renderAll();
+    openUiModal("DRAW",
+      `<div style="font-size:14px;font-weight:800;color:#fde047;">${escapeHtml(reason)}</div>
+       <div style="margin-top:10px;"><button class="btn btn-primary" onclick="closeUiModal(true);openSetupModal();">Play Again</button></div>`, false);
+    return;
+  }
   logMsg(`${winnerSide === "player" ? "VICTORY" : "DEFEAT"}: ${reason}`, { tag: "GAME OVER", tagCls: "lt-fusion", isKey: true });
   renderAll();
   openUiModal(winnerSide === "player" ? "VICTORY" : "DEFEAT",
@@ -4423,11 +4497,13 @@ async function activateMonsterIgnition(side, monUid) {
     const t = allies.sort((a, b) => getEffectiveStats(a, side).def - getEffectiveStats(b, side).def)[0];
     t.tempDefMod += 400;
     state[side].lp = Math.min(8000, state[side].lp + 400);
+    noteDuelActivity("lp");
     logMsg(`Constructor repaired ${getCardDef(t).name} (+400 DEF) and restored 400 LP.`, { cls: side, tag: "CONSTRUCTOR", tagCls: "lt-info", isKey: true });
     renderAll();
   } else if (mon.id === "cov_engineer") {
     mon.ignitionUsedTurn = state.turn;
     state[side].lp = Math.min(8000, state[side].lp + 500);
+    noteDuelActivity("lp");
     logMsg(`Engineer vented shield gas → +500 LP.`, { cls: side, tag: "ENGINEER", tagCls: "lt-info", isKey: true });
     renderAll();
   } else if (mon.id === "unsc_halsey") {
@@ -4752,6 +4828,8 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
   if (d.subType === "Continuous") {
     const slot = firstEmptySlot(s.st);
     if (slot === -1) { if (side === "player") showToast("No open Spell/Trap Zone for this Continuous Spell."); return; }
+    // AI: do not keep re-setting Famine forever (one activation per side per duel is enough)
+    if (d.id === "neu_skull_famine" && side === "ai" && s.faminePlayed) return;
     removeCard(); card.faceDown = false; s.st[slot] = card;
     if (d.id === "neu_laso") {
       applyLasoActivation(side);
@@ -4759,6 +4837,11 @@ async function activateSpell(side, cardUid, fromZone = "hand") {
       card.arrayCounters = 0; card.arrayDelayCounters = 0;
       logMsg(`${side === "player" ? "You" : "AI"} activated Halo Array — Firing Sequence!`, { cls: side, tag: "ARRAY", tagCls: "lt-fusion", isKey: true });
       pushActionCallout("ARRAY", "Firing Sequence Online", "+1 each Standby (both turns). At 20, you win.", "fusion");
+    } else if (d.id === "neu_skull_famine") {
+      card.famineStandbysLeft = 3;
+      s.faminePlayed = true;
+      logMsg(`${side === "player" ? "You" : "AI"} activated Skull: Famine (3 controller Standbys) — both Draw Phases reduced!`, { cls: side, tag: "FAMINE", tagCls: "lt-wipe", isKey: true });
+      pushActionCallout("FAMINE ONLINE", "Draws Starved", "Both players draw −1. Self-destructs on controller's 3rd Standby.", "wipe");
     } else {
       logMsg(`${side === "player" ? "You" : "AI"} activated Continuous Spell: ${d.name}!`, { cls: side, tag: "SKULL", tagCls: "lt-wipe", isKey: true });
       pushActionCallout("SKULL ONLINE", d.name, d.desc.split(":")[0].replace("CONTINUOUS SPELL (", "").replace(")", "") || "Continuous effect active.", "wipe");
@@ -5806,6 +5889,7 @@ async function declareAttack(attSide, attackerUid, targetUid, onComplete = null)
   if (!targetUid && ((countMonsters(defSide) > 0 && !swarmFlyover) || state.noDirectAttackTurn === state.turn)) { if (onComplete) onComplete(); return; }
 
   attacker.attacksThisTurn++;
+  noteDuelActivity("attack");
   state.selectedAttackerUid = null;
   const attName = getCardDef(attacker).name;
   if (state && attacker.splatterTurn === state.turn && targetUid) {
@@ -6213,6 +6297,7 @@ async function runAITurn(myMatchId) {
           else if (!oppHasCont) return false;
         }
         if (["unsc_pelican", "unsc_amber", "cov_phantom", "cov_glassing", "unsc_armory", "unsc_archer", "unsc_boom_headshot", "unsc_objective_survive", "cov_elite_coffins", "cov_pink_mist", "cov_grunt_suicide", "cov_jiralhanae_rage", "cov_swords_sanghelios", "cov_rite_promotion", "cov_mantle_arbiter", "neu_respawn", "neu_from_grave", "neu_killtacular", "neu_assassination", "neu_plasma_overload", "neu_emp", "neu_plasma_nade", "neu_splatter", "neu_skyjack", "neu_active_camo", "neu_legendary", "fld_spore", "fld_dispersal", "fld_infestation", "fld_monument", "fld_floodgate", "sen_containment", "sen_pulse", "sen_assembler", "sen_index", "sen_maw", "sen_delta", "sen_monitor_ward"].includes(d.id)) return true;
+        if (d.id === "neu_skull_famine" && ai.faminePlayed) return false;
         if ((d.subType === "Continuous" || ["neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_cowbell","neu_skull_famine","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","fld_biomass","sen_array","sen_quarantine"].includes(d.id)) && firstEmptySlot(ai.st) !== -1) return true;
         if (d.id === "cov_twoscarabs" && firstEmptySlot(ai.monsters) !== -1) return true;
         if (d.id === "unsc_mac" && countMonsters("player") >= (state.difficulty === "Legendary" ? 1 : 2)) return true;
@@ -6387,6 +6472,10 @@ function renderCardHTML(inst, side, opts = {}) {
     const driver = findMonsterByUid(inst.equipTargetUid);
     if (driver) eqPill = `<span class="eq-pill">EQ: ${escapeHtml(getCardDef(driver.mon).name)}</span>`;
   }
+  let famineBadge = "";
+  if (d.id === "neu_skull_famine" && !inst.faceDown && typeof inst.famineStandbysLeft === "number") {
+    famineBadge = `<span class="famine-counter" title="Controller Standbys until self-destruct">FAM ${inst.famineStandbysLeft}</span>`;
+  }
   let miniTags = "", slotMeter = "";
   if (d.cardType === "Monster" && !inst.faceDown && state && !opts.inHand) {
     const c = getMonsterEquipCounts(side, inst.uid);
@@ -6400,8 +6489,8 @@ function renderCardHTML(inst, side, opts = {}) {
     if (c.weapons > 0 || c.vehicles > 0) slotMeter = `<div class="slot-meter-mini">W ${c.weapons}/${c.maxWeapons} • V ${c.vehicles}/${c.maxVehicles}</div>`;
   }
 
-  return `<div class="card faction-${d.faction} type-${d.cardType} ${inst.pos === "DEF" ? "defense" : ""} ${inst.attacksThisTurn >= getMaxAttacks(inst) ? "exhausted" : ""} ${isReady ? "ready-attacker" : ""} ${isSel ? "selected-attacker" : ""}" data-uid="${inst.uid}">
-    ${badge}${miniTags}${slotMeter}${eqPill}
+  return `<div class="card faction-${d.faction} type-${d.cardType} ${inst.pos === "DEF" ? "defense" : ""} ${inst.attacksThisTurn >= getMaxAttacks(inst) ? "exhausted" : ""} ${isReady ? "ready-attacker" : ""} ${isSel ? "selected-attacker" : ""}" data-uid="${inst.uid}" style="position:relative;">
+    ${badge}${famineBadge}${miniTags}${slotMeter}${eqPill}
     <div class="card-hdr">
       <span class="card-name">${escapeHtml(d.name)}</span>
       <img class="card-emblem" src="${ASSETS.emblems[d.faction] || ASSETS.emblems.Neutral}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" alt="">
@@ -6703,18 +6792,39 @@ function openZoneDrawer(side, zone) {
   const list = state[side][zone] || [];
   const hidden = (side === "ai" && (zone === "hand" || zone === "deck")) || (side === "player" && zone === "deck");
   const title = `${side === "player" ? "Player" : "AI"} — ${zone.toUpperCase()} (${list.length})`;
-  const html = hidden
-    ? `<div style="font-size:12px;color:#94a3b8;">${list.length} face-down card(s) in ${zone.toUpperCase()}.</div>`
-    : list.length === 0 ? `<div style="font-size:12px;color:#94a3b8;">Zone is empty.</div>`
-    : `<div class="card-list-grid">${list.map(c => {
+  let html;
+  if (hidden) {
+    html = `<div style="font-size:12px;color:#94a3b8;">${list.length} face-down card(s) in ${zone.toUpperCase()}.</div>`;
+  } else if (list.length === 0) {
+    html = `<div style="font-size:12px;color:#94a3b8;">Zone is empty.</div>`;
+  } else if (zone === "gy") {
+    // Newest on top; art thumb + stats; inspect on click (mid-turn, no action cost)
+    const newestFirst = list.slice().reverse();
+    html = `<div style="font-size:11px;color:#94a3b8;margin-bottom:8px;">Graveyard viewer — click a card to inspect. Newest on top.</div>
+      <div class="card-list-grid">${newestFirst.map(c => {
         const d = getCardDef(c);
-        return `<div class="card-pick-item" data-hover-id="${c.id}" onclick="inspectCard({id:'${c.id}',uid:'modal_${c.uid}'},'${side}')"><strong>${escapeHtml(d.name)}</strong><span style="font-size:10px;color:#94a3b8;">${d.cardType} • ${d.subType}</span></div>`;
+        const art = getCardArtUrl(d) || "";
+        const stats = d.cardType === "Monster" ? `ATK ${d.atk} / DEF ${d.def}` : d.subType;
+        return `<div class="gy-view-item" data-hover-id="${c.id}" onclick="inspectCard({id:'${c.id}',uid:'modal_${c.uid}'},'${side}')">
+          <img class="gy-view-thumb" src="${escapeHtml(art)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.opacity='0.25'">
+          <div class="gy-view-meta">
+            <strong>${escapeHtml(d.name)}</strong>
+            <span>${d.cardType} • ${escapeHtml(stats)}</span>
+            <span>${escapeHtml(d.faction)}${d.level ? " • Lv " + d.level : ""}</span>
+          </div>
+        </div>`;
       }).join("")}</div>`;
+  } else {
+    html = `<div class="card-list-grid">${list.map(c => {
+      const d = getCardDef(c);
+      return `<div class="card-pick-item" data-hover-id="${c.id}" onclick="inspectCard({id:'${c.id}',uid:'modal_${c.uid}'},'${side}')"><strong>${escapeHtml(d.name)}</strong><span style="font-size:10px;color:#94a3b8;">${d.cardType} • ${d.subType}</span></div>`;
+    }).join("")}</div>`;
+  }
   openUiModal(title, html, false);
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2A9 PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2B1 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -6753,10 +6863,16 @@ function runSelfCheck() {
           if (assembled.main.length !== 60) issues.push(`${fac} combo(${trio.join(",")}) len=${assembled.main.length}`);
           const cnt = {};
           assembled.main.forEach(id => { cnt[id] = (cnt[id] || 0) + 1; });
-          Object.entries(cnt).forEach(([id, n]) => { if (n > 3) issues.push(`${fac} combo exceeds 3x ${id} (${n}x)`); });
+          Object.entries(cnt).forEach(([id, n]) => {
+            const max = (CARD_DB[id] && CARD_DB[id].maxCopies) || 3;
+            if (n > max) issues.push(`${fac} combo exceeds ${max}x ${id} (${n}x)`);
+          });
         }
       }
     }
+    // v1.5-2B1: Respawn — exactly 1 in each faction core (Neutral OK for Sentinel purity)
+    const respawnCoreN = (core.main || []).filter(id => id === "neu_respawn").length;
+    if (respawnCoreN !== 1) issues.push(`${fac} core must include exactly 1 neu_respawn (got ${respawnCoreN})`);
   });
 
   // 3. Verify 4 AI Difficulty Tiers
@@ -7015,7 +7131,8 @@ function runSelfCheck() {
   }));
 
   // Pass 1C-2a Armory & Multiplayer Chaos (cards retained; pack seats may redistribute)
-  const C2A_ALL = ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","neu_hardlight","neu_respawn","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack","neu_betrayal","cov_grav_hammer","neu_assassination","neu_active_camo","neu_plasma_overload","neu_emp","neu_from_grave","neu_killtacular"];
+  // neu_respawn lives in each faction core (max 1) — not required in packs
+  const C2A_ALL = ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","neu_hardlight","neu_splatter","neu_plasma_nade","neu_armor_lock","neu_skyjack","neu_betrayal","cov_grav_hammer","neu_assassination","neu_active_camo","neu_plasma_overload","neu_emp","neu_from_grave","neu_killtacular"];
   const allPackIds = ["UNSC", "Covenant", "Flood", "Sentinel"].flatMap(fac => (FACTION_PACKS[fac] || []).flatMap(p => p.cards));
   const unscChaos = (FACTION_PACKS.UNSC || []).find(p => p.id === "unsc_chaos");
   const covChaos = (FACTION_PACKS.Covenant || []).find(p => p.id === "cov_chaos");
@@ -7025,6 +7142,9 @@ function runSelfCheck() {
     if (!CARD_DB[id]) issues.push("Missing 1C-2a card " + id);
     else if (!allPackIds.includes(id)) issues.push(id + " not in any selectable pack");
   });
+  if (!CARD_DB.neu_respawn) issues.push("Missing neu_respawn");
+  else if (CARD_DB.neu_respawn.maxCopies !== 1) issues.push("Respawn must be maxCopies 1");
+  if (allPackIds.includes("neu_respawn")) issues.push("neu_respawn must not sit in packs while core-seeded (max 1)");
   if (!CARD_DB.unsc_spnkr || !CARD_DB.unsc_spnkr.tags.includes("Weapon")) issues.push("SPNKR must be Weapon Equip");
   if (!CARD_DB.neu_hardlight || CARD_DB.neu_hardlight.faction !== "Neutral") issues.push("Hardlight must be Neutral Equip");
   if (Object.values(CARD_DB).some(d => /Logic Plague/i.test(d.name))) issues.push("Held-back Logic Plague present");
@@ -7039,6 +7159,12 @@ function runSelfCheck() {
     else if (d.subType !== "Continuous" || d.faction !== "Neutral") issues.push(id + " must be Neutral Continuous Spell");
     if (!allPackIds.includes(id)) issues.push(id + " missing from packs");
   });
+  if (!CARD_DB.neu_skull_famine || !/3rd Standby|3 Standby|famineStandbys/i.test(CARD_DB.neu_skull_famine.desc || "")) {
+    issues.push("Skull: Famine must document 3-Standby self-destruct duration");
+  }
+  if (typeof tickFamineStandby !== "function" || typeof noteDuelActivity !== "function" || typeof openZoneDrawer !== "function") {
+    issues.push("Missing Famine/stalemate/GY viewer helpers");
+  }
   if (!CARD_DB.neu_legendary || CARD_DB.neu_legendary.subType !== "Quick-Play") issues.push("Legendary must be Quick-Play");
   if (!CARD_DB.neu_laso || CARD_DB.neu_laso.subType !== "Continuous") issues.push("LASO must be Continuous Spell");
   if (!unscChaos || !unscChaos.cards.includes("neu_legendary") || !unscChaos.cards.includes("neu_laso")) issues.push("unsc_chaos must include Legendary + LASO");
@@ -7089,21 +7215,21 @@ function runSelfCheck() {
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2A9 PASS ✓";
-    badge.title = "Pass 2A3 (Flood/Forerunner v1.4 archive) verified: card art accuracy (Halopedia CDN defaults; localStorage overrides win) + 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; prior 1C content retained.";
+    badge.textContent = "v1.5-2B1 PASS ✓";
+    badge.title = "Pass 2B1: Famine 3-Standby duration + 10-turn stalemate DRAW; Respawn 1× each core (max 1); clickable GY viewer; prior 2A9 guardrails retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2A9 WARN";
+    badge.textContent = "v1.5-2B1 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A9 self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• Phase 2A3: Flood + Halo Array (Forerunner) v1.4 archive rebuild<br>• Array Continuous both-Standby +20 win; Gravemind 3500 apex exception<br>• UNSC Blue Team / Covenant Ultra gap cards • Flood lore weakness (Flamer/Shotgun/Sentinel)<br>• Card art accuracy pass retained<br>• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2B1 self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2B1: Skull Famine self-destructs on controller's 3rd Standby (counter on card)<br>• Stalemate safeguard: 10 idle turns (no draw/attack/LP) → DRAW<br>• Respawn: exactly 1 in each faction core, maxCopies 1 (Neutral OK for Sentinel)<br>• Clickable Graveyard viewer with art + inspect<br>• Prior 2A9: Ranger L4 attack-lock + Flood vs Sen Array tech<br>• Array Continuous both-Standby +20 win; Gravemind 3500 apex exception<br>• Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded<br>• All C(n,3) pack combos assemble to 60 with ≤3 (Respawn ≤1)</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2A9 System Diagnostics", html, false);
+  openUiModal("v1.5-2B1 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }

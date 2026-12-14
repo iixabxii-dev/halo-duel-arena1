@@ -8,10 +8,11 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Version
 
-Current build: **v1.5-2A9 PASS** (Ranger L4 drawback + Flood vs Sen Array tech).
+Current build: **v1.5-2B1 PASS** (Famine duration + stalemate DRAW, Respawn in all cores, GY viewer).
 
 ## Changelog
 
+- **v1.5-2B1** — Skull: Famine self-destructs on controller's 3rd Standby (turn counter); 10-turn idle stalemate → DRAW; Respawn exactly 1× in each faction core (`maxCopies: 1`, removed from Flood pack); clickable GY viewer with art + inspect. Core swaps: UNSC `unsc_drop`→Respawn, Cov `cov_firebomb`→Respawn, Flood 1×`fld_floodgate`→Respawn, Sen `sen_pulse`→Respawn. 1000/matchup vs 2A9 in handoff. Diagnostics PASS (empty).
 - **v1.5-2A9** — Elite Ranger keeps Lv4 2050/1600 with jetpack/EVA **cannot-attack-on-summon-turn** drawback (still below Spec Ops); Flood Spore/Biomass Continuous answers + EMP in Infection Swarm; Flood AI prioritizes Array pops. 1000/matchup: Flood vs Sen **51.4%** (was 41.3); Flood vs UNSC **53.5**; Cov vs Flood/Sen **49.6/46.5**. Diagnostics PASS (empty).
 - **v1.5-2A8** — Covenant pack/effect tune: Elite Ranger restored (Lv4, vsFlood + Continuous ignition), EMP opp-Equips-only + seats in Vehicles/Support/Chaos, AI holds Glassing for Array (Flood purge still allowed). 1000/matchup: Cov vs Flood/Sen **46.8/46.8** (was 44.4/44.3). Diagnostics PASS (empty).
 - **v1.5-2A7** — Restored 1C pack seats required by boot diagnostics (UNSC Armory, Jiralhanae Rage, chaos Skulls + Legendary/LASO) without loosening checks; kept 2A6 EMP/Delta/Laser anti-Array seats.

@@ -247,11 +247,12 @@
       turn: 1, active: opts.first || "player", phase: "MP1", gameOver: false,
       winner: null, winReason: null, first: opts.first || "player",
       field: null, fieldOwner: null,
+      stalemateIdleTurns: 0, _activityThisTurn: false,
       log: opts.recordLog ? [] : null,
       telemetry: {
         played: {}, banished: 0, destroyed: 0, tokensSpawned: 0, infestations: 0,
         bossSummons: 0, tributes: 0, fusions: 0, arrayWin: false, arrayTurn: null,
-        t1Brick: { player: false, ai: false }
+        t1Brick: { player: false, ai: false }, stalemateDraw: false
       },
       player: sideState("player", opts.plFaction, pl, db, rnd, () => uid++),
       ai: sideState("ai", opts.aiFaction, ai, db, rnd, () => uid++)
@@ -272,8 +273,37 @@
       deck: shuffle(deck.main.map(id => mkCard(db, id, name, nextUid())), rnd),
       extra: (deck.extra || []).map(id => mkCard(db, id, name, nextUid())),
       hand: [], monsters: [null, null, null, null, null], st: [null, null, null, null, null],
-      gy: [], banished: [], normalSummonUsed: false, packsTag: deck.shortTag
+      gy: [], banished: [], normalSummonUsed: false, faminePlayed: false, packsTag: deck.shortTag
     };
+  }
+
+  function noteActivity(state) {
+    if (!state || state.gameOver) return;
+    state._activityThisTurn = true;
+    state.stalemateIdleTurns = 0;
+  }
+
+  function hasFaceUpFamine(state) {
+    for (const side of ["player", "ai"]) {
+      if (state[side].st.some(st => st && !st.faceDown && st.id === "neu_skull_famine")) return true;
+    }
+    return false;
+  }
+
+  function tickFamine(state, controllerSide) {
+    if (!state || state.gameOver) return;
+    for (let i = 0; i < 5; i++) {
+      const st = state[controllerSide].st[i];
+      if (!st || st.faceDown || st.id !== "neu_skull_famine") continue;
+      const left = typeof st.famineStandbysLeft === "number" ? st.famineStandbysLeft : 3;
+      st.famineStandbysLeft = left - 1;
+      log(state, `famine tick → ${st.famineStandbysLeft}`);
+      if (st.famineStandbysLeft <= 0) {
+        state[controllerSide].st[i] = null;
+        state[controllerSide].gy.push(st);
+        log(state, "famine duration ended");
+      }
+    }
   }
 
   function opp(side) { return side === "player" ? "ai" : "player"; }
@@ -288,13 +318,16 @@
   function countM(state, side) { return mons(state, side).length; }
 
   function draw(state, side, n, db) {
+    let drew = 0;
     for (let i = 0; i < n; i++) {
       if (state[side].deck.length === 0) {
         end(state, opp(side), "deck_out");
         return;
       }
       state[side].hand.push(state[side].deck.shift());
+      drew++;
     }
+    if (drew > 0) noteActivity(state);
   }
 
   function log(state, msg) {
@@ -310,6 +343,7 @@
   }
 
   function deal(state, side, amt, reason) {
+    if (amt > 0) noteActivity(state);
     state[side].lp -= amt;
     if (state[side].lp <= 0) {
       state[side].lp = 0;
@@ -705,11 +739,35 @@
     if (!did && d.subType === "Continuous") {
       const slot = emptySlot(state[side].st);
       if (slot === -1) return false;
+      // AI/sim: do not re-set Famine forever after one activation
+      if (c.id === "neu_skull_famine" && state[side].faminePlayed) return false;
       state[side].hand.splice(handIdx, 1);
       c.faceDown = false;
       if (c.id === "sen_array") { c.arrayCounters = 0; c.arrayDelayCounters = 0; }
+      if (c.id === "neu_skull_famine") {
+        c.famineStandbysLeft = 3;
+        state[side].faminePlayed = true;
+      }
       state[side].st[slot] = c;
       state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+      return true;
+    }
+    // Respawn: SS best GY monster (max 1 copy — Monster Reborn style)
+    if (d.id === "neu_respawn") {
+      const slot = emptySlot(state[side].monsters);
+      const pool = state[side].gy.filter(x => defOf(db, x) && defOf(db, x).cardType === "Monster" && !defOf(db, x).isToken);
+      if (slot === -1 || !pool.length) return false;
+      pool.sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+      const pick = pool[0];
+      const gi = state[side].gy.findIndex(x => x.uid === pick.uid);
+      if (gi < 0) return false;
+      state[side].hand.splice(handIdx, 1);
+      state[side].gy.push(c);
+      const sp = state[side].gy.splice(gi, 1)[0];
+      sp.pos = "ATK"; sp.faceDown = false; sp.summonTurn = state.turn; sp.attacksThisTurn = 0;
+      state[side].monsters[slot] = sp;
+      state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+      log(state, `${side} respawn ${defOf(db, sp).name}`);
       return true;
     }
     // Archive Array accelerators
@@ -853,6 +911,7 @@
     }
     if (atkMon.attacksThisTurn >= 1) return;
     atkMon.attacksThisTurn++;
+    noteActivity(state);
     // Battle traps on declaration (defending side)
     const trap = tryBattleTrap(state, db, opp(side), atkMon);
     if (trap.endBp) {
@@ -1389,23 +1448,37 @@
     const db = opts.db || applyPatches(data.CARD_DB, opts.patches);
     const state = createMatch({ ...data, CARD_DB: db }, { ...opts, db });
     const maxTurns = opts.maxTurns || 60;
-    // v1.5-2A6: first player draws 1 on turn 1 (parity with second player's Draw Phase).
-    // Battle Phase remains blocked on turn === 1. Starting hand size stays 5.
-    draw(state, state.active, 1, db);
+    // Mirror index.html startTurn: Standby (Array + Famine) → Draw (Famine −1) → MP/BP AI.
+    // v1.5-2A6: first player also draws on T1. Battle Phase still blocked on turn === 1.
     while (!state.gameOver && state.turn <= maxTurns) {
-      // Standby: Array ticks for BOTH controllers while face-up (skip absolute T1 — nothing live)
+      state._activityThisTurn = false;
       if (state.turn > 1) {
         tickArrayStandby(state);
         if (state.gameOver) break;
+        tickFamine(state, state.active);
+        if (state.gameOver) break;
       }
+      {
+        let n = hasFaceUpFamine(state) ? 0 : 1;
+        if (n > 0) draw(state, state.active, n, db);
+        else log(state, "famine: no draw");
+      }
+      if (state.gameOver) break;
       aiTurn(state, db, state.active);
       if (state.gameOver) break;
-      // pass turn
-      const next = opp(state.active);
+      // Stalemate: 10 consecutive turns with no draw / attack / LP change → DRAW
+      if (!state._activityThisTurn) {
+        state.stalemateIdleTurns = (state.stalemateIdleTurns || 0) + 1;
+        if (state.stalemateIdleTurns >= 10) {
+          state.telemetry.stalemateDraw = true;
+          end(state, null, "stalemate_draw");
+          break;
+        }
+      } else {
+        state.stalemateIdleTurns = 0;
+      }
       state.turn++;
-      state.active = next;
-      draw(state, next, 1, db);
-      if (state.gameOver) break;
+      state.active = opp(state.active);
     }
     if (!state.gameOver) {
       // timeout: higher LP wins
@@ -1431,6 +1504,7 @@
     const sentinelWins = { array: 0, lp: 0, other: 0, gamesAsWinner: 0, gamesPlayed: 0 };
     const arrayPlanSamples = [];
     const logs = [];
+    let stalemateDraws = 0;
     let seed = config.seed || 1;
     let total = 0;
 
@@ -1466,6 +1540,7 @@
           }
           if (st.winner === "player") cell.wins++;
           else if (st.winner === "ai") cell.losses++;
+          if (st.winReason === "stalemate_draw" || st.telemetry.stalemateDraw) stalemateDraws++;
 
           // card impact
           const deckIds = new Set([
@@ -1567,6 +1642,8 @@
       arrayAltWinRate: arrayStats.games ? arrayStats.wins / arrayStats.games : 0,
       arrayAvgTurn: arrayStats.turns.length ? arrayStats.turns.reduce((a, b) => a + b, 0) / arrayStats.turns.length : null,
       arrayEarliestFire: arrayStats.earliest,
+      stalemateDrawRate: total ? stalemateDraws / total : 0,
+      stalemateDraws,
       sentinelWinBreakdown: sentinelWins,
       floodStats,
       impactTop: impact.slice(0, 25),

@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Feature branch **`cursor/restore-1c-pack-seats-34c1`** (PR #9) is **`v1.5-2A9`**: Ranger L4 drawback compliance + Flood vs Sen Array tech on top of 2A8. Soft-spot balance (`v1.5-2A6`) is on main via PR #8. No Flood/UNSC/Sentinel ATK/DEF or Array rule changes; Honor Guard 2550 / Spec Ops 2100 / Elite ladder intact. Do **not** merge unless Abraham asks.
+> **Status (repo):** Feature branch **`cursor/halo-tcg-2b1-famine-respawn-gy-34c1`** is **`v1.5-2B1`** (Famine duration + stalemate DRAW, Respawn in all cores, GY viewer). Main holds **`v1.5-2A9`** via PR #9. No Flood/UNSC/Sentinel ATK/DEF or Array rule changes; Honor Guard 2550 / Spec Ops 2100 / Elite ladder intact. Do **not** merge unless Abraham asks.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
@@ -181,6 +181,23 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
   | **Sen** | 50.6 | 51.4 | 47.2 | 51.4 |
 
   Array alt-win **24.4%**, avg fire **T12.7**, earliest **T7**, P1 WR **53.5%**. Headless Chrome: **PASS ✓**, empty issues.
+
+### Famine duration + Respawn cores + GY viewer (`v1.5-2B1` — do not merge yet)
+* **Skull: Famine:** Continuous still reduces Draw Phase by 1 (min 0), but now self-destructs during its controller's **3rd Standby** after activation (`famineStandbysLeft` counter on card + log). AI activates at most once per duel (no forever re-set).
+* **Stalemate safeguard:** if neither player draws, declares an attack, nor changes LP for **10 consecutive turns**, duel ends in a **DRAW** with STALEMATE callout.
+* **Respawn general:** exactly **1× `neu_respawn`** in each faction 30-card core (`maxCopies: 1`). Core swaps (lowest-impact core spells): UNSC `unsc_drop`→Respawn; Cov `cov_firebomb`→Respawn; Flood 1×`fld_floodgate`→Respawn; Sen `sen_pulse`→Respawn. Removed from Flood Infestation Legacy pack (seat → 2nd `fld_biomass`). Sentinel Neutral OK (same as Skulls/Bubble/Hardlight); purity stays no UNSC/Covenant splash. AI SS best GY monster by ATK.
+* **GY viewer:** clicking Player/AI GY opens modal (art thumb, name, ATK/DEF or subtype, newest on top, inspect on click); zone count already on pills; mid-turn, no action cost.
+* **1000/matchup vs 2A9 (seed 42):**
+
+  | | UNSC | Cov | Flood | Sen |
+  |---|---:|---:|---:|---:|
+  | **UNSC** | 49.2 | 46.5 | 49.4 | 48.0 |
+  | **Cov** | 51.2 | 49.8 | **48.3** | **45.7** |
+  | **Flood** | **52.7** | 48.9 | 48.3 | **53.4** |
+  | **Sen** | 50.3 | 52.5 | 43.8 | 51.4 |
+
+  2A9 refs: UNSC 49.9/47.4/46.2/48.3 · Cov 50.8/51.0/49.6/46.5 · Flood 53.5/48.3/49.6/51.4 · Sen 50.6/51.4/47.2/51.4.
+  Array alt-win **23.9%**, avg fire **T12.7**, earliest **T7**, P1 WR **53.8%**, stalemate DRAW rate **0%** (0/16000). Headless Chrome: **PASS ✓**, empty issues.
 
 ### Phase 2 polish (optional, later)
 1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.

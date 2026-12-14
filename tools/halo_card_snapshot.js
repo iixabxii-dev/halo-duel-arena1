@@ -707,8 +707,9 @@
   neu_respawn: {
     id: "neu_respawn", name: "Respawn", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
+    maxCopies: 1,
     url: "https://halo.wiki.gallery/images/9/90/HumanSpawn.jpg",
-    desc: "Special Summon 1 monster from your GY that was destroyed this turn (or any monster from your GY)."
+    desc: "Special Summon 1 monster from your GY that was destroyed this turn (or any monster from your GY). (Max 1 copy per deck — shared spawn beacon.)"
   },
   neu_splatter: {
     id: "neu_splatter", name: "Splatter Spree!", faction: "Neutral", cardType: "Spell", subType: "Normal",
@@ -800,7 +801,7 @@
     id: "neu_skull_famine", name: "Skull: Famine", faction: "Neutral", cardType: "Spell", subType: "Continuous",
     tags: ["Neutral", "Skull", "Continuous"],
     url: "https://halo.wiki.gallery/images/c/c1/Halo_3_Famine_Skull.png", crop: "crop-skull",
-    desc: "CONTINUOUS SPELL (SKULL — FAMINE): While face-up, both players draw 1 fewer card during their Draw Phase (minimum 0)."
+    desc: "CONTINUOUS SPELL (SKULL — FAMINE): While face-up, both players draw 1 fewer card during their Draw Phase (minimum 0). During your 3rd Standby Phase after activation, destroy this card (turn counter shown on the card)."
   },
   neu_skull_blackeye: {
     id: "neu_skull_blackeye", name: "Skull: Black Eye", faction: "Neutral", cardType: "Spell", subType: "Continuous",
@@ -1381,7 +1382,7 @@
       "unsc_chief","unsc_chief",
       "unsc_luck","unsc_pelican",
       "unsc_falcon","unsc_elephant",
-      "unsc_mac","unsc_amber","unsc_autumn","unsc_drop","unsc_warthog","unsc_flamer","unsc_sniper",
+      "unsc_mac","unsc_amber","unsc_autumn","neu_respawn","unsc_warthog","unsc_flamer","unsc_sniper",
       "neu_bubble","unsc_bomb","unsc_bloodgulch","unsc_bloodgulch"
     ],
     extra: ["unsc_chief_cortana"]
@@ -1394,7 +1395,7 @@
       "cov_brute","cov_honorguard","cov_hunters",
       "cov_rtas","cov_rtas","cov_arbiter","cov_scarab",
       "cov_schism","cov_schism","cov_phantom","cov_phantom",
-      "cov_highcharity","cov_firebomb","cov_sword","cov_carbine",
+      "cov_highcharity","neu_respawn","cov_sword","cov_carbine",
       "cov_beam_rifle","cov_spiker","cov_brute_shot",
       "cov_lockout","cov_sanghelios","cov_delta_halo","neu_bubble"
     ],
@@ -1402,13 +1403,13 @@
   },
   Flood: {
     name: "Flood Infestation", faction: "Flood",
-    main: ["fld_infection", "fld_infection", "fld_infection", "fld_human_combat", "fld_human_combat", "fld_human_combat", "fld_elite_combat", "fld_elite_combat", "fld_elite_combat", "fld_carrier", "fld_carrier", "fld_carrier", "fld_stalker", "fld_stalker", "fld_ranged", "fld_ranged", "fld_tank", "fld_tank", "fld_proto_keyes", "fld_gravemind", "fld_library", "fld_library", "fld_monument", "fld_monument", "fld_floodgate", "fld_floodgate", "fld_spore_ambush", "fld_spore_ambush", "neu_bubble", "neu_bubble"],
+    main: ["fld_infection", "fld_infection", "fld_infection", "fld_human_combat", "fld_human_combat", "fld_human_combat", "fld_elite_combat", "fld_elite_combat", "fld_elite_combat", "fld_carrier", "fld_carrier", "fld_carrier", "fld_stalker", "fld_stalker", "fld_ranged", "fld_ranged", "fld_tank", "fld_tank", "fld_proto_keyes", "fld_gravemind", "fld_library", "fld_library", "fld_monument", "fld_monument", "fld_floodgate", "neu_respawn", "fld_spore_ambush", "fld_spore_ambush", "neu_bubble", "neu_bubble"],
     extra: []
   },
   Sentinel: {
     name: "Halo Array (Forerunner)", faction: "Sentinel",
-    // v1.5 defense pass: 1 Enforcer / 1 Valhalla in core (pack headroom); Mythic + Pulse fill seats
-    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher", "neu_skull_mythic", "sen_pulse"],
+    // v1.5 defense pass: 1 Enforcer / 1 Valhalla in core (pack headroom); Mythic + Respawn (Neutral) fill seats
+    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher", "neu_skull_mythic", "neu_respawn"],
     extra: []
   }
 };
@@ -1491,7 +1492,7 @@
     {
       id: "fld_legacy", short: "LEG", icon: "🏚", name: "Infestation Legacy",
       desc: "Juggernaut, Infested High Charity, Spore Burst & Infestation",
-      cards: ["fld_juggernaut", "fld_juggernaut", "fld_infested_hc", "fld_spore", "fld_infestation", "neu_emp", "neu_plasma_overload", "neu_from_grave", "neu_respawn", "fld_biomass"]
+      cards: ["fld_juggernaut", "fld_juggernaut", "fld_infested_hc", "fld_spore", "fld_infestation", "neu_emp", "neu_plasma_overload", "neu_from_grave", "fld_biomass", "fld_biomass"]
     }
   ],
   Sentinel: [
@@ -1528,5 +1529,5 @@
   Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
   Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
 };
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2A9' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, extractedFrom: 'index.html', badgeHint: 'v1.5-2B1' };
 });
