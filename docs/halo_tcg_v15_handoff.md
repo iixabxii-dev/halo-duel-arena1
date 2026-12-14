@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Passes **1C-1a → 1C-2b** + art accuracy live on PR #3 (`cursor/halo-tcg-1c-passes-34c1`). **Phase 2A** (Flood Infestation + Sentinel Network + UNSC/Covenant gap cards) lives on branch `cursor/halo-flood-sentinel-factions-34c1` with boot badge `v1.5-2A PASS ✓`. Do **not** merge Phase 2A before PR #3. Remaining Phase 2 polish below is optional future work.
+> **Status (repo):** Passes **1C-1a → 1C-2b** + art accuracy live on PR #3 (`cursor/halo-tcg-1c-passes-34c1`). **Phase 2A** (Flood Infestation + Sentinel Network + UNSC/Covenant gap cards) lives on branch `cursor/halo-flood-sentinel-factions-34c1` with boot badge `v1.5-2A2 PASS ✓`. Do **not** merge Phase 2A before PR #3. Remaining Phase 2 polish below is optional future work.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
@@ -111,7 +111,7 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
   2. **LASO (All Skulls On)** (Continuous Spell): Halves both players' current LP, doubles the original ATK of all monsters on the field, and prevents direct attacks on the turn it is activated.
 * **Boot Badge:** `v1.5-1C2B PASS ✓`.
 
-### Phase 2A — Flood + Sentinel + Gap Cards (`v1.5-2A PASS ✓`)
+### Phase 2A — Flood + Sentinel + Gap Cards (`v1.5-2A2 PASS ✓`)
 **Branch:** `cursor/halo-flood-sentinel-factions-34c1` (cut from `cursor/halo-tcg-1c-passes-34c1` / PR #3). Stacks on #3; do not merge #3 from this work.
 
 **Factions (4 total):** UNSC Tactical · Covenant Armada · **Flood Infestation** · **Sentinel Network**. Each: 30-card core + pick **3 of 5** packs (max 3 copies all C(5,3) combos).
@@ -133,7 +133,9 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
 
 **Covenant gap cards:** Grunt Heavy, Jackal Skirmisher, Yanme'e Drone Leader, Engineer, Prophets of Regret & Mercy, Elite Ranger, Elite Ultra, Jump Pack Brute, Brute Stalker, Plasma Rifle, Fuel Rod, Brute Shot, Beam Rifle, Spiker, Spectre, Shade, Delta Halo, Sanghelios.
 
-**Deck-slot skips (still in `CARD_DB`, not in current cores/packs):** `unsc_mia`, `unsc_desperate`, `cov_zanzibar`, `cov_twoscarabs`, `cov_glassing` — displaced to free seats for gap cards while keeping 1C self-check pack coverage.
+**Restored to packs in v1.5-2A2:** `unsc_desperate` (Vehicles; swapped pack Warthog already in core), `cov_twoscarabs` (Vehicles; swapped Hunters already in core), `cov_glassing` (Command; swapped Schism already in core).
+
+**Still skipped (in `CARD_DB` only):** `unsc_mia`, `cov_zanzibar`.
 
 ### Phase 2 polish (optional, later)
 1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.

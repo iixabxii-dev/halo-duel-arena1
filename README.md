@@ -8,10 +8,11 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Version
 
-Current build: **v1.5-2A PASS** (Flood & Sentinel factions + UNSC/Covenant gap cards).
+Current build: **v1.5-2A2 PASS** (Flood & Sentinel factions + UNSC/Covenant gap cards).
 
 ## Changelog
 
+- **v1.5-2A2** — Restored Desperate Measures / Two Scarabs / Glassing Protocol to selectable packs; visual art audit fixes for Flood, Sentinel, and gap cards (Halopedia CDN).
 - **v1.5-2A** — Flood Infestation & Sentinel Network playable factions (30-core + 5 packs). Halo Array Activation alternate win. UNSC Blue Team / gap roster and Covenant Ultra ladder slot. Flood lore weakness vs Flamethrower, Shotgun, and Sentinels.
 - **v1.5-1C2B-ART** — Audited default card art vs names; mismatched art swapped to Halopedia CDN images (or accurate icons). Live localStorage art overrides still win.
 - **v1.5-1C2B** — Combat Skulls (Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party), Legendary Quick-Play, and LASO Continuous Spell. Blind / Iron / IWHBYD excluded.

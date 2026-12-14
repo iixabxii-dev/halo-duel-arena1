@@ -548,7 +548,7 @@
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2A2 CHECK...</span>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
@@ -798,11 +798,11 @@ const ASSETS = {
     unsc_mombasa: "https://halo.wiki.gallery/images/9/9d/HW2-BlitzODSTs.jpg",
     cov_highcharity: "https://halo.wiki.gallery/images/8/87/H2_HighCharity_Concept_1.jpg",
     fld_library: "https://halo.wiki.gallery/images/f/f8/H1_Library_assault.jpg",
-    fld_infested_hc: "https://halo.wiki.gallery/images/2/22/H3_Flood_dispersal_pod_opening.jpg",
-    sen_quarantine: "https://halo.wiki.gallery/images/7/72/H2_-_Quarantine_Zone_door_2.png",
+    fld_infested_hc: "https://halo.wiki.gallery/images/8/82/High_Charity_Infested.jpg",
+    sen_quarantine: "https://halo.wiki.gallery/images/a/a1/HTMCC-H2A_Quarantine_Zone.jpg",
     sen_array: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
     cov_delta_halo: "https://halo.wiki.gallery/images/7/74/H2A-In_Amber_Clad_Quarantine_Zone.png",
-    cov_sanghelios: "https://halo.wiki.gallery/images/3/34/Sanghelios.jpg"
+    cov_sanghelios: "https://halo.wiki.gallery/images/d/d8/H5G_Sanghelios_Concept_1.jpg"
   },
   emblems: {
     UNSC: "https://www.halopedia.org/images/2/21/Merch_UNSC_Logo_White.svg",
@@ -864,7 +864,7 @@ const CARD_DB = {
   unsc_foehammer: {
     id: "unsc_foehammer", name: "Foehammer (Echo 419)", faction: "UNSC", cardType: "Monster", subType: "Human / Effect",
     level: 4, atk: 1400, def: 1600, tags: ["UNSC", "Human"],
-    url: "https://halo.wiki.gallery/images/6/6b/HW2_Blitz_Pelican_Transport.png",
+    url: "https://halo.wiki.gallery/images/9/98/Foehammer.jpg",
     desc: "When Normal Summoned: Add 1 VEHICLE EQUIP from your GY to your hand — OR Special Summon 1 Lv<=4 Human monster from your hand.",
     quote: "\"You know our motto: we deliver!\""
   },
@@ -1662,7 +1662,7 @@ const CARD_DB = {
   fld_swarmer: {
     id: "fld_swarmer", name: "Flood Swarmer Pod", faction: "Flood", cardType: "Monster", subType: "Flood / Infection",
     level: 2, atk: 1000, def: 600, tags: ["Flood", "Infection"],
-    url: "https://halo.wiki.gallery/images/9/90/H2A_-_Flood_infection_form_model.jpg",
+    url: "https://halo.wiki.gallery/images/d/dd/HW_FloodSwarm_Render.jpg",
     desc: "Immature Flood pod. If sent to GY by battle: Special Summon 1 Infection Form Token if able."
   },
   fld_captive: {
@@ -1686,37 +1686,37 @@ const CARD_DB = {
   fld_bloom: {
     id: "fld_bloom", name: "Outbreak Bloom", faction: "Flood", cardType: "Trap", subType: "Normal",
     tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/1/1b/H3_FloodCombatForm_Trio.jpg",
+    url: "https://halo.wiki.gallery/images/4/4c/Halo_Wars_Flood.jpg",
     desc: "When a Flood monster you control is destroyed: Special Summon 1 Infection Form Token and draw 1 card."
   },
   sen_watcher: {
     id: "sen_watcher", name: "Watcher Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
     level: 3, atk: 1100, def: 1400, tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/6/63/HW2_Blitz_Aggressor_Sentinel.png",
+    url: "https://halo.wiki.gallery/images/f/ff/H4_Watcher_3D.jpg",
     desc: "Light Sentinel. While face-up, your opponent's first Trap each turn resolves with its effects negated (1/TURN)."
   },
   sen_super: {
     id: "sen_super", name: "Super Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
     level: 6, atk: 2200, def: 2000, tags: ["Sentinel"], piercing: true,
-    url: "https://halo.wiki.gallery/images/e/e2/H2-SentinelAggressor.png",
+    url: "https://halo.wiki.gallery/images/c/c1/HW_SuperSentinelCloseup.png",
     desc: "1 Tribute. Heavy Aggressor chassis. +500 ATK vs Flood. Inflicts PIERCING battle damage."
   },
   sen_assembler: {
     id: "sen_assembler", name: "Assembler Code", faction: "Sentinel", cardType: "Spell", subType: "Normal",
     tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/b/bf/H3-SentinelConstructor.png",
+    url: "https://halo.wiki.gallery/images/d/d5/Origins_H3_Sentinels.png",
     desc: "Special Summon 1 Lv≤4 Sentinel from your Deck in Defense Position, then shuffle."
   },
   sen_pulse: {
     id: "sen_pulse", name: "Suppression Pulse", faction: "Sentinel", cardType: "Spell", subType: "Normal",
     tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/a/ae/HINF_Aggressor_Beam.png",
+    url: "https://halo.wiki.gallery/images/4/45/H2A_FirinMahLazer.png",
     desc: "All face-up Flood monsters lose 500 ATK until End Phase. Draw 1 card."
   },
   sen_lockdown: {
     id: "sen_lockdown", name: "Facility Lockdown", faction: "Sentinel", cardType: "Trap", subType: "Normal",
     tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/c/c7/343_Guilty_Spark.png",
+    url: "https://halo.wiki.gallery/images/a/a6/H2_-_Quarantine_Zone_door_1.png",
     desc: "When an opponent's monster declares an attack: negate the attack. If it is Flood, destroy it."
   },
 
@@ -1804,13 +1804,13 @@ const CARD_DB = {
   fld_infested_hc: {
     id: "fld_infested_hc", name: "Infested High Charity", faction: "Flood", cardType: "Spell", subType: "Field",
     tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/2/22/H3_Flood_dispersal_pod_opening.jpg",
+    url: "https://halo.wiki.gallery/images/8/82/High_Charity_Infested.jpg",
     desc: "FIELD: Flood monsters gain +200 ATK. Non-Flood monsters lose 200 ATK."
   },
   fld_spore: {
     id: "fld_spore", name: "Spore Burst", faction: "Flood", cardType: "Spell", subType: "Normal",
     tags: ["Flood"],
-    url: "https://halo.wiki.gallery/images/1/1b/H3_FloodCombatForm_Trio.jpg",
+    url: "https://halo.wiki.gallery/images/c/cf/H3_Voi_Infested.jpg",
     desc: "Destroy 1 face-up opponent monster with ATK \u2264 1800. Then, if able, Special Summon 1 Infection Form Token."
   },
   fld_monument: {
@@ -1822,7 +1822,7 @@ const CARD_DB = {
   sen_aggressor: {
     id: "sen_aggressor", name: "Aggressor Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Swarm",
     level: 2, atk: 1200, def: 1000, tags: ["Sentinel"], vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/6/63/HW2_Blitz_Aggressor_Sentinel.png",
+    url: "https://halo.wiki.gallery/images/2/2b/HCEA_Sentinel.png",
     desc: "Forerunner patrol drone. Gains +400 ATK when attacking a Flood monster."
   },
   sen_constructor: {
@@ -1834,13 +1834,13 @@ const CARD_DB = {
   sen_protector: {
     id: "sen_protector", name: "Protector Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
     level: 4, atk: 1600, def: 1700, tags: ["Sentinel"], vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/b/b9/H3-SentinelAggressor.png",
+    url: "https://halo.wiki.gallery/images/f/f8/Blitz_Protector.png",
     desc: "Halo 3 Protector. Gains +400 ATK vs Flood. 1/TURN: the first time another Sentinel you control would be destroyed by battle, it is not."
   },
   sen_major: {
     id: "sen_major", name: "Sentinel Major", faction: "Sentinel", cardType: "Monster", subType: "Sentinel / Effect",
     level: 5, atk: 1950, def: 1750, tags: ["Sentinel"], piercing: true, vsFloodBonus: true,
-    url: "https://halo.wiki.gallery/images/e/e2/H2-SentinelAggressor.png",
+    url: "https://halo.wiki.gallery/images/2/28/H2-SentinelAggressor-Gold.png",
     desc: "1 Tribute. Elite Aggressor. +500 ATK vs Flood. Inflicts PIERCING battle damage."
   },
   sen_enforcer: {
@@ -1865,7 +1865,7 @@ const CARD_DB = {
   sen_containment: {
     id: "sen_containment", name: "Containment Protocol", faction: "Sentinel", cardType: "Spell", subType: "Normal",
     tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/7/72/H2_-_Quarantine_Zone_door_2.png",
+    url: "https://halo.wiki.gallery/images/a/aa/ConservationCEA.jpg",
     desc: "Destroy 1 face-up Flood monster on the field, or destroy 1 face-up monster with ATK \u2264 1900."
   },
   sen_index: {
@@ -1877,13 +1877,13 @@ const CARD_DB = {
   sen_quarantine: {
     id: "sen_quarantine", name: "Quarantine Zone", faction: "Sentinel", cardType: "Spell", subType: "Field",
     tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/7/72/H2_-_Quarantine_Zone_door_2.png",
+    url: "https://halo.wiki.gallery/images/a/a1/HTMCC-H2A_Quarantine_Zone.jpg",
     desc: "FIELD: Sentinel monsters gain +200 ATK/DEF. Flood monsters lose 300 ATK."
   },
   sen_protocol: {
     id: "sen_protocol", name: "Protocol Dictates Action", faction: "Sentinel", cardType: "Trap", subType: "Counter",
     tags: ["Sentinel"],
-    url: "https://halo.wiki.gallery/images/c/c7/343_Guilty_Spark.png",
+    url: "https://halo.wiki.gallery/images/7/73/H2A_SpecOpsVsSentinel.png",
     desc: "COUNTER: When your opponent Normal or Special Summons a monster: negate the summon and destroy that monster if it is Flood OR Level \u2265 6."
   },
   sen_array: {
@@ -2045,7 +2045,7 @@ const CARD_DB = {
   cov_plasma_rifle: {
     id: "cov_plasma_rifle", name: "Plasma Rifle", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Weapon"],
-    url: "https://halo.wiki.gallery/images/4/4d/HW2bruteplasmarifle.png",
+    url: "https://halo.wiki.gallery/images/9/91/HCEA_Plasma_Rifle.png",
     desc: "WEAPON EQUIP: +350 ATK."
   },
   cov_fuel_rod: {
@@ -2057,13 +2057,13 @@ const CARD_DB = {
   cov_brute_shot: {
     id: "cov_brute_shot", name: "Brute Shot", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Weapon"],
-    url: "https://halo.wiki.gallery/images/2/29/H3_Brute_shot_explosion.jpg",
+    url: "https://halo.wiki.gallery/images/3/3d/H2_T25GL_BruteShot.png",
     desc: "WEAPON EQUIP: +500 ATK. If equipped to a Brute, gains +200 ATK."
   },
   cov_beam_rifle: {
     id: "cov_beam_rifle", name: "Beam Rifle", faction: "Covenant", cardType: "Spell", subType: "Equip",
     tags: ["Covenant", "Equip", "Weapon"],
-    url: "https://halo.wiki.gallery/images/a/af/Beam_Rifle_commendation.png",
+    url: "https://halo.wiki.gallery/images/a/a4/HW_BeamRifle_Render.jpg",
     desc: "WEAPON EQUIP: +450 ATK. +600 ATK if battling a Lv5+ monster."
   },
   cov_spiker: {
@@ -2093,7 +2093,7 @@ const CARD_DB = {
   cov_sanghelios: {
     id: "cov_sanghelios", name: "Sanghelios", faction: "Covenant", cardType: "Spell", subType: "Field",
     tags: ["Covenant"],
-    url: "https://halo.wiki.gallery/images/3/34/Sanghelios.jpg",
+    url: "https://halo.wiki.gallery/images/d/d8/H5G_Sanghelios_Concept_1.jpg",
     desc: "FIELD: Elite monsters gain +300 ATK/DEF."
   },
 };
@@ -2146,8 +2146,8 @@ const FACTION_PACKS = {
   UNSC: [
     {
       id: "unsc_vehicles", short: "VEH", icon: "🚙", name: "Vehicles Pack",
-      desc: "Armor, Reach/Mombasa Fields, Warthog Run, Armory & Archer Salvo",
-      cards: ["unsc_foehammer","unsc_forge","unsc_warthog","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","unsc_armory","unsc_archer"]
+      desc: "Armor, Reach/Mombasa, Warthog Run, Armory, Archer & Desperate Measures",
+      cards: ["unsc_foehammer","unsc_forge","unsc_desperate","unsc_scorpion","unsc_kizingo","unsc_reach","unsc_mombasa","unsc_warthog_run","unsc_armory","unsc_archer"]
     },
     {
       id: "unsc_weapons", short: "WPN", icon: "🔫", name: "Weapons Pack",
@@ -2173,8 +2173,8 @@ const FACTION_PACKS = {
   Covenant: [
     {
       id: "cov_vehicles", short: "VEH", icon: "🛸", name: "Vehicles Pack",
-      desc: "Brute Minor, Wraith, Spectre/Shade, Jump Pack Brute & Scarab",
-      cards: ["cov_brute_minor","cov_hunters","cov_scarab","cov_ghost","cov_banshee","cov_chopper","cov_wraith","cov_spectre","cov_shade","cov_jump_brute"]
+      desc: "Brute Minor, Two Scarabs, Spectre/Shade, Jump Pack Brute & vehicles",
+      cards: ["cov_brute_minor","cov_twoscarabs","cov_scarab","cov_ghost","cov_banshee","cov_chopper","cov_wraith","cov_spectre","cov_shade","cov_jump_brute"]
     },
     {
       id: "cov_weapons", short: "WPN", icon: "⚔", name: "Weapons Pack",
@@ -2183,8 +2183,8 @@ const FACTION_PACKS = {
     },
     {
       id: "cov_command", short: "CMD", icon: "★", name: "Command Pack",
-      desc: "Prophets, Chieftain, Mantle, Sanghelios rage & Schism",
-      cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_schism","cov_mantle_arbiter","cov_swords_sanghelios","cov_jiralhanae_rage"]
+      desc: "Prophets, Chieftain, Mantle, Glassing Protocol & Sanghelios rites",
+      cards: ["cov_arbiter","cov_rtas","cov_brute_chieftain","cov_truth","cov_regret","cov_mercy","cov_glassing","cov_mantle_arbiter","cov_swords_sanghelios","cov_jiralhanae_rage"]
     },
     {
       id: "cov_support", short: "SUP", icon: "🛡", name: "Support Pack",
@@ -5755,7 +5755,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2A PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2A2 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -6105,21 +6105,21 @@ function runSelfCheck() {
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2A PASS ✓";
+    badge.textContent = "v1.5-2A2 PASS ✓";
     badge.title = "Pass 2A verified: card art accuracy (Halopedia CDN defaults; localStorage overrides win) + 8 Combat Skulls + Legendary + LASO; Blind/Iron/IWHBYD excluded; prior 1C content retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2A WARN";
+    badge.textContent = "v1.5-2A2 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A self-diagnostic checks passed!</div>
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2A2 self-diagnostic checks passed!</div>
        <div style="font-size:12px;color:#cbd5e1;">• Phase 2A: Flood Infestation + Sentinel Network factions (5 packs each)<br>• Halo Array Activation alternate win (20 counters)<br>• UNSC Blue Team / Covenant Ultra gap cards • Flood lore weakness (Flamer/Shotgun/Sentinel)<br>• Card art accuracy pass retained<br>• Combat Skulls: Tilt, Catch, Cowbell, Famine, Black Eye, Mythic, Thunderstorm, Grunt Birthday Party<br>• Legendary (Quick-Play) + LASO (Continuous: halve LP, double ATK, no direct attacks)<br>• Blind / Iron / IWHBYD excluded • Chaos packs carry Legendary + LASO for both factions<br>• Prior 1C-1a / 1C-1b / 1C-2a retained • Elite ladder • Noble Six below Chief<br>• Logic Plague / Shadow of Intent / Tell 'Em held back<br>• All C(n,3) pack combos assemble to 60 with ≤3 copies</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2A System Diagnostics", html, false);
+  openUiModal("v1.5-2A2 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
