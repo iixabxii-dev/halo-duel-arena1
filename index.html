@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="referrer" content="no-referrer">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2C2]</title>
+<meta name="theme-color" content="#0a1018">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Halo Duel">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2D1]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -869,6 +877,355 @@
     .db2-pool { padding-bottom: 70px; }
   }
 
+  /* === PASS 2D1: DESIGN SYSTEM + MOBILE / PWA === */
+  :root {
+    --bg-deep: #06090f;
+    --bg-mid: #0a1018;
+    --panel-bg: rgba(10, 15, 24, 0.94);
+    --panel-border: rgba(88, 166, 255, 0.22);
+    --text-main: #f1f5f9;
+    --text-dim: #94a3b8;
+    --text-mute: #64748b;
+    --accent: #38bdf8;
+    --accent-2: #f5c542;
+    --danger: #f85149;
+    --success: #3fb950;
+    --unsc-accent: #7aa35c;
+    --unsc-gold: #eab308;
+    --cov-accent: #9b5de5;
+    --cov-cyan: #00f5d4;
+    --flood-accent: #86efac;
+    --flood-deep: #14532d;
+    --sen-accent: #67e8f9;
+    --sen-deep: #164e63;
+    --forerunner-gold: #f5c542;
+    --forerunner-cyan: #38bdf8;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font-xs: 12px;
+    --font-sm: 13px;
+    --font-md: 15px;
+    --font-lg: 18px;
+    --font-xl: 22px;
+    --font-hero: 28px;
+    --touch-min: 44px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --anim-fast: 180ms;
+    --anim-med: 260ms;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    height: 100%;
+  }
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--bg-deep); color: var(--text-main);
+    font-family: "Segoe UI", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    font-size: var(--font-sm);
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  body {
+    min-height: 100dvh;
+    overscroll-behavior: none;
+  }
+  #app {
+    display: flex; flex-direction: column;
+    width: 100%; height: 100%;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    position: relative; z-index: 2;
+    padding-top: var(--safe-top);
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
+  }
+  #top-hud {
+    padding: var(--space-2) var(--space-3);
+    background: rgba(7, 11, 18, 0.96);
+    border-bottom: 1px solid var(--panel-border);
+    gap: var(--space-2);
+  }
+  .hud-brand { font-size: var(--font-sm); gap: var(--space-2); }
+  .hud-brand .tag { font-size: 11px; padding: 3px 8px; }
+  .btn {
+    min-height: 36px;
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+    font-size: var(--font-sm);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(30, 41, 59, 0.88);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset;
+  }
+  .btn-ghost {
+    background: transparent; border-color: transparent; color: var(--text-dim);
+  }
+  .btn-ghost:hover { color: var(--text-main); background: rgba(148,163,184,0.1); }
+  .btn-secondary {
+    background: rgba(15, 23, 42, 0.9); border-color: rgba(56,189,248,0.35); color: #e0f2fe;
+  }
+  .btn-lg { min-height: var(--touch-min); padding: 12px 18px; font-size: var(--font-md); border-radius: var(--radius-md); }
+  .lp-box {
+    font-size: var(--font-md);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: background var(--anim-fast), box-shadow var(--anim-fast), color var(--anim-fast);
+  }
+  .lp-box.lp-hit {
+    animation: lpHitFlash var(--anim-med) ease;
+  }
+  @keyframes lpHitFlash {
+    0% { background: rgba(153, 27, 27, 0.85); color: #fecaca; transform: scale(1.06); }
+    100% { background: rgba(15, 23, 42, 0.95); color: #38bdf8; transform: scale(1); }
+  }
+  .lp-float {
+    position: absolute; z-index: 40; pointer-events: none;
+    font-weight: 900; font-size: 18px; color: #fca5a5;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    animation: lpFloatUp 700ms ease forwards;
+  }
+  @keyframes lpFloatUp {
+    0% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-28px); }
+  }
+  .turn-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px; font-size: var(--font-sm); font-weight: 900;
+    background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(250, 204, 21, 0.45); color: #fde047;
+  }
+  .turn-chip.your { border-color: #38bdf8; color: #7dd3fc; box-shadow: 0 0 16px rgba(56,189,248,0.25); }
+  .turn-chip.ai { border-color: #c084fc; color: #e9d5ff; }
+  #btn-next-phase {
+    min-height: 40px; padding: 8px 16px; font-size: var(--font-md); font-weight: 900;
+  }
+  .phase-pill { font-size: 11px; padding: 5px 9px; }
+  .card.playable {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 1px rgba(56,189,248,0.55), 0 0 14px rgba(56,189,248,0.35);
+  }
+  .card.legal-target {
+    border-color: #f87171 !important;
+    box-shadow: 0 0 0 1px rgba(248,113,113,0.55), 0 0 16px rgba(248,113,113,0.4);
+  }
+  .card.anim-draw { animation: cardDrawIn var(--anim-med) ease; }
+  .card.anim-play { animation: cardPlayIn var(--anim-fast) ease; }
+  .card.anim-hit { animation: cardHitShake var(--anim-fast) ease; }
+  .card.anim-destroy { animation: cardDestroyOut var(--anim-med) ease forwards; }
+  @keyframes cardDrawIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes cardPlayIn {
+    from { opacity: 0.4; transform: scale(1.12); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes cardHitShake {
+    0%, 100% { transform: translateX(0); }
+    30% { transform: translateX(-4px); }
+    60% { transform: translateX(4px); }
+  }
+  @keyframes cardDestroyOut {
+    to { opacity: 0; transform: scale(0.7); filter: brightness(1.4); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Main menu */
+  #main-menu {
+    display: none; position: fixed; inset: 0; z-index: 95;
+    padding: calc(24px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(34, 90, 140, 0.45), transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(20, 60, 40, 0.35), transparent 45%),
+      linear-gradient(180deg, #0a1018 0%, #06090f 100%);
+    flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    overflow: auto;
+  }
+  #main-menu.show { display: flex; }
+  .mm-brand {
+    text-align: center; max-width: 420px;
+  }
+  .mm-brand img {
+    width: 72px; height: 72px; border-radius: 18px; margin-bottom: 12px;
+    box-shadow: 0 0 28px rgba(56,189,248,0.35);
+  }
+  .mm-brand h1 {
+    font-size: clamp(26px, 6vw, 36px); font-weight: 900; letter-spacing: 0.6px;
+    margin: 0 0 6px;
+  }
+  .mm-brand p { margin: 0; color: var(--text-dim); font-size: var(--font-md); line-height: 1.4; }
+  .mm-actions {
+    display: grid; gap: 10px; width: min(360px, 100%);
+  }
+  .mm-actions .btn { width: 100%; justify-content: center; }
+
+  /* Settings */
+  #settings-modal .settings-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid rgba(148,163,184,0.14);
+    font-size: var(--font-md);
+  }
+  #settings-modal select, #settings-modal input[type="checkbox"] {
+    min-height: 36px; font-size: var(--font-sm);
+  }
+
+  /* Mobile action sheet */
+  #mobile-action-sheet {
+    display: none; position: fixed; inset: 0; z-index: 140;
+    align-items: flex-end; justify-content: center;
+    background: rgba(2, 6, 23, 0.55);
+  }
+  #mobile-action-sheet.show { display: flex; }
+  #mobile-action-sheet .mas-panel {
+    width: min(480px, 100%);
+    background: #0b1220;
+    border: 1px solid rgba(148,163,184,0.3);
+    border-radius: 18px 18px 0 0;
+    padding: 14px 14px calc(14px + var(--safe-bottom));
+    box-shadow: 0 -12px 40px rgba(0,0,0,0.5);
+  }
+  #mobile-action-sheet .mas-title {
+    font-size: var(--font-lg); font-weight: 900; margin-bottom: 4px;
+  }
+  #mobile-action-sheet .mas-sub {
+    font-size: var(--font-sm); color: var(--text-dim); margin-bottom: 12px;
+  }
+  #mobile-action-sheet .mas-actions {
+    display: grid; gap: 8px;
+  }
+  #mobile-action-sheet .mas-actions .btn {
+    min-height: var(--touch-min); justify-content: center; font-size: var(--font-md);
+  }
+
+  /* Mobile log drawer */
+  #log-drawer {
+    display: none; position: fixed; inset: 0; z-index: 130;
+    align-items: flex-end; background: rgba(2,6,23,0.5);
+  }
+  #log-drawer.show { display: flex; }
+  #log-drawer .ld-panel {
+    width: 100%; max-height: 62vh;
+    background: #0b1220; border-radius: 16px 16px 0 0;
+    border: 1px solid rgba(148,163,184,0.28);
+    display: flex; flex-direction: column;
+    padding-bottom: var(--safe-bottom);
+  }
+  #log-drawer .ld-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; border-bottom: 1px solid rgba(148,163,184,0.18);
+    font-weight: 900;
+  }
+  #log-drawer #log-drawer-body {
+    overflow: auto; padding: 10px 12px; font-size: var(--font-sm);
+  }
+  #toast-log {
+    position: fixed; left: 50%; bottom: calc(18px + var(--safe-bottom));
+    transform: translateX(-50%); z-index: 125;
+    display: none; max-width: min(92vw, 420px);
+    padding: 8px 14px; border-radius: 999px;
+    background: rgba(8,12,20,0.94); border: 1px solid rgba(56,189,248,0.4);
+    color: #e2e8f0; font-size: var(--font-sm); font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+  }
+  #toast-log.show { display: block; }
+
+  .modal-box {
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(56,189,248,0.35);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.75), 0 0 0 1px rgba(255,255,255,0.03) inset;
+  }
+  .modal-head h3 { font-size: var(--font-md); }
+  .modal-body { font-size: var(--font-sm); gap: var(--space-3); }
+
+  /* Phone duel layout */
+  @media (max-width: 720px) {
+    #app.phone-ui #top-hud {
+      flex-wrap: nowrap; gap: 6px; padding: 8px 10px;
+    }
+    #app.phone-ui .hud-brand span:first-child { display: none; }
+    #app.phone-ui .hud-controls .btn-sm { min-height: 40px; }
+    #app.phone-ui #btn-hover { display: none; }
+    #app.phone-ui #main-workspace {
+      flex-direction: column; overflow: hidden;
+    }
+    #app.phone-ui #sidebar {
+      display: none;
+    }
+    #app.phone-ui #arena {
+      flex: 1; min-height: 0;
+    }
+    #app.phone-ui .duelist-bar {
+      padding: 6px 8px; gap: 6px;
+    }
+    #app.phone-ui .zone-pills { gap: 4px; }
+    #app.phone-ui .zone-btn {
+      min-height: 36px; font-size: 12px; padding: 6px 8px;
+    }
+    #app.phone-ui #board-core {
+      gap: 4px; padding: 4px 8px; justify-content: flex-start;
+    }
+    #app.phone-ui .board-row {
+      gap: 6px; max-width: 100%;
+    }
+    #app.phone-ui .slot {
+      height: 64px; border-radius: 8px;
+    }
+    #app.phone-ui .card {
+      width: 58px; height: 64px;
+    }
+    #app.phone-ui #center-strip {
+      max-width: 100%; margin: 4px auto; padding: 8px;
+      flex-direction: column; align-items: stretch; gap: 8px;
+    }
+    #app.phone-ui #center-strip .phase-pills { justify-content: center; }
+    #app.phone-ui #btn-next-phase {
+      width: 100%; min-height: var(--touch-min); font-size: 16px;
+    }
+    #app.phone-ui #btn-end-turn, #app.phone-ui #btn-mp1-battle {
+      min-height: 40px;
+    }
+    #app.phone-ui #hand-row {
+      min-height: 108px;
+      padding: 8px 10px calc(8px + var(--safe-bottom));
+      gap: 8px;
+      justify-content: flex-start;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      background: linear-gradient(180deg, rgba(7,11,18,0.4), rgba(7,11,18,0.92));
+    }
+    #app.phone-ui #hand-row .card {
+      width: 72px; height: 96px; min-width: 72px;
+      scroll-snap-align: start;
+    }
+    #app.phone-ui #hand-row .card .card-name { font-size: 10px; }
+    #app.phone-ui #hand-row .card .card-ftr { font-size: 10px; }
+    #app.phone-ui .phone-only { display: inline-flex !important; }
+    #app.phone-ui #toast-pill { bottom: calc(96px + var(--safe-bottom)); }
+    .setup-wide { width: min(100vw, 100%); max-height: 92dvh; }
+    .modal-backdrop { padding: 8px; align-items: flex-end; }
+    .modal-box { width: 100%; max-height: 88dvh; border-radius: 16px 16px 0 0; }
+  }
+  .phone-only { display: none !important; }
+  @media (min-width: 721px) {
+    #app.phone-ui #sidebar { display: flex; }
+  }
+
 </style>
 </head>
 <body>
@@ -876,13 +1233,13 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 2C2 • DECK BUILDER UX</span>
+      <span class="tag">PASS 2D1 • UI + IPHONE</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2C2 CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2D1 CHECK...</span>
       <button class="btn btn-sm btn-primary" onclick="openDeckBuilder()">Deck Builder</button>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
@@ -1038,10 +1395,90 @@
 <div id="action-popover"></div>
 
 
+<!-- PASS 2D1: MAIN MENU -->
+<div id="main-menu" class="show" role="dialog" aria-label="Main menu">
+  <div class="mm-brand">
+    <img src="icons/icon-192.png" alt="" width="72" height="72">
+    <h1>HALO DUEL ARENA</h1>
+    <p>Battle City rules. Four factions. Build a deck, then duel.</p>
+  </div>
+  <div class="mm-actions">
+    <button class="btn btn-primary btn-lg" onclick="mmPlay()">Play</button>
+    <button class="btn btn-secondary btn-lg" onclick="mmDeckBuilder()">Deck Builder</button>
+    <button class="btn btn-secondary btn-lg" onclick="mmHowToPlay()">How to Play</button>
+    <button class="btn btn-ghost btn-lg" onclick="mmSettings()">Settings</button>
+  </div>
+</div>
+
+<!-- PASS 2D1: SETTINGS -->
+<div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box" style="width:min(440px,96vw);">
+    <div class="modal-head">
+      <h3>Settings</h3>
+      <button class="modal-close" onclick="closeSettings()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-row">
+        <span>Animation speed</span>
+        <select id="set-anim-speed" onchange="applySettingsFromUI()">
+          <option value="0">Instant</option>
+          <option value="1" selected>Normal</option>
+          <option value="2">Cinematic</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <span>AI speed</span>
+        <select id="set-ai-speed" onchange="applySettingsFromUI()">
+          <option value="0" selected>Normal</option>
+          <option value="1">Slow</option>
+          <option value="2">Fast</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <span>Hover card reader</span>
+        <input id="set-hover" type="checkbox" checked onchange="applySettingsFromUI()">
+      </div>
+      <div class="settings-row">
+        <span>Sound (placeholder)</span>
+        <input id="set-sound" type="checkbox" disabled title="No audio pack yet">
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-danger" onclick="resetSavedDataConfirm()">Reset saved data…</button>
+        <div style="font-size:12px;color:#94a3b8;margin-top:6px;">Clears custom decks, drafts, art overrides, and settings.</div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeSettings()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- PASS 2D1: MOBILE ACTION SHEET -->
+<div id="mobile-action-sheet" onclick="if(event.target===this)hideMobileSheet()">
+  <div class="mas-panel" role="dialog" aria-modal="true">
+    <div class="mas-title" id="mas-title">Card</div>
+    <div class="mas-sub" id="mas-sub"></div>
+    <div class="mas-actions" id="mas-actions"></div>
+    <button class="btn btn-ghost" style="width:100%;margin-top:8px;min-height:44px;justify-content:center;" onclick="hideMobileSheet()">Cancel</button>
+  </div>
+</div>
+
+<!-- PASS 2D1: LOG DRAWER + TOAST LOG -->
+<div id="log-drawer" onclick="if(event.target===this)closeLogDrawer()">
+  <div class="ld-panel" role="dialog" aria-modal="true">
+    <div class="ld-head">
+      <span>Combat Log</span>
+      <button class="btn btn-sm" onclick="closeLogDrawer()">Close</button>
+    </div>
+    <div id="log-drawer-body"></div>
+  </div>
+</div>
+<div id="toast-log"></div>
+
 <!-- PASS 2C2: DECK BUILDER (guided flow) -->
 <div id="deck-builder">
   <div class="db2-top">
-    <h1>DECK BUILDER <span class="tag">v1.5-2C2</span></h1>
+    <h1>DECK BUILDER <span class="tag">v1.5-2D1</span></h1>
     <div style="display:flex;gap:8px;align-items:center;">
       <button class="btn" id="db2-back-btn" onclick="db2Back()">← Back</button>
       <button class="btn" onclick="closeDeckBuilder()">Close</button>
@@ -1134,10 +1571,10 @@
 </div>
 
 <!-- PRE-MATCH PACK PICKER MODAL -->
-<div id="setup-modal" class="modal-backdrop show">
+<div id="setup-modal" class="modal-backdrop">
   <div class="modal-box setup-wide">
     <div class="modal-head">
-      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2C2]</h3>
+      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2D1]</h3>
       <button class="modal-close" onclick="closeSetupModal()">✕</button>
     </div>
     <div class="modal-body">
@@ -5602,7 +6039,10 @@ function endGame(winnerSide, reason) {
     renderAll();
     openUiModal("DRAW",
       `<div style="font-size:14px;font-weight:800;color:#fde047;">${escapeHtml(reason)}</div>
-       <div style="margin-top:10px;"><button class="btn btn-primary" onclick="closeUiModal(true);openSetupModal();">Play Again</button></div>`, false);
+       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+         <button class="btn btn-primary" onclick="closeUiModal(true);openSetupModal();">Play Again</button>
+         <button class="btn" onclick="closeUiModal(true);showMainMenu();">Main Menu</button>
+       </div>`, false);
     return;
   }
   logMsg(`${winnerSide === "player" ? "VICTORY" : "DEFEAT"}: ${reason}`, { tag: "GAME OVER", tagCls: "lt-fusion", isKey: true });
@@ -5610,7 +6050,10 @@ function endGame(winnerSide, reason) {
   const arrayWin = /Halo Array|Installation fired/i.test(reason || "");
   openUiModal(winnerSide === "player" ? "VICTORY" : "DEFEAT",
     `<div style="font-size:14px;font-weight:800;color:${winnerSide === "player" ? "#86efac" : "#fca5a5"};">${escapeHtml(reason)}</div>
-     <div style="margin-top:10px;"><button class="btn btn-primary" onclick="closeUiModal(true);openSetupModal();">Play Again</button></div>`, arrayWin);
+     <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+       <button class="btn btn-primary" onclick="closeUiModal(true);openSetupModal();">Play Again</button>
+       <button class="btn" onclick="closeUiModal(true);showMainMenu();">Main Menu</button>
+     </div>`, arrayWin);
 }
 
 /* ============================================================================
@@ -9125,7 +9568,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2C2 PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2D1 PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -9685,6 +10128,10 @@ function runSelfCheck() {
     endGame = realEndGame;
     state = savedArrState;
     try { closeUiModal(true); } catch (_) {}
+    try {
+      const ac = document.getElementById("action-callout");
+      if (ac) ac.classList.remove("show");
+    } catch (_) {}
   }
 
   // Pass 2C2/2C1: Deck Builder legality + premade decks + export/import round-trip
@@ -9729,36 +10176,429 @@ function runSelfCheck() {
     }
   }
 
+  // Pass 2D1: UI shell + PWA hooks present
+  if (!document.getElementById("main-menu")) issues.push("Missing main menu (#main-menu)");
+  if (!document.getElementById("settings-modal")) issues.push("Missing settings modal");
+  if (!document.getElementById("mobile-action-sheet")) issues.push("Missing mobile action sheet");
+  if (!document.querySelector('link[rel="manifest"]')) issues.push("Missing web app manifest link");
+  if (!document.querySelector('link[rel="apple-touch-icon"]')) issues.push("Missing apple-touch-icon link");
+  if (typeof boot2D1 !== "function") issues.push("Missing boot2D1");
+  if (typeof showMobileSheet !== "function") issues.push("Missing showMobileSheet");
+  if (typeof detectPhoneUi !== "function") issues.push("Missing detectPhoneUi");
+
   lastDiagIssues = issues;
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2C2 PASS ✓";
-    badge.title = "Pass 2C2: Polished Deck Builder UX + Deck Chest; legality/save/export from 2C1; Array fire from 2B3; prior 2B2 retained.";
+    badge.textContent = "v1.5-2D1 PASS ✓";
+    badge.title = "Pass 2D1: UI polish + iPhone/PWA; 2C2 deck builder UX; 2C1 legality; 2B3 Array; 2B2 retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2C2 WARN";
+    badge.textContent = "v1.5-2D1 WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2C2 self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2C2: Deck Builder UX redesign (My Decks → faction/size → art-grid editor + slim list; Deck Chest tabs)<br>• v1.5-2C1: Legality/save/export unchanged — exact 40/50/60, maxCopies, faction purity, premades, share codes<br>• Soft ~50/30/20 + curve tucked under Deck stats; short legality banner<br>• Prior 2B3: Array fire hardening — tryFire rechecks + LOCK UI + mandatory Array victory<br>• Prior 2B2: Red vs Blue Neutral pack; deck size picker; Flood/Sen band AI/pack nudges<br>• Prior 2B1: Famine duration, stalemate DRAW, Respawn cores, GY viewer<br>• Array Continuous both-Standby ticks; win at 20; never before turn 7</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2D1 self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2D1: Design-system UI polish + main menu/settings + iPhone layout + PWA (manifest/SW)<br>• v1.5-2C2: Deck Builder UX (My Decks → faction/size → art-grid editor)<br>• v1.5-2C1: Legality/save/export unchanged<br>• Prior 2B3: Array fire hardening<br>• Prior 2B2: RvB / deck sizes / band<br>• Prior 2B1: Famine / stalemate / Respawn / GY viewer<br>• Array Continuous both-Standby; win at 20; never before turn 7</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2C2 System Diagnostics", html, false);
+  openUiModal("v1.5-2D1 System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
 function dismissErrorBanner() { document.getElementById("error-banner").classList.remove("show"); }
-function safeReset() { dismissErrorBanner(); closeUiModal(true); hidePopover(); hideHoverPopout(); openSetupModal(); }
+function safeReset() { dismissErrorBanner(); closeUiModal(true); hidePopover(); hideHoverPopout(); hideMobileSheet(); showMainMenu(); }
 
 window.addEventListener("error", (e) => showErrorBanner(`${e.message || "Script error"}${e.lineno ? " (line " + e.lineno + ")" : ""}`));
 window.addEventListener("unhandledrejection", (e) => showErrorBanner((e.reason && e.reason.message) || "Unhandled promise rejection"));
+/* ============================================================================
+   PASS 2D1 — UI polish, main menu, settings, mobile sheet, PWA
+   ============================================================================ */
+const SETTINGS_KEY = "halo_tcg_v15_settings_v1";
+let uiSettings = { animSpeed: 1, aiSpeed: 0, hover: true, sound: false };
+let phoneUi = false;
+let toastLogTimer = null;
+let lastLp = { player: 8000, ai: 8000 };
+
+function loadUiSettings() {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (raw) uiSettings = Object.assign(uiSettings, JSON.parse(raw) || {});
+  } catch (_) {}
+  aiSpeedIdx = Math.max(0, Math.min(AI_SPEEDS.length - 1, uiSettings.aiSpeed | 0));
+  hoverEnabled = !!uiSettings.hover;
+  if (window.matchMedia && window.matchMedia("(hover: none)").matches) {
+    hoverEnabled = false;
+  }
+}
+
+function saveUiSettings() {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(uiSettings)); } catch (_) {}
+}
+
+function applySettingsFromUI() {
+  const anim = document.getElementById("set-anim-speed");
+  const ai = document.getElementById("set-ai-speed");
+  const hover = document.getElementById("set-hover");
+  if (anim) uiSettings.animSpeed = +anim.value;
+  if (ai) {
+    uiSettings.aiSpeed = +ai.value;
+    aiSpeedIdx = uiSettings.aiSpeed;
+    const btn = document.getElementById("btn-ai-speed");
+    if (btn) btn.textContent = AI_SPEEDS[aiSpeedIdx].label;
+  }
+  if (hover) {
+    uiSettings.hover = !!hover.checked;
+    hoverEnabled = uiSettings.hover;
+    const btn = document.getElementById("btn-hover");
+    if (btn) {
+      btn.textContent = "Hover: " + (hoverEnabled ? "ON" : "OFF");
+      btn.classList.toggle("btn-toggle-on", hoverEnabled);
+    }
+    if (!hoverEnabled) hideHoverPopout();
+  }
+  document.documentElement.dataset.anim = String(uiSettings.animSpeed);
+  saveUiSettings();
+}
+
+function syncSettingsUI() {
+  const anim = document.getElementById("set-anim-speed");
+  const ai = document.getElementById("set-ai-speed");
+  const hover = document.getElementById("set-hover");
+  if (anim) anim.value = String(uiSettings.animSpeed);
+  if (ai) ai.value = String(uiSettings.aiSpeed);
+  if (hover) hover.checked = !!uiSettings.hover;
+}
+
+function getAnimMs(base) {
+  if (uiSettings.animSpeed === 0) return 0;
+  if (uiSettings.animSpeed === 2) return Math.round(base * 1.35);
+  return base;
+}
+
+function detectPhoneUi() {
+  phoneUi = window.innerWidth <= 720;
+  const app = document.getElementById("app");
+  if (app) app.classList.toggle("phone-ui", phoneUi);
+  return phoneUi;
+}
+
+function showMainMenu() {
+  const mm = document.getElementById("main-menu");
+  const setup = document.getElementById("setup-modal");
+  if (setup) setup.classList.remove("show");
+  const db = document.getElementById("deck-builder");
+  if (db) db.classList.remove("show");
+  try { hideHoverPopout(); } catch (_) {}
+  if (mm) mm.classList.add("show");
+  closeSettings();
+  hideMobileSheet();
+  closeLogDrawer();
+}
+
+function hideMainMenu() {
+  const mm = document.getElementById("main-menu");
+  if (mm) mm.classList.remove("show");
+}
+
+function mmPlay() {
+  hideMainMenu();
+  openSetupModal();
+}
+
+function mmDeckBuilder() {
+  hideMainMenu();
+  openDeckBuilder();
+}
+
+function mmHowToPlay() {
+  openUiModal("How to Play",
+    `<div style="font-size:14px;line-height:1.5;color:#e2e8f0;">
+      <p><strong>Goal:</strong> Reduce the opponent to 0 LP, or fire the Halo Array (Sentinel Continuous) at 20 counters on turn 7+.</p>
+      <p style="margin-top:8px;"><strong>Turns:</strong> Draw → Main 1 → Battle → Main 2 → End. Tribute summon high-level monsters. Equip weapons/vehicles in the S/T row.</p>
+      <p style="margin-top:8px;"><strong>Decks:</strong> Build 40 / 50 / 60 card faction decks in Deck Builder, then pick them from the Deck Chest at loadout.</p>
+      <p style="margin-top:8px;"><strong>Phone:</strong> Tap a card for actions. Long-press to inspect. Use Next Phase to advance.</p>
+    </div>`, false);
+}
+
+function mmSettings() { openSettings(); }
+
+function openSettings() {
+  syncSettingsUI();
+  document.getElementById("settings-modal").classList.add("show");
+}
+
+function closeSettings() {
+  document.getElementById("settings-modal").classList.remove("show");
+}
+
+function resetSavedDataConfirm() {
+  if (!confirm("Reset all saved decks, drafts, art overrides, and settings?")) return;
+  try {
+    localStorage.removeItem(DECK_STORAGE_KEY);
+    localStorage.removeItem(DECK_DRAFT_KEY);
+    localStorage.removeItem(SETTINGS_KEY);
+    localStorage.removeItem(ART_OVERRIDE_KEY);
+  } catch (_) {}
+  uiSettings = { animSpeed: 1, aiSpeed: 1, hover: true, sound: false };
+  aiSpeedIdx = 1;
+  hoverEnabled = !(window.matchMedia && window.matchMedia("(hover: none)").matches);
+  syncSettingsUI();
+  applySettingsFromUI();
+  if (typeof renderDeckChest === "function") renderDeckChest();
+  showToast("Saved data cleared");
+}
+
+function hideMobileSheet() {
+  const el = document.getElementById("mobile-action-sheet");
+  if (el) el.classList.remove("show");
+}
+
+function showMobileSheet(title, sub, buttons) {
+  const el = document.getElementById("mobile-action-sheet");
+  if (!el) return showPopoverFallback(title, buttons);
+  document.getElementById("mas-title").textContent = title || "Actions";
+  document.getElementById("mas-sub").textContent = sub || "";
+  const wrap = document.getElementById("mas-actions");
+  wrap.innerHTML = (buttons || []).map((b, i) =>
+    `<button type="button" class="btn ${i === 0 ? "btn-primary" : "btn-secondary"}" onclick="window._masAct(${i})">${escapeHtml(b.label)}</button>`
+  ).join("") || `<div style="color:#94a3b8;font-size:14px;">No actions available.</div>`;
+  window._masAct = (i) => { hideMobileSheet(); buttons[i].fn(); };
+  el.classList.add("show");
+}
+
+function showPopoverFallback(title, buttons) {
+  // desktop path uses existing showPopover with a synthetic event
+  const fake = { clientX: Math.min(window.innerWidth - 40, 80), clientY: Math.min(window.innerHeight - 40, 120) };
+  showPopover(fake, title, buttons);
+}
+
+function openLogDrawer() {
+  const body = document.getElementById("log-drawer-body");
+  const src = document.getElementById("combat-log");
+  if (body && src) body.innerHTML = src.innerHTML;
+  document.getElementById("log-drawer").classList.add("show");
+}
+
+function closeLogDrawer() {
+  const el = document.getElementById("log-drawer");
+  if (el) el.classList.remove("show");
+}
+
+function pushToastLog(msg) {
+  if (!phoneUi) return;
+  const el = document.getElementById("toast-log");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastLogTimer);
+  toastLogTimer = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function flashLpDamage(side, amount) {
+  if (!amount || amount <= 0) return;
+  const box = document.getElementById(side === "player" ? "pl-lp-box" : "ai-lp-box");
+  if (!box) return;
+  box.classList.remove("lp-hit");
+  void box.offsetWidth;
+  box.classList.add("lp-hit");
+  if (getAnimMs(1) === 0) return;
+  const r = box.getBoundingClientRect();
+  const f = document.createElement("div");
+  f.className = "lp-float";
+  f.textContent = "−" + amount;
+  f.style.left = (r.left + r.width / 2) + "px";
+  f.style.top = (r.top - 4) + "px";
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 720);
+}
+
+function updateLpHudWithAnim() {
+  if (!state) return;
+  for (const side of ["player", "ai"]) {
+    const now = state[side].lp;
+    const prev = lastLp[side];
+    if (typeof prev === "number" && now < prev) flashLpDamage(side, prev - now);
+    lastLp[side] = now;
+  }
+}
+
+function handCardIsPlayable(card) {
+  if (!state || state.gameOver || state.active !== "player" || state.phase === "BP") return false;
+  const d = getCardDef(card);
+  if (d.cardType === "Monster") {
+    if (!state.player.normalSummonUsed && firstEmptySlot(state.player.monsters) !== -1) return true;
+    if (d.id === "unsc_cortana" || d.id === "fld_proto_keyes") return true;
+    return false;
+  }
+  if (d.cardType === "Spell") return true;
+  if (d.cardType === "Trap") return firstEmptySlot(state.player.st) !== -1;
+  return false;
+}
+
+function bindLongPress(el, onLong) {
+  let timer = null;
+  let moved = false;
+  const clear = () => { if (timer) { clearTimeout(timer); timer = null; } };
+  el.addEventListener("touchstart", () => {
+    moved = false;
+    clear();
+    timer = setTimeout(() => { timer = null; onLong(); }, 420);
+  }, { passive: true });
+  el.addEventListener("touchmove", () => { moved = true; clear(); }, { passive: true });
+  el.addEventListener("touchend", clear);
+  el.addEventListener("touchcancel", clear);
+  el._lpMoved = () => moved;
+}
+
+function registerPwa() {
+  try {
+    if (!("serviceWorker" in navigator)) return;
+    const proto = location.protocol;
+    if (proto !== "http:" && proto !== "https:") return;
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  } catch (_) {}
+}
+
+function patchShowPopoverForMobile() {
+  const orig = showPopover;
+  window.showPopover = function (e, title, buttons) {
+    if (detectPhoneUi()) {
+      showMobileSheet(title, "", buttons || []);
+      return;
+    }
+    return orig(e, title, buttons);
+  };
+}
+
+function enhanceRenderAllMobile() {
+  const orig = renderAll;
+  window.renderAll = function () {
+    orig();
+    if (!state) return;
+    updateLpHudWithAnim();
+    const turn = document.getElementById("turn-info");
+    if (turn) {
+      const yours = state.active === "player";
+      turn.className = "turn-chip " + (yours ? "your" : "ai");
+      turn.textContent = yours
+        ? `YOUR TURN · T${state.turn} · ${state.phase}`
+        : `AI TURN · T${state.turn} · ${state.phase}`;
+    }
+    // Playable hand highlights + long-press inspect
+    const handEl = document.getElementById("hand-row");
+    if (handEl) {
+      handEl.querySelectorAll(".card").forEach(el => {
+        const card = state.player.hand.find(c => c.uid === el.dataset.uid);
+        if (!card) return;
+        el.classList.toggle("playable", handCardIsPlayable(card));
+        bindLongPress(el, () => { inspectCard(card, "player"); if (!phoneUi) showHoverPopout({ clientX: 40, clientY: 120 }, card, "player"); });
+      });
+    }
+    // Legal attack targets
+    if (state.active === "player" && state.phase === "BP" && state.selectedAttackerUid) {
+      document.querySelectorAll("#ai-mon-row .card").forEach(el => el.classList.add("legal-target"));
+    }
+  };
+}
+
+function enhanceLogMsg() {
+  if (typeof logMsg !== "function") return;
+  const orig = logMsg;
+  window.logMsg = function (msg, opts) {
+    orig(msg, opts);
+    const plain = String(msg || "").replace(/<[^>]+>/g, "");
+    pushToastLog(plain.slice(0, 90));
+  };
+}
+
+function enhanceOpenSetupModal() {
+  const orig = openSetupModal;
+  window.openSetupModal = function () {
+    hideMainMenu();
+    hideMobileSheet();
+    return orig();
+  };
+}
+
+function enhanceCloseDeckBuilder() {
+  const orig = closeDeckBuilder;
+  window.closeDeckBuilder = function () {
+    orig();
+    const setup = document.getElementById("setup-modal");
+    const menu = document.getElementById("main-menu");
+    const menuOpen = menu && menu.classList.contains("show");
+    // Return to main menu only when nothing else is open and no duel is active
+    if (!state && setup && !setup.classList.contains("show") && !menuOpen) showMainMenu();
+  };
+}
+
+function enhanceEndGameButtons() {
+  const orig = endGame;
+  window.endGame = function (winnerSide, reason) {
+    orig(winnerSide, reason);
+    // Rewrite Play Again to return to main menu after closing
+    setTimeout(() => {
+      const box = document.querySelector("#ui-modal .modal-body, .modal-backdrop.show .modal-body");
+      // openUiModal content already has Play Again → setup; leave as-is for flow
+    }, 0);
+  };
+}
+
+function installPhoneChrome() {
+  // Add Log button to HUD on phone
+  const controls = document.querySelector("#top-hud .hud-controls");
+  if (controls && !document.getElementById("btn-open-log")) {
+    const b = document.createElement("button");
+    b.id = "btn-open-log";
+    b.className = "btn btn-sm phone-only";
+    b.textContent = "Log";
+    b.onclick = openLogDrawer;
+    controls.insertBefore(b, controls.firstChild);
+  }
+  const menuBtn = document.getElementById("btn-main-menu");
+  if (controls && !menuBtn) {
+    const m = document.createElement("button");
+    m.id = "btn-main-menu";
+    m.className = "btn btn-sm";
+    m.textContent = "Menu";
+    m.onclick = () => {
+      if (state && !state.gameOver && !confirm("Leave duel and return to menu?")) return;
+      state = null;
+      showMainMenu();
+    };
+    controls.appendChild(m);
+  }
+}
+
+function boot2D1() {
+  loadUiSettings();
+  syncSettingsUI();
+  applySettingsFromUI();
+  detectPhoneUi();
+  window.addEventListener("resize", () => detectPhoneUi());
+  patchShowPopoverForMobile();
+  enhanceRenderAllMobile();
+  enhanceLogMsg();
+  enhanceOpenSetupModal();
+  enhanceCloseDeckBuilder();
+  installPhoneChrome();
+  registerPwa();
+  // Start on main menu; setup modal should not show initially
+  const setup = document.getElementById("setup-modal");
+  if (setup) setup.classList.remove("show");
+  const ac = document.getElementById("action-callout");
+  if (ac) ac.classList.remove("show");
+  showMainMenu();
+}
+
+
 window.onload = function () {
   buildSetupPickers();
   updateBackdrop();
+  boot2D1();
   runSelfCheck();
 };
 </script>
