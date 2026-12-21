@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2I]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2J]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -1400,6 +1400,204 @@
   .career-result .cr-line { font-size: 11.5px; color: #e2e8f0; margin-top: 3px; }
   .career-result .cr-hint { font-size: 10.5px; color: #94a3b8; margin-top: 3px; }
   .career-reward-card { display: inline-flex; align-items: center; gap: 6px; margin-top: 5px; padding: 4px 7px; border-radius: 7px; background: rgba(8, 13, 24, 0.9); border: 1px solid #fde047; font-size: 11.5px; color: #f8fafc; }
+
+  /* ===== PASS 2J: ART STUDIO (IndexedDB + LOCAL FOLDER IMPORT) & 9-UP 63x88mm PRINT-AND-PLAY ===== */
+  @page { size: A4 portrait; margin: 0; }
+  #art-studio, #print-studio {
+    display: none; position: fixed; inset: 0; z-index: 85;
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(34, 90, 140, 0.32), transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(20, 60, 40, 0.24), transparent 50%),
+      linear-gradient(180deg, #0a1018 0%, #06090f 100%);
+    flex-direction: column; color: #e2e8f0;
+  }
+  #art-studio.show, #print-studio.show { display: flex; }
+  #art-studio .db2-top, #print-studio .db2-top { flex-wrap: wrap; gap: 8px; }
+  #art-studio .db2-top h1, #print-studio .db2-top h1 { font-size: 16px; }
+  #art-studio .db2-top .as-top-sub, #print-studio .db2-top .as-top-sub { font-size: 11px; color: #94a3b8; font-weight: 600; margin-left: 8px; letter-spacing: 0; }
+  .as-body { flex: 1; min-height: 0; display: flex; }
+  .as-side {
+    width: 224px; flex-shrink: 0; padding: 14px 12px; overflow-y: auto;
+    border-right: 1px solid rgba(148,163,184,0.18); background: rgba(6,10,16,0.6);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .as-side-title { font-size: 10px; font-weight: 900; letter-spacing: .7px; color: #7dd3fc; text-transform: uppercase; }
+  .as-search {
+    width: 100%; height: 34px; padding: 0 10px; border-radius: 8px; font-size: 13px; box-sizing: border-box;
+    border: 1px solid rgba(148,163,184,0.35); background: rgba(2,6,23,0.85); color: #e2e8f0;
+  }
+  .as-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .as-pill {
+    font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(148,163,184,0.32); background: rgba(15,23,42,0.75); color: #cbd5e1;
+  }
+  .as-pill.on { background: rgba(56,189,248,0.22); border-color: #38bdf8; color: #e0f2fe; }
+  .as-status {
+    font-size: 11px; line-height: 1.45; color: #94a3b8; padding: 7px 8px; border-radius: 8px;
+    border: 1px solid rgba(148,163,184,0.22); background: rgba(2,6,23,0.55);
+  }
+  .as-status b { color: #f8fafc; }
+  .as-report { font-size: 11px; line-height: 1.4; color: #bbf7d0; white-space: pre-line; }
+  .as-main { flex: 1; min-width: 0; overflow-y: auto; padding: 12px 14px 22px; }
+  .as-count { font-size: 11.5px; color: #94a3b8; margin-bottom: 8px; }
+  .as-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .as-tile {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 6px 5px 5px; border-radius: 10px; cursor: pointer; text-align: center; font: inherit;
+    border: 1px solid rgba(148,163,184,0.24); background: rgba(15,23,42,0.72); color: #e2e8f0;
+    transition: border-color .12s, transform .12s;
+  }
+  .as-tile:hover { border-color: #38bdf8; transform: translateY(-2px); }
+  .as-tile.sel { border-color: #fde047; box-shadow: 0 0 0 1px #fde047, 0 0 16px rgba(250,204,21,0.28); }
+  .as-tile-art { position: relative; display: block; width: 100%; aspect-ratio: 5 / 4; border-radius: 6px; overflow: hidden; background: #0b1220; }
+  .as-tile-art .card-svg-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .as-tile-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+  .as-tile-name { font-size: 10.5px; font-weight: 800; line-height: 1.2; color: #f8fafc; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 25px; }
+  .as-tile-meta { font-size: 9px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .as-badge {
+    position: absolute; top: 4px; right: 4px; z-index: 4; font-size: 9px; font-weight: 900; padding: 2px 5px;
+    border-radius: 999px; background: #16a34a; color: #f0fdf4; border: 1px solid #bbf7d0; letter-spacing: .2px;
+  }
+  .as-badge.url { background: #0369a1; border-color: #7dd3fc; }
+  .as-editor {
+    width: 300px; flex-shrink: 0; padding: 14px 12px 20px; overflow-y: auto;
+    border-left: 1px solid rgba(148,163,184,0.18); background: rgba(6,10,16,0.72);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .as-editor-empty { font-size: 12px; color: #94a3b8; line-height: 1.5; padding: 10px; border: 1px dashed rgba(148,163,184,0.3); border-radius: 10px; }
+  .as-back-btn { display: none; justify-content: center; }
+  .as-prev-wrap { display: flex; justify-content: center; padding: 4px 0 2px; }
+  .as-prev-box { width: 208px; height: 236px; overflow: hidden; border-radius: 10px; }
+  .as-prev-box .card { transform: scale(2.56); transform-origin: top left; pointer-events: none; cursor: default; }
+  .as-prev-box .card:hover { transform: scale(2.56); }
+  .as-ed-name { font-size: 15px; font-weight: 900; color: #f8fafc; line-height: 1.2; }
+  .as-ed-meta { font-size: 11px; color: #7dd3fc; font-weight: 700; line-height: 1.35; }
+  .as-ed-src { font-size: 11px; line-height: 1.4; color: #cbd5e1; padding: 6px 8px; border-radius: 7px; background: rgba(2,6,23,0.66); border: 1px solid rgba(148,163,184,0.24); overflow-wrap: anywhere; }
+  .as-ed-src b { color: #fde047; }
+  .as-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .as-btn-row .btn { flex: 1; min-width: 96px; justify-content: center; }
+  .as-url-row { display: flex; gap: 6px; }
+  .as-url-row input {
+    flex: 1; min-width: 0; height: 32px; padding: 0 8px; border-radius: 7px; font-size: 11.5px;
+    border: 1px solid rgba(148,163,184,0.35); background: rgba(2,6,23,0.9); color: #e2e8f0;
+  }
+  .as-hint { font-size: 10.5px; line-height: 1.45; color: #94a3b8; }
+  .as-hint code { color: #bbf7d0; font-size: 10px; }
+
+  /* --- Print-and-Play screen --- */
+  .pnp-layout { flex: 1; min-height: 0; display: flex; }
+  .pnp-controls {
+    width: 280px; flex-shrink: 0; padding: 14px 12px 20px; overflow-y: auto;
+    border-right: 1px solid rgba(148,163,184,0.18); background: rgba(6,10,16,0.72);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .pnp-label { font-size: 10px; font-weight: 900; letter-spacing: .7px; color: #7dd3fc; text-transform: uppercase; margin-top: 4px; }
+  .pnp-controls select {
+    width: 100%; min-height: 36px; padding: 6px 8px; border-radius: 8px; font-size: 12.5px;
+    border: 1px solid rgba(148,163,184,0.35); background: rgba(2,6,23,0.9); color: #e2e8f0;
+  }
+  .pnp-check { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: #e2e8f0; cursor: pointer; padding: 3px 0; }
+  .pnp-check input { width: 18px; height: 18px; accent-color: #38bdf8; }
+  .pnp-spec { font-size: 12px; line-height: 1.45; color: #cbd5e1; }
+  .pnp-info { font-size: 12px; line-height: 1.45; color: #fde047; font-weight: 800; padding: 8px 9px; border-radius: 8px; background: rgba(66,32,6,0.45); border: 1px solid rgba(253,224,71,0.4); }
+  .pnp-note { font-size: 10.5px; line-height: 1.45; color: #94a3b8; }
+  .pnp-print-big { justify-content: center; min-height: 42px; }
+  .pnp-preview { flex: 1; min-width: 0; overflow: auto; padding: 14px 10px 26px; background: #1a2230; }
+  .pnp-preview-hint { text-align: center; font-size: 11px; color: #94a3b8; margin-bottom: 10px; }
+  #pnp-pages-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+  /* Printable card (shared by on-screen preview and the hidden print root) */
+  .pnp-page {
+    position: relative; width: 210mm; height: 297mm; box-sizing: border-box;
+    padding: 16.5mm 10.5mm; background: #ffffff; color: #0f172a;
+    display: grid; grid-template-columns: repeat(3, 63mm); grid-template-rows: repeat(3, 88mm);
+    overflow: hidden; box-shadow: 0 10px 34px rgba(0,0,0,0.55);
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  }
+  .pnp-cell { position: relative; width: 63mm; height: 88mm; overflow: hidden; }
+  .pnp-page.guides .pnp-cell::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; border: 0.22mm dashed #94a3b8; }
+  .pnp-page-num { position: absolute; left: 0; right: 0; bottom: 6.2mm; text-align: center; font-size: 2.2mm; letter-spacing: .3mm; color: #64748b; font-weight: 700; }
+  .pnp-card {
+    --pnp-fac: #92400e; --pnp-fac2: #78350f;
+    width: 63mm; height: 88mm; box-sizing: border-box; overflow: hidden;
+    display: flex; flex-direction: column; padding: 1.2mm 1.4mm 1.3mm;
+    background: #ffffff; color: #0f172a; border: 0.9mm solid var(--pnp-fac); border-radius: 2.4mm;
+  }
+  .pnp-card.fac-UNSC { --pnp-fac: #4d7c0f; --pnp-fac2: #365314; }
+  .pnp-card.fac-Covenant { --pnp-fac: #7e22ce; --pnp-fac2: #581c87; }
+  .pnp-card.fac-Flood { --pnp-fac: #15803d; --pnp-fac2: #14532d; }
+  .pnp-card.fac-Sentinel { --pnp-fac: #0e7490; --pnp-fac2: #155e75; }
+  .pnp-card.fac-Neutral { --pnp-fac: #b45309; --pnp-fac2: #92400e; }
+  .pnp-card.rar-boss { box-shadow: inset 0 0 0 0.45mm #facc15; }
+  .pnp-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 1mm; flex-shrink: 0;
+    background: var(--pnp-fac); color: #ffffff; border-radius: 1.2mm; padding: 0.9mm 1.4mm;
+  }
+  .pnp-name { flex: 1; font-size: 2.9mm; font-weight: 900; line-height: 1.12; overflow-wrap: anywhere; }
+  .pnp-fac-tag { flex-shrink: 0; font-size: 2mm; font-weight: 900; letter-spacing: .2mm; opacity: 0.92; text-transform: uppercase; }
+  .pnp-sub {
+    display: flex; align-items: center; justify-content: space-between; gap: 1mm; flex-shrink: 0;
+    padding: 0.6mm 0.4mm 0.7mm; font-size: 2.25mm; font-weight: 800; color: #334155;
+  }
+  .pnp-rar { color: #92400e; font-weight: 900; letter-spacing: .15mm; white-space: nowrap; }
+  .pnp-art {
+    position: relative; width: 100%; height: 30mm; flex-shrink: 0; overflow: hidden;
+    border-radius: 1.4mm; background: #0b1220; border: 0.3mm solid rgba(15,23,42,0.4);
+  }
+  .pnp-art .card-svg-layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pnp-art .card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
+  .pnp-art .card-img.crop-portrait { object-position: 50% 18%; }
+  .pnp-art .card-img.crop-skull { object-fit: contain; padding: 1.6mm; background: radial-gradient(circle, #1e293b, #06090f); }
+  .pnp-art .card-img.crop-watermark-trim { transform: scale(1.12); object-position: 50% 42%; }
+  .pnp-art .card-img.crop-blitz-framed { transform: scale(1.16); object-position: 50% 24%; }
+  .pnp-kws { display: flex; flex-wrap: wrap; gap: 0.6mm; padding: 0.9mm 0.2mm 0; flex-shrink: 0; }
+  .pnp-kw {
+    font-size: 1.85mm; font-weight: 900; line-height: 1.25; padding: 0.25mm 0.9mm; border-radius: 0.9mm;
+    background: #e2e8f0; color: #1e293b; border: 0.2mm solid #94a3b8; text-transform: uppercase; letter-spacing: .1mm; white-space: nowrap;
+  }
+  .pnp-text {
+    flex: 1; min-height: 0; overflow: hidden; padding: 0.9mm 0.4mm 0.3mm;
+    font-size: 2.35mm; line-height: 1.27; font-weight: 600; color: #0f172a; overflow-wrap: anywhere;
+  }
+  .pnp-text .kw-inline {
+    background: #e2e8f0 !important; color: #0f172a !important; border: none !important; padding: 0 0.4mm !important;
+    border-radius: 0.5mm; font-weight: 900; box-shadow: none !important; text-shadow: none !important;
+  }
+  .pnp-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 1mm; flex-shrink: 0;
+    background: var(--pnp-fac2); color: #ffffff; border-radius: 1.2mm; padding: 0.9mm 1.4mm;
+  }
+  .pnp-stat { font-size: 2.8mm; font-weight: 900; letter-spacing: .1mm; white-space: nowrap; }
+  .pnp-id { font-size: 1.75mm; font-weight: 700; opacity: 0.82; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22mm; }
+  .pnp-empty { font-size: 13px; color: #cbd5e1; padding: 28px 16px; text-align: center; }
+  #pnp-pages-wrap .pnp-page { zoom: var(--pnp-zoom, 1); }
+  /* PASS 2J print root: kept laid out off-screen (never display:none) so Chromium paginates the A4 sheets reliably when printing. */
+  #pnp-print-root { display: block; position: absolute; left: -4000px; top: 0; width: 210mm; pointer-events: none; }
+
+  @media (max-width: 960px) {
+    .as-body { flex-direction: column; overflow-y: auto; }
+    .as-side { width: 100%; flex-shrink: 0; border-right: none; border-bottom: 1px solid rgba(148,163,184,0.18); overflow-y: visible; }
+    .as-main { overflow-y: visible; flex: 1 0 auto; }
+    .as-editor { display: none; width: 100%; border-left: none; border-top: 1px solid rgba(148,163,184,0.18); flex: 1 0 auto; overflow-y: visible; }
+    #art-studio.editing .as-side, #art-studio.editing .as-main { display: none; }
+    #art-studio.editing .as-editor { display: flex; }
+    .as-back-btn { display: inline-flex; }
+    .pnp-layout { flex-direction: column; overflow-y: auto; }
+    .pnp-controls { width: 100%; flex-shrink: 0; border-right: none; border-bottom: 1px solid rgba(148,163,184,0.18); overflow-y: visible; }
+    .pnp-preview { flex: 1 0 auto; overflow-x: auto; overflow-y: visible; }
+  }
+
+  @media print {
+    html, body { background: #ffffff !important; height: auto !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; }
+    body > * { display: none !important; }
+    #pnp-print-root { display: block !important; position: static !important; left: auto !important; top: auto !important; width: auto !important; pointer-events: auto !important; }
+    #pnp-print-root .pnp-page {
+      zoom: 1 !important; margin: 0 !important; box-shadow: none !important; background: #ffffff !important;
+      break-after: page; page-break-after: always;
+    }
+    #pnp-print-root .pnp-page:last-child { break-after: auto; page-break-after: auto; }
+    #pnp-print-root, #pnp-print-root * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
 </style>
 </head>
 <body>
@@ -1407,13 +1605,13 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 2I • CAREER + REPLAY + AI</span>
+      <span class="tag">PASS 2J • ART STUDIO + PRINT &amp; PLAY</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2I CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2J CHECK...</span>
       <button class="btn btn-sm btn-primary" onclick="openDeckBuilder()">Deck Builder</button>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
@@ -1519,7 +1717,7 @@
           <div id="insp-foil-glare" aria-hidden="true"></div>
         </div>
         <div id="insp-name">Hover or click any card</div>
-        <div id="insp-meta">Halo TCG v1.5 — Pass 2I Career + Replay + AI</div>
+        <div id="insp-meta">Halo TCG v1.5 — Pass 2J Art Studio + Print &amp; Play</div>
         <div id="insp-art-tools" class="art-tools" hidden>
           <div class="art-tools-label">Card Art Override</div>
           <div class="art-tools-row">
@@ -1590,6 +1788,72 @@
 <div id="action-popover"></div>
 
 
+<!-- PASS 2J: ART STUDIO (IndexedDB art + local folder import) -->
+<div id="art-studio" role="dialog" aria-label="Art Studio">
+  <div class="db2-top">
+    <h1>ART STUDIO <span class="tag">v1.5-2J</span><span class="as-top-sub">Custom card art — saved on this device</span></h1>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button class="btn" id="as-folder-btn" onclick="artStudioPickFolder()" title="Pick a folder of images named after cards (card ID or card name)">📁 Import Folder</button>
+      <button class="btn" onclick="artStudioResetAll()" title="Remove every uploaded image and URL override">⟲ Clear All</button>
+      <button class="btn" onclick="artStudioClose()">Close</button>
+    </div>
+  </div>
+  <div class="as-body">
+    <aside class="as-side">
+      <div class="as-side-title">Find a card</div>
+      <input id="as-search" class="as-search" type="search" placeholder="Search name or card ID…" oninput="artStudioOnSearch(this.value)" autocomplete="off" spellcheck="false">
+      <div class="as-side-title">Faction</div>
+      <div id="as-fac-pills" class="as-pills"></div>
+      <div class="as-side-title">Art status</div>
+      <div id="as-status-pills" class="as-pills"></div>
+      <div id="as-status" class="as-status">Loading…</div>
+      <div id="as-report" class="as-report" style="display:none;"></div>
+      <div class="as-hint"><b style="color:#7dd3fc;">FOLDER IMPORT</b><br>Pick a folder of images named after cards — <code>unsc_chief.png</code>, <code>Master Chief.jpg</code>, <code>cov_scarab_2.webp</code>. Matching files are saved to this browser (IndexedDB); unmatched names are skipped and listed.</div>
+    </aside>
+    <main class="as-main">
+      <div id="as-count" class="as-count"></div>
+      <div id="as-grid" class="as-grid"></div>
+    </main>
+    <aside id="as-editor" class="as-editor"></aside>
+  </div>
+  <input type="file" id="as-folder-input" webkitdirectory multiple hidden onchange="artStudioOnFolderPicked(this)">
+  <input type="file" id="as-file-input" accept="image/*" hidden onchange="artStudioOnFilePicked(this)">
+</div>
+
+<!-- PASS 2J: PRINT-AND-PLAY (9-Up 63×88mm on A4) -->
+<div id="print-studio" role="dialog" aria-label="Print and Play">
+  <div class="db2-top">
+    <h1>PRINT-AND-PLAY <span class="tag">v1.5-2J</span><span class="as-top-sub">9-Up • 63 × 88 mm cards • A4 sheets</span></h1>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button class="btn" onclick="pnpRefreshSources()" title="Reload premade and saved decks">↻ Refresh decks</button>
+      <button class="btn" onclick="pnpClose()">Close</button>
+    </div>
+  </div>
+  <div class="pnp-layout">
+    <aside class="pnp-controls">
+      <div class="pnp-label">What to print</div>
+      <select id="pnp-source" onchange="pnpOnSourceChange()"></select>
+      <div class="pnp-label">Cards to include</div>
+      <select id="pnp-copies" onchange="pnpOnSourceChange()">
+        <option value="all">Every copy (full decklist)</option>
+        <option value="unique">One of each different card</option>
+      </select>
+      <label class="pnp-check"><input type="checkbox" id="pnp-extra" checked onchange="pnpOnSourceChange()"> Include Extra Deck cards</label>
+      <label class="pnp-check"><input type="checkbox" id="pnp-guides" checked onchange="pnpOnSourceChange()"> Cut guide lines</label>
+      <div class="pnp-label">Paper</div>
+      <div class="pnp-spec">A4 portrait • 9 cards per sheet (3 × 3) • each card 63 × 88 mm • margins 10.5 / 16.5 mm</div>
+      <div id="pnp-info" class="pnp-info" aria-live="polite"></div>
+      <button class="btn btn-primary pnp-print-big" id="pnp-print-btn" onclick="pnpPrintNow()">🖨 Print / Save as PDF</button>
+      <div class="pnp-note">In the print dialog choose <b>Save as PDF</b> (or your printer), set <b>Margins: None</b> (or Default) and turn <b>Background graphics</b> on. Cards print at real 63 × 88 mm size and fit standard 9-pocket binder pages. PDF files are large (tens of MB) because full card art is embedded.</div>
+    </aside>
+    <main id="pnp-preview" class="pnp-preview">
+      <div id="pnp-pages-wrap"></div>
+    </main>
+  </div>
+</div>
+<!-- Hidden print root: the @media print rules show only this element -->
+<div id="pnp-print-root" aria-hidden="true"></div>
+
 <!-- PASS 2D1: MAIN MENU -->
 <div id="main-menu" class="show" role="dialog" aria-label="Main menu">
   <div class="mm-brand">
@@ -1601,6 +1865,8 @@
     <button class="btn btn-primary btn-lg" onclick="mmPlay()">Play</button>
     <button class="btn btn-secondary btn-lg" onclick="mmCareer()">Career</button>
     <button class="btn btn-secondary btn-lg" onclick="mmDeckBuilder()">Deck Builder</button>
+    <button class="btn btn-secondary btn-lg" onclick="mmArtStudio()">Art Studio</button>
+    <button class="btn btn-secondary btn-lg" onclick="mmPrintStudio()">Print &amp; Play</button>
     <button class="btn btn-secondary btn-lg" onclick="mmHowToPlay()">How to Play</button>
     <button class="btn btn-ghost btn-lg" onclick="mmSettings()">Settings</button>
   </div>
@@ -1642,9 +1908,13 @@
         <span>Foil &amp; shiny cards</span>
         <input id="set-foil" type="checkbox" checked onchange="applySettingsFromUI()">
       </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-secondary btn-sm" onclick="closeSettings(); openArtStudio()">🎨 Art Studio</button>
+        <button class="btn btn-secondary btn-sm" onclick="closeSettings(); openPrintStudio()">🖨 Print &amp; Play</button>
+      </div>
       <div style="margin-top:12px;">
         <button class="btn btn-danger" onclick="resetSavedDataConfirm()">Reset saved data…</button>
-        <div style="font-size:12px;color:#94a3b8;margin-top:6px;">Clears custom decks, drafts, art overrides, and settings.</div>
+        <div style="font-size:12px;color:#94a3b8;margin-top:6px;">Clears custom decks, drafts, custom art (Art Studio + URL overrides), settings, and Career progress.</div>
       </div>
     </div>
     <div class="modal-foot">
@@ -1678,7 +1948,7 @@
 <!-- PASS 2C2: DECK BUILDER (guided flow) -->
 <div id="deck-builder">
   <div class="db2-top">
-    <h1>DECK BUILDER <span class="tag">v1.5-2I</span></h1>
+    <h1>DECK BUILDER <span class="tag">v1.5-2J</span></h1>
     <div style="display:flex;gap:8px;align-items:center;">
       <button class="btn" id="db2-back-btn" onclick="db2Back()">← Back</button>
       <button class="btn" onclick="closeDeckBuilder()">Close</button>
@@ -1774,7 +2044,7 @@
 <div id="setup-modal" class="modal-backdrop">
   <div class="modal-box setup-wide">
     <div class="modal-head">
-      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2I]</h3>
+      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2J]</h3>
       <button class="modal-close" onclick="closeSetupModal()">✕</button>
     </div>
     <div class="modal-body">
@@ -3969,10 +4239,13 @@ function saveArtOverrides(map) {
 }
 function getCardArtUrl(cardDef) {
   if (!cardDef) return "";
+  // PASS 2J: uploaded / folder-imported Art Studio images (blob cache) beat URL overrides and default art
+  if (typeof artBlobUrls !== "undefined" && artBlobUrls[cardDef.id]) return artBlobUrls[cardDef.id];
   const ov = loadArtOverrides()[cardDef.id];
   return (typeof ov === "string" && ov.trim()) ? ov.trim() : (cardDef.url || "");
 }
 function hasArtOverride(cardId) {
+  if (typeof artBlobUrls !== "undefined" && artBlobUrls[cardId]) return true;
   const ov = loadArtOverrides()[cardId];
   return !!(typeof ov === "string" && ov.trim());
 }
@@ -3986,14 +4259,24 @@ function setCardArtOverride(cardId, url) {
   return true;
 }
 function clearCardArtOverride(cardId) {
+  let changed = false;
   const map = loadArtOverrides();
-  if (!(cardId in map)) return false;
-  delete map[cardId];
-  saveArtOverrides(map);
-  return true;
+  if (cardId in map) { delete map[cardId]; saveArtOverrides(map); changed = true; }
+  // PASS 2J: also remove uploaded Art Studio art for this card
+  if (typeof artStudioDropBlobCache === "function" && (artBlobUrls[cardId] || artBlobMeta[cardId])) {
+    artStudioDropBlobCache(cardId);
+    try { if (typeof artStudioIdbDelete === "function") artStudioIdbDelete(cardId).catch(() => {}); } catch (_) {}
+    changed = true;
+  }
+  return changed;
 }
 function clearAllArtOverrides() {
   saveArtOverrides({});
+  // PASS 2J: also clear uploaded Art Studio art (IndexedDB + blob cache)
+  if (typeof artStudioDropAllBlobs === "function") {
+    artStudioDropAllBlobs();
+    try { if (typeof artStudioIdbClear === "function") artStudioIdbClear().catch(() => {}); } catch (_) {}
+  }
 }
 function refreshVisibleCardArt() {
   if (state) renderAll();
@@ -4010,6 +4293,11 @@ function applyInspectedArtOverride() {
   const url = input ? input.value.trim() : "";
   if (!url) { showToast("Paste an image URL first."); return; }
   if (!/^https?:\/\//i.test(url)) { showToast("URL must start with http:// or https://"); return; }
+  // PASS 2J: a URL override replaces any uploaded Art Studio image for this card
+  if (typeof artStudioDropBlobCache === "function" && (artBlobUrls[inspectedCardId] || artBlobMeta[inspectedCardId])) {
+    artStudioDropBlobCache(inspectedCardId);
+    try { if (typeof artStudioIdbDelete === "function") artStudioIdbDelete(inspectedCardId).catch(() => {}); } catch (_) {}
+  }
   setCardArtOverride(inspectedCardId, url);
   const st = document.getElementById("insp-art-status");
   if (st) st.textContent = "Saved";
@@ -10645,7 +10933,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2I PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2J PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -10662,7 +10950,8 @@ function runSelfCheck() {
     validateDeckList, exportDeckCode, importDeckCode, buildPremadeDeck, listPremadeDecks,
     openDeckBuilder, renderDeckChest,
     historyRewind, replayOpen, replayClose, replayStep, replayTeardown, historyReset, historyAfterRender,
-    openGameOverModal, aiPlanLethal, getCareer, careerApplyWin, careerDrawPack, careerStartMission, openCareerModal, mmCareer
+    openGameOverModal, aiPlanLethal, getCareer, careerApplyWin, careerDrawPack, careerStartMission, openCareerModal, mmCareer,
+    openArtStudio, artStudioMatchFile, artStudioBuildCardIndex, openPrintStudio, pnpCollectCards, pnpPaginate, pnpCardHtml, pnpPageCount, pnpPrintNow
   ];
   reqFns.forEach((fn, i) => { if (typeof fn !== "function") issues.push("Missing fn #" + i); });
 
@@ -11693,26 +11982,134 @@ function runSelfCheck() {
     } finally { state = saved2I; }
   }
 
+  // ===== PASS 2J: Art Studio (IndexedDB + folder picker) & 9-Up 63×88mm Print-and-Play =====
+  {
+    try {
+      // Helpers + DOM
+      ["artStudioInit", "artStudioSaveBlob", "artStudioRemoveCard", "artStudioImportFiles", "artStudioMatchFile", "artStudioBuildCardIndex", "artStudioOnFolderPicked", "artStudioOnFilePicked", "artStudioApplyUrl", "artStudioResetCard", "artStudioResetAll", "artStudioPickFolder", "artStudioPickFile", "artStudioFilteredCards", "artStudioRenderGrid", "artStudioRenderEditor", "artStudioRenderStatus", "artStudioSelect", "artStudioBackToGrid", "artStudioRefreshAll", "artStudioDropBlobCache", "artStudioIdbOpen", "artStudioWipeLocal", "artStudioImageDecodes",
+                    "openArtStudio", "artStudioClose", "mmArtStudio", "artStudioPreviewCardHtml", "pnpSources", "pnpPopulateSources", "pnpCollectCards", "pnpPaginate", "pnpPageCount", "pnpCardHtml", "pnpPagesHtml", "pnpFitText", "pnpUpdateZoom", "pnpRender", "pnpOnSourceChange", "openPrintStudio", "pnpRefreshSources", "pnpClose", "mmPrintStudio", "pnpWaitForImages", "pnpPrintNow"].forEach(fn => { if (typeof window[fn] !== "function") issues.push("2J: missing helper " + fn); });
+      ["art-studio", "as-search", "as-fac-pills", "as-status-pills", "as-status", "as-report", "as-count", "as-grid", "as-editor", "as-folder-input", "as-file-input", "print-studio", "pnp-source", "pnp-copies", "pnp-extra", "pnp-guides", "pnp-info", "pnp-print-btn", "pnp-preview", "pnp-pages-wrap", "pnp-print-root"].forEach(id => { if (!document.getElementById(id)) issues.push("2J: missing DOM #" + id); });
+      const folderInp = document.getElementById("as-folder-input");
+      if (!folderInp || !folderInp.hasAttribute("webkitdirectory") || !folderInp.multiple) issues.push("2J: folder input is not a directory picker");
+      const fileInp = document.getElementById("as-file-input");
+      if (!fileInp || (fileInp.getAttribute("accept") || "").indexOf("image") < 0) issues.push("2J: single-image input missing accept=image/*");
+      if (!document.querySelector('#main-menu [onclick="mmArtStudio()"]') || !document.querySelector('#main-menu [onclick="mmPrintStudio()"]')) issues.push("2J: main menu is missing Art Studio / Print & Play buttons");
+      // Art priority: uploaded blob cache beats URL overrides and default art
+      const hadBlob2J = Object.prototype.hasOwnProperty.call(artBlobUrls, "unsc_marines"), hadMeta2J = Object.prototype.hasOwnProperty.call(artBlobMeta, "unsc_marines"), prevBlob2J = artBlobUrls.unsc_marines, prevMeta2J = artBlobMeta.unsc_marines;
+      const savedMap2J = loadArtOverrides();
+      try {
+        artBlobUrls.unsc_marines = "blob:diag-art";
+        if (getCardArtUrl(CARD_DB.unsc_marines) !== "blob:diag-art" || !hasArtOverride("unsc_marines")) issues.push("2J: uploaded blob art does not take priority in getCardArtUrl");
+        delete artBlobUrls.unsc_marines;
+        const m2J = Object.assign({}, savedMap2J, { unsc_marines: "https://example.invalid/art.png" });
+        saveArtOverrides(m2J);
+        if (getCardArtUrl(CARD_DB.unsc_marines) !== "https://example.invalid/art.png" || !hasArtOverride("unsc_marines")) issues.push("2J: URL override fallback broken");
+        const dflt2J = getCardArtUrl({ id: "__none__", url: "default.jpg" });
+        if (dflt2J !== "default.jpg") issues.push("2J: default card art fallback broken");
+      } finally {
+        saveArtOverrides(savedMap2J);
+        if (hadBlob2J) artBlobUrls.unsc_marines = prevBlob2J; else delete artBlobUrls.unsc_marines;
+        if (hadMeta2J) artBlobMeta.unsc_marines = prevMeta2J; else delete artBlobMeta.unsc_marines;
+      }
+      // Folder-picker matching: id, name, case/extension, " – subtitle" strip, copy suffix, unknown, non-image
+      const idx2J = artStudioBuildCardIndex();
+      [["art/unsc_chief.png", "unsc_chief"], ["Master Chief.jpg", "unsc_chief"], ["Cortana.PNG", "unsc_cortana"], ["unsc_chief_2.webp", "unsc_chief"], ["Giving the Covenant Back Their Bomb.png", "unsc_bomb"]].forEach(([fn, want]) => {
+        const got = artStudioMatchFile(fn, idx2J);
+        if (got !== want) issues.push(`2J: folder match ${fn} -> ${got} (expected ${want})`);
+      });
+      [["cov_delta_halo.png", "cov_delta_halo"], ["sen_delta.png", "sen_delta"], ["Pure Form — Stalker.png", "fld_stalker"]].forEach(([fn, want]) => {
+        const got = artStudioMatchFile(fn, idx2J);
+        if (got !== want) issues.push(`2J: folder match ${fn} -> ${got} (expected ${want})`);
+      });
+      if (artStudioMatchFile("Delta Halo.png", idx2J) !== null) issues.push("2J: ambiguous card name (Delta Halo) must not guess a card");
+      if (artStudioMatchFile("not_a_real_card_zzz.png", idx2J) !== null) issues.push("2J: unknown file must not match a card");
+      if (artStudioMatchFile("readme.txt", idx2J) !== null) issues.push("2J: non-image text must not match a card");
+      if (!artStudioIsImageFile({ name: "x.PNG", type: "" }) || artStudioIsImageFile({ name: "x.txt", type: "text/plain" }) || !artStudioIsImageFile({ name: "blob", type: "image/webp" })) issues.push("2J: image-file type detection broken");
+      // Print geometry constants: 9-Up 63×88 mm on A4
+      if (PNP_CARD_W_MM !== 63 || PNP_CARD_H_MM !== 88 || PNP_COLS !== 3 || PNP_ROWS !== 3 || PNP_PER_PAGE !== 9 || PNP_PAGE_W_MM !== 210 || PNP_PAGE_H_MM !== 297) issues.push("2J: print geometry constants drifted");
+      if (PNP_CARD_W_MM * PNP_COLS > PNP_PAGE_W_MM - 20 || PNP_CARD_H_MM * PNP_ROWS > PNP_PAGE_H_MM - 32) issues.push("2J: 3×3 cards do not fit the A4 safe area");
+      // Pagination
+      if (pnpPageCount(0) !== 0 || pnpPageCount(9) !== 1 || pnpPageCount(10) !== 2 || pnpPageCount(54) !== 6 || pnpPageCount(60) !== 7) issues.push("2J: pnpPageCount wrong");
+      const pg2J = pnpPaginate(Array.from({ length: 10 }, (_, i) => "unsc_marines"));
+      if (pg2J.length !== 2 || pg2J[0].length !== 9 || pg2J[1].length !== 1) issues.push("2J: pnpPaginate(10) should be [9, 1]");
+      // Sources: 14 premades + 5 faction sets
+      const src2J = pnpSources();
+      if (src2J.premades.length !== 14) issues.push("2J: expected 14 premade print sources, got " + src2J.premades.length);
+      if (src2J.factions.length !== 5 || PNP_FACTION_ORDER.join(",") !== "UNSC,Covenant,Flood,Sentinel,Neutral") issues.push("2J: expected 5 faction print sets");
+      // 60-card premade collects main + extra
+      const prem2J = listPremadeDecks().find(d => d.main.length === 60) || listPremadeDecks()[0];
+      const colAll2J = pnpCollectCards("deck:" + prem2J.key, { copies: "all", includeExtra: true });
+      const totalMain2J = prem2J.main.length + (prem2J.extra || []).length;
+      if (colAll2J.ids.length !== totalMain2J) issues.push(`2J: premade collect count ${colAll2J.ids.length} != main+extra ${totalMain2J}`);
+      if (pnpCollectCards("deck:" + prem2J.key, { copies: "all", includeExtra: false }).ids.length !== prem2J.main.length) issues.push("2J: includeExtra=false must drop Extra Deck cards");
+      const colUniq2J = pnpCollectCards("deck:" + prem2J.key, { copies: "unique", includeExtra: true });
+      if (new Set(colUniq2J.ids).size !== colUniq2J.ids.length || colUniq2J.ids.length >= colAll2J.ids.length) issues.push("2J: unique-copy mode must remove duplicates");
+      // Covenant faction set: pure, unique, non-token, sorted by type then level
+      const covSet2J = pnpCollectCards("faction:Covenant", { copies: "all", includeExtra: true });
+      if (covSet2J.ids.length < 30) issues.push("2J: Covenant print set looks too small (" + covSet2J.ids.length + ")");
+      if (new Set(covSet2J.ids).size !== covSet2J.ids.length) issues.push("2J: faction set contains duplicates");
+      covSet2J.ids.forEach(id => { const dd = CARD_DB[id]; if (!dd || dd.faction !== "Covenant" || dd.isToken || dd.cardType === "Token") issues.push("2J: faction set has an invalid card " + id); });
+      for (let i = 1; i < covSet2J.ids.length; i++) {
+        const a = CARD_DB[covSet2J.ids[i - 1]], b = CARD_DB[covSet2J.ids[i]];
+        if ((PNP_TYPE_ORDER[a.cardType] ?? 9) > (PNP_TYPE_ORDER[b.cardType] ?? 9) || ((PNP_TYPE_ORDER[a.cardType] ?? 9) === (PNP_TYPE_ORDER[b.cardType] ?? 9) && (a.level || 0) > (b.level || 0))) { issues.push("2J: faction set sort order wrong near " + b.id); break; }
+      }
+      // Print card markup: monster + spell
+      const pHtml2J = pnpCardHtml("unsc_cortana");
+      ["pnp-card fac-UNSC", "pnp-name\">Cortana", "LV 3 • ", "ATK 800 / DEF 1400", "card-svg-layer", "pnp-cell"].forEach(tok => { if (pHtml2J.indexOf(tok) < 0) issues.push("2J: pnpCardHtml(unsc_cortana) missing " + tok); });
+      const pHtmlSpell2J = pnpCardHtml("unsc_luck");
+      if (pHtmlSpell2J.indexOf("SPELL • Quick-Play") < 0) issues.push("2J: pnpCardHtml(unsc_luck) missing SPELL • Quick-Play line");
+      if (pnpCardHtml("__no_such_card__") !== "") issues.push("2J: pnpCardHtml(unknown) should be empty");
+      // Page wrapper markup + page numbering
+      const pgHtml2J = pnpPagesHtml(pnpPaginate(["unsc_cortana", "unsc_marines"]), true, "Diagnostic Deck");
+      if (pgHtml2J.indexOf("pnp-page guides") < 0 || pgHtml2J.indexOf("page 1 / 1") < 0 || pgHtml2J.indexOf("pnp-page-num") < 0) issues.push("2J: pnpPagesHtml wrapper / page number missing");
+      if (pnpPagesHtml(pnpPaginate(["unsc_cortana"]), false, "X").indexOf("pnp-page guides") >= 0) issues.push("2J: cut guides should be off when guides=false");
+      // Print CSS rules: @page A4 portrait + @media print showing only #pnp-print-root
+      let foundPage2J = false, foundPrint2J = false, foundRootHide2J = false;
+      const walk2J = (rules) => { for (const r of rules) {
+        if (r.type === CSSRule.PAGE_RULE || (r.constructor && r.constructor.name === "CSSPageRule")) {
+          const t = (r.cssText || "") + " " + (r.style ? r.style.cssText : "");
+          // Chromium serializes "size: A4 portrait" as "size: a4" (portrait is the default and is dropped)
+          if (/size\s*:\s*a4/i.test(t) && !/landscape/i.test(t)) foundPage2J = true;
+        }
+        if (r.type === CSSRule.MEDIA_RULE && /print/i.test(r.conditionText || r.media.mediaText || "")) {
+          const inner = Array.from(r.cssRules || []);
+          const hasRoot = inner.some(x => (x.selectorText || "").indexOf("pnp-print-root") >= 0 && /position\s*:\s*static/i.test(x.style.cssText || ""));
+          if (hasRoot) foundPrint2J = true;
+        }
+        // Screen rule keeps the print root off-screen (absolute + negative left), never display:none
+        if ((r.selectorText || "") === "#pnp-print-root" && /position\s*:\s*absolute/i.test(r.style.cssText || "") && /left\s*:\s*-\d/.test(r.style.cssText || "") && !/display\s*:\s*none/i.test(r.style.cssText || "")) foundRootHide2J = true;
+        if (r.cssRules && r.cssRules.length && r.type !== CSSRule.MEDIA_RULE) walk2J(r.cssRules);
+      } };
+      try { for (const sh of Array.from(document.styleSheets)) { try { walk2J(sh.cssRules); } catch (_) {} } } catch (_) {}
+      if (!foundPage2J) issues.push("2J: @page A4 portrait size rule missing");
+      if (!foundPrint2J) issues.push("2J: @media print rule for #pnp-print-root missing");
+      if (!foundRootHide2J) issues.push("2J: off-screen rule for #pnp-print-root missing");
+      if (artBlobUrls.unsc_marines !== prevBlob2J && hadBlob2J) issues.push("2J: art diagnostic did not restore blob cache");
+    } catch (err) {
+      issues.push("2J unit test error: " + (err && err.message ? err.message : String(err)));
+    }
+  }
+
   _diagQuiet = false;
   lastDiagIssues = issues;
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2I PASS ✓";
-    badge.title = "Pass 2I: Career Mode + Rewind/Replay + Heroic/Legendary AI — card footer level/ATK split (LV chip), Last-Move Rewind (step back to earlier decision points) + Replay viewer (step, play, pause, back to live), Career Mode with 8 missions, Booster Packs, rare/special card unlocks and a saved Collection, Heroic/Legendary AI battle planner (lethal lines, weakest-first attacks, threat targeting, DEF walls), Legendary 6-card hand + 9000 LP + extra first-turn draw; all 2H VFX/foil/SFX, 2G balance and diagnostics retained.";
+    badge.textContent = "v1.5-2J PASS ✓";
+    badge.title = "Pass 2J: Art Studio + Print & Play — Art Studio with IndexedDB image storage (blob URLs take priority over URL overrides and default art), local folder picker matching images by card ID or card name, single-image upload, URL overrides, per-card reset and Clear All; 9-Up 63×88 mm Print-and-Play on A4 sheets (3 × 3, 9 cards per page) with custom decks, 14 premade decks and 5 faction sets, all copies or one of each, optional Extra Deck, cut guides, live preview and a print-only root with auto-fitting effect text; all 2I, 2H, 2G and earlier diagnostics retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2I WARN";
+    badge.textContent = "v1.5-2J WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2I self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2I: Career Mode + Rewind/Replay + AI — card footer split (LV chip + ATK/DEF chip, so Cortana no longer reads as 3800), Last-Move Rewind (steps back to earlier player decision points) + Replay viewer (step / play / pause / back to live), Career Mode with 8 missions (Easy → Legendary), Booster Packs, rare/special card unlocks, saved Collection, Heroic AI battle planner (lethal lines, weakest-first attacks, threat targeting, smart DEF summons) and Legendary AI (same planner + 6-card hand + 9000 LP + extra first-turn draw)<br>• v1.5-2H: Foil & Shiny Cards + Laser VFX/SFX — boss / unique / rare foil tiers (animated sheen on cards + hover reader, rarity tag, 3D holographic tilt + glare inspector), synthesized Web Audio SFX (hit, laser, laserBig, counter, negate, trap, fusion, boss, destroy, banish, heal, win, lose), canvas laser beams on attacks from boss / unique / rare cards and weapon-equipped monsters (Spartan Laser, Fuel Rod, Beam Rifle, Energy Sword, Sniper, SPNKR, Sentinel Beam, Plasma Rifle, Brute Shot, Gravity Hammer, Wraith, Scorpion, Ghost, Banshee, Falcon, Warthog, Elephant, Sheila), IGNITION beams + boss entrance banner, Halo Array firing beam, counter pulses (Array / Famine / Luminary), Spartan Laser equip cut beam, Sound effects + Foil & shiny cards settings toggles (migrated ON)<br>• v1.5-2G: Tactics & Rank Up — RANK UP keyword (Spartan-IV Recruit; Red Elite / Elite Ultra / Elite Zealot), Field Commission, Elite Field Marshal (battle → random discard), Spartan-III Headhunter (battle → destroy opponent's face-down card), Overshield (Trap: double ATK/DEF only while attacked), Luminary (Continuous Spell: reveal all face-down until your next turn + opponent cannot attack for 3 turns), Breach Charge (banish 1 opponent S/T, face-down allowed), Snowbound (halve attacker ATK), The Pit (negate attack + random discard), High Ground (negate + Defense Position lock), Sangheili Bodyguard (redirect attack), ONI Section III (Counter Trap vs monster IGNITION), Equips transfer on Tribute/Upgrade (else return to hand), 2 new packs (unsc_spartan_ops, cov_elite_ascension) + 2 rank archetype premade decks (14 premades)<br>• v1.5-2F: Forge Mode takes ANY card from either GY (monster → Special Summon; Spell/Trap → hand; max 1 per deck) + balance reworks: Carter aura +200 & cover once while face-up, Noble Six & Spec Ops once per summon, Elite Ranger Lv4 1650/1300 with EVASION, Jiralhanae Rage Brute payoff (+400/+800, Trap-immune, battle guard), Objective: Survive protects on the opponent's next turn, Church – Alpha Ghost is a Normal Spell, M9 Frag checks DEF ≤1600, Grunt Suicide & Needler ≤2500, Pink Mist DEF ≤1800, Flood Biomass ignition Once per Duel, Covenant/Flood stat tuning<br>• v1.5-2E1: Rules fixes — one-shot protections (Hardlight/Dutch/Honor Guard/Enforcer), Prophet of Regret Ignition, Quick-Play fast-effect timing, Were It So Easy callouts, Fragile Biomass callout; Respawn ×3 + Forge Mode (ultra-rare, any GY)<br>• v1.5-2D1: Design-system UI polish + main menu/settings + iPhone layout + PWA (manifest/SW)<br>• v1.5-2C2: Deck Builder UX (My Decks → faction/size → art-grid editor)<br>• v1.5-2C1: Legality/save/export unchanged<br>• Prior 2B3: Array fire hardening<br>• Prior 2B2: RvB / deck sizes / band<br>• Prior 2B1: Famine / stalemate / Respawn / GY viewer<br>• Array Continuous both-Standby; win at 20; never before turn 7</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2J self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2J: Art Studio + Print & Play — Art Studio stores uploaded card art on this device in IndexedDB (blob cache takes priority in getCardArtUrl over URL overrides and default art), Import Folder matches images by card ID or card name (unsc_chief.png, Master Chief.jpg, copy suffixes), per-card Upload / Use URL / Use Default plus Clear All, Reset Saved Data also wipes stored art; Print-and-Play lays out 9-Up 63 × 88 mm cards (3 × 3) on A4 sheets from custom decks, 14 premade decks or 5 faction sets, with all copies or one of each, optional Extra Deck, cut guides, preview, auto-fitting effect text and a print-only root with an @page A4 portrait rule<br>• v1.5-2I: Career Mode + Rewind/Replay + AI — card footer split (LV chip + ATK/DEF chip, so Cortana no longer reads as 3800), Last-Move Rewind (steps back to earlier player decision points) + Replay viewer (step / play / pause / back to live), Career Mode with 8 missions (Easy → Legendary), Booster Packs, rare/special card unlocks, saved Collection, Heroic AI battle planner (lethal lines, weakest-first attacks, threat targeting, smart DEF summons) and Legendary AI (same planner + 6-card hand + 9000 LP + extra first-turn draw)<br>• v1.5-2H: Foil & Shiny Cards + Laser VFX/SFX — boss / unique / rare foil tiers (animated sheen on cards + hover reader, rarity tag, 3D holographic tilt + glare inspector), synthesized Web Audio SFX (hit, laser, laserBig, counter, negate, trap, fusion, boss, destroy, banish, heal, win, lose), canvas laser beams on attacks from boss / unique / rare cards and weapon-equipped monsters (Spartan Laser, Fuel Rod, Beam Rifle, Energy Sword, Sniper, SPNKR, Sentinel Beam, Plasma Rifle, Brute Shot, Gravity Hammer, Wraith, Scorpion, Ghost, Banshee, Falcon, Warthog, Elephant, Sheila), IGNITION beams + boss entrance banner, Halo Array firing beam, counter pulses (Array / Famine / Luminary), Spartan Laser equip cut beam, Sound effects + Foil & shiny cards settings toggles (migrated ON)<br>• v1.5-2G: Tactics & Rank Up — RANK UP keyword (Spartan-IV Recruit; Red Elite / Elite Ultra / Elite Zealot), Field Commission, Elite Field Marshal (battle → random discard), Spartan-III Headhunter (battle → destroy opponent's face-down card), Overshield (Trap: double ATK/DEF only while attacked), Luminary (Continuous Spell: reveal all face-down until your next turn + opponent cannot attack for 3 turns), Breach Charge (banish 1 opponent S/T, face-down allowed), Snowbound (halve attacker ATK), The Pit (negate attack + random discard), High Ground (negate + Defense Position lock), Sangheili Bodyguard (redirect attack), ONI Section III (Counter Trap vs monster IGNITION), Equips transfer on Tribute/Upgrade (else return to hand), 2 new packs (unsc_spartan_ops, cov_elite_ascension) + 2 rank archetype premade decks (14 premades)<br>• v1.5-2F: Forge Mode takes ANY card from either GY (monster → Special Summon; Spell/Trap → hand; max 1 per deck) + balance reworks: Carter aura +200 & cover once while face-up, Noble Six & Spec Ops once per summon, Elite Ranger Lv4 1650/1300 with EVASION, Jiralhanae Rage Brute payoff (+400/+800, Trap-immune, battle guard), Objective: Survive protects on the opponent's next turn, Church – Alpha Ghost is a Normal Spell, M9 Frag checks DEF ≤1600, Grunt Suicide & Needler ≤2500, Pink Mist DEF ≤1800, Flood Biomass ignition Once per Duel, Covenant/Flood stat tuning<br>• v1.5-2E1: Rules fixes — one-shot protections (Hardlight/Dutch/Honor Guard/Enforcer), Prophet of Regret Ignition, Quick-Play fast-effect timing, Were It So Easy callouts, Fragile Biomass callout; Respawn ×3 + Forge Mode (ultra-rare, any GY)<br>• v1.5-2D1: Design-system UI polish + main menu/settings + iPhone layout + PWA (manifest/SW)<br>• v1.5-2C2: Deck Builder UX (My Decks → faction/size → art-grid editor)<br>• v1.5-2C1: Legality/save/export unchanged<br>• Prior 2B3: Array fire hardening<br>• Prior 2B2: RvB / deck sizes / band<br>• Prior 2B1: Famine / stalemate / Respawn / GY viewer<br>• Array Continuous both-Standby; win at 20; never before turn 7</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2I System Diagnostics", html, false);
+  openUiModal("v1.5-2J System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
@@ -12658,6 +13055,726 @@ function aiPlanLethal(side) {
   return { lethal: dmg >= state[opp].lp, assigns, order, directDamage: dmg };
 }
 
+/* ============================================================================
+   PASS 2J — ART STUDIO (IndexedDB + LOCAL FOLDER PICKER) & 9-UP 63×88mm PRINT-AND-PLAY
+   ============================================================================ */
+// ---------- 1) Art Studio: local card art in IndexedDB (blob cache + URL fallback) ----------
+const ART_DB_NAME = "halo_tcg_art_studio";
+const ART_DB_STORE = "art";
+const ART_MAX_FILE_BYTES = 8 * 1024 * 1024;      // per-image upload cap
+const ART_FALLBACK_MAX_BYTES = 350 * 1024;       // small images can still use browser-storage fallback
+const ART_IMAGE_EXT = /\.(png|jpe?g|webp|gif|avif|bmp|svg)$/i;
+let artBlobUrls = {};   // cardId -> object URL (uploaded / folder-imported art)
+let artBlobMeta = {};   // cardId -> { name, size, type, at }
+let artDbState = "unknown"; // "unknown" | "ok" | "fallback"
+let artStudioLoaded = false;
+let artStudioLoadPromise = null;
+let artStudioLastReport = "";
+let artStudioPendingCard = null;
+const artStudioState = { q: "", faction: "all", filter: "all", selected: null };
+
+function artStudioFmtBytes(n) {
+  n = Number(n) || 0;
+  return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+}
+
+// --- IndexedDB helpers (database: halo_tcg_art_studio, store: art, key: cardId) ---
+function artStudioIdbOpen() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === "undefined" || !indexedDB) return reject(new Error("IndexedDB unavailable"));
+    let req;
+    try { req = indexedDB.open(ART_DB_NAME, 1); } catch (e) { return reject(e); }
+    req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(ART_DB_STORE)) db.createObjectStore(ART_DB_STORE, { keyPath: "cardId" }); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error || new Error("IndexedDB open failed"));
+    req.onblocked = () => reject(new Error("IndexedDB blocked"));
+  });
+}
+function artStudioIdbGetAll() {
+  return artStudioIdbOpen().then(db => new Promise((resolve, reject) => {
+    const out = [];
+    let tx;
+    try { tx = db.transaction(ART_DB_STORE, "readonly"); } catch (e) { db.close(); return reject(e); }
+    const req = tx.objectStore(ART_DB_STORE).openCursor();
+    req.onsuccess = () => { const cur = req.result; if (cur) { out.push(cur.value); cur.continue(); } };
+    tx.oncomplete = () => { db.close(); resolve(out); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error("IndexedDB read failed")); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error("IndexedDB read aborted")); };
+  }));
+}
+function artStudioIdbPut(rec) {
+  return artStudioIdbOpen().then(db => new Promise((resolve, reject) => {
+    let tx;
+    try { tx = db.transaction(ART_DB_STORE, "readwrite"); } catch (e) { db.close(); return reject(e); }
+    tx.objectStore(ART_DB_STORE).put(rec);
+    tx.oncomplete = () => { db.close(); resolve(true); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error("IndexedDB write failed")); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error("IndexedDB write aborted")); };
+  }));
+}
+function artStudioIdbDelete(cardId) {
+  return artStudioIdbOpen().then(db => new Promise((resolve, reject) => {
+    let tx;
+    try { tx = db.transaction(ART_DB_STORE, "readwrite"); } catch (e) { db.close(); return reject(e); }
+    tx.objectStore(ART_DB_STORE).delete(cardId);
+    tx.oncomplete = () => { db.close(); resolve(true); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error("IndexedDB delete failed")); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error("IndexedDB delete aborted")); };
+  }));
+}
+function artStudioIdbClear() {
+  return artStudioIdbOpen().then(db => new Promise((resolve, reject) => {
+    let tx;
+    try { tx = db.transaction(ART_DB_STORE, "readwrite"); } catch (e) { db.close(); return reject(e); }
+    tx.objectStore(ART_DB_STORE).clear();
+    tx.oncomplete = () => { db.close(); resolve(true); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error("IndexedDB clear failed")); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error("IndexedDB clear aborted")); };
+  }));
+}
+
+// --- Blob cache: getCardArtUrl() reads this synchronously everywhere ---
+function artStudioDropBlobCache(cardId) {
+  if (artBlobUrls[cardId]) { try { URL.revokeObjectURL(artBlobUrls[cardId]); } catch (_) {} }
+  delete artBlobUrls[cardId];
+  delete artBlobMeta[cardId];
+}
+function artStudioCacheBlob(cardId, blob, meta) {
+  if (artBlobUrls[cardId]) { try { URL.revokeObjectURL(artBlobUrls[cardId]); } catch (_) {} }
+  let url = "";
+  try { url = URL.createObjectURL(blob); } catch (_) { url = ""; }
+  if (!url) return false;
+  artBlobUrls[cardId] = url;
+  artBlobMeta[cardId] = Object.assign({ name: "image", size: blob.size || 0, type: blob.type || "", at: Date.now() }, meta || {});
+  return true;
+}
+function artStudioBlobToDataUrl(blob) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(String(fr.result || ""));
+    fr.onerror = () => reject(fr.error || new Error("read failed"));
+    fr.readAsDataURL(blob);
+  });
+}
+function artStudioDropAllBlobs() { Object.keys(artBlobUrls).forEach(id => artStudioDropBlobCache(id)); }
+
+function artStudioInit() {
+  if (artStudioLoadPromise) return artStudioLoadPromise;
+  artStudioLoadPromise = (async () => {
+    let ok = false;
+    try {
+      if (typeof indexedDB !== "undefined" && indexedDB) {
+        const recs = await artStudioIdbGetAll();
+        recs.forEach(r => { if (r && r.cardId && CARD_DB[r.cardId] && r.blob) artStudioCacheBlob(r.cardId, r.blob, { name: r.name, size: r.size, type: r.type, at: r.at }); });
+        ok = true;
+      }
+    } catch (_) { ok = false; }
+    artDbState = ok ? "ok" : "fallback";
+    artStudioLoaded = true;
+    artStudioRefreshAll();
+    return ok;
+  })();
+  return artStudioLoadPromise;
+}
+
+/** Reject 0-byte, corrupt or non-image files before they are stored as custom art. */
+function artStudioImageDecodes(blob) {
+  if (!blob || !(blob.size > 0)) return Promise.resolve(false);
+  const type = String(blob.type || "").toLowerCase();
+  const isSvg = type === "image/svg+xml" || (type === "" && /\.svg$/i.test(blob.name || ""));
+  if (isSvg) return Promise.resolve(true); // vector: no raster decode check
+  if (typeof createImageBitmap === "function") {
+    return createImageBitmap(blob).then(bmp => { const ok = !!(bmp && bmp.width > 0 && bmp.height > 0); if (bmp && bmp.close) bmp.close(); return ok; }).catch(() => false);
+  }
+  return new Promise(resolve => {
+    let url = "";
+    try { url = URL.createObjectURL(blob); } catch (_) { return resolve(false); }
+    const img = new Image();
+    img.onload = () => { const ok = img.naturalWidth > 0 && img.naturalHeight > 0; URL.revokeObjectURL(url); resolve(ok); };
+    img.onerror = () => { URL.revokeObjectURL(url); resolve(false); };
+    img.src = url;
+  });
+}
+
+async function artStudioSaveBlob(cardId, blob, name) {
+  if (!cardId || !CARD_DB[cardId] || !blob) return { ok: false, error: "No image data.", invalid: true };
+  if (!(blob.size > 0)) return { ok: false, invalid: true, error: "That image file is empty." };
+  if (!(await artStudioImageDecodes(blob))) return { ok: false, invalid: true, error: "That file could not be read as an image." };
+  const cleanName = String(name || "image").split(/[\\/]/).pop() || "image";
+  const meta = { name: cleanName, size: blob.size || 0, type: blob.type || "", at: Date.now() };
+  try {
+    await artStudioIdbPut({ cardId, blob, name: meta.name, size: meta.size, type: meta.type, at: meta.at });
+    artDbState = "ok";
+    const map = loadArtOverrides();
+    if (cardId in map) { delete map[cardId]; saveArtOverrides(map); }
+    if (!artStudioCacheBlob(cardId, blob, meta)) throw new Error("Could not create a local image URL");
+    return { ok: true };
+  } catch (e) {
+    // Fallback when IndexedDB is blocked: keep small images as data URLs in the existing override map
+    if ((blob.size || 0) <= ART_FALLBACK_MAX_BYTES) {
+      try {
+        const dataUrl = await artStudioBlobToDataUrl(blob);
+        const map = loadArtOverrides();
+        map[cardId] = dataUrl;
+        saveArtOverrides(map);
+        if (loadArtOverrides()[cardId] === dataUrl) {
+          artStudioDropBlobCache(cardId);
+          artDbState = "fallback";
+          return { ok: true, fallback: true };
+        }
+      } catch (_) {}
+    }
+    return { ok: false, error: (e && e.message) || "Could not save the image." };
+  }
+}
+
+async function artStudioRemoveCard(cardId) {
+  let changed = false;
+  if (!cardId) return false;
+  if (artBlobUrls[cardId]) { artStudioDropBlobCache(cardId); changed = true; }
+  try { await artStudioIdbDelete(cardId); } catch (_) {}
+  const map = loadArtOverrides();
+  if (cardId in map) { delete map[cardId]; saveArtOverrides(map); changed = true; }
+  return changed;
+}
+
+/** Sync wipe of the in-memory blob cache + async IndexedDB clear (used by Reset saved data and Clear All). */
+function artStudioWipeLocal() {
+  artStudioDropAllBlobs();
+  artStudioLoaded = true;
+  // Do not re-read IndexedDB before the clear commits: chain the wipe, then refresh.
+  artStudioLoadPromise = (async () => {
+    try { if (typeof indexedDB !== "undefined" && indexedDB) await artStudioIdbClear(); } catch (_) {}
+    artStudioRefreshAll();
+    return artDbState === "ok";
+  })();
+  artStudioRefreshAll();
+}
+
+// --- Local Folder Picker matching: file name -> card id ---
+function artStudioMatchKey(s) {
+  return String(s || "").split(/[\\/]/).pop().replace(/\.[a-z0-9]+$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+function artStudioNameKeys(name) {
+  const raw = String(name || "");
+  const keys = [];
+  const add = (s) => { const k = artStudioMatchKey(s); if (k.length >= 3 && !keys.includes(k)) keys.push(k); };
+  add(raw);
+  add(raw.replace(/\([^)]*\)/g, " "));
+  return keys;
+}
+/** Card lookup index: full name / name without parentheses / card ID are exact keys; the name before " — " is a loose key. Ambiguous keys (e.g. two cards named "Delta Halo") are dropped, never guessed. */
+function artStudioBuildCardIndex() {
+  const idx = Object.create(null);
+  const add = (key, id, loose) => {
+    if (!key) return;
+    const cur = idx[key];
+    if (!cur) { idx[key] = { id, loose: !!loose, dup: false }; return; }
+    if (cur.id === id) return;
+    if (cur.loose && !loose) { idx[key] = { id, loose: false, dup: false }; return; }
+    if (!cur.loose && loose) return;
+    cur.dup = true;
+  };
+  Object.values(CARD_DB).forEach(d => {
+    if (!d || !d.id || d.isToken || d.cardType === "Token") return;
+    const raw = String(d.name || "");
+    artStudioNameKeys(raw).forEach(k => add(k, d.id, false));
+    add(artStudioMatchKey(d.id), d.id, false);
+    const beforeDash = raw.split(/\s+[—–-]\s+/)[0];
+    if (beforeDash !== raw) add(artStudioMatchKey(beforeDash), d.id, true);
+  });
+  return idx;
+}
+function artStudioMatchFile(filename, idx) {
+  const index = idx || artStudioBuildCardIndex();
+  const hit = (key) => { const e = index[key]; return e && !e.dup ? e.id : null; };
+  const k = artStudioMatchKey(filename);
+  if (!k) return null;
+  const k2 = k.replace(/(?:copy)?\d+$/, ""); // allow _2 / -2 / copy2 suffix
+  return hit(k) || (k2 ? hit(k2) : null);
+}
+function artStudioIsImageFile(f) {
+  if (!f) return false;
+  const type = String(f.type || "").toLowerCase();
+  if (type.startsWith("image/")) return true;
+  return ART_IMAGE_EXT.test(String(f.name || ""));
+}
+
+async function artStudioImportFiles(files) {
+  const list = Array.from(files || []);
+  const idx = artStudioBuildCardIndex();
+  const res = { total: list.length, matched: 0, saved: 0, skippedType: 0, skippedSize: 0, invalid: 0, failed: 0, fallback: 0, unmatched: [], cards: [] };
+  const firstPerCard = new Map();
+  for (const f of list) {
+    const rel = String((f && (f.webkitRelativePath || f.name)) || "");
+    if (!artStudioIsImageFile(f)) { res.skippedType++; continue; }
+    const id = artStudioMatchFile(rel, idx);
+    if (!id) { res.unmatched.push(rel.split(/[\\/]/).pop()); continue; }
+    res.matched++;
+    if ((f.size || 0) > ART_MAX_FILE_BYTES) { res.skippedSize++; continue; }
+    if (!firstPerCard.has(id)) firstPerCard.set(id, f);
+  }
+  for (const [id, f] of firstPerCard) {
+    const r = await artStudioSaveBlob(id, f, f.name || "image");
+    if (r.ok) { res.saved++; res.cards.push(id); if (r.fallback) res.fallback++; }
+    else if (r.invalid) res.invalid++;
+    else res.failed++;
+  }
+  let rep = res.saved
+    ? `Saved ${res.saved} card image${res.saved === 1 ? "" : "s"} from ${res.total} file${res.total === 1 ? "" : "s"}.`
+    : `No card images were saved from ${res.total} file${res.total === 1 ? "" : "s"}.`;
+  if (res.skippedType) rep += ` ${res.skippedType} non-image skipped.`;
+  if (res.skippedSize) rep += ` ${res.skippedSize} too large (max ${artStudioFmtBytes(ART_MAX_FILE_BYTES)}).`;
+  if (res.invalid) rep += ` ${res.invalid} unreadable or empty image${res.invalid === 1 ? "" : "s"} skipped.`;
+  if (res.failed) rep += ` ${res.failed} failed to save.`;
+  if (res.unmatched.length) rep += ` Unmatched: ${res.unmatched.slice(0, 5).join(", ")}${res.unmatched.length > 5 ? " +" + (res.unmatched.length - 5) + " more" : ""}.`;
+  if (res.fallback) rep += " Browser-storage fallback used for " + res.fallback + " image(s).";
+  artStudioLastReport = rep;
+  artStudioRefreshAll();
+  refreshVisibleCardArt();
+  return res;
+}
+
+// --- Art Studio actions ---
+function artStudioPickFolder() { const inp = document.getElementById("as-folder-input"); if (inp) { inp.value = ""; inp.click(); } }
+function artStudioPickFile(cardId) {
+  if (!cardId || !CARD_DB[cardId]) return;
+  artStudioPendingCard = cardId;
+  const inp = document.getElementById("as-file-input"); if (inp) { inp.value = ""; inp.click(); }
+}
+async function artStudioOnFolderPicked(input) {
+  const files = input && input.files ? Array.from(input.files) : [];
+  if (!files.length) { artStudioLastReport = "Folder import: no files found in that folder."; artStudioRefreshAll(); return; }
+  artStudioLastReport = `Importing ${files.length} file${files.length === 1 ? "" : "s"}…`;
+  artStudioRefreshAll();
+  const res = await artStudioImportFiles(files);
+  showToast(res.saved ? `Art Studio: ${res.saved} card image${res.saved === 1 ? "" : "s"} saved` : "Art Studio: no matching card images found");
+  if (input) input.value = "";
+}
+async function artStudioOnFilePicked(input) {
+  const f = input && input.files && input.files[0];
+  const cardId = artStudioPendingCard;
+  artStudioPendingCard = null;
+  if (input) input.value = "";
+  if (!f || !cardId || !CARD_DB[cardId]) return;
+  if (!artStudioIsImageFile(f)) { showToast("Pick an image file (PNG, JPG, WebP, GIF, AVIF, SVG)."); return; }
+  if ((f.size || 0) > ART_MAX_FILE_BYTES) { showToast(`Image is too large (max ${artStudioFmtBytes(ART_MAX_FILE_BYTES)}).`); return; }
+  const r = await artStudioSaveBlob(cardId, f, f.name || "image");
+  if (!r.ok) { showToast(r.error || "Could not save the image."); return; }
+  artStudioLastReport = `Saved custom art for ${CARD_DB[cardId].name} (${f.name || "image"}${f.size ? ", " + artStudioFmtBytes(f.size) : ""}).`;
+  artStudioRefreshAll();
+  refreshVisibleCardArt();
+  showToast("Art updated for " + CARD_DB[cardId].name + (r.fallback ? " (browser-storage fallback)" : ""));
+}
+function artStudioApplyUrl(cardId) {
+  if (!cardId || !CARD_DB[cardId]) return;
+  const input = document.getElementById("as-url-" + cardId);
+  const url = input ? input.value.trim() : "";
+  if (!url) { showToast("Paste an image URL first."); return; }
+  if (!/^https?:\/\//i.test(url)) { showToast("URL must start with http:// or https://"); return; }
+  if (artBlobUrls[cardId]) { artStudioDropBlobCache(cardId); try { artStudioIdbDelete(cardId).catch(() => {}); } catch (_) {} }
+  setCardArtOverride(cardId, url);
+  artStudioLastReport = `Custom URL saved for ${CARD_DB[cardId].name}.`;
+  artStudioRefreshAll();
+  refreshVisibleCardArt();
+  showToast("Art updated for " + CARD_DB[cardId].name);
+}
+async function artStudioResetCard(cardId) {
+  if (!cardId || !CARD_DB[cardId]) return;
+  await artStudioRemoveCard(cardId);
+  artStudioLastReport = `Default art restored for ${CARD_DB[cardId].name}.`;
+  artStudioRefreshAll();
+  refreshVisibleCardArt();
+  showToast("Default art restored for " + CARD_DB[cardId].name);
+}
+async function artStudioResetAll() {
+  if (!confirm("Remove ALL custom card art (uploaded images and URL overrides)?")) return;
+  saveArtOverrides({});
+  artStudioDropAllBlobs();
+  try { await artStudioIdbClear(); } catch (_) {}
+  artStudioLastReport = "All custom card art cleared — every card uses its default art.";
+  artStudioRefreshAll();
+  refreshVisibleCardArt();
+  showToast("All custom card art cleared.");
+}
+
+// --- Art Studio UI ---
+function artStudioFilterPillsHtml() {
+  const fs = ["all", "UNSC", "Covenant", "Flood", "Sentinel", "Neutral"];
+  return fs.map(f => `<button type="button" class="as-pill ${artStudioState.faction === f ? "on" : ""}" onclick="artStudioSetFilter('faction','${f}')">${f === "all" ? "All" : f}</button>`).join("");
+}
+function artStudioStatusPillsHtml() {
+  return [["all", "All cards"], ["custom", "Custom only"], ["default", "Default only"]].map(([k, lbl]) => `<button type="button" class="as-pill ${artStudioState.filter === k ? "on" : ""}" onclick="artStudioSetFilter('filter','${k}')">${lbl}</button>`).join("");
+}
+function artStudioSetFilter(kind, val) {
+  if (kind === "faction") artStudioState.faction = val;
+  if (kind === "filter") artStudioState.filter = val;
+  artStudioRenderFilterPills();
+  artStudioRenderGrid();
+}
+function artStudioOnSearch(v) { artStudioState.q = String(v || ""); artStudioRenderGrid(); }
+function artStudioRenderFilterPills() {
+  const fEl = document.getElementById("as-fac-pills"); if (fEl) fEl.innerHTML = artStudioFilterPillsHtml();
+  const sEl = document.getElementById("as-status-pills"); if (sEl) sEl.innerHTML = artStudioStatusPillsHtml();
+}
+function artStudioFilteredCards() {
+  const q = artStudioState.q.trim().toLowerCase();
+  return Object.values(CARD_DB).filter(d => {
+    if (!d || !d.id || d.isToken || d.cardType === "Token") return false;
+    if (artStudioState.faction !== "all" && d.faction !== artStudioState.faction) return false;
+    const custom = hasArtOverride(d.id);
+    if (artStudioState.filter === "custom" && !custom) return false;
+    if (artStudioState.filter === "default" && custom) return false;
+    if (q && !(String(d.name).toLowerCase().includes(q) || String(d.id).toLowerCase().includes(q))) return false;
+    return true;
+  }).sort((a, b) => String(a.faction).localeCompare(String(b.faction)) || String(a.name).localeCompare(String(b.name)));
+}
+function artStudioGridHtml(list) {
+  return list.map(d => {
+    const artUrl = getCardArtUrl(d);
+    const custom = hasArtOverride(d.id);
+    const isUrl = custom && !artBlobUrls[d.id];
+    const alts = custom ? "" : (d.altUrls || []).join("|");
+    return `<button type="button" class="as-tile ${artStudioState.selected === d.id ? "sel" : ""}" data-card-id="${escapeHtml(d.id)}" onclick="artStudioSelect('${d.id}')" title="${escapeHtml(d.name)} — ${escapeHtml(d.faction)}">
+      ${custom ? `<span class="as-badge ${isUrl ? "url" : ""}">${isUrl ? "URL" : "CUSTOM"}</span>` : ""}
+      <span class="as-tile-art"><span class="card-svg-layer">${generateCardSVG(d, "as_" + d.id)}</span>${artUrl ? `<img src="${escapeHtml(artUrl)}" data-alts="${escapeHtml(alts)}" referrerpolicy="no-referrer" loading="lazy" onerror="cycleAltImg(this)" alt="">` : ""}</span>
+      <span class="as-tile-name">${escapeHtml(d.name)}</span>
+      <span class="as-tile-meta">${escapeHtml(d.faction)} • ${escapeHtml(d.cardType)}</span>
+    </button>`;
+  }).join("");
+}
+function artStudioRenderStatus() {
+  const el = document.getElementById("as-status");
+  if (el) {
+    const n = Object.keys(artBlobUrls).length;
+    const u = Object.keys(loadArtOverrides()).length;
+    const mode = artDbState === "ok" ? "IndexedDB ✓ (saved on this device)" : (artDbState === "fallback" ? "Browser-storage fallback (IndexedDB blocked)" : "Checking storage…");
+    el.innerHTML = `<b>${n}</b> uploaded image${n === 1 ? "" : "s"} stored • <b>${u}</b> link override${u === 1 ? "" : "s"}<br>Storage: ${artStudioLoaded ? mode : "Loading saved art…"}`;
+  }
+  const rep = document.getElementById("as-report");
+  if (rep) { rep.textContent = artStudioLastReport || ""; rep.style.display = artStudioLastReport ? "" : "none"; }
+}
+function artStudioRenderGrid() {
+  const all = Object.values(CARD_DB).filter(d => d && !d.isToken && d.cardType !== "Token");
+  const customN = all.filter(d => hasArtOverride(d.id)).length;
+  const list = artStudioFilteredCards();
+  const countEl = document.getElementById("as-count");
+  if (countEl) countEl.textContent = `Showing ${list.length} of ${all.length} cards • ${customN} with custom art`;
+  const grid = document.getElementById("as-grid");
+  if (grid) grid.innerHTML = list.length ? artStudioGridHtml(list) : `<div class="as-hint" style="padding:16px;">No cards match this search or filter.</div>`;
+  artStudioRenderStatus();
+}
+/** Render the real game card for the studio preview; works from the main menu by using a temporary empty state. */
+function artStudioPreviewCardHtml(d) {
+  const inst = { id: d.id, uid: "as_prev_" + d.id };
+  const prev = state;
+  try {
+    if (!prev) state = { turn: 1, player: { monsters: [], st: [] }, ai: { monsters: [], st: [] } };
+    return renderCardHTML(inst, "player");
+  } catch (_) {
+    return `<div class="card faction-${escapeHtml(d.faction)}"><div class="card-hdr"><span class="card-name">${escapeHtml(d.name)}</span></div><div class="card-art-wrap"><div class="card-svg-layer">${generateCardSVG(d, inst.uid)}</div></div></div>`;
+  } finally { state = prev; }
+}
+function artStudioRenderEditor() {
+  const box = document.getElementById("as-editor");
+  if (!box) return;
+  const id = artStudioState.selected;
+  const d = id ? CARD_DB[id] : null;
+  if (!d) {
+    box.innerHTML = `<div class="as-editor-empty"><b style="color:#e2e8f0;">Select a card</b><br>Click any card tile to preview it and change its art: upload an image from this device, paste an image URL, or import a whole folder of images named after cards.</div>
+      <div class="as-hint"><b style="color:#7dd3fc;">FOLDER IMPORT</b><br>Pick a folder of images. Each file is matched to a card by its card ID or card name, for example <code>unsc_chief.png</code>, <code>Master Chief.jpg</code> or <code>cov_scarab.webp</code>. Files that do not match a card are skipped and listed in the report.</div>
+      <div class="as-hint">Art is saved on this device in the browser's IndexedDB storage and works offline. Uploaded images take priority over URL overrides and default art everywhere: arena, hand, hover reader, inspector, deck lists and Print-and-Play.</div>`;
+    return;
+  }
+  const custom = hasArtOverride(d.id);
+  const isBlob = !!artBlobUrls[d.id];
+  const meta = artBlobMeta[d.id];
+  const ovUrl = loadArtOverrides()[d.id];
+  const rarity = getCardRarity(d);
+  let srcLine;
+  if (isBlob) srcLine = `Custom image • <b>${escapeHtml(meta && meta.name ? meta.name : "image")}</b>${meta && meta.size ? " • " + artStudioFmtBytes(meta.size) : ""}${meta && meta.at ? " • " + new Date(meta.at).toLocaleDateString() : ""}`;
+  else if (custom) srcLine = `Custom URL${String(ovUrl).startsWith("data:") ? " (browser-storage fallback image)" : ""}`;
+  else srcLine = "Default art";
+  const sampleFile = String(d.name).replace(/[\\/:*?"<>|]/g, "").slice(0, 28) + ".jpg";
+  box.innerHTML = `
+    <button type="button" class="btn btn-sm as-back-btn" onclick="artStudioBackToGrid()">← All cards</button>
+    <div class="as-prev-wrap"><div class="as-prev-box">${artStudioPreviewCardHtml(d)}</div></div>
+    <div class="as-ed-name">${escapeHtml(d.name)}</div>
+    <div class="as-ed-meta">${escapeHtml(d.faction)} • ${escapeHtml(d.cardType)} (${escapeHtml(d.subType || "")})${d.level ? " • Lv " + d.level : ""}${RARITY_LABEL[rarity] ? " • " + RARITY_LABEL[rarity] : ""} • <span style="color:#94a3b8;">${escapeHtml(d.id)}</span></div>
+    <div class="as-ed-src" id="as-ed-src">${srcLine}</div>
+    <div class="as-btn-row">
+      <button type="button" class="btn btn-sm btn-primary" onclick="artStudioPickFile('${d.id}')">⬆ Upload Image</button>
+      <button type="button" class="btn btn-sm" onclick="artStudioResetCard('${d.id}')" ${custom ? "" : "disabled"}>↺ Use Default</button>
+    </div>
+    <div class="as-url-row">
+      <input id="as-url-${d.id}" type="url" placeholder="https://image-url…" spellcheck="false" autocomplete="off" value="${custom && !isBlob && !String(ovUrl).startsWith("data:") ? escapeHtml(ovUrl) : ""}">
+      <button type="button" class="btn btn-sm" onclick="artStudioApplyUrl('${d.id}')">Use URL</button>
+    </div>
+    <div class="as-hint">Upload replaces the art for this card everywhere in the game and in printed sheets. Max 8 MB per image (PNG, JPG, WebP, GIF, AVIF, SVG).</div>
+    <div class="as-hint">Folder import matches files by card ID or name — e.g. <code>${escapeHtml(d.id)}.png</code> or <code>${escapeHtml(sampleFile)}</code>.</div>`;
+}
+function artStudioSelect(cardId) {
+  if (!CARD_DB[cardId]) return;
+  artStudioState.selected = cardId;
+  const studio = document.getElementById("art-studio");
+  if (studio) studio.classList.add("editing");
+  artStudioRenderGrid();
+  artStudioRenderEditor();
+  const ed = document.getElementById("as-editor"); if (ed) ed.scrollTop = 0;
+  const body = document.querySelector("#art-studio .as-body"); if (body) body.scrollTop = 0;
+}
+function artStudioBackToGrid() {
+  artStudioState.selected = null;
+  const studio = document.getElementById("art-studio");
+  if (studio) studio.classList.remove("editing");
+  artStudioRenderGrid();
+  artStudioRenderEditor();
+}
+function artStudioRefreshAll() {
+  const studio = document.getElementById("art-studio");
+  if (!studio || !studio.classList.contains("show")) { artStudioRenderStatus(); return; }
+  artStudioRenderFilterPills();
+  artStudioRenderGrid();
+  artStudioRenderEditor();
+}
+function openArtStudio() {
+  closeSettings(); hideMainMenu(); hideMobileSheet(); hidePopover(); hideHoverPopout();
+  const el = document.getElementById("art-studio"); if (!el) return;
+  artStudioState.selected = null;
+  el.classList.remove("editing");
+  el.classList.add("show");
+  artStudioRenderFilterPills();
+  artStudioRenderGrid();
+  artStudioRenderEditor();
+  if (!artStudioLoaded) artStudioInit();
+}
+function artStudioClose() {
+  const el = document.getElementById("art-studio"); if (el) el.classList.remove("show");
+  artStudioState.selected = null;
+  if (!state) showMainMenu();
+}
+function mmArtStudio() { openArtStudio(); }
+
+// ---------- 2) Print-and-Play: 9-Up 63×88mm sheets on A4 ----------
+const PNP_CARD_W_MM = 63, PNP_CARD_H_MM = 88, PNP_COLS = 3, PNP_ROWS = 3, PNP_PER_PAGE = 9, PNP_PAGE_W_MM = 210, PNP_PAGE_H_MM = 297;
+const PNP_FACTION_ORDER = ["UNSC", "Covenant", "Flood", "Sentinel", "Neutral"];
+const PNP_TYPE_ORDER = { Monster: 0, Spell: 1, Trap: 2 };
+const PNP_FALLBACK_LABELS = { Neutral: "Neutral (RVB / Skulls / tech)" };
+const pnpState = { source: "" };
+
+function pnpFactionTitle(fac) {
+  if (FACTION_CORES[fac] && FACTION_CORES[fac].name) return FACTION_CORES[fac].name;
+  return PNP_FALLBACK_LABELS[fac] || fac;
+}
+function pnpPrintableCount(main, extra) {
+  return (main || []).filter(id => CARD_DB[id]).length + (extra || []).filter(id => CARD_DB[id]).length;
+}
+function pnpSources() {
+  const premades = listPremadeDecks().map(d => ({ key: "deck:" + d.key, label: `${d.name} — ${pnpPrintableCount(d.main, d.extra)} cards`, deck: d }));
+  const customs = loadCustomDecks().map(d => ({ key: "custom:" + d.id, label: `${d.name || "Custom Deck"} — ${pnpPrintableCount(d.main, d.extra)} cards`, deck: { main: d.main || [], extra: d.extra || [], name: d.name || "Custom Deck" } }));
+  const factions = PNP_FACTION_ORDER.map(f => ({ key: "faction:" + f, label: `${pnpFactionTitle(f)} — 1 of each card`, faction: f }));
+  return { premades, customs, factions };
+}
+function pnpPopulateSources(keep) {
+  const sel = document.getElementById("pnp-source"); if (!sel) return;
+  const src = pnpSources();
+  let html = `<optgroup label="My decks">${src.customs.length ? src.customs.map(s => `<option value="${escapeHtml(s.key)}">${escapeHtml(s.label)}</option>`).join("") : `<option value="" disabled>No saved custom decks yet</option>`}</optgroup>`;
+  html += `<optgroup label="Premade decks">${src.premades.map(s => `<option value="${escapeHtml(s.key)}">${escapeHtml(s.label)}</option>`).join("")}</optgroup>`;
+  html += `<optgroup label="Faction sets (1 of each card)">${src.factions.map(s => `<option value="${escapeHtml(s.key)}">${escapeHtml(s.label)}</option>`).join("")}</optgroup>`;
+  sel.innerHTML = html;
+  const keys = [...src.customs, ...src.premades, ...src.factions].map(s => s.key);
+  const want = keep || pnpState.source || (src.premades[0] && src.premades[0].key) || keys[0] || "";
+  sel.value = keys.includes(want) ? want : (keys[0] || "");
+  pnpState.source = sel.value;
+}
+function pnpCollectCards(sourceKey, opts) {
+  const o = opts || {};
+  const includeExtra = o.includeExtra !== false;
+  const copyMode = o.copies === "unique" ? "unique" : "all";
+  const key = String(sourceKey || "");
+  let ids = [];
+  let label = "";
+  let isFaction = false;
+  if (key.startsWith("faction:")) {
+    isFaction = true;
+    const fac = key.slice(8);
+    label = pnpFactionTitle(fac) + " set";
+    ids = Object.values(CARD_DB)
+      .filter(d => d && d.faction === fac && !d.isToken && d.cardType !== "Token" && (includeExtra || !d.isExtra))
+      .map(d => d.id)
+      .sort((a, b) => {
+        const da = CARD_DB[a], dbb = CARD_DB[b];
+        return ((PNP_TYPE_ORDER[da.cardType] ?? 9) - (PNP_TYPE_ORDER[dbb.cardType] ?? 9)) || ((da.level || 0) - (dbb.level || 0)) || String(da.name).localeCompare(String(dbb.name));
+      });
+  } else {
+    let deck = null;
+    if (key.startsWith("deck:")) {
+      const k = key.slice(5);
+      deck = listPremadeDecks().find(d => d.key === k) || null;
+    } else if (key.startsWith("custom:")) {
+      const cid = key.slice(7);
+      const c = loadCustomDecks().find(d => d.id === cid);
+      if (c) deck = { main: c.main || [], extra: c.extra || [], name: c.name || "Custom Deck" };
+    }
+    if (deck) {
+      label = deck.name || "Deck";
+      ids = deck.main.slice();
+      if (includeExtra) ids = ids.concat(deck.extra || []);
+    }
+  }
+  ids = ids.filter(id => CARD_DB[id]);
+  if (!isFaction && copyMode === "unique") {
+    const seen = new Set();
+    ids = ids.filter(id => (seen.has(id) ? false : (seen.add(id), true)));
+  }
+  return { ids, label, isFaction };
+}
+function pnpPaginate(ids) {
+  const pages = [];
+  for (let i = 0; i < ids.length; i += PNP_PER_PAGE) pages.push(ids.slice(i, i + PNP_PER_PAGE));
+  return pages;
+}
+function pnpPageCount(n) { return Math.ceil(Math.max(0, n | 0) / PNP_PER_PAGE); }
+function pnpFactionTag(fac) {
+  return fac === "UNSC" ? "UNSC" : fac === "Covenant" ? "COV" : fac === "Flood" ? "FLOOD" : fac === "Sentinel" ? "SENTINEL" : "NEUTRAL";
+}
+function pnpCardHtml(id) {
+  const d = CARD_DB[id];
+  if (!d) return "";
+  const art = getCardArtUrl(d);
+  const rarity = getCardRarity(d);
+  const kws = extractKeywords(d);
+  const typeLine = d.cardType === "Monster"
+    ? `LV ${d.level || 4} • ${d.subType || "Monster"}`
+    : `${String(d.cardType).toUpperCase()}${d.subType ? " • " + d.subType : ""}`;
+  const statLine = d.cardType === "Monster"
+    ? `ATK ${d.atk} / DEF ${d.def}`
+    : `${String(d.subType || d.cardType).toUpperCase()} ${String(d.cardType).toUpperCase()}`;
+  const alts = hasArtOverride(d.id) ? "" : (d.altUrls || []).join("|");
+  return `<div class="pnp-cell"><div class="pnp-card fac-${escapeHtml(d.faction)} rar-${rarity}">
+    <div class="pnp-head"><span class="pnp-name">${escapeHtml(d.name)}</span><span class="pnp-fac-tag">${pnpFactionTag(d.faction)}</span></div>
+    <div class="pnp-sub"><span>${escapeHtml(typeLine)}</span>${RARITY_LABEL[rarity] ? `<span class="pnp-rar">✦ ${RARITY_LABEL[rarity]}</span>` : ""}</div>
+    <div class="pnp-art"><div class="card-svg-layer">${generateCardSVG(d, "pnp_" + d.id)}</div>${art ? `<img class="card-img ${d.crop || ""}" src="${escapeHtml(art)}" data-alts="${escapeHtml(alts)}" referrerpolicy="no-referrer" loading="eager" onerror="cycleAltImg(this)" alt="">` : ""}</div>
+    ${kws.length ? `<div class="pnp-kws">${kws.slice(0, 5).map(k => `<span class="pnp-kw">${escapeHtml(k.label)}</span>`).join("")}</div>` : ""}
+    <div class="pnp-text">${formatEffectHtml(d.desc || "")}</div>
+    <div class="pnp-foot"><span class="pnp-stat">${escapeHtml(statLine)}</span><span class="pnp-id">${escapeHtml(d.id)}</span></div>
+  </div></div>`;
+}
+function pnpPagesHtml(pages, guides, label) {
+  return pages.map((ids, pi) => {
+    const cells = ids.map(id => pnpCardHtml(id)).join("");
+    return `<div class="pnp-page ${guides ? "guides" : ""}" data-page="${pi + 1}">${cells}<div class="pnp-page-num">HALO TCG • ${escapeHtml(label || "")} • page ${pi + 1} / ${pages.length}</div></div>`;
+  }).join("");
+}
+function pnpUpdateZoom() {
+  const pv = document.getElementById("pnp-preview"); const wrap = document.getElementById("pnp-pages-wrap");
+  if (!pv || !wrap) return;
+  const avail = Math.max(180, pv.clientWidth - 22);
+  const pagePx = PNP_PAGE_W_MM * (96 / 25.4);
+  const zoom = Math.max(0.3, Math.min(1.12, avail / pagePx));
+  wrap.style.setProperty("--pnp-zoom", zoom.toFixed(3));
+}
+/** Shrink long effect text so it fits the print text box; copy the fitted sizes into the print root. */
+function pnpFitText() {
+  const wrap = document.getElementById("pnp-pages-wrap");
+  const root = document.getElementById("pnp-print-root");
+  if (!wrap) return;
+  const sizes = [];
+  wrap.querySelectorAll(".pnp-text").forEach(el => {
+    el.style.fontSize = "";
+    let fs = 2.35, guard = 0;
+    while (el.clientHeight > 0 && el.scrollHeight > el.clientHeight + 1 && fs > 1.55 && guard < 14) { fs -= 0.08; el.style.fontSize = fs.toFixed(2) + "mm"; guard++; }
+    sizes.push(el.style.fontSize || "");
+  });
+  if (root) root.querySelectorAll(".pnp-text").forEach((el, i) => { if (sizes[i]) el.style.fontSize = sizes[i]; });
+}
+function pnpRender() {
+  const sel = document.getElementById("pnp-source"); if (!sel) return;
+  const copiesEl = document.getElementById("pnp-copies");
+  const extraEl = document.getElementById("pnp-extra");
+  const guidesEl = document.getElementById("pnp-guides");
+  pnpState.source = sel.value;
+  const copies = copiesEl ? copiesEl.value : "all";
+  const includeExtra = extraEl ? extraEl.checked : true;
+  const guides = guidesEl ? guidesEl.checked : true;
+  const wrap = document.getElementById("pnp-pages-wrap");
+  const root = document.getElementById("pnp-print-root");
+  const info = document.getElementById("pnp-info");
+  const col = pnpCollectCards(pnpState.source, { copies, includeExtra });
+  if (copiesEl) copiesEl.disabled = col.isFaction;
+  const pages = pnpPaginate(col.ids);
+  if (info) info.textContent = col.ids.length
+    ? `${col.ids.length} card${col.ids.length === 1 ? "" : "s"} → ${pages.length} A4 sheet${pages.length === 1 ? "" : "s"} (9-Up • 3 × 3 • 63 × 88 mm cards)`
+    : "No cards to print for this choice.";
+  const html = col.ids.length ? pnpPagesHtml(pages, guides, col.label) : "";
+  if (wrap) wrap.innerHTML = html ? `<div class="pnp-preview-hint">Preview — printed at real size: 63 × 88 mm per card, 9 cards per A4 sheet</div>${html}` : `<div class="pnp-empty">Nothing to print. Pick a deck or faction set on the left.</div>`;
+  if (root) root.innerHTML = html;
+  pnpUpdateZoom();
+  pnpFitText();
+}
+function pnpOnSourceChange() { pnpRender(); }
+function openPrintStudio() {
+  closeSettings(); hideMainMenu(); hideMobileSheet(); hidePopover(); hideHoverPopout();
+  const el = document.getElementById("print-studio"); if (!el) return;
+  el.classList.add("show");
+  pnpPopulateSources(pnpState.source);
+  pnpRender();
+}
+function pnpRefreshSources() { pnpPopulateSources(pnpState.source); pnpRender(); showToast("Deck list refreshed"); }
+function pnpClose() {
+  const el = document.getElementById("print-studio"); if (el) el.classList.remove("show");
+  // Free the off-screen print root (and its images) when the studio is closed.
+  const root = document.getElementById("pnp-print-root"); if (root) root.innerHTML = "";
+  if (!state) showMainMenu();
+}
+function mmPrintStudio() { openPrintStudio(); }
+// Browser Ctrl+P / menu Print works from anywhere: build the sheets on demand if the print root is empty,
+// and release them after printing when the studio is closed.
+window.addEventListener("beforeprint", () => {
+  const root = document.getElementById("pnp-print-root");
+  if (root && !root.querySelector(".pnp-page")) {
+    try { pnpPopulateSources(pnpState.source); pnpRender(); } catch (_) {}
+  }
+});
+window.addEventListener("afterprint", () => {
+  const st = document.getElementById("print-studio"), root = document.getElementById("pnp-print-root");
+  if (root && (!st || !st.classList.contains("show"))) root.innerHTML = "";
+});
+function pnpWaitForImages(rootEl, timeoutMs) {
+  const imgs = Array.from(rootEl.querySelectorAll("img"));
+  const waits = imgs.map(img => {
+    if (img.complete) return Promise.resolve();
+    return new Promise(res => {
+      const done = () => { img.removeEventListener("load", done); img.removeEventListener("error", done); res(); };
+      img.addEventListener("load", done); img.addEventListener("error", done);
+    });
+  });
+  return Promise.race([Promise.all(waits), new Promise(res => setTimeout(res, timeoutMs || 4500))]);
+}
+async function pnpPrintNow() {
+  const studio = document.getElementById("print-studio");
+  if (!studio || !studio.classList.contains("show")) openPrintStudio();
+  pnpRender();
+  const root = document.getElementById("pnp-print-root");
+  if (!root || !root.querySelector(".pnp-page")) { showToast("Nothing to print — pick a deck or faction set first."); return; }
+  const btn = document.getElementById("pnp-print-btn");
+  const oldLabel = btn ? btn.textContent : "";
+  const prevTitle = document.title;
+  const label = String(pnpCollectCards(pnpState.source, { copies: "all" }).label || "Cards").replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, " ").slice(0, 40) || "Cards";
+  if (btn) { btn.disabled = true; btn.textContent = "Preparing images…"; }
+  try {
+    await pnpWaitForImages(root, 4500);
+    document.title = "Halo TCG - " + label + " (Print and Play)";
+    const restore = () => { document.title = prevTitle; window.removeEventListener("afterprint", restore); };
+    window.addEventListener("afterprint", restore);
+    window.print();
+  } catch (e) {
+    showToast("Print failed: " + ((e && e.message) || e));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = oldLabel || "🖨 Print / Save as PDF"; }
+  }
+}
+
 function detectPhoneUi() {
   phoneUi = window.innerWidth <= 720;
   const app = document.getElementById("app");
@@ -12672,6 +13789,8 @@ function showMainMenu() {
   if (setup) setup.classList.remove("show");
   const db = document.getElementById("deck-builder");
   if (db) db.classList.remove("show");
+  const as = document.getElementById("art-studio"); if (as) as.classList.remove("show"); // PASS 2J
+  const ps = document.getElementById("print-studio"); if (ps) ps.classList.remove("show"); // PASS 2J
   try { hideHoverPopout(); } catch (_) {}
   if (mm) mm.classList.add("show");
   closeSettings();
@@ -12716,7 +13835,7 @@ function closeSettings() {
 }
 
 function resetSavedDataConfirm() {
-  if (!confirm("Reset all saved decks, drafts, art overrides, settings, and Career progress?")) return;
+  if (!confirm("Reset all saved decks, drafts, custom art (Art Studio + URL overrides), settings, and Career progress?")) return;
   try {
     localStorage.removeItem(DECK_STORAGE_KEY);
     localStorage.removeItem(DECK_DRAFT_KEY);
@@ -12724,6 +13843,7 @@ function resetSavedDataConfirm() {
     localStorage.removeItem(ART_OVERRIDE_KEY);
     localStorage.removeItem(CAREER_KEY); // PASS 2I
   } catch (_) {}
+  if (typeof artStudioWipeLocal === "function") artStudioWipeLocal(); // PASS 2J: clears uploaded Art Studio art (IndexedDB + blob cache)
   career = null; // PASS 2I: Career progress cleared
   uiSettings = { animSpeed: 1, aiSpeed: 1, hover: true, sound: true, foil: true, settingsV: 2 };
   document.documentElement.dataset.foil = "1";
@@ -12964,11 +14084,12 @@ function boot2D1() {
   applySettingsFromUI();
   bindHoloInspector();
   historySyncHud(); // PASS 2I
+  if (typeof artStudioInit === "function") artStudioInit(); // PASS 2J: load saved Art Studio images (IndexedDB) into the blob cache
   const unlockAudio = () => { if (uiSettings.sound) HaloSFX.ensure(); };
   window.addEventListener("pointerdown", unlockAudio, { passive: true });
   window.addEventListener("keydown", unlockAudio, { passive: true });
   detectPhoneUi();
-  window.addEventListener("resize", () => detectPhoneUi());
+  window.addEventListener("resize", () => { detectPhoneUi(); if (typeof pnpUpdateZoom === "function") pnpUpdateZoom(); });
   patchShowPopoverForMobile();
   enhanceRenderAllMobile();
   enhanceLogMsg();

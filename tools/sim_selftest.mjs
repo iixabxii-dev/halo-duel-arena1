@@ -25,7 +25,7 @@ const put = (arr, idx, card) => { arr[idx] = card; return card; };
 const contSpell = Object.values(db).find(d => d.cardType === "Spell" && d.subType === "Continuous" && !["sen_array", "fld_biomass"].includes(d.id)).id;
 
 // 0) Snapshot reflects 2F stats / flags
-check("snapshot badge 2I", data.badgeHint === "v1.5-2I", data.badgeHint);
+check("snapshot badge 2J", data.badgeHint === "v1.5-2J", data.badgeHint);
 check("cov_grunts 1100/900", db.cov_grunts.atk === 1100 && db.cov_grunts.def === 900);
 check("cov_brute 2000/1300", db.cov_brute.atk === 2000 && db.cov_brute.def === 1300);
 check("cov_rtas 2350/2100", db.cov_rtas.atk === 2350 && db.cov_rtas.def === 2100);
