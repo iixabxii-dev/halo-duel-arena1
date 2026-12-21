@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2H]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2I]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -242,9 +242,10 @@
   .crop-blitz-framed { transform: scale(1.16); object-position: 50% 24%; }
 
   .card-ftr {
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
     padding: 2px 3px; background: rgba(4, 8, 16, 0.92); z-index: 3;
     font-size: 8px; font-weight: 800; color: #fde047;
+    font-variant-numeric: tabular-nums; min-width: 0;
   }
   .atk-badge {
     position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
@@ -1214,7 +1215,7 @@
       scroll-snap-align: start;
     }
     #app.phone-ui #hand-row .card .card-name { font-size: 10px; }
-    #app.phone-ui #hand-row .card .card-ftr { font-size: 10px; }
+    #app.phone-ui #hand-row .card .card-ftr { font-size: 8.5px; }
     #app.phone-ui .phone-only { display: inline-flex !important; }
     #app.phone-ui #toast-pill { bottom: calc(96px + var(--safe-bottom)); }
     .setup-wide { width: min(100vw, 100%); max-height: 92dvh; }
@@ -1292,6 +1293,113 @@
     100% { opacity: 0; transform: translate(-50%, -64%) scale(1.02); }
   }
 
+  /* ===== PASS 2I: CARD FOOTER CLARITY, REWIND / REPLAY BAR, CAREER MODE ===== */
+  .card-ftr .card-lv {
+    flex-shrink: 0; display: inline-flex; align-items: center; line-height: 1.3;
+    padding: 0 2.5px; border-radius: 3px; background: #fde047; color: #111827;
+    font-weight: 900; font-size: 7px; letter-spacing: 0.2px; white-space: nowrap;
+  }
+  .card-ftr .card-stat { margin-left: auto; color: #fde047; font-weight: 900; font-size: 7.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-ftr .card-type-tag { color: #fde047; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Phone: monster footers stack (level chip above ATK/DEF) so 4-digit stats never clip on 58-72px cards */
+  #app.phone-ui .card-ftr { gap: 2px; padding: 1px 2px; font-size: 6.4px; }
+  #app.phone-ui .card-ftr .card-lv { font-size: 6px; padding: 0 2px; line-height: 1.4; }
+  #app.phone-ui .card-ftr .card-stat { font-size: 6.4px; }
+  #app.phone-ui .card-ftr.ftr-mon { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 1px 2px 2px; }
+  #app.phone-ui .card-ftr.ftr-mon .card-stat { margin-left: 0; font-size: 7px; max-width: 100%; }
+  #app.phone-ui #hand-row .card .card-ftr { gap: 3px; padding: 2px 3px; font-size: 8px; }
+  #app.phone-ui #hand-row .card .card-ftr.ftr-mon { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 2px 3px 3px; }
+  #app.phone-ui #hand-row .card .card-ftr .card-lv { font-size: 7px; padding: 0 2.5px; }
+  #app.phone-ui #hand-row .card .card-ftr .card-stat { font-size: 9px; }
+  #app.phone-ui #hand-row .card .card-ftr.ftr-mon .card-stat { margin-left: 0; }
+  /* Phone non-monster footers stay on one row: tighten so "Quick-Play / Spell" fits a 58px board card */
+  #app.phone-ui .card-ftr.ftr-other { gap: 1px; padding: 1px 1.5px; font-size: 6px; }
+  #app.phone-ui .card-ftr.ftr-other .card-stat { font-size: 6px; }
+  #app.phone-ui #hand-row .card .card-ftr.ftr-other { gap: 2px; padding: 2px 3px; font-size: 7px; }
+  #app.phone-ui #hand-row .card .card-ftr.ftr-other .card-stat { font-size: 7.5px; }
+  /* Tablet / narrow window (≤960px): board cards shrink to 66px, so stack monster footers here too */
+  @media (max-width: 960px) {
+    #app .card-ftr { gap: 2px; padding: 1px 2px; font-size: 6.4px; }
+    #app .card-ftr .card-lv { font-size: 6px; padding: 0 2px; line-height: 1.4; }
+    #app .card-ftr .card-stat { font-size: 6.4px; }
+    #app .card-ftr.ftr-mon { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 1px 2px 2px; }
+    #app .card-ftr.ftr-mon .card-stat { margin-left: 0; font-size: 7px; max-width: 100%; }
+    #app .card-ftr.ftr-other { gap: 1px; padding: 1px 1.5px; font-size: 6px; }
+    #app .card-ftr.ftr-other .card-stat { font-size: 6px; }
+  }
+  #btn-rewind, #btn-replay { white-space: nowrap; }
+  #btn-rewind:disabled, #btn-replay:disabled { opacity: 0.42; cursor: not-allowed; }
+  #app.phone-ui #btn-rewind, #app.phone-ui #btn-replay { min-height: 34px; font-size: 12px; padding: 4px 10px; }
+
+  /* Replay controls (PASS 2I) */
+  #replay-bar {
+    position: fixed; top: calc(56px + var(--safe-top)); left: 50%; transform: translateX(-50%) translateY(-14px);
+    z-index: 185; display: none; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+    max-width: min(96vw, 860px); padding: 8px 12px; border-radius: 12px;
+    background: rgba(6, 12, 24, 0.96); border: 1px solid #38bdf8;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.8), 0 0 22px rgba(56, 189, 248, 0.28);
+    color: #e2e8f0; font-size: 12px; font-weight: 700;
+  }
+  #replay-bar.show { display: flex; animation: rbIn 0.18s ease-out both; }
+  @keyframes rbIn { from { opacity: 0; transform: translateX(-50%) translateY(-14px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+  #replay-bar .rb-badge { font-weight: 900; letter-spacing: 0.6px; color: #0b1220; background: linear-gradient(135deg, #38bdf8, #a78bfa); padding: 3px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap; }
+  #rb-info { flex: 1 1 220px; min-width: 0; text-align: left; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #replay-bar .rb-btns { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; }
+  #replay-bar .rb-btns .btn { min-height: 28px; }
+  body.replay-on #app { pointer-events: none; }
+  body.replay-on #arena::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 180;
+    box-shadow: inset 0 0 0 2px rgba(56, 189, 248, 0.55), inset 0 0 60px rgba(56, 189, 248, 0.12);
+  }
+  @media (max-width: 720px) {
+    #replay-bar { top: calc(50px + var(--safe-top)); padding: 6px 8px; gap: 6px; font-size: 11px; width: 96vw; }
+    #rb-info { flex-basis: 100%; text-align: center; }
+    #replay-bar .rb-btns .btn { min-height: 36px; min-width: 36px; }
+  }
+
+  /* Career Mode (PASS 2I) */
+  .career-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .career-top { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; padding: 8px 10px; border-radius: 8px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(56, 189, 248, 0.3); font-size: 12px; color: #cbd5e1; }
+  .career-top strong { color: #fde047; }
+  .career-section-title { font-size: 10.5px; font-weight: 900; letter-spacing: 0.6px; color: #7dd3fc; margin-top: 4px; }
+  .career-missions { display: flex; flex-direction: column; gap: 5px; }
+  .career-mission { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 8px; background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.22); }
+  .career-mission.done { border-color: rgba(74, 222, 128, 0.5); background: rgba(6, 78, 59, 0.28); }
+  .career-mission.locked { opacity: 0.55; }
+  .career-mission .cm-num { width: 26px; height: 26px; border-radius: 999px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.55); color: #e0f2fe; font-weight: 900; font-size: 11px; }
+  .career-mission.done .cm-num { background: rgba(34, 197, 94, 0.28); border-color: #4ade80; color: #bbf7d0; }
+  .career-mission .cm-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .career-mission .cm-main strong { font-size: 12.5px; color: #f8fafc; }
+  .career-mission .cm-main span { font-size: 10.5px; color: #94a3b8; }
+  .career-mission .cm-main .cm-reward { color: #cbd5e1; }
+  .career-mission .cm-act { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+  .career-mission .cm-lock { font-size: 10px; color: #94a3b8; white-space: nowrap; }
+  .career-mission .cm-done { font-size: 10px; color: #86efac; font-weight: 800; white-space: nowrap; }
+  .rar-text-boss { color: #fde047; } .rar-text-unique { color: #e9d5ff; } .rar-text-rare { color: #a7f3d0; }
+  .career-pack-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .career-pack-btns .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .career-pack-reveal { padding: 9px; border-radius: 10px; background: rgba(49, 46, 129, 0.32); border: 1px solid #a78bfa; }
+  .career-pack-reveal .cpr-head { font-size: 12px; font-weight: 900; color: #ede9fe; margin-bottom: 6px; }
+  .career-pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 6px; }
+  .career-pack-card, .career-col-chip { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 7px 7px 6px; border-radius: 8px; background: rgba(10, 16, 30, 0.94); border: 1px solid rgba(148, 163, 184, 0.32); cursor: pointer; overflow: hidden; text-align: left; }
+  .career-pack-card.rar-boss, .career-col-chip.rar-boss { border-color: #fde047; box-shadow: 0 0 10px rgba(250, 204, 21, 0.28); }
+  .career-pack-card.rar-unique, .career-col-chip.rar-unique { border-color: #c084fc; box-shadow: 0 0 10px rgba(192, 132, 252, 0.3); }
+  .career-pack-card.rar-rare, .career-col-chip.rar-rare { border-color: #6ee7b7; }
+  .career-pack-card strong, .career-col-chip strong { font-size: 11.5px; color: #f8fafc; line-height: 1.25; }
+  .career-pack-card em { font-style: normal; font-size: 10.5px; color: #fde047; font-weight: 800; }
+  .career-pack-card small, .career-col-chip small { font-size: 9.5px; color: #94a3b8; }
+  .career-pack-card .rarity-tag, .career-col-chip .rarity-tag { align-self: flex-start; margin-bottom: 2px; }
+  .career-collection-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 5px; }
+  .career-empty { font-size: 11.5px; color: #94a3b8; padding: 8px; border: 1px dashed rgba(148, 163, 184, 0.35); border-radius: 8px; }
+  .career-note { font-size: 10.5px; color: #94a3b8; line-height: 1.4; }
+  .career-result { margin-top: 8px; padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.8); }
+  .career-result.win { border-color: #fde047; background: rgba(66, 32, 6, 0.45); }
+  .career-result.lose { border-color: #f87171; background: rgba(69, 10, 10, 0.4); }
+  .career-result .cr-title { font-size: 12px; font-weight: 900; color: #fde047; }
+  .career-result.lose .cr-title { color: #fca5a5; }
+  .career-result .cr-line { font-size: 11.5px; color: #e2e8f0; margin-top: 3px; }
+  .career-result .cr-hint { font-size: 10.5px; color: #94a3b8; margin-top: 3px; }
+  .career-reward-card { display: inline-flex; align-items: center; gap: 6px; margin-top: 5px; padding: 4px 7px; border-radius: 7px; background: rgba(8, 13, 24, 0.9); border: 1px solid #fde047; font-size: 11.5px; color: #f8fafc; }
 </style>
 </head>
 <body>
@@ -1299,13 +1407,13 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 2H • FOIL + LASER VFX/SFX</span>
+      <span class="tag">PASS 2I • CAREER + REPLAY + AI</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2H CHECK...</span>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2I CHECK...</span>
       <button class="btn btn-sm btn-primary" onclick="openDeckBuilder()">Deck Builder</button>
       <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
@@ -1363,6 +1471,8 @@
             <span class="phase-pill" data-phase="MP2">MAIN 2</span>
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
+            <button id="btn-rewind" class="btn btn-sm" onclick="historyRewind()" title="Step back one move (Rewind)">⏪ Rewind</button>
+            <button id="btn-replay" class="btn btn-sm" onclick="replayOpen()" title="Watch the recent moves again (Replay)">▶ Replay</button>
             <button id="btn-mp1-battle" class="btn btn-battle btn-sm" style="display:none;" onclick="enterBattleShortcut()">⚔ Battle Phase</button>
             <button id="btn-next-phase" class="btn btn-primary btn-sm" onclick="advancePhase()">Next Phase ▶</button>
             <button id="btn-end-turn" class="btn btn-sm" onclick="endPlayerTurn()">End Turn</button>
@@ -1409,7 +1519,7 @@
           <div id="insp-foil-glare" aria-hidden="true"></div>
         </div>
         <div id="insp-name">Hover or click any card</div>
-        <div id="insp-meta">Halo TCG v1.5 — Pass 2A Flood & Sentinel</div>
+        <div id="insp-meta">Halo TCG v1.5 — Pass 2I Career + Replay + AI</div>
         <div id="insp-art-tools" class="art-tools" hidden>
           <div class="art-tools-label">Card Art Override</div>
           <div class="art-tools-row">
@@ -1450,6 +1560,20 @@
 <canvas id="vfx-canvas" aria-hidden="true"></canvas>
 <div id="vfx-banner" aria-hidden="true"><div class="vb-title" id="vb-title"></div><div class="vb-sub" id="vb-sub"></div></div>
 
+<!-- PASS 2I: REPLAY CONTROLS -->
+<div id="replay-bar" role="dialog" aria-label="Replay controls">
+  <span class="rb-badge">⏪ REPLAY</span>
+  <span id="rb-info">Step 1/1</span>
+  <div class="rb-btns">
+    <button id="rb-first" class="btn btn-xs" onclick="replayStep(-999)" title="Jump to start">⏮</button>
+    <button id="rb-prev" class="btn btn-xs" onclick="replayStep(-1)" title="Previous step">◀</button>
+    <button id="rb-play" class="btn btn-xs btn-primary" onclick="replayPlayToggle()" title="Play or pause">⏸ Pause</button>
+    <button id="rb-next" class="btn btn-xs" onclick="replayStep(1)" title="Next step">▶</button>
+    <button id="rb-last" class="btn btn-xs" onclick="replayStep(999)" title="Jump to latest">⏭</button>
+    <button class="btn btn-xs btn-danger" onclick="replayClose()" title="Back to the live game">✕ Live</button>
+  </div>
+</div>
+
 <!-- MID-SCREEN ACTION CALLOUT PILL -->
 <div id="action-callout">
   <span id="ac-tag" class="ac-tag">EVENT</span>
@@ -1475,6 +1599,7 @@
   </div>
   <div class="mm-actions">
     <button class="btn btn-primary btn-lg" onclick="mmPlay()">Play</button>
+    <button class="btn btn-secondary btn-lg" onclick="mmCareer()">Career</button>
     <button class="btn btn-secondary btn-lg" onclick="mmDeckBuilder()">Deck Builder</button>
     <button class="btn btn-secondary btn-lg" onclick="mmHowToPlay()">How to Play</button>
     <button class="btn btn-ghost btn-lg" onclick="mmSettings()">Settings</button>
@@ -1553,7 +1678,7 @@
 <!-- PASS 2C2: DECK BUILDER (guided flow) -->
 <div id="deck-builder">
   <div class="db2-top">
-    <h1>DECK BUILDER <span class="tag">v1.5-2H</span></h1>
+    <h1>DECK BUILDER <span class="tag">v1.5-2I</span></h1>
     <div style="display:flex;gap:8px;align-items:center;">
       <button class="btn" id="db2-back-btn" onclick="db2Back()">← Back</button>
       <button class="btn" onclick="closeDeckBuilder()">Close</button>
@@ -1649,7 +1774,7 @@
 <div id="setup-modal" class="modal-backdrop">
   <div class="modal-box setup-wide">
     <div class="modal-head">
-      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2H]</h3>
+      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2I]</h3>
       <button class="modal-close" onclick="closeSetupModal()">✕</button>
     </div>
     <div class="modal-body">
@@ -1779,11 +1904,13 @@ const ASSETS = {
   reclaimerSeal: "https://www.halopedia.org/images/7/70/Reclaimer_-_H4.png"
 };
 
+// PASS 2I: Heroic and Legendary AI now use a battle planner (lethal lines, weakest-first attacks,
+// threat targeting, smart DEF summons). Legendary also scales: 6-card hand, 9000 LP and +1 first-turn draw.
 const AI_DIFFICULTIES = {
-  Easy:      { name: "Easy",      sub: "Highlight Reel",       startHand: 5, spellCap: 2, setCap: 1, trapSkipRate: 0.40 },
-  Normal:    { name: "Normal",    sub: "Standard Tactical",    startHand: 5, spellCap: 4, setCap: 2, trapSkipRate: 0.00 },
-  Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
-  Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
+  Easy:      { name: "Easy",      sub: "Highlight Reel",                 startHand: 5, spellCap: 2, setCap: 1, trapSkipRate: 0.40, tier: 0, startLp: 8000 },
+  Normal:    { name: "Normal",    sub: "Standard Tactical",              startHand: 5, spellCap: 4, setCap: 2, trapSkipRate: 0.00, tier: 1, startLp: 8000 },
+  Heroic:    { name: "Heroic",    sub: "Sharp Combos + Lethal Lines",    startHand: 5, spellCap: 7, setCap: 3, trapSkipRate: 0.00, tier: 2, startLp: 8000, lethalPlan: true, smartBattle: true, smartSummon: true },
+  Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand • 9000 LP)", startHand: 6, spellCap: 9, setCap: 4, trapSkipRate: 0.00, tier: 3, startLp: 9000, lethalPlan: true, smartBattle: true, smartSummon: true, firstTurnExtraDraw: 1 }
 };
 
 const CARD_DB = {
@@ -6050,9 +6177,12 @@ function startMatch() {
   const aiDeck = assembleDeck(setupAiFaction, aiPackIds, setupDeckSize);
   const diffCfg = AI_DIFFICULTIES[setupDiff] || AI_DIFFICULTIES.Normal;
   const first = setupFirst === "random" ? (Math.random() < 0.5 ? "player" : "ai") : setupFirst;
+  const launchCareer = _careerLaunch || null; // PASS 2I: Career mission launch (set by careerStartMission)
+  _careerLaunch = null;
 
   state = {
     matchId: ++matchSeq, turn: 1, active: first, phase: "MP1", gameOver: false,
+    gameOverReason: "", careerMission: launchCareer, aiBonusDrawUsed: false,
     difficulty: setupDiff,
     field: null, fieldOwner: null, fieldDrawUsedTurn: { player: -1, ai: -1 },
     noDirectAttackTurn: -1, selectedAttackerUid: null,
@@ -6070,7 +6200,7 @@ function startMatch() {
       gy: [], banished: [], mia: [], normalSummonUsed: false, faminePlayed: false
     },
     ai: {
-      name: FACTION_CORES[setupAiFaction].name, faction: setupAiFaction, lp: 8000,
+      name: FACTION_CORES[setupAiFaction].name, faction: setupAiFaction, lp: diffCfg.startLp || 8000,
       packsTag: aiDeck.shortTag, packNames: aiDeck.packNames,
       deck: shuffle(aiDeck.main.map(id => mkCard(id, "ai"))),
       extra: aiDeck.extra.map(id => mkCard(id, "ai")),
@@ -6080,6 +6210,7 @@ function startMatch() {
   };
 
   logEntries = [];
+  historyReset(); // PASS 2I: fresh Rewind / Replay timeline for this duel
   document.getElementById("setup-modal").classList.remove("show");
   const plEmb = document.getElementById("pl-emblem"), aiEmb = document.getElementById("ai-emblem");
   plEmb.style.display = ""; aiEmb.style.display = "";
@@ -6088,7 +6219,14 @@ function startMatch() {
   drawCard("player", 5, true);
   drawCard("ai", diffCfg.startHand, true);
   updateBackdrop();
-  logMsg(`60-Card Match: ${plDeck.summary} vs ${aiDeck.summary} [${setupDiff} AI${diffCfg.startHand === 6 ? " — 6 Starting Cards" : ""}].`, { tag: "MATCH", tagCls: "lt-info", isKey: true });
+  logMsg(`60-Card Match: ${plDeck.summary} vs ${aiDeck.summary} [${setupDiff} AI${diffCfg.startHand === 6 ? " — 6 Starting Cards" : ""}${diffCfg.startLp && diffCfg.startLp !== 8000 ? ` — ${diffCfg.startLp} LP` : ""}${diffCfg.firstTurnExtraDraw ? ` — +${diffCfg.firstTurnExtraDraw} first-turn draw` : ""}].`, { tag: "MATCH", tagCls: "lt-info", isKey: true });
+  if (state.careerMission) {
+    const cm = getCareerMission(state.careerMission);
+    if (cm) {
+      logMsg(`CAREER MISSION: ${cm.name} — ${cm.sub}`, { tag: "CAREER", tagCls: "lt-fusion", isKey: true });
+      HaloVFX.banner("CAREER MISSION", cm.name);
+    }
+  }
   startTurn(first, true);
 }
 
@@ -6127,6 +6265,13 @@ function startTurn(side, isFirstTurn = false) {
   if (tryFireAllHaloArrays()) return;
   {
     let drawN = 1;
+    // PASS 2I: Legendary AI draws 1 extra card on its first Draw Phase
+    const turnDiffCfg = AI_DIFFICULTIES[state.difficulty] || AI_DIFFICULTIES.Normal;
+    if (side === "ai" && turnDiffCfg.firstTurnExtraDraw && !state.aiBonusDrawUsed) {
+      state.aiBonusDrawUsed = true;
+      drawN += turnDiffCfg.firstTurnExtraDraw;
+      logMsg(`Legendary AI Resolve → draws ${turnDiffCfg.firstTurnExtraDraw} extra card on its first turn!`, { tag: "LEGENDARY", tagCls: "lt-wipe", isKey: true });
+    }
     if (hasFaceUpST("neu_skull_famine")) {
       drawN = Math.max(0, drawN - 1);
       const fam = [...state.player.st, ...state.ai.st].find(st => st && !st.faceDown && st.id === "neu_skull_famine");
@@ -6247,26 +6392,42 @@ function endGame(winnerSide, reason) {
   if (!state || state.gameOver) return;
   state.gameOver = true;
   state.winner = winnerSide;
+  state.gameOverReason = reason || "";
+  state._careerMsg = "";
   if (winnerSide == null) {
     logMsg(`DRAW: ${reason}`, { tag: "STALEMATE", tagCls: "lt-wipe", isKey: true });
     pushActionCallout("STALEMATE DRAW", "Duel Ends in a Draw", reason, "wipe");
     renderAll();
-    openUiModal("DRAW",
-      `<div style="font-size:14px;font-weight:800;color:#fde047;">${escapeHtml(reason)}</div>
-       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-         <button class="btn btn-primary" onclick="closeUiModal(true);openSetupModal();">Play Again</button>
-         <button class="btn" onclick="closeUiModal(true);showMainMenu();">Main Menu</button>
-       </div>`, false);
+    openGameOverModal();
     return;
   }
   logMsg(`${winnerSide === "player" ? "VICTORY" : "DEFEAT"}: ${reason}`, { tag: "GAME OVER", tagCls: "lt-fusion", isKey: true });
   HaloSFX.play(winnerSide === "player" ? "win" : "lose"); // PASS 2H: victory / defeat sting
+  // PASS 2I: Career Mode rewards (Booster Pack unlock + rare/special card)
+  if (!_diagQuiet && state.careerMission && typeof careerResolveDuel === "function") {
+    const cm = careerResolveDuel(state.careerMission, winnerSide);
+    if (cm && cm.html) state._careerMsg = cm.html;
+  }
   renderAll();
-  const arrayWin = /Halo Array|Installation fired/i.test(reason || "");
-  openUiModal(winnerSide === "player" ? "VICTORY" : "DEFEAT",
-    `<div style="font-size:14px;font-weight:800;color:${winnerSide === "player" ? "#86efac" : "#fca5a5"};">${escapeHtml(reason)}</div>
+  openGameOverModal();
+}
+
+/** PASS 2I: shared end-of-duel modal (also re-opened when a Replay closes on a finished duel). */
+function openGameOverModal() {
+  if (!state) return;
+  const w = state.winner;
+  const reason = state.gameOverReason || "";
+  const arrayWin = w === "player" && /Halo Array|Installation fired/i.test(reason || "");
+  const title = w == null ? "DRAW" : (w === "player" ? "VICTORY" : "DEFEAT");
+  const color = w == null ? "#fde047" : (w === "player" ? "#86efac" : "#fca5a5");
+  const careerBtn = state.careerMission
+    ? `<button class="btn" onclick="closeUiModal(true);openCareerModal();">Career</button>` : "";
+  openUiModal(title,
+    `<div style="font-size:14px;font-weight:800;color:${color};">${escapeHtml(reason)}</div>
+     ${state._careerMsg || ""}
      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
        <button class="btn btn-primary" onclick="closeUiModal(true);openSetupModal();">Play Again</button>
+       ${careerBtn}
        <button class="btn" onclick="closeUiModal(true);showMainMenu();">Main Menu</button>
      </div>`, arrayWin);
 }
@@ -9482,6 +9643,17 @@ async function declareAttack(attSide, attackerUid, targetUid, onComplete = null)
       const bodyT = findR("cov_bodyguard");
       if (bodyT && wouldLose && (isLethal || defMon.id === "cov_elite_ranger" || aNow.atk >= 2000)) pick = bodyT;
     }
+    // PASS 2I: Legendary AI protects high-value monsters and big LP swings with its Traps
+    if (diffCfg.tier >= 3 && defMon && !defMon.faceDown) {
+      const aFin = getEffectiveStats(attacker, attSide, true, defMon);
+      const dFin = getEffectiveStats(defMon, defSide, false, attacker);
+      const wouldLoseFin = defMon.pos === "ATK" ? aFin.atk >= dFin.atk : aFin.atk > dFin.def;
+      const bigHitter = aFin.atk >= 1800 || getCardRarity(getCardDef(defMon)) !== "common";
+      if (wouldLoseFin && bigHitter) {
+        const negates = ["neu_the_pit", "unsc_high_ground", "neu_rvb_why_here", "neu_bubble", "sen_valhalla", "sen_guardian", "sen_sandtrap", "neu_armor_lock"];
+        for (const nid of negates) { const rN = findR(nid); if (rN) { pick = rN; break; } }
+      }
+    }
     if (!isLethal && !why && diffCfg.trapSkipRate > 0 && Math.random() < diffCfg.trapSkipRate) {
       await resolveDamage("none");
     } else {
@@ -9713,6 +9885,7 @@ function aiSentinelTrapPriority(id) {
 
 async function runAITurn(myMatchId) {
   const alive = () => state && state.matchId === myMatchId && !state.gameOver && state.active === "ai";
+  aiBusy = true; // PASS 2I: Rewind / Replay wait while the AI resolves
   const ai = state.ai;
   const diffCfg = AI_DIFFICULTIES[state.difficulty] || AI_DIFFICULTIES.Normal;
   document.getElementById("ai-status").textContent = `${diffCfg.name} AI Thinking...`;
@@ -9866,6 +10039,17 @@ async function runAITurn(myMatchId) {
           const pos = (best.d.def || 0) >= (best.d.atk || 0) || ["sen_spark","sen_enforcer","sen_protector","sen_constructor","sen_watcher"].includes(best.d.id) ? "DEF" : "ATK";
           await summonFromHand("ai", best.c.uid, pos, false);
           await sleep(getAIDelay()); if (!alive()) return;
+        } else if (diffCfg.tier >= 2) {
+          // PASS 2I: Heroic / Legendary summon planning — value the board, do not trade down, set walls in DEF
+          const topBoard = Math.max(0, ...activeMonsters("ai").map(m => getEffectiveStats(m, "ai").atk));
+          const oppTop = Math.max(0, ...activeMonsters("player").filter(m => !m.faceDown).map(m => getEffectiveStats(m, "player").atk));
+          const bAtk = best.d.atk || 0, bDef = best.d.def || 0;
+          const worth = best.cost === 0 || bAtk > topBoard || (topBoard < oppTop && bAtk >= oppTop && bAtk > 0);
+          if (worth) {
+            const goDef = bDef > bAtk && oppTop > bAtk;
+            await summonFromHand("ai", best.c.uid, goDef ? "DEF" : "ATK", false);
+            await sleep(getAIDelay()); if (!alive()) return;
+          }
         } else {
           const topBoard = Math.max(0, ...activeMonsters("ai").map(m => getCardDef(m).atk || 0));
           if (best.cost === 0 || best.d.atk > topBoard) {
@@ -9948,32 +10132,67 @@ async function runAITurn(myMatchId) {
     if (state.turn > 1) {
       state.phase = "BP"; renderAll(); await sleep(getAIDelay());
       const arrayOnline = !!findHaloArrayCard("ai");
-      for (const attacker of activeMonsters("ai")) {
+      // PASS 2I: Heroic / Legendary battle planner — lethal lines, weakest-first attackers, threat targeting
+      const smartBattle = diffCfg.tier >= 2;
+      const lethalPlan = smartBattle ? aiPlanLethal("ai") : null;
+      let attackers = activeMonsters("ai");
+      if (smartBattle) {
+        attackers = attackers.slice().sort((a, b) => (getEffectiveStats(a, "ai", true, null).atk || 0) - (getEffectiveStats(b, "ai", true, null).atk || 0));
+        if (lethalPlan && lethalPlan.lethal && lethalPlan.order) {
+          const rank = new Map(lethalPlan.order.map((uid, i) => [uid, i]));
+          attackers.sort((a, b) => (rank.has(a.uid) ? rank.get(a.uid) : 999) - (rank.has(b.uid) ? rank.get(b.uid) : 999));
+        }
+      }
+      for (const attacker of attackers) {
         // Array plan: keep Spark/Enforcer in DEF — don't attack with dedicated walls
         if (sentinelPlan && attacker.pos === "DEF") continue;
         if (sentinelPlan && ["sen_spark","sen_constructor"].includes(attacker.id)) continue;
         while (alive() && state.phase === "BP" && canMonsterAttack(attacker, countMonsters("player") === 0)) {
           const plMons = activeMonsters("player");
+          const myAtk = getEffectiveStats(attacker, "ai", true, null).atk;
+          const ambushVal = diffCfg.tier >= 3 ? 1500 : 1400; // same threshold aiPlanLethal assumes
           let targetUid = null;
-          if (plMons.length > 0) {
-            const myAtk = getEffectiveStats(attacker, "ai", true, null).atk;
+          let planned = false;
+          if (smartBattle && lethalPlan && lethalPlan.lethal && lethalPlan.assigns && Object.prototype.hasOwnProperty.call(lethalPlan.assigns, attacker.uid)) {
+            const planT = lethalPlan.assigns[attacker.uid];
+            if (planT === null) {
+              if (plMons.length === 0) { targetUid = null; planned = true; }
+            } else {
+              const plannedMon = plMons.find(pm => pm.uid === planT);
+              // PASS 2I.1: a planned hit on a face-down wall must clear the ambush threshold too
+              if (plannedMon && (!plannedMon.faceDown || myAtk > ambushVal) && canMonsterAttack(attacker, false, plannedMon)) { targetUid = planT; planned = true; }
+            }
+          }
+          if (!planned && plMons.length > 0) {
             const killable = plMons.filter(pm => {
               if (!canMonsterAttack(attacker, false, pm)) return false;
               const st = getEffectiveStats(pm, "player");
-              return myAtk > (pm.faceDown ? 1400 : (pm.pos === "ATK" ? st.atk : st.def));
+              return myAtk > (pm.faceDown ? ambushVal : (pm.pos === "ATK" ? st.atk : st.def));
             });
             if (killable.length === 0) {
               if (attacker.id === "cov_drones" && state.noDirectAttackTurn !== state.turn) targetUid = null;
               else break;
             } else {
               const taunt = killable.find(pm => getEquipsForMonster("player", pm.uid).some(e => e.st.id === "sen_lure"));
-              targetUid = (taunt || killable[0]).uid;
+              if (smartBattle) {
+                const threat = (pm) => {
+                  const st = getEffectiveStats(pm, "player");
+                  const eqN = getEquipsForMonster("player", pm.uid).length;
+                  const dId = pm.faceDown ? null : pm.id;
+                  return (pm.faceDown ? 600 : st.atk + st.def * 0.25) + eqN * 350 + (dId && BOSS_CARD_IDS.has(dId) ? 300 : 0) + (pm.rankUp ? 150 : 0);
+                };
+                targetUid = (taunt || killable.slice().sort((a, b) => threat(b) - threat(a))[0]).uid;
+              } else {
+                targetUid = (taunt || killable[0]).uid;
+              }
             }
-          } else if (state.noDirectAttackTurn === state.turn) break;
-          else if (sentinelPlan && arrayOnline && state.ai.lp > 2000) {
-            // Stall: skip low-value directs while Array ticks unless close to lethal
-            const dmg = getEffectiveStats(attacker, "ai", true, null).atk;
-            if (dmg < state.player.lp) break;
+          } else if (plMons.length === 0) {
+            if (state.noDirectAttackTurn === state.turn) break;
+            if (sentinelPlan && arrayOnline && state.ai.lp > 2000) {
+              // Stall: skip low-value directs while Array ticks unless close to lethal
+              const dmg = getEffectiveStats(attacker, "ai", true, null).atk;
+              if (dmg < state.player.lp) break;
+            }
           }
 
           await new Promise(res => declareAttack("ai", attacker.uid, targetUid, res));
@@ -9983,6 +10202,8 @@ async function runAITurn(myMatchId) {
     }
   } catch (err) {
     showErrorBanner("AI Error: " + (err && err.message ? err.message : String(err)));
+  } finally {
+    aiBusy = false; // PASS 2I: AI finished resolving
   }
 
   if (alive()) {
@@ -10055,9 +10276,10 @@ function renderCardHTML(inst, side, opts = {}) {
       <div class="card-svg-layer">${generateCardSVG(d, inst.uid)}</div>
       ${artUrl ? `<img class="card-img ${d.crop || ""}" src="${escapeHtml(artUrl)}" data-alts="${escapeHtml(alts)}" referrerpolicy="no-referrer" loading="lazy" onerror="cycleAltImg(this)" alt="">` : ""}
     </div>
-    <div class="card-ftr">
-      <span>${d.cardType === "Monster" ? "★" + (d.level || 4) : (hasTag(inst, "Vehicle") ? "VEH EQ" : d.subType)}</span>
-      <span>${stats ? stats.atk + "/" + stats.def : d.cardType}</span>
+    <div class="card-ftr ${d.cardType === "Monster" ? "ftr-mon" : "ftr-other"}">
+      ${d.cardType === "Monster"
+        ? `<span class="card-lv" title="Level ${d.level || 4}">LV ${d.level || 4}</span><span class="card-stat" title="ATK / DEF">${stats ? stats.atk + "/" + stats.def : (d.atk || 0) + "/" + (d.def || 0)}</span>`
+        : `<span class="card-type-tag">${hasTag(inst, "Vehicle") ? "VEH EQ" : escapeHtml(d.subType || d.cardType)}</span><span class="card-stat">${escapeHtml(d.cardType)}</span>`}
     </div>
   </div>`;
 }
@@ -10113,7 +10335,7 @@ function bindCardHover(el, inst, side) {
 function renderAll() {
   if (!state) return;
   // Safety net: if Array is already legal to fire, declare the win before painting the board.
-  if (!state.gameOver) tryFireAllHaloArrays();
+  if (!state.gameOver && !_histSuspend) tryFireAllHaloArrays(); // PASS 2I: no auto-fire while painting a Rewind/Replay snapshot
   if (state.gameOver) {
     // Still paint final board under the victory modal.
   }
@@ -10184,6 +10406,7 @@ function renderAll() {
     el.onclick = (e) => { e.stopPropagation(); hideHoverPopout(); inspectCard(card, "player"); openHandPopover(e, card); };
   });
   announceNewFieldCards(); // PASS 2H: boss / unique entrance banner + burst + SFX (after the board is painted)
+  historyAfterRender(); // PASS 2I: record a Rewind/Replay snapshot (no-op while replaying or during diagnostics)
 }
 
 function renderBoardRow(containerId, slots, side, label) {
@@ -10422,7 +10645,7 @@ function openZoneDrawer(side, zone) {
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2H PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2I PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -10437,7 +10660,9 @@ function runSelfCheck() {
     maybeCabooseFriendlyFire, maybeGrifballHandoff, activateWhyAreWeHere,
     tryFireHaloArray, tryFireAllHaloArrays, haloArrayCanFire, advanceHaloArray, tickHaloArrayStandby,
     validateDeckList, exportDeckCode, importDeckCode, buildPremadeDeck, listPremadeDecks,
-    openDeckBuilder, renderDeckChest
+    openDeckBuilder, renderDeckChest,
+    historyRewind, replayOpen, replayClose, replayStep, replayTeardown, historyReset, historyAfterRender,
+    openGameOverModal, aiPlanLethal, getCareer, careerApplyWin, careerDrawPack, careerStartMission, openCareerModal, mmCareer
   ];
   reqFns.forEach((fn, i) => { if (typeof fn !== "function") issues.push("Missing fn #" + i); });
 
@@ -11341,26 +11566,153 @@ function runSelfCheck() {
     issues.push("2H unit test error: " + (err && err.message ? err.message : String(err)));
   } finally { state = saved2G; }
 
+  // ===== PASS 2I: Card footer clarity, Rewind/Replay, Career Mode, Heroic/Legendary AI =====
+  {
+    const saved2I = state;
+    try {
+      // Rewind / Replay helpers + DOM
+      ["historyRewind", "replayOpen", "replayClose", "replayStep", "replayTeardown", "historyReset", "historyAfterRender", "openGameOverModal"].forEach(fn => { if (typeof window[fn] !== "function") issues.push("2I: missing helper " + fn); });
+      if (!document.getElementById("btn-rewind") || !document.getElementById("btn-replay") || !document.getElementById("replay-bar") || !document.getElementById("rb-info")) issues.push("2I: missing Rewind/Replay DOM controls");
+      if (typeof HISTORY_MAX !== "number" || HISTORY_MAX < 10) issues.push("2I: Rewind timeline capacity too small");
+      // Career missions: factions, 3 legal packs -> 60-card deck, difficulty, rare/special reward
+      if (!Array.isArray(CAREER_MISSIONS) || CAREER_MISSIONS.length !== 8) issues.push("2I: expected 8 Career missions");
+      CAREER_MISSIONS.forEach(m => {
+        if (!CAREER_PACK_FACTIONS.includes(m.faction)) issues.push(`2I: career mission ${m.id} has an unknown faction`);
+        if (!AI_DIFFICULTIES[m.difficulty]) issues.push(`2I: career mission ${m.id} has an unknown difficulty`);
+        if (!Array.isArray(m.packs) || m.packs.length !== 3) issues.push(`2I: career mission ${m.id} needs 3 packs`);
+        const facPacks = getFactionPackList(m.faction).map(p => p.id);
+        (m.packs || []).forEach(pid => { if (!facPacks.includes(pid)) issues.push(`2I: career mission ${m.id} pack ${pid} is not in ${m.faction}`); });
+        try {
+          const dk = assembleDeck(m.faction, m.packs, 60);
+          if (dk.main.length !== 60) issues.push(`2I: career mission ${m.id} deck size ${dk.main.length} (need 60)`);
+        } catch (err) { issues.push(`2I: career mission ${m.id} deck error: ${(err && err.message) || err}`); }
+        const rc = CARD_DB[m.reward && m.reward.card];
+        if (!rc) issues.push(`2I: career mission ${m.id} reward card missing`);
+        else if (getCardRarity(rc) === "common") issues.push(`2I: career mission ${m.id} reward card must be rare or better`);
+        if (!m.reward || !CAREER_PACK_FACTIONS.includes(m.reward.packFaction) || !(m.reward.packs >= 1)) issues.push(`2I: career mission ${m.id} has a bad Booster Pack reward`);
+        if (m.reward && !careerBoosterPool(m.reward.packFaction).length) issues.push(`2I: career mission ${m.id} Booster Pack pool is empty`);
+      });
+      // Career win + Booster Pack logic (in-memory clone only — never touches saved progress)
+      const cTmp = defaultCareer();
+      if (careerMissionUnlocked(cTmp, CAREER_MISSIONS[1].id)) issues.push("2I: Career mission 2 must be locked before mission 1 is cleared");
+      const w1 = careerApplyWin(cTmp, CAREER_MISSIONS[0].id);
+      if (!w1 || !w1.first || cTmp.packs[w1.packFaction] !== CAREER_MISSIONS[0].reward.packs || !cTmp.completed[CAREER_MISSIONS[0].id]) issues.push("2I: first Career win did not grant pack + completion");
+      if (cTmp.cards[CAREER_MISSIONS[0].reward.card] !== 1 || !cTmp.special.includes(CAREER_MISSIONS[0].reward.card)) issues.push("2I: first Career win did not unlock the special reward card");
+      if (!careerMissionUnlocked(cTmp, CAREER_MISSIONS[1].id)) issues.push("2I: Career mission 2 must unlock after mission 1 is cleared");
+      const w2 = careerApplyWin(cTmp, CAREER_MISSIONS[0].id);
+      if (!w2 || w2.first || cTmp.cards[CAREER_MISSIONS[0].reward.card] !== 1) issues.push("2I: Career replay must give a pack but not duplicate the special card");
+      cTmp.packs.UNSC = Math.max(cTmp.packs.UNSC, 1);
+      const beforeCards = Object.values(cTmp.cards).reduce((a, b) => a + b, 0);
+      let seed = 20261; const rng = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      const pk = careerDrawPack(cTmp, "UNSC", rng);
+      if (!pk || pk.cards.length !== 5) issues.push("2I: Booster Pack must reveal 5 cards");
+      else {
+        pk.cards.forEach(id => { if (!CARD_DB[id] || CARD_DB[id].faction !== "UNSC") issues.push("2I: Booster Pack card outside the faction pool"); });
+        if (!pk.cards.some(id => getCardRarity(CARD_DB[id]) !== "common")) issues.push("2I: Booster Pack must include at least one rare or better card");
+      }
+      if (Object.values(cTmp.cards).reduce((a, b) => a + b, 0) !== beforeCards + 5) issues.push("2I: Booster Pack cards were not added to the collection");
+      if (careerDrawPack(cTmp, "Covenant", rng) !== null) issues.push("2I: Booster Pack opened with zero packs");
+      // AI difficulty scaling (Heroic / Legendary) + lethal planner
+      if (!(AI_DIFFICULTIES.Heroic.tier >= 2) || !AI_DIFFICULTIES.Heroic.lethalPlan || !AI_DIFFICULTIES.Heroic.smartBattle) issues.push("2I: Heroic AI tuning fields missing");
+      if (!(AI_DIFFICULTIES.Legendary.tier >= 3) || !AI_DIFFICULTIES.Legendary.lethalPlan || !AI_DIFFICULTIES.Legendary.smartSummon) issues.push("2I: Legendary AI tuning fields missing");
+      if (AI_DIFFICULTIES.Legendary.startHand !== 6) issues.push("2I: Legendary AI must keep 6 starting cards");
+      if (!(AI_DIFFICULTIES.Legendary.startLp > 8000)) issues.push("2I: Legendary AI should start above 8000 LP");
+      if (!(AI_DIFFICULTIES.Legendary.firstTurnExtraDraw >= 1)) issues.push("2I: Legendary AI should draw an extra card on its first turn");
+      if (typeof aiPlanLethal !== "function") issues.push("2I: missing aiPlanLethal helper");
+      else {
+        const mkMon = (id, owner) => { const m = mkCard(id, owner); m.faceDown = false; m.pos = "ATK"; m.summonTurn = 0; m.attacksThisTurn = 0; return m; };
+        const mkSide = (over) => Object.assign({ name: "S", faction: "UNSC", lp: 8000, packsTag: "T", packNames: [], monsters: [null, null, null, null, null], st: [null, null, null, null, null], hand: [], deck: [], extra: [], gy: [], banished: [], mia: [], normalSummonUsed: false, faminePlayed: false }, over || {});
+        const dummy = { matchId: 999, turn: 6, active: "ai", phase: "BP", gameOver: false, winner: null, gameOverReason: "", careerMission: null, _careerMsg: "", aiBonusDrawUsed: false, difficulty: "Legendary", deckSize: 60, field: null, fieldOwner: null, fieldDrawUsedTurn: { player: -1, ai: -1 }, noDirectAttackTurn: -1, selectedAttackerUid: null, destroyedThisTurn: { player: [], ai: [] }, killCountThisTurn: { player: 0, ai: 0 }, stalemateIdleTurns: 0, _activityThisTurn: false, sheilaUsedThisDuel: false, noAttacksUntilEndPhaseOf: null, objectiveSurvive: { player: -1, ai: -1 }, revealFaceDownUntilTurn: null };
+        const pMon = mkMon("unsc_marines", "player");
+        const aBig = mkMon("unsc_chief", "ai"), aMid = mkMon("unsc_odst", "ai");
+        state = Object.assign(dummy, {
+          player: mkSide({ lp: 2500, monsters: [pMon, null, null, null, null] }),
+          ai: mkSide({ monsters: [aBig, aMid, null, null, null] })
+        });
+        // Card footer: level chip and ATK/DEF chip are separate (Cortana Lv 3, 800/1400 must never read as "3800")
+        const cortHtml = renderCardHTML(mkCard("unsc_cortana", "player"), "player");
+        if (!/class="card-lv"[^>]*>LV 3</.test(cortHtml)) issues.push("2I: monster card footer missing the LV level chip");
+        if (!/class="card-stat"[^>]*>800\/1400</.test(cortHtml)) issues.push("2I: monster card footer missing the ATK/DEF stat chip");
+        if (/★3/.test(cortHtml)) issues.push("2I: old star-level footer is still rendered");
+        const spellHtml2I = renderCardHTML(mkCard("unsc_luck", "player"), "player");
+        if (!/class="card-type-tag"/.test(spellHtml2I) || !/class="card-stat">Spell</.test(spellHtml2I)) issues.push("2I: non-monster card footer chips missing");
+        // Computed-style check on a real rendered card (hidden probe inside #app so the responsive footer rules apply)
+        const probe2I = document.createElement("div");
+        probe2I.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none;";
+        probe2I.innerHTML = cortHtml;
+        try {
+          (document.getElementById("app") || document.body).appendChild(probe2I);
+          const ftrEl = probe2I.querySelector(".card-ftr.ftr-mon"), lvEl = probe2I.querySelector(".card-lv"), stEl = probe2I.querySelector(".card-stat");
+          if (!ftrEl || !lvEl || !stEl) issues.push("2I: rendered monster card is missing footer chips");
+          else {
+            const csF = getComputedStyle(ftrEl), csL = getComputedStyle(lvEl), csS = getComputedStyle(stEl);
+            if (csL.backgroundColor === "rgba(0, 0, 0, 0)" || csL.backgroundColor === "transparent") issues.push("2I: LV chip has no background fill");
+            if (csL.color === csS.color) issues.push("2I: LV chip text and ATK/DEF text use the same colour");
+            if (parseInt(csL.fontWeight, 10) < 700 || parseInt(csS.fontWeight, 10) < 700) issues.push("2I: LV chip and ATK/DEF stat must be bold");
+            if (!(Math.max(parseFloat(csF.columnGap) || 0, parseFloat(csF.rowGap) || 0) > 0)) issues.push("2I: LV chip and ATK/DEF stat have no gap");
+            const lr = lvEl.getBoundingClientRect(), sr = stEl.getBoundingClientRect();
+            if (lr.width > 0 && sr.width > 0) {
+              const apart = sr.left >= lr.right - 0.5 || sr.top >= lr.bottom - 0.5;
+              if (!apart) issues.push("2I: LV chip overlaps the ATK/DEF stat");
+              if (stEl.scrollWidth > stEl.clientWidth + 1) issues.push("2I: ATK/DEF stat is clipped in the card footer");
+            }
+          }
+        } finally { probe2I.remove(); }
+        const planL = aiPlanLethal("ai");
+        if (!planL.lethal) issues.push("2I: lethal planner missed a lethal line (ODST clears Marines, Chief 2800 hits 2500 LP)");
+        else {
+          if (planL.assigns[aMid.uid] !== pMon.uid) issues.push("2I: lethal planner should use the weakest winning attacker (ODST) on the monster");
+          if (planL.assigns[aBig.uid] !== null) issues.push("2I: lethal planner should send the Chief directly");
+        }
+        state.player.lp = 4500;
+        if (aiPlanLethal("ai").lethal) issues.push("2I: lethal planner reported lethal when direct damage is below LP");
+        // Legendary lethal planner must assume 1500 ATK vs a face-down wall (ODST buffed down to 1450 cannot clear it there)
+        pMon.faceDown = true; aMid.permAtkMod = -350; state.player.lp = 1450;
+        const planA = aiPlanLethal("ai");
+        if (!planA.lethal || planA.assigns[aBig.uid] !== pMon.uid || planA.assigns[aMid.uid] !== null) issues.push("2I: Legendary lethal planner must assume 1500 ATK vs a face-down wall");
+        pMon.faceDown = false; aMid.permAtkMod = 0;
+        // Rewind is terminal after game over (Replay stays available) — a finished duel cannot be rewound to farm Career rewards
+        const savedHist2I = duelHistory.slice();
+        try {
+          state.gameOver = true; state.winner = "player";
+          duelHistory = [
+            { stateJson: "{}", logJson: "[]", turn: 1, active: "player", phase: "MP1", label: "", tag: "", gameOver: false, stable: true, at: 1 },
+            { stateJson: "{}", logJson: "[]", turn: 2, active: "player", phase: "MP1", label: "", tag: "", gameOver: true, stable: false, at: 2 }
+          ];
+          historySyncHud();
+          const rwBtn = document.getElementById("btn-rewind"), rpBtn = document.getElementById("btn-replay");
+          if (rwBtn && !rwBtn.disabled) issues.push("2I: Rewind must be disabled once the duel is over");
+          if (rpBtn && rpBtn.disabled) issues.push("2I: Replay should stay available after the duel is over");
+          const origToast = showToast; let toastMsg = "";
+          try { showToast = (m) => { toastMsg = String(m); }; historyRewind(); } finally { showToast = origToast; }
+          if (!state.gameOver || !/duel is over/i.test(toastMsg)) issues.push("2I: historyRewind must refuse to restore a finished duel");
+        } finally { duelHistory = savedHist2I; historySyncHud(); }
+      }
+    } catch (err) {
+      issues.push("2I unit test error: " + (err && err.message ? err.message : String(err)));
+    } finally { state = saved2I; }
+  }
+
   _diagQuiet = false;
   lastDiagIssues = issues;
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2H PASS ✓";
-    badge.title = "Pass 2H: Foil & Shiny Cards + Laser VFX/SFX — boss / unique / rare foil tiers on cards, hover reader and 3D holographic inspector, synthesized Web Audio SFX (hits, lasers, counters, traps, fusions, boss fanfare, victory/defeat), canvas laser beams for boss / rare / unique / weapon-equipped attacks and IGNITION, Halo Array firing beam, counter pulses, boss entrance banner, Sound effects + Foil & shiny cards settings; all 2G balance and diagnostics retained.";
+    badge.textContent = "v1.5-2I PASS ✓";
+    badge.title = "Pass 2I: Career Mode + Rewind/Replay + Heroic/Legendary AI — card footer level/ATK split (LV chip), Last-Move Rewind (step back to earlier decision points) + Replay viewer (step, play, pause, back to live), Career Mode with 8 missions, Booster Packs, rare/special card unlocks and a saved Collection, Heroic/Legendary AI battle planner (lethal lines, weakest-first attacks, threat targeting, DEF walls), Legendary 6-card hand + 9000 LP + extra first-turn draw; all 2H VFX/foil/SFX, 2G balance and diagnostics retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2H WARN";
+    badge.textContent = "v1.5-2I WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2H self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2H: Foil & Shiny Cards + Laser VFX/SFX — boss / unique / rare foil tiers (animated sheen on cards + hover reader, rarity tag, 3D holographic tilt + glare inspector), synthesized Web Audio SFX (hit, laser, laserBig, counter, negate, trap, fusion, boss, destroy, banish, heal, win, lose), canvas laser beams on attacks from boss / unique / rare cards and weapon-equipped monsters (Spartan Laser, Fuel Rod, Beam Rifle, Energy Sword, Sniper, SPNKR, Sentinel Beam, Plasma Rifle, Brute Shot, Gravity Hammer, Wraith, Scorpion, Ghost, Banshee, Falcon, Warthog, Elephant, Sheila), IGNITION beams + boss entrance banner, Halo Array firing beam, counter pulses (Array / Famine / Luminary), Spartan Laser equip cut beam, Sound effects + Foil & shiny cards settings toggles (migrated ON)<br>• v1.5-2G: Tactics & Rank Up — RANK UP keyword (Spartan-IV Recruit; Red Elite / Elite Ultra / Elite Zealot), Field Commission, Elite Field Marshal (battle → random discard), Spartan-III Headhunter (battle → destroy opponent's face-down card), Overshield (Trap: double ATK/DEF only while attacked), Luminary (Continuous Spell: reveal all face-down until your next turn + opponent cannot attack for 3 turns), Breach Charge (banish 1 opponent S/T, face-down allowed), Snowbound (halve attacker ATK), The Pit (negate attack + random discard), High Ground (negate + Defense Position lock), Sangheili Bodyguard (redirect attack), ONI Section III (Counter Trap vs monster IGNITION), Equips transfer on Tribute/Upgrade (else return to hand), 2 new packs (unsc_spartan_ops, cov_elite_ascension) + 2 rank archetype premade decks (14 premades)<br>• v1.5-2F: Forge Mode takes ANY card from either GY (monster → Special Summon; Spell/Trap → hand; max 1 per deck) + balance reworks: Carter aura +200 & cover once while face-up, Noble Six & Spec Ops once per summon, Elite Ranger Lv4 1650/1300 with EVASION, Jiralhanae Rage Brute payoff (+400/+800, Trap-immune, battle guard), Objective: Survive protects on the opponent's next turn, Church – Alpha Ghost is a Normal Spell, M9 Frag checks DEF ≤1600, Grunt Suicide & Needler ≤2500, Pink Mist DEF ≤1800, Flood Biomass ignition Once per Duel, Covenant/Flood stat tuning<br>• v1.5-2E1: Rules fixes — one-shot protections (Hardlight/Dutch/Honor Guard/Enforcer), Prophet of Regret Ignition, Quick-Play fast-effect timing, Were It So Easy callouts, Fragile Biomass callout; Respawn ×3 + Forge Mode (ultra-rare, any GY)<br>• v1.5-2D1: Design-system UI polish + main menu/settings + iPhone layout + PWA (manifest/SW)<br>• v1.5-2C2: Deck Builder UX (My Decks → faction/size → art-grid editor)<br>• v1.5-2C1: Legality/save/export unchanged<br>• Prior 2B3: Array fire hardening<br>• Prior 2B2: RvB / deck sizes / band<br>• Prior 2B1: Famine / stalemate / Respawn / GY viewer<br>• Array Continuous both-Standby; win at 20; never before turn 7</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2I self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2I: Career Mode + Rewind/Replay + AI — card footer split (LV chip + ATK/DEF chip, so Cortana no longer reads as 3800), Last-Move Rewind (steps back to earlier player decision points) + Replay viewer (step / play / pause / back to live), Career Mode with 8 missions (Easy → Legendary), Booster Packs, rare/special card unlocks, saved Collection, Heroic AI battle planner (lethal lines, weakest-first attacks, threat targeting, smart DEF summons) and Legendary AI (same planner + 6-card hand + 9000 LP + extra first-turn draw)<br>• v1.5-2H: Foil & Shiny Cards + Laser VFX/SFX — boss / unique / rare foil tiers (animated sheen on cards + hover reader, rarity tag, 3D holographic tilt + glare inspector), synthesized Web Audio SFX (hit, laser, laserBig, counter, negate, trap, fusion, boss, destroy, banish, heal, win, lose), canvas laser beams on attacks from boss / unique / rare cards and weapon-equipped monsters (Spartan Laser, Fuel Rod, Beam Rifle, Energy Sword, Sniper, SPNKR, Sentinel Beam, Plasma Rifle, Brute Shot, Gravity Hammer, Wraith, Scorpion, Ghost, Banshee, Falcon, Warthog, Elephant, Sheila), IGNITION beams + boss entrance banner, Halo Array firing beam, counter pulses (Array / Famine / Luminary), Spartan Laser equip cut beam, Sound effects + Foil & shiny cards settings toggles (migrated ON)<br>• v1.5-2G: Tactics & Rank Up — RANK UP keyword (Spartan-IV Recruit; Red Elite / Elite Ultra / Elite Zealot), Field Commission, Elite Field Marshal (battle → random discard), Spartan-III Headhunter (battle → destroy opponent's face-down card), Overshield (Trap: double ATK/DEF only while attacked), Luminary (Continuous Spell: reveal all face-down until your next turn + opponent cannot attack for 3 turns), Breach Charge (banish 1 opponent S/T, face-down allowed), Snowbound (halve attacker ATK), The Pit (negate attack + random discard), High Ground (negate + Defense Position lock), Sangheili Bodyguard (redirect attack), ONI Section III (Counter Trap vs monster IGNITION), Equips transfer on Tribute/Upgrade (else return to hand), 2 new packs (unsc_spartan_ops, cov_elite_ascension) + 2 rank archetype premade decks (14 premades)<br>• v1.5-2F: Forge Mode takes ANY card from either GY (monster → Special Summon; Spell/Trap → hand; max 1 per deck) + balance reworks: Carter aura +200 & cover once while face-up, Noble Six & Spec Ops once per summon, Elite Ranger Lv4 1650/1300 with EVASION, Jiralhanae Rage Brute payoff (+400/+800, Trap-immune, battle guard), Objective: Survive protects on the opponent's next turn, Church – Alpha Ghost is a Normal Spell, M9 Frag checks DEF ≤1600, Grunt Suicide & Needler ≤2500, Pink Mist DEF ≤1800, Flood Biomass ignition Once per Duel, Covenant/Flood stat tuning<br>• v1.5-2E1: Rules fixes — one-shot protections (Hardlight/Dutch/Honor Guard/Enforcer), Prophet of Regret Ignition, Quick-Play fast-effect timing, Were It So Easy callouts, Fragile Biomass callout; Respawn ×3 + Forge Mode (ultra-rare, any GY)<br>• v1.5-2D1: Design-system UI polish + main menu/settings + iPhone layout + PWA (manifest/SW)<br>• v1.5-2C2: Deck Builder UX (My Decks → faction/size → art-grid editor)<br>• v1.5-2C1: Legality/save/export unchanged<br>• Prior 2B3: Array fire hardening<br>• Prior 2B2: RvB / deck sizes / band<br>• Prior 2B1: Famine / stalemate / Respawn / GY viewer<br>• Array Continuous both-Standby; win at 20; never before turn 7</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2H System Diagnostics", html, false);
+  openUiModal("v1.5-2I System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
@@ -11810,6 +12162,502 @@ function bindHoloInspector() {
   box.addEventListener("pointerleave", resetHoloTilt);
 }
 
+/* ============================================================================
+   PASS 2I — LAST-MOVE REWIND / REPLAY, CAREER MODE & HEROIC/LEGENDARY AI
+   ============================================================================ */
+// ---------- 1) Last-Move Rewind & Replay (snapshot timeline) ----------
+const HISTORY_MAX = 40;
+let duelHistory = [];
+let _histSuspend = false; // true while painting a restored/replayed snapshot
+let aiBusy = false;       // true while runAITurn is resolving (blocks Rewind / Replay)
+let _careerLaunch = null; // mission id handed to startMatch() by careerStartMission()
+const HaloReplay = { active: false, snaps: [], i: 0, timer: null, playing: false, liveStateJson: null, liveLogJson: null };
+
+function historyReset() {
+  replayTeardown();
+  duelHistory = [];
+}
+
+function historyAfterRender() {
+  if (_histSuspend || _diagQuiet || HaloReplay.active || !state || state.matchId == null) { historySyncHud(); return; }
+  const stateJson = JSON.stringify(state);
+  // PASS 2I: step label = the newest log line (what just happened on screen)
+  const lastEntry = logEntries.length ? logEntries[logEntries.length - 1] : null;
+  const meta = {
+    stateJson, logJson: JSON.stringify(logEntries),
+    turn: state.turn, active: state.active, phase: state.phase,
+    label: lastEntry ? lastEntry.text : "", tag: lastEntry ? lastEntry.tag : "",
+    gameOver: !!state.gameOver,
+    stable: state.active === "player" && !state.gameOver && !aiBusy,
+    at: Date.now()
+  };
+  const last = duelHistory[duelHistory.length - 1];
+  if (last && last.stateJson === stateJson) {
+    last.logJson = meta.logJson; last.label = meta.label; last.tag = meta.tag; last.at = meta.at;
+    last.stable = meta.stable; last.gameOver = meta.gameOver;
+    historySyncHud();
+    return;
+  }
+  duelHistory.push(meta);
+  if (duelHistory.length > HISTORY_MAX) duelHistory.shift();
+  historySyncHud();
+}
+
+function historySyncHud() {
+  const rw = document.getElementById("btn-rewind"), rp = document.getElementById("btn-replay");
+  if (!rw || !rp) return;
+  const blocked = !state || aiBusy || (!HaloReplay.active && state.active === "ai" && !state.gameOver);
+  // PASS 2I.1: Rewind is terminal once the duel ends (Replay stays available) — a finished result cannot be rewound away
+  const over = !!state && !!state.gameOver;
+  const canRewindBack = !over && duelHistory.some((s, i) => i < duelHistory.length - 1 && s.stable);
+  rw.disabled = !!blocked || HaloReplay.active || !canRewindBack;
+  rp.disabled = !!blocked || duelHistory.length < 2;
+}
+
+function historyRestore(idx, truncate) {
+  const snap = duelHistory[idx];
+  if (!snap) return false;
+  try { closeUiModal(true); } catch (_) {}
+  hidePopover(); hideHoverPopout(); hideMobileSheet();
+  _histSuspend = true;
+  try {
+    state = JSON.parse(snap.stateJson);
+    logEntries = JSON.parse(snap.logJson || "[]");
+    state.selectedAttackerUid = null;
+    if (truncate) duelHistory.length = idx + 1;
+    lastLp = { player: state.player.lp, ai: state.ai.lp };
+    renderAll();
+  } finally { _histSuspend = false; }
+  historySyncHud();
+  return true;
+}
+
+function historyRewind() {
+  if (HaloReplay.active || !state) return;
+  if (state.gameOver) { showToast("The duel is over — start a new match or watch the Replay."); return; }
+  if (aiBusy || state.active === "ai") { showToast("Wait for the AI turn to finish, then rewind."); return; }
+  let target = -1;
+  for (let i = duelHistory.length - 2; i >= 0; i--) {
+    if (duelHistory[i].stable) { target = i; break; }
+  }
+  if (target === -1) { showToast("Nothing earlier to rewind to."); return; }
+  if (!historyRestore(target, true)) return;
+  pushActionCallout("REWIND", "Move Rewound", `Turn ${state.turn} · ${state.active === "player" ? "YOUR" : "AI"} turn · ${state.phase}`, "info");
+  showToast("Rewound 1 move");
+}
+
+function replayShow(i) {
+  if (!HaloReplay.active || !HaloReplay.snaps.length) return;
+  i = Math.max(0, Math.min(HaloReplay.snaps.length - 1, i));
+  HaloReplay.i = i;
+  const snap = HaloReplay.snaps[i];
+  _histSuspend = true;
+  try {
+    state = JSON.parse(snap.stateJson);
+    logEntries = JSON.parse(snap.logJson || "[]");
+    state.selectedAttackerUid = null;
+    lastLp = { player: state.player.lp, ai: state.ai.lp };
+    renderAll();
+  } finally { _histSuspend = false; }
+  const info = document.getElementById("rb-info");
+  if (info) info.textContent = `Step ${i + 1}/${HaloReplay.snaps.length} • Turn ${snap.turn} • ${snap.active === "player" ? "YOU" : "AI"} • ${snap.phase}${snap.label ? " — " + snap.label : ""}`;
+  const btn = document.getElementById("rb-play");
+  if (btn) btn.textContent = HaloReplay.playing ? "⏸ Pause" : "▶ Play";
+  const prev = document.getElementById("rb-prev"), next = document.getElementById("rb-next");
+  if (prev) prev.disabled = i <= 0;
+  if (next) next.disabled = i >= HaloReplay.snaps.length - 1;
+}
+
+function replayPlayToggle() {
+  if (!HaloReplay.active) return;
+  if (HaloReplay.playing) {
+    HaloReplay.playing = false;
+    if (HaloReplay.timer) { clearTimeout(HaloReplay.timer); HaloReplay.timer = null; }
+    replayShow(HaloReplay.i);
+    return;
+  }
+  if (HaloReplay.i >= HaloReplay.snaps.length - 1) replayShow(0);
+  HaloReplay.playing = true;
+  replayShow(HaloReplay.i);
+  const stepMs = Math.max(750, getAnimMs(950));
+  const tick = () => {
+    if (!HaloReplay.active || !HaloReplay.playing) return;
+    if (HaloReplay.i >= HaloReplay.snaps.length - 1) {
+      HaloReplay.playing = false; HaloReplay.timer = null;
+      replayShow(HaloReplay.i);
+      return;
+    }
+    replayShow(HaloReplay.i + 1);
+    HaloReplay.timer = setTimeout(tick, stepMs);
+  };
+  HaloReplay.timer = setTimeout(tick, stepMs);
+}
+
+function replayStep(dir) {
+  if (!HaloReplay.active) return;
+  if (HaloReplay.playing) { HaloReplay.playing = false; if (HaloReplay.timer) { clearTimeout(HaloReplay.timer); HaloReplay.timer = null; } }
+  replayShow(HaloReplay.i + dir);
+}
+
+function replayOpen() {
+  if (HaloReplay.active) return;
+  if (!state) { showToast("Start a duel first."); return; }
+  if (aiBusy || (state.active === "ai" && !state.gameOver)) { showToast("Wait for the AI turn to finish, then replay."); return; }
+  if (duelHistory.length < 2) { showToast("No moves to replay yet."); return; }
+  const liveStateJson = JSON.stringify(state), liveLogJson = JSON.stringify(logEntries);
+  if (duelHistory[duelHistory.length - 1].stateJson !== liveStateJson) { _histSuspend = false; historyAfterRender(); }
+  HaloReplay.liveStateJson = liveStateJson;
+  HaloReplay.liveLogJson = liveLogJson;
+  HaloReplay.snaps = duelHistory.slice();
+  HaloReplay.active = true; HaloReplay.i = 0; HaloReplay.playing = false;
+  try { closeUiModal(true); } catch (_) {}
+  hidePopover(); hideHoverPopout(); hideMobileSheet();
+  document.body.classList.add("replay-on");
+  const bar = document.getElementById("replay-bar");
+  if (bar) bar.classList.add("show");
+  replayShow(0);
+  replayPlayToggle();
+}
+
+function replayTeardown() {
+  if (HaloReplay.timer) { clearTimeout(HaloReplay.timer); HaloReplay.timer = null; }
+  HaloReplay.playing = false;
+  HaloReplay.active = false;
+  HaloReplay.snaps = [];
+  HaloReplay.i = 0;
+  HaloReplay.liveStateJson = null; HaloReplay.liveLogJson = null;
+  document.body.classList.remove("replay-on");
+  const bar = document.getElementById("replay-bar");
+  if (bar) bar.classList.remove("show");
+}
+
+function replayClose() {
+  if (!HaloReplay.active) return;
+  const liveState = HaloReplay.liveStateJson, liveLog = HaloReplay.liveLogJson;
+  replayTeardown();
+  if (liveState) {
+    _histSuspend = true;
+    try {
+      state = JSON.parse(liveState);
+      logEntries = JSON.parse(liveLog || "[]");
+      lastLp = { player: state.player.lp, ai: state.ai.lp };
+      renderAll();
+    } finally { _histSuspend = false; }
+  }
+  if (state && state.gameOver && typeof openGameOverModal === "function") openGameOverModal();
+  historySyncHud();
+}
+
+// ---------- 2) Career Mode & Progression ----------
+const CAREER_KEY = "halo_tcg_v15_career_v1";
+const CAREER_PACK_FACTIONS = ["UNSC", "Covenant", "Flood", "Sentinel"];
+const CAREER_MISSIONS = [
+  { id: "c1", name: "Boot Camp", sub: "Green-team live-fire vs UNSC Tactical", faction: "UNSC", packs: ["unsc_vehicles", "unsc_weapons", "unsc_support"], difficulty: "Easy", reward: { packFaction: "UNSC", packs: 1, card: "unsc_chief" } },
+  { id: "c2", name: "Elite Vanguard", sub: "Stop a Covenant strike force vs Covenant Armada", faction: "Covenant", packs: ["cov_vehicles", "cov_weapons", "cov_support"], difficulty: "Normal", reward: { packFaction: "Covenant", packs: 1, card: "cov_arbiter" } },
+  { id: "c3", name: "Flood Quarantine", sub: "Contain the outbreak vs Flood Infestation", faction: "Flood", packs: ["fld_swarm", "fld_pure", "fld_legacy"], difficulty: "Normal", reward: { packFaction: "Flood", packs: 1, card: "fld_juggernaut" } },
+  { id: "c4", name: "Ring Custodians", sub: "Break the Sentinel defense vs Sentinel Network", faction: "Sentinel", packs: ["sen_defense", "sen_accel", "sen_fortress"], difficulty: "Heroic", reward: { packFaction: "Sentinel", packs: 1, card: "sen_spark" } },
+  { id: "c5", name: "Spartan Ops", sub: "Out-rank the Spartans vs UNSC Tactical", faction: "UNSC", packs: ["unsc_spartan_ops", "unsc_weapons", "unsc_command"], difficulty: "Heroic", reward: { packFaction: "UNSC", packs: 1, card: "unsc_chief_cortana" } },
+  { id: "c6", name: "Sangheili Ascension", sub: "Climb the Elite ladder vs Covenant Armada", faction: "Covenant", packs: ["cov_elite_ascension", "cov_weapons", "cov_command"], difficulty: "Heroic", reward: { packFaction: "Covenant", packs: 1, card: "cov_arbiter_rtas" } },
+  { id: "c7", name: "The Grave Mind", sub: "Survive the Gravemind vs Flood Infestation", faction: "Flood", packs: ["fld_apex", "fld_swarm", "fld_pure"], difficulty: "Legendary", reward: { packFaction: "Flood", packs: 1, card: "fld_gravemind" } },
+  { id: "c8", name: "Installation Finale", sub: "Final stand vs the Halo Array", faction: "Sentinel", packs: ["sen_fortress", "sen_accel", "sen_skulls"], difficulty: "Legendary", reward: { packFaction: "Sentinel", packs: 2, card: "sen_array" } }
+];
+let career = null;
+
+function defaultCareer() {
+  return { v: 1, packs: { UNSC: 0, Covenant: 0, Flood: 0, Sentinel: 0 }, cards: {}, special: [], completed: {}, wins: 0, losses: 0, opened: 0, lastPack: null };
+}
+function getCareer() {
+  if (career) return career;
+  const c = defaultCareer();
+  try {
+    const raw = localStorage.getItem(CAREER_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      if (saved && typeof saved === "object") {
+        c.packs = Object.assign(c.packs, saved.packs || {});
+        c.cards = Object.assign(c.cards, saved.cards || {});
+        c.special = Array.isArray(saved.special) ? saved.special.slice() : [];
+        c.completed = Object.assign(c.completed, saved.completed || {});
+        c.wins = saved.wins | 0; c.losses = saved.losses | 0; c.opened = saved.opened | 0;
+        c.lastPack = saved.lastPack || null;
+      }
+    }
+  } catch (_) {}
+  career = c;
+  return career;
+}
+function saveCareer() {
+  if (_diagQuiet) return;
+  try { localStorage.setItem(CAREER_KEY, JSON.stringify(getCareer())); } catch (_) {}
+}
+function getCareerMission(id) { return CAREER_MISSIONS.find(m => m.id === id) || null; }
+function careerMissionUnlocked(c, id) {
+  const idx = CAREER_MISSIONS.findIndex(m => m.id === id);
+  if (idx < 0) return false;
+  if (idx === 0) return true;
+  return !!(c && c.completed && c.completed[CAREER_MISSIONS[idx - 1].id]);
+}
+function careerApplyWin(c, missionId) {
+  const m = getCareerMission(missionId);
+  if (!m || !c) return null;
+  const first = !(c.completed[missionId] > 0);
+  const gainedPacks = first ? m.reward.packs : 1;
+  c.packs[m.reward.packFaction] = (c.packs[m.reward.packFaction] || 0) + gainedPacks;
+  c.completed[missionId] = (c.completed[missionId] || 0) + 1;
+  c.wins = (c.wins || 0) + 1;
+  let newCard = null;
+  if (first) {
+    if (!c.special.includes(m.reward.card)) c.special.push(m.reward.card);
+    c.cards[m.reward.card] = (c.cards[m.reward.card] || 0) + 1;
+    const rd = CARD_DB[m.reward.card];
+    if (rd) newCard = { id: rd.id, name: rd.name, rarity: getCardRarity(rd) };
+  }
+  return { first, mission: m, packs: gainedPacks, packFaction: m.reward.packFaction, newCard };
+}
+function careerBoosterPool(faction) {
+  return Object.values(CARD_DB).filter(d => d.faction === faction && !d.isToken && d.cardType !== "Token" && !d.isExtra);
+}
+function careerDrawPack(c, faction, rng = Math.random) {
+  if (!c || !CAREER_PACK_FACTIONS.includes(faction) || !(c.packs[faction] > 0)) return null;
+  c.packs[faction]--;
+  const pool = careerBoosterPool(faction);
+  const byRar = { boss: [], unique: [], rare: [], common: [] };
+  pool.forEach(d => { const r = getCardRarity(d); (byRar[r] || byRar.common).push(d); });
+  const specials = byRar.boss.concat(byRar.unique);
+  const rares = byRar.rare;
+  const commons = byRar.common.length ? byRar.common : pool;
+  const drawn = [];
+  const pickFrom = (arr) => {
+    if (!arr || !arr.length) return null;
+    const fresh = arr.filter(d => !drawn.some(x => x.id === d.id));
+    const src = fresh.length ? fresh : arr;
+    return src[Math.min(src.length - 1, Math.floor(rng() * src.length))];
+  };
+  let first = null;
+  if (specials.length && rng() < 0.22) first = pickFrom(specials);
+  if (!first) first = pickFrom(rares.length ? rares : (specials.length ? specials : commons));
+  if (first) drawn.push(first);
+  for (let k = 0; k < 4; k++) {
+    const r = rng();
+    let d = null;
+    if (r < 0.06 && specials.length) d = pickFrom(specials);
+    else if (r < 0.32 && rares.length) d = pickFrom(rares);
+    if (!d) d = pickFrom(commons);
+    if (!d) d = pickFrom(pool);
+    if (d) drawn.push(d);
+  }
+  drawn.forEach(d => { c.cards[d.id] = (c.cards[d.id] || 0) + 1; });
+  c.opened = (c.opened || 0) + 1;
+  c.lastPack = { faction, cards: drawn.map(d => d.id), at: Date.now() };
+  return { faction, cards: drawn.map(d => d.id) };
+}
+function careerResolveDuel(missionId, winnerSide) {
+  const c = getCareer();
+  const m = getCareerMission(missionId);
+  if (!m) return null;
+  if (winnerSide === "player") {
+    const rw = careerApplyWin(c, missionId);
+    saveCareer();
+    const rlab = rw.newCard ? (RARITY_LABEL[rw.newCard.rarity] || "RARE") : "RARE";
+    const cname = rw.newCard ? `new card: ${rw.newCard.name} (${rlab})` : `${rw.packs}× ${rw.packFaction} Booster Pack${rw.packs > 1 ? "s" : ""}`;
+    logMsg(`CAREER: ${m.name} cleared → +${rw.packs} ${rw.packFaction} Booster Pack${rw.packs > 1 ? "s" : ""}${rw.newCard ? ` + new card: ${rw.newCard.name} (${rlab})` : ""}!`, { tag: "CAREER", tagCls: "lt-fusion", isKey: true });
+    pushActionCallout("CAREER", rw.first ? "Mission Cleared!" : "Booster Pack Earned!", cname, "fusion");
+    HaloVFX.banner(rw.first ? "CAREER MISSION CLEARED" : "BOOSTER PACK EARNED", rw.first ? m.name : `${rw.packs}× ${rw.packFaction} Booster Pack`);
+    HaloSFX.play("unique");
+    const cardHtml = rw.newCard
+      ? `<div class="career-reward-card rar-${rw.newCard.rarity}"><span class="rarity-tag rar-${rw.newCard.rarity}">✦ ${rlab}</span><strong>${escapeHtml(rw.newCard.name)}</strong></div>` : "";
+    return {
+      reward: rw,
+      html: `<div class="career-result win"><div class="cr-title">★ CAREER MISSION ${rw.first ? "CLEARED" : "REPLAYED"}: ${escapeHtml(m.name)}</div><div class="cr-line">+${rw.packs}× ${escapeHtml(rw.packFaction)} Booster Pack${rw.packs > 1 ? "s" : ""}${rw.newCard ? " • New rare/special card unlocked:" : ""}</div>${cardHtml}<div class="cr-hint">Open your Booster Packs in Career.</div></div>`
+    };
+  }
+  if (winnerSide === "ai") {
+    c.losses = (c.losses || 0) + 1;
+    saveCareer();
+    logMsg(`CAREER: ${m.name} failed — no rewards.`, { tag: "CAREER", tagCls: "lt-wipe", isKey: true });
+    return { html: `<div class="career-result lose"><div class="cr-title">CAREER MISSION FAILED: ${escapeHtml(m.name)}</div><div class="cr-line">No rewards this time. Retry from Career when ready.</div></div>` };
+  }
+  return { html: `<div class="career-result"><div class="cr-title">CAREER: Draw — no rewards</div></div>` };
+}
+
+function mmCareer() { openCareerModal(); }
+
+function careerMissionRowsHtml(c) {
+  return CAREER_MISSIONS.map((m, i) => {
+    const doneN = c.completed[m.id] | 0;
+    const unlocked = careerMissionUnlocked(c, m.id);
+    const rd = CARD_DB[m.reward.card];
+    const rr = rd ? getCardRarity(rd) : "rare";
+    const rlabel = RARITY_LABEL[rr] || "RARE";
+    return `<div class="career-mission ${doneN ? "done" : ""} ${unlocked ? "" : "locked"}">
+      <div class="cm-num">${doneN ? "✓" : (i + 1)}</div>
+      <div class="cm-main">
+        <strong>${escapeHtml(m.name)}</strong>
+        <span>${escapeHtml(m.sub)} • ${m.difficulty} AI</span>
+        <span class="cm-reward">${doneN
+          ? `Cleared — Replay reward: 1× ${escapeHtml(m.reward.packFaction)} Booster${rd ? ` • Special card unlocked: <b class="rar-text-${rr}">${escapeHtml(rd.name)}</b> (${rlabel})` : ""}${doneN > 1 ? ` • Cleared ${doneN}×` : ""}`
+          : `First clear: ${m.reward.packs}× ${escapeHtml(m.reward.packFaction)} Booster${m.reward.packs > 1 ? "s" : ""}${rd ? ` + <b class="rar-text-${rr}">${escapeHtml(rd.name)}</b> (${rlabel})` : ""}`}</span>
+      </div>
+      <div class="cm-act">${unlocked
+        ? `<button class="btn btn-xs btn-primary" onclick="careerStartMission('${m.id}')">${doneN ? "Replay ▶" : "Deploy ▶"}</button>${doneN ? `<span class="cm-done">✓ Cleared</span>` : ""}`
+        : `<span class="cm-lock">🔒 Clear mission ${i} first</span>`}</div>
+    </div>`;
+  }).join("");
+}
+
+function openCareerModal(view) {
+  const c = getCareer();
+  const doneCount = CAREER_MISSIONS.filter(m => (c.completed[m.id] | 0) > 0).length;
+  const totalPacks = CAREER_PACK_FACTIONS.reduce((s, f) => s + (c.packs[f] | 0), 0);
+  const colIds = Object.keys(c.cards).filter(id => CARD_DB[id] && c.cards[id] > 0);
+  const totalCards = colIds.reduce((s, id) => s + c.cards[id], 0);
+  let revealHtml = "";
+  const pack = view && view.pack ? view.pack : null;
+  if (pack) {
+    const tiles = pack.cards.map((id, k) => {
+      const d = CARD_DB[id];
+      if (!d) return "";
+      const r = getCardRarity(d);
+      const stat = d.cardType === "Monster" ? `Lv ${d.level || 4} • ${d.atk}/${d.def}` : d.subType;
+      return `<div class="career-pack-card rar-${r}" data-hover-id="${id}" onclick="careerPeekCard('${id}', this)">
+        <span class="rarity-tag rar-${r}">✦ ${RARITY_LABEL[r] || "COMMON"}</span>
+        <strong>${escapeHtml(d.name)}</strong><em>${escapeHtml(stat)}</em><small>${d.faction} • ${d.cardType}</small></div>`;
+    }).join("");
+    revealHtml = `<div class="career-pack-reveal"><div class="cpr-head">★ ${escapeHtml(pack.faction)} Booster Pack opened — ${pack.cards.length} cards added to your collection</div><div class="career-pack-grid">${tiles}</div></div>`;
+  }
+  const packBtns = CAREER_PACK_FACTIONS.map(f => {
+    const n = c.packs[f] | 0;
+    return `<button class="btn btn-sm ${n > 0 ? "btn-primary" : ""}" ${n > 0 ? "" : "disabled"} onclick="careerOpenPackModal('${f}')">📦 ${f} Pack (${n})</button>`;
+  }).join("");
+  const ord = { boss: 0, unique: 1, rare: 2, common: 3 };
+  colIds.sort((a, b) => (ord[getCardRarity(CARD_DB[a])] - ord[getCardRarity(CARD_DB[b])]) || CARD_DB[a].name.localeCompare(CARD_DB[b].name));
+  const collectionHtml = colIds.length
+    ? `<div class="career-collection-grid">${colIds.map(id => {
+        const d = CARD_DB[id], r = getCardRarity(d);
+        return `<div class="career-col-chip rar-${r}" data-hover-id="${id}" onclick="careerPeekCard('${id}', this)"><span class="rarity-tag rar-${r}">✦ ${RARITY_LABEL[r] || "COMMON"}</span><strong>${c.cards[id]}× ${escapeHtml(d.name)}</strong><small>${d.faction} • ${d.cardType}${d.cardType === "Monster" ? " • Lv " + (d.level || 4) : ""}</small></div>`;
+      }).join("")}</div>`
+    : `<div class="career-empty">No cards collected yet. Win Career missions for Booster Packs and rare/special cards.</div>`;
+  const html = `<div class="career-wrap">
+    <div class="career-top">
+      <div>Missions cleared: <strong>${doneCount}/${CAREER_MISSIONS.length}</strong> • Record: <strong>${c.wins | 0}</strong> wins / <strong>${c.losses | 0}</strong> losses</div>
+      <div>Booster Packs ready: <strong>${totalPacks}</strong> • Collection: <strong>${totalCards}</strong> cards (${colIds.length} different)</div>
+    </div>
+    ${revealHtml}
+    <div class="career-section-title">BOOSTER PACKS — OPEN FOR CARDS</div>
+    <div class="career-pack-btns">${packBtns}</div>
+    <div class="career-section-title">MISSIONS — 60-CARD DUELS (YOU GO FIRST)</div>
+    <div class="career-missions">${careerMissionRowsHtml(c)}</div>
+    <div class="career-section-title">COLLECTION</div>
+    ${collectionHtml}
+    <div class="career-note">You duel with your current Deck Chest deck (a 60-card Premade or Custom deck is used; a default 60-card premade is picked if needed). Every Career win earns a Booster Pack; the first clear of a mission also unlocks its rare/special card. Progress is saved on this device.</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;"><button class="btn btn-primary" onclick="closeUiModal()">Done</button></div>
+  </div>`;
+  openUiModal("CAREER MODE — PROGRESSION", html, false);
+}
+
+function careerOpenPackModal(faction) {
+  const c = getCareer();
+  if (!(c.packs[faction] > 0)) { showToast(`No ${faction} Booster Packs — win Career missions to earn more.`); return; }
+  const res = careerDrawPack(c, faction);
+  if (!res) { showToast("Booster Pack could not be opened."); return; }
+  saveCareer();
+  HaloSFX.play("unique");
+  pushActionCallout("BOOSTER PACK", `${faction} Pack Opened!`, `${res.cards.length} cards added to your collection.`, "fusion");
+  openCareerModal({ pack: res });
+}
+
+function careerStartMission(missionId) {
+  const c = getCareer();
+  const m = getCareerMission(missionId);
+  if (!m) return;
+  if (!careerMissionUnlocked(c, missionId)) { showToast("Clear the previous Career mission first."); return; }
+  if (aiBusy) { showToast("Wait for the AI turn to finish."); return; }
+  const savedSetup = {
+    deckSize: setupDeckSize, plFaction: setupPlFaction, plPacks: setupPlPacks.slice(), plDeckMode: setupPlDeckMode,
+    plCustomDeck: setupPlCustomDeck, plChestKey: setupPlChestKey,
+    aiFaction: setupAiFaction, aiPackMode: setupAiPackMode, aiPacks: setupAiPacks.slice(),
+    diff: setupDiff, first: setupFirst
+  };
+  setupDeckSize = 60;
+  setupPlDeckMode = "chest";
+  if (!setupPlCustomDeck || setupPlCustomDeck.size !== 60 || !validateDeckList(setupPlCustomDeck).ok) {
+    const def = buildPremadeDeck(setupPlFaction, 60);
+    setupPlChestKey = def.key; setupPlCustomDeck = def;
+  }
+  setupAiFaction = m.faction;
+  setupAiPackMode = "custom";
+  setupAiPacks = m.packs.slice();
+  setupDiff = m.difficulty;
+  setupFirst = "player";
+  _careerLaunch = missionId;
+  try { closeUiModal(true); } catch (_) {}
+  hideMainMenu();
+  hideMobileSheet();
+  hidePopover(); hideHoverPopout();
+  try { startMatch(); } finally {
+    _careerLaunch = null;
+    setupDeckSize = savedSetup.deckSize; setupPlFaction = savedSetup.plFaction; setupPlPacks = savedSetup.plPacks;
+    setupPlDeckMode = savedSetup.plDeckMode; setupPlCustomDeck = savedSetup.plCustomDeck; setupPlChestKey = savedSetup.plChestKey;
+    setupAiFaction = savedSetup.aiFaction; setupAiPackMode = savedSetup.aiPackMode; setupAiPacks = savedSetup.aiPacks;
+    setupDiff = savedSetup.diff; setupFirst = savedSetup.first;
+  }
+  if (state && state.careerMission === missionId) {
+    HaloSFX.play("set");
+    HaloVFX.banner("CAREER MISSION", `${m.name} — ${m.difficulty} AI`);
+  }
+}
+
+// ---------- 3) Heroic / Legendary AI battle planner ----------
+/** PASS 2I.1: click a Booster Pack / Collection tile to peek at the full card (hover popout renders above the modal). */
+function careerPeekCard(id, el) {
+  if (!CARD_DB[id]) return;
+  const inst = { id, uid: "career_peek_" + id };
+  inspectCard(inst, "player");
+  const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : { left: window.innerWidth / 2 - 60, top: 80, width: 120, height: 40 };
+  const wasHover = hoverEnabled;
+  hoverEnabled = true; // a click is an explicit request, even when Hover is off
+  try { showHoverPopout({ clientX: r.left + Math.min(r.width, 150) / 2, clientY: r.top + 24 }, inst, "player"); } finally { hoverEnabled = wasHover; }
+  setTimeout(() => document.addEventListener("pointerdown", hideHoverPopout, { once: true, capture: true }), 0);
+}
+
+/** PASS 2I: find a lethal line — clear the opponent's monsters with the weakest winning attackers, then hit LP with the rest. */
+function aiPlanLethal(side) {
+  if (!state || state.gameOver) return { lethal: false };
+  const opp = oppSide(side);
+  const oppMons = activeMonsters(opp);
+  const oppEmpty = oppMons.length === 0;
+  const pool = activeMonsters(side)
+    .map(m => ({ m, atk: getEffectiveStats(m, side, true, null).atk || 0 }))
+    .filter(a => canMonsterAttack(a.m, oppEmpty))
+    .sort((a, b) => a.atk - b.atk);
+  const assigns = {};
+  const order = [];
+  const used = new Set();
+  // Face-down ambush threshold must match the battle loop (Legendary 1500, Heroic 1400)
+  const planTier = (AI_DIFFICULTIES[state.difficulty] && AI_DIFFICULTIES[state.difficulty].tier) || 0;
+  const ambush = planTier >= 3 ? 1500 : 1400;
+  const needs = oppMons.map(d => {
+    const st = getEffectiveStats(d, opp);
+    return { d, threshold: d.faceDown ? ambush : (d.pos === "ATK" ? st.atk : st.def) };
+  }).sort((a, b) => b.threshold - a.threshold);
+  for (const nd of needs) {
+    const idx = pool.findIndex(a => !used.has(a.m.uid) && a.atk > nd.threshold);
+    if (idx === -1) return { lethal: false };
+    const a = pool[idx];
+    used.add(a.m.uid);
+    assigns[a.m.uid] = nd.d.uid;
+    order.push(a.m.uid);
+  }
+  let dmg = 0;
+  for (const a of pool) {
+    if (used.has(a.m.uid)) continue;
+    assigns[a.m.uid] = null;
+    order.push(a.m.uid);
+    dmg += a.atk;
+  }
+  return { lethal: dmg >= state[opp].lp, assigns, order, directDamage: dmg };
+}
+
 function detectPhoneUi() {
   phoneUi = window.innerWidth <= 720;
   const app = document.getElementById("app");
@@ -11818,6 +12666,7 @@ function detectPhoneUi() {
 }
 
 function showMainMenu() {
+  if (typeof replayTeardown === "function") replayTeardown(); // PASS 2I: leaving the table ends any Replay view
   const mm = document.getElementById("main-menu");
   const setup = document.getElementById("setup-modal");
   if (setup) setup.classList.remove("show");
@@ -11867,13 +12716,15 @@ function closeSettings() {
 }
 
 function resetSavedDataConfirm() {
-  if (!confirm("Reset all saved decks, drafts, art overrides, and settings?")) return;
+  if (!confirm("Reset all saved decks, drafts, art overrides, settings, and Career progress?")) return;
   try {
     localStorage.removeItem(DECK_STORAGE_KEY);
     localStorage.removeItem(DECK_DRAFT_KEY);
     localStorage.removeItem(SETTINGS_KEY);
     localStorage.removeItem(ART_OVERRIDE_KEY);
+    localStorage.removeItem(CAREER_KEY); // PASS 2I
   } catch (_) {}
+  career = null; // PASS 2I: Career progress cleared
   uiSettings = { animSpeed: 1, aiSpeed: 1, hover: true, sound: true, foil: true, settingsV: 2 };
   document.documentElement.dataset.foil = "1";
   aiSpeedIdx = 1;
@@ -12112,6 +12963,7 @@ function boot2D1() {
   syncSettingsUI();
   applySettingsFromUI();
   bindHoloInspector();
+  historySyncHud(); // PASS 2I
   const unlockAudio = () => { if (uiSettings.sound) HaloSFX.ensure(); };
   window.addEventListener("pointerdown", unlockAudio, { passive: true });
   window.addEventListener("keydown", unlockAudio, { passive: true });

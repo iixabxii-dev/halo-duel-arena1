@@ -1710,10 +1710,10 @@
   ]
 };
   const AI_DIFFICULTIES = {
-  Easy:      { name: "Easy",      sub: "Highlight Reel",       startHand: 5, spellCap: 2, setCap: 1, trapSkipRate: 0.40 },
-  Normal:    { name: "Normal",    sub: "Standard Tactical",    startHand: 5, spellCap: 4, setCap: 2, trapSkipRate: 0.00 },
-  Heroic:    { name: "Heroic",    sub: "Sharp Combos",         startHand: 5, spellCap: 6, setCap: 3, trapSkipRate: 0.00 },
-  Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand)",startHand: 6, spellCap: 8, setCap: 4, trapSkipRate: 0.00 }
+  Easy:      { name: "Easy",      sub: "Highlight Reel",                 startHand: 5, spellCap: 2, setCap: 1, trapSkipRate: 0.40, tier: 0, startLp: 8000 },
+  Normal:    { name: "Normal",    sub: "Standard Tactical",              startHand: 5, spellCap: 4, setCap: 2, trapSkipRate: 0.00, tier: 1, startLp: 8000 },
+  Heroic:    { name: "Heroic",    sub: "Sharp Combos + Lethal Lines",    startHand: 5, spellCap: 7, setCap: 3, trapSkipRate: 0.00, tier: 2, startLp: 8000, lethalPlan: true, smartBattle: true, smartSummon: true },
+  Legendary: { name: "Legendary", sub: "Death Awaits (6 Hand • 9000 LP)", startHand: 6, spellCap: 9, setCap: 4, trapSkipRate: 0.00, tier: 3, startLp: 9000, lethalPlan: true, smartBattle: true, smartSummon: true, firstTurnExtraDraw: 1 }
 };
   const DECK_SIZE_PRESETS = {
   60: { label: "Standard (60)", packs: 3, coreKey: "main", coreLen: 30 },
@@ -1731,5 +1731,5 @@
     if (faction !== "Sentinel" && !base.some(p => p.id === "neu_rvb")) base.push(RVB_PACK);
     return base;
   }
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, DECK_SIZE_PRESETS, RVB_PACK, getFactionPackList, extractedFrom: 'index.html', badgeHint: 'v1.5-2H' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, DECK_SIZE_PRESETS, RVB_PACK, getFactionPackList, extractedFrom: 'index.html', badgeHint: 'v1.5-2I' };
 });
