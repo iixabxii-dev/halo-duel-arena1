@@ -1,6 +1,6 @@
 # HALO TCG v1.5 — CONTINUATION HANDOFF DOCUMENT (Pass 1B-2a → Pass 1C-2b)
 
-> **Status (repo):** Feature branch **`cursor/halo-tcg-2d1-ui-iphone-34c1`** is **`v1.5-2D1`** (UI polish + iPhone/PWA), stacked on **`cursor/halo-tcg-2c1-deck-builder-34c1`** / PR #12 (`v1.5-2C2`). Main has **`v1.5-2B1`** via merged PR #10. No ATK/DEF or card/rule changes in 2D1. Do **not** merge unless Abraham asks.
+> **Status (repo):** Feature branch **`cursor/halo-tcg-2d1-ui-iphone-34c1`** is now **`v1.5-2H`** (Pass 2H Foil & Shiny Cards + Laser VFX/SFX, stacked on 2G Tactics & Rank Up, 2F/2E2/2E1 rules fixes, 2D1 UI polish + iPhone/PWA, and 2C1/2C2 deck builder). Uncommitted preview work — do **not** merge unless Abraham asks. Sim tools synced and 1000/matchup @60 matrix recorded in the 2G and 2E2/2F sections below. Main has **`v1.5-2B1`** via merged PR #10.
 
 > **Purpose:** Single source of truth inside the **HALO Yu gi oh** notebook for continuing **Halo TCG v1.5 — Battle City Duel Arena** cleanly in a fresh chat without timeouts, truncation, or placeholder diffs.
 
@@ -64,7 +64,7 @@ To keep the project inside the **HALO Yu gi oh** notebook without crashing:
 
 ### Pass 1B-2a — Individual Noble Team (UNSC Command Pack)
 Replace the generic *Noble Team* card with all **6 individual Noble Team Spartans** inside the UNSC Command Pack (keep Core = 30, every Pack = 10, max 3 copies across all combos):
-* **Carter-A259 (Noble One):** Lv 6, 2350/1900, `Spartan / UNSC` — Other Spartans gain +300 ATK/DEF; 1/turn protects another Spartan from effect destruction.
+* **Carter-A259 (Noble One):** Lv 6, 2350/1900, `Spartan / UNSC` — Other Spartans gain +300 ATK/DEF; 1/turn protects another Spartan from effect destruction. *(Superseded in v1.5-2F: aura is **+200 ATK/DEF**; the effect-destruction cover is **once while face-up** — see 2E2/2F section.)*
 * **Kat-B320 (Noble Two):** Lv 4, 1600/1800, `Spartan / UNSC` — 1/turn Ignition: destroy/negate 1 opponent face-up Equip or Field Spell.
 * **Jun-A266 (Noble Three):** Lv 4, 1800/1200, `Spartan / UNSC` — 1/turn Ignition: deal 400 burn damage; Trap-untargetable during Battle Phase.
 * **Emile-A239 (Noble Four):** Lv 5, 2250/1500, `Spartan / UNSC` — `PIERCING`; if destroyed by battle, destroys the opposing monster that battled him.
@@ -94,7 +94,7 @@ Add into UNSC Faction Packs (keeping exact 10-card packs / 60-card decks; keep *
 
 ### Pass 1C-1b — Remaining Covenant Pack Cards
 Add into Covenant Faction Packs (keeping exact 10-card packs; keep *Shadow of Intent – Purification Beam* held back):
-* **Spells:** *Elite Coffins* (SS Lv ≤ 4 Elite from Deck), *Rite of Promotion* (Tribute Elite to summon +1 or +2 Lv higher Elite from Deck), *Mantle of the Arbiter* (Tribute Elite to summon *The Arbiter* from Hand/Deck/GY), *Fear the Pink Mist*, *Grunt Suicide Charge*, *Jiralhanae Rage* (+800 ATK Brute burst), *Swords of Sanghelios*.
+* **Spells:** *Elite Coffins* (SS Lv ≤ 4 Elite from Deck), *Rite of Promotion* (Tribute Elite to summon +1 or +2 Lv higher Elite from Deck), *Mantle of the Arbiter* (Tribute Elite to summon *The Arbiter* from Hand/Deck/GY), *Fear the Pink Mist*, *Grunt Suicide Charge*, *Jiralhanae Rage* (+800 ATK Brute burst), *Swords of Sanghelios*. *(Superseded in v1.5-2F: Jiralhanae Rage is **+400 ATK, or +800 if you control another face-up Brute**, also unaffected by the opponent's Traps and cannot be destroyed by battle this turn; Pink Mist checks DEF ≤ 1800, Grunt Suicide ATK ≤ 2500 — see 2E2/2F section.)*
 * **Traps:** *Were It So Easy.* and *Needler Supercombine*.
 * **Boot Badge:** `v1.5-1C1B PASS ✓`.
 
@@ -159,15 +159,15 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
   * **Support:** … `cov_elite_ranger`, `neu_active_camo`, `neu_killtacular`, `neu_emp` (Ranger in for Engineer; EMP in for Plasma Overload — Overload remains in Flood packs for 1C-2a).
   * **Weapons / Command / Chaos:** unchanged from 2A7 (Glassing + Delta in Command; EMP + Glassing + Delta in Chaos; Legendary/LASO + 5 Cov Skulls).
 * **Effect / AI (no ATK/DEF):**
-  * Elite Ranger → **Lv4** 2050/1600, `vsFloodBonus`, Ignition pops 1 face-up Continuous (prefer Array); AI same-turn ignition after summon.
+  * Elite Ranger → **Lv4** 2050/1600, `vsFloodBonus`, Ignition pops 1 face-up Continuous (prefer Array); AI same-turn ignition after summon. *(Superseded in v1.5-2F: Lv4 **1650/1300** with **EVASION (1/TURN)** and no summon-turn attack lock — see 2E2/2F section.)*
   * Overcharged EMP → destroys **opponent** face-up Equips only, then 1 opponent Continuous (no self-strip of Wraith/Ghost when answering Array).
   * Cov AI holds Glassing/Overload for face-up Continuous; still allows Glassing orbital GY purge vs Flood; prefers Delta field vs Flood; EMP not fired for own-only Equips.
 
 ### Ranger drawback + Flood vs Sen (`v1.5-2A9`, PR #9 — do not merge yet)
-* **Elite Ranger L4 1900-cap compliance:** keeps Lv4 **2050/1600**, `vsFloodBonus`, Continuous ignition. Drawback: **cannot attack the turn it is Normal Summoned/Set** (jetpack/EVA settle). Ladder note: ATK stays under Spec Ops (2100) / Ultra / Zealot / Honor Guard; summon-turn attack lock further prevents it from outracing Spec Ops/Ultra as an immediate beatstick. Named bosses remain above Honor Guard.
+* **Elite Ranger L4 1900-cap compliance:** keeps Lv4 **2050/1600**, `vsFloodBonus`, Continuous ignition. Drawback: **cannot attack the turn it is Normal Summoned/Set** (jetpack/EVA settle). Ladder note: ATK stays under Spec Ops (2100) / Ultra / Zealot / Honor Guard; summon-turn attack lock further prevents it from outracing Spec Ops/Ultra as an immediate beatstick. Named bosses remain above Honor Guard. *(Superseded in v1.5-2F: the summon-turn lock is removed; Ranger is Lv4 **1650/1300** with **EVASION (1/TURN)** — see 2E2/2F section.)*
 * **Flood vs Sen (was 41.3%):**
   * **Spore Burst:** may destroy 1 face-up Continuous (prefer Array) instead of an ATK≤1800 monster, then SS Infection Token.
-  * **Flood Biomass:** Ignition 1/TURN destroy 1 face-up opponent Continuous (prefer Array).
+  * **Flood Biomass:** Ignition 1/TURN destroy 1 face-up opponent Continuous (prefer Array). *(Superseded in v1.5-2F: Ignition is **once per Duel per player** across all copies; the Flood AI holds it vs a Sentinel Array until counters ≥ 12 — see 2E2/2F section.)*
   * **Infection Swarm pack:** `neu_skull_blackeye` → `neu_emp` (Black Eye remains in Ambush + Cov chaos).
   * Flood AI: EMP/Spore/Overload + Biomass ignition vs Array; prefer Infested High Charity field vs Sentinel; prioritize Spark/Enforcer in battle.
   * Kept: Fragile Biomass / banish-on-leave / Hive-Mind Collapse; Gravemind 3500/3500; no Flood ATK/DEF; no Sentinel nerfs; Index +4 / Maw +1 / Array rules unchanged.
@@ -185,7 +185,7 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
 ### Famine duration + Respawn cores + GY viewer (`v1.5-2B1` — do not merge yet)
 * **Skull: Famine:** Continuous still reduces Draw Phase by 1 (min 0), but now self-destructs during its controller's **3rd Standby** after activation (`famineStandbysLeft` counter on card + log). AI activates at most once per duel (no forever re-set).
 * **Stalemate safeguard:** if neither player draws, declares an attack, nor changes LP for **10 consecutive turns**, duel ends in a **DRAW** with STALEMATE callout.
-* **Respawn general:** exactly **1× `neu_respawn`** in each faction 30-card core (`maxCopies: 1`). Core swaps (lowest-impact core spells): UNSC `unsc_drop`→Respawn; Cov `cov_firebomb`→Respawn; Flood 1×`fld_floodgate`→Respawn; Sen `sen_pulse`→Respawn. Removed from Flood Infestation Legacy pack (seat → 2nd `fld_biomass`). Sentinel Neutral OK (same as Skulls/Bubble/Hardlight); purity stays no UNSC/Covenant splash. AI SS best GY monster by ATK.
+* **Respawn general:** exactly **1× `neu_respawn`** in each faction 30-card core (`maxCopies: 1`). Core swaps (lowest-impact core spells): UNSC `unsc_drop`→Respawn; Cov `cov_firebomb`→Respawn; Flood 1×`fld_floodgate`→Respawn; Sen `sen_pulse`→Respawn. Removed from Flood Infestation Legacy pack (seat → 2nd `fld_biomass`). Sentinel Neutral OK (same as Skulls/Bubble/Hardlight); purity stays no UNSC/Covenant splash. AI SS best GY monster by ATK. *(Superseded in v1.5-2E1: Respawn now allows **up to 3 copies per deck** and the revived monster **can attack that turn**; **Forge Mode** (max 1) was added to each faction core/pack rotation — see 2E1/2E2 sections.)*
 * **GY viewer:** clicking Player/AI GY opens modal (art thumb, name, ATK/DEF or subtype, newest on top, inspect on click); zone count already on pills; mid-turn, no action cost.
 * **1000/matchup vs 2A9 (seed 42):**
 
@@ -200,9 +200,9 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
   Array alt-win **23.9%**, avg fire **T12.7**, earliest **T7**, P1 WR **53.8%**, stalemate DRAW rate **0%** (0/16000). Headless Chrome: **PASS ✓**, empty issues.
 
 ### Red vs Blue + deck sizes + band (`v1.5-2B2` — stacked on #10; do not merge yet)
-* **Red vs Blue Neutral pack** (`neu_rvb`, 10 cards): draftable by **UNSC / Covenant / Flood only** (Sentinel stays 100% Forerunner). Cards: Looks More Like a Puma; Worst Throw Ever; Church's Sniper Rifle (curse); Church – Alpha Ghost; Caboose – Friendly Fire (L4 1900/1000); Tucker's Energy Sword; Sheila (M808V, Vehicle, OPD destroy); Agent Texas (L6 2450/2000, under Chief); Why Are We Here? (Continuous attack lock); Grifball. Alternates held: It's Not Pink…, Grifball Court.
+* **Red vs Blue Neutral pack** (`neu_rvb`, 10 cards): draftable by **UNSC / Covenant / Flood only** (Sentinel stays 100% Forerunner). Cards: Looks More Like a Puma; Worst Throw Ever; Church's Sniper Rifle (curse); Church – Alpha Ghost (now a **Normal Spell** in v1.5-2F: take control of 1 face-up opponent monster until the End Phase, no direct attack, negatable — see 2E2/2F section); Caboose – Friendly Fire (L4 1900/1000); Tucker's Energy Sword; Sheila (M808V, Vehicle, OPD destroy); Agent Texas (L6 2450/2000, under Chief); Why Are We Here? (Continuous attack lock); Grifball. Alternates held: It's Not Pink…, Grifball Court.
 * **Deck size picker:** **60** Standard = 30 main core + **3** packs; **50** Quick = 30 main + **2** packs; **40** Quick = **20** quick core + **2** packs. Keeps ~50/30/20 type ratios intent, max-copies, faction purity, all combos valid. Deck-out still loses. AI uses the same size the player chose. Diagnostics validate all three sizes.
-* **Light non-stat band (vs 2B1 Sen/Flood 43.8 & Cov/Sen 45.7):** Flood Legacy pack `neu_emp`→`neu_armor_lock`; Flood AI holds EMP/biomass until Array counters ≥8 vs Sentinel; Flood Spark snipe softened in sim; Sentinel Lockdown trap priority vs Flood; Cov Truth/Ranger summon bias kept. No ATK/DEF changes.
+* **Light non-stat band (vs 2B1 Sen/Flood 43.8 & Cov/Sen 45.7):** Flood Legacy pack `neu_emp`→`neu_armor_lock`; Flood AI holds EMP/biomass until Array counters ≥8 vs Sentinel (v1.5-2F split: EMP/Spore/Overload keep ≥ 8; Biomass holds until ≥ 12 and is once per Duel); Flood Spark snipe softened in sim; Sentinel Lockdown trap priority vs Flood; Cov Truth/Ranger summon bias kept. No ATK/DEF changes.
 * **1000/matchup @60 (seed 42, RvB in UNSC/Cov/Flood pack rotation):**
 
   | | UNSC | Cov | Flood | Sen |
@@ -222,8 +222,105 @@ Add an optional **Armory & Multiplayer Chaos** Pack (Vehicle-Equip compatible; k
 * **Fix (rules unchanged):** centralized `tryFireHaloArray` / `tryFireAllHaloArrays`; recheck after turn++ and after Standby/draw; Index/Maw/Spark still fire immediately when legal; on-card + HUD `ARRAY n/20` with **LOCK until Turn 7**; mandatory Array victory modal; `drawCard` ignores post-win deck-outs.
 * **Diagnostics:** human+AI tick 19→20 @T7, Index +4 @T7, early-20 hold then fire on first T7 check, destroy/replay resets. Headless Chrome **v1.5-2B3 PASS ✓**. No sim matrix (rules mirrored; no balance change).
 
+### Deck Builder + UI polish (`v1.5-2C1` → `v1.5-2D1`)
+* **2C1:** Deck Builder tab (searchable/filterable pool, live legality 40/50/60 + maxCopies + faction purity, soft ~50/30/20 hint, localStorage save/rename/duplicate/delete, premade seed, base64 export/import); Deck Chest at duel setup (Premade + Custom; AI stays on premade pack decks). Diagnostics: all premades legal + export/import identity.
+* **2C2:** Deck Builder UX redesign: guided My Decks → faction/size wizard → art-grid editor with slim deck list; Deck Chest My Decks/Premade tabs; mobile drawer. Presentation only.
+* **2D1:** UI design system + main menu/settings; clearer duel HUD (phase CTA, playable/target highlights, LP hit flashes, toast log on phone); iPhone layout (safe areas, 44px targets, action sheet, long-press inspect); PWA (`manifest.webmanifest`, icons, service worker). No card/stat/rule changes.
+
+### Rules fixes + Respawn/Forge Mode (`v1.5-2E1`)
+* **One-shot guards:** Honor Guard, Dutch, Sentinel Enforcer (frontal shield) and Hardlight Shield now trigger **once per Duel** (Hardlight: first battle destruction negated, then the shield shatters).
+* **Prophet of Regret** Ignition and **Quick-Play attack-response timing** fixed; *Were It So Easy* / *Fragile Biomass* callouts added.
+* **Respawn** (max 3 copies per deck) Special Summons your own GY monster and it **can attack that turn**.
+* **Forge Mode** (`neu_forge_mode`, Ultra, max 1) added to the core/pack rotation.
+* Diagnostics PASS (empty).
+
+### Forge Mode correction + balance reworks (`v1.5-2E2` + `v1.5-2F`)
+* **Forge Mode (2E2):** takes **ANY card from ANY Graveyard** — monster → Special Summon to your field (ATK, can attack); Spell/Trap → add to your hand (owner = picker). Picker lists the opponent's GY first and tags each card "Opponent GY" / "Your GY". With no free Monster Zone the pool filters to Spells/Traps. AI pick: 1500+ ATK monster first, else Spell (non-Equip first), else Trap, else best monster. Respawn stays own-GY monster only (3 copies, can attack).
+* **2F reworks:**
+  * **Carter-A259:** aura **+200 ATK/DEF** (was +300); effect-destruction cover for other Spartans **once while face-up** (`carterShieldUsed`).
+  * **Noble Six LONE WOLF / Elite Spec Ops ACTIVE CAMO:** **once while face-up on the field** (fresh use if the card leaves and returns). Brute Stalker stays 1/turn (keeps its own per-turn flag).
+  * **Elite Ranger:** Lv4 **1650/1300**, summon-turn attack lock removed, **EVASION (1/TURN)**: when targeted by an attack, negate it (player prompt "Evade / Take the Hit"; AI evades only if it would lose the battle).
+  * **Jiralhanae Rage:** +400 ATK (+800 with another face-up Brute), unaffected by the opponent's Traps this turn, cannot be destroyed by battle this turn.
+  * **Objective: Survive:** UNSC monsters cannot be destroyed by battle during **your opponent's next turn**; per-side slots (`objectiveSurvive[side]`) so both players can hold it at once.
+  * **Church – Alpha Ghost:** now a **Normal Spell** — take control of 1 face-up opponent monster until the End Phase (needs a free Monster Zone); it cannot attack directly this turn; negatable like any Spell.
+  * **Thresholds:** M9 Frag Grenade checks **DEF ≤ 1600**; Grunt Suicide Charge and Needler Supercombine **ATK ≤ 2500**; Fear the Pink Mist **DEF ≤ 1800**.
+  * **Flood Biomass:** Ignition **once per Duel per player across all copies** (`biomassShortUsedSides`); the Flood AI holds it vs a Sentinel Array until counters ≥ 12, while EMP/Spore/Overload keep the ≥ 8 hold.
+  * **Stat tuning:** Grunt Squad 1100/900, Jackal Sniper 1700/1100, Brute Captain 2000/1300, Shipmaster Rtas 2350/2100; Human Combat 1700/1400, Elite Combat 1800/1500, Carrier 1100/1600, Stalker 1750/1300, Rocket Flood 1700/1300.
+  * **AI:** Forge Mode / Respawn only attempted with a legal pick, and the generic spell loop now tries the next spell when one has no legal play (no stall on empty GYs).
+* **Sim tooling synced (2E1/2F):** `tools/halo_card_snapshot.js` re-extracted (`node tools/extract_for_sim.mjs`, badge hint `v1.5-2F`). `tools/halo_sim_engine.js` now mirrors: Carter +200 aura; one-shot guards (Enforcer / Honor Guard / Dutch per Duel, Noble Six LONE WOLF per summon, Hardlight shatter); Elite Ranger EVASION + no summon lock; Jiralhanae Rage (+400/+800, battle guard, Trap-immune vs all opponent Traps — Needler and stall Traps alike — and Noble Six Trap-immune in the Battle Phase); Objective: Survive (per-side, opponent's next turn, battle only); Church – Alpha Ghost as a Normal Spell (steal, no direct attack, End Phase return); Forge Mode (any card, either GY); M9 Frag DEF ≤ 1600; Grunt Suicide Charge; Fear the Pink Mist; Needler attack response (negate attack + 300 burn; destroys the attacker only when ATK ≤ 2500); Flood Biomass Continuous +200 ATK, once-per-Duel ignition + split AI hold.
+* **Sim self-test:** `node tools/sim_selftest.mjs` — **66/66** engine rule checks passed (re-runnable; covers the items above).
+* **1000/matchup @60 (seed 42, 16,000 games):**
+
+  | | UNSC | Cov | Flood | Sen |
+  |---|---:|---:|---:|---:|
+  | **UNSC** | 48.8 | 41.8 | 45.1 | 48.1 |
+  | **Cov** | 57.1 | 52.9 | 53.1 | 46.0 |
+  | **Flood** | 57.7 | 44.6 | 52.4 | 51.6 |
+  | **Sen** | 49.6 | 52.8 | 45.9 | 51.8 |
+
+  2B2 refs: UNSC 49.9/47.4/47.4/48.2 · Cov 53.1/52.7/49.5/46.1 · Flood 54.5/47.9/50.2/50.9 · Sen 50.3/55.7/46.9/51.4. Array alt-win **24.5%**, avg fire **T12.7**, earliest **T7**; P1 WR **53.7%**; avg turns 12.0; deck-out **0%**, stalemate **0%**; T1 brick (either side) **40.1%**; RvB pick 50%, WR with/without pick **51.7% / 48.2%**, when played **52.9%**. Guardrail flags: new `lv4_1900_cap cov_brute Brute Captain 2000` (owner-requested 2F buff, ATK > 1900 at Lv4); older flags unchanged (Red Elite 1950, Honor Guard 2550 1-tribute band, Scarab 3000, Spec Ops 2100 soft, type-ratio warnings). The sim is an approximation, not a line-perfect port (e.g. `cov_firebomb` is still a simplified 500 burn) — confirm in the real arena.
+* **Browser live check (v1.5-2F):** AI turn with empty GYs and `[Forge Mode, Fear the Pink Mist]` in hand ran in **1.3 s** (Fast speed): Pink Mist destroyed the Grunt (+300 burn), Forge Mode then found the Spell in the GY and added it to hand, AI set a Trap, control returned to the player, no error banner. Forge Mode alone with empty GYs: AI turn finished in **0.8 s**, card stayed in hand, no stall. Page diagnostics: **v1.5-2F PASS ✓**, empty issues.
+
+### Tactics & Rank Up (`v1.5-2G`, feedback doc §3)
+* **New cards (12):**
+  * *Spartan-IV Recruit* (UNSC, Lv4 1750/1300, `rankUp: Spartan`) — RANK UP (1/TURN): battle destroy → Tribute it → Special Summon 1 Lv ≤ 6 higher-ATK Spartan from the Deck (cannot attack this turn; AI auto-picks, player gets a picker with Decline).
+  * *Spartan-III Headhunter* (UNSC, Lv5 2150/1700, 1 Tribute, `battleTrigger: backrow`) — battle destroy → destroy 1 face-down card your opponent controls (Set Spell/Trap first; player picks from hidden labels "Face-Down Spell/Trap" / "Face-Down Monster", AI auto-pops).
+  * *Field Commission* (UNSC Normal Spell) — Tribute 1 face-up Spartan → Special Summon 1 Lv ≤ 6 higher-ATK Spartan from the Deck (cannot attack this turn).
+  * *High Ground* (UNSC Normal Trap, attack response) — negate the attack; attacker is changed to Defense Position and gets `positionLocked` (cannot manually switch position; cannot attack since not in ATK).
+  * *ONI Section III* (UNSC Counter Trap) — negates an opponent monster's IGNITION effect (player prompt; AI springs it automatically; `setTurn < state.turn`).
+  * *Elite Field Marshal* (Covenant, Lv6 2500/2000, 1 Tribute, `battleTrigger: discard`) — battle destroy → opponent discards 1 random card from hand.
+  * *Sangheili Bodyguard* (Covenant Normal Trap, attack response) — redirects the attack to another face-up monster you control (needs a 2nd face-up monster; player picks via `_pickBodyguard`, AI picks highest DEF).
+  * *Overshield* (Neutral Normal Trap, attack response) — the targeted defending monster's ATK/DEF are DOUBLED for that battle only (`overshieldTurn === state.turn`, consumed and cleared after damage; `getEffectiveStats` doubles only when `!isAttacking`; shown as a pill).
+  * *Luminary* (Neutral Continuous Spell; also in Sentinel Fortress in place of Lure; no longer in `sen_fortress`) — on activation: reveals all face-down cards until your next turn (`revealFaceDownUntilTurn = turn + 1`; revealed cards show a REVEALED badge, can be hovered/inspected) and the opponent cannot declare attacks while `luminaryTurnsLeft > 0`; countdown starts at 3 and self-destructs on the controller's 3rd Standby (`tickLuminaryStandby` in `startTurn`).
+  * *Breach Charge* (Neutral Normal Spell) — banish 1 opponent Spell/Trap, **face-down allowed** (player picker shows "Face-Down Spell/Trap (hidden)"; AI prefers Array → face-up Continuous → face-down).
+  * *Snowbound* (Neutral Normal Trap, attack response) — halves the attacker's ATK for that battle (temp ATK penalty); the attack still resolves.
+  * *The Pit* (Neutral Normal Trap, attack response) — negates the attack and the attacker's controller discards 1 random card.
+* **RANK UP keyword** (`KEYWORD_RULES`, `rankUp` flag): also added to *Red Elite*, *Elite Ultra*, *Elite Zealot* (tag `Elite`). `rankUpSickTurn` blocks attacking that turn (`canMonsterAttack`).
+* **Packs & premades:** new 10-card packs `unsc_spartan_ops` (UNSC, "RANK") and `cov_elite_ascension` (Covenant, "RANK"); 2 new rank archetype premades ("UNSC — Spartan Ops (Rank Up)", "Covenant — Elite Ascension (Rank Up)") → **14 premades**; setup button **★ Rank Up** (`applyPlayerPreset('rank')`). Diag now allows 6 packs per faction and expects 14 premades.
+* **Backrow & face-down targeting:** Breach Charge / Headhunter work on face-down S/T (hidden labels); Luminary-revealed face-down cards are inspectable.
+* **Equip transfer (`detachEquipsForTribute` / `reattachOrReturnEquips`):** when a monster is Tributed or upgraded (Tribute Summon, Rite of Promotion, Mantle of the Arbiter, Field Commission, RANK UP), its Equips move to the new monster if `canEquipToMonster` allows, else return to the owner's hand.
+* **Rendering/AI:** LUM counter + REVEALED badge + RANK/LOCKED mini pills; AI spell preconditions for Breach Charge / Field Commission / Luminary and situational AI Trap choices (Pit/High Ground vs lethal or multi-attacker, Overshield/Snowbound when the defender would lose, Bodyguard when the defender would lose).
+* **Diagnostics:** 2G unit block (cards/flags/packs/premades, Overshield doubling, Luminary lock + 3-Standby expiry, reveal helper, RANK UP attack lock, attack-response eligibility for the 5 new Traps, Equip transfer/return-to-hand, random discard). Badge `v1.5-2G PASS ✓`.
+* **Sim tooling synced (2G):** `tools/halo_card_snapshot.js` re-extracted (badge `v1.5-2G`, 233 cards). `tools/halo_sim_engine.js` mirrors: effStats Overshield doubling; `battle()` DEF-position / RANK UP sick-turn / Luminary attack lock; `tryBattleTrap(state, db, defSide, atkMon, targetMon)` with Overshield, Snowbound, The Pit, High Ground, Bodyguard (redirect), plus preference entries; `simBattleTriggers` (RANK UP, Headhunter face-down pop, Field Marshal discard; deterministic discard = last card in hand); `tickLuminary` at Standby; AI plays Luminary; Breach Charge (face-down allowed) and Field Commission in `trySimpleSpell`.
+* **Sim self-test:** `node tools/sim_selftest.mjs` — **86/86** checks passed (21 new 2G checks).
+* **1000/matchup @60 (seed 42, 16,000 games):**
+
+  | | UNSC | Cov | Flood | Sen |
+  |---|---:|---:|---:|---:|
+  | **UNSC** | 47.1 | 41.8 | 43.5 | 45.8 |
+  | **Cov** | 58.4 | 51.6 | 54.9 | 44.7 |
+  | **Flood** | 55.7 | 42.5 | 52.3 | 54.0 |
+  | **Sen** | 53.7 | 55.8 | 43.6 | 51.8 |
+
+  (Final 2G.1 run, after the sim Trap-immunity gate.) 2F refs: UNSC 48.8/41.8/45.1/48.1 · Cov 57.1/52.9/53.1/46.0 · Flood 57.7/44.6/52.4/51.6 · Sen 49.6/52.8/45.9/51.8. Array alt-win **24.9%**, avg fire **T12.8**, earliest **T7**; P1 WR **53.6%**; deck-out **0%**, stalemate **0%**; RvB pick 45% (WR with/without pick 50.3% / 48.6%, when played 51.0%). Guardrail flags: 72 total (60→72): +11 type-ratio warnings from the new pack trios, +`1tribute_band cov_elite_marshal` (2500 — same exception class as Honor Guard 2550, kept as the Lv6 Elite boss-payoff). The sim is an approximation (e.g. random discard = last card in hand; AI plays Luminary only in main phase when the opponent has monsters) — confirm in the real arena.
+* **Browser live check (v1.5-2G, Playwright against local `index.html`):** badge `v1.5-2G PASS ✓`, `lastDiagIssues = []`, error banner hidden. Probes passed: Overshield doubling (Brute 2000 crashes into Marines 1650×2=3300 → Brute destroyed, AI −1300, flag cleared, Trap consumed); High Ground (attack negated, attacker DEF + `positionLocked`, `canMonsterAttack` false); Bodyguard (redirect modal → Spartan-IV intercepts, 250 recoil); The Pit (attack negated, AI hand 3→2, 1 in GY); Snowbound (Brute 2000→1000 loses to Spartan-IV 1750, AI −750); Luminary (play from hand → `luminaryTurnsLeft 3`, reveal flag `turn+1`, REVEALED badge in AI S/T row, AI `canMonsterAttack` false while player's stays true; ticks 3→2→1→destroyed→unlock); Breach Charge (hidden face-down picker → banished face-down Glassing); Field Commission (Warthog Equip transferred to promoted Headhunter, cannot attack); RANK UP (modal → Spartan-IV Tributed, Headhunter summoned from Deck, MA5B carried, cannot attack); Headhunter player modal (hidden labels) + AI auto-pop; Field Marshal discard (hand 3→2); ONI Section III (player prompt negates AI Arbiter; AI auto-negates player Chief & Cortana; Array untouched both ways); Tribute Equip transfer + Set-Summon return-to-hand; 14 premades listed and both archetype decks validate (60 cards).
+
+* **2G.1 audit hardening (after independent review of the 2G diff):**
+  * **ONI Section III vs Trap-immune:** `tryNegateMonsterIgnition` now skips monsters where `isUnaffectedByOppTraps` / `isBattleTrapImmune` is true (Master Chief & Cortana, Arbiter & Shipmaster, Jiralhanae Rage, Jun, Noble Six in BP, Tex, temp-immune) — their IGNITION resolves and the Counter Trap stays Set.
+  * **Battle-Trap immunity:** Snowbound, The Pit, High Ground and Sangheili Bodyguard are no longer offered against `isBattleTrapImmune` attackers in `getEligibleAttackResponses` (Overshield stays legal — it only buffs the defending monster). Sim `tryBattleTrap` mirrors the gate (card `trapImmune`, `trapImmuneInBP`, Jun/Tex in BP).
+  * **Snowbound:** now a battle-scoped `snowboundTurn` flag applied in `getEffectiveStats` to the attacker's FINAL battle ATK (includes defender-conditional bonuses such as Beam Rifle vs Lv ≥ 5); it no longer touches `tempAtkMod`, so it does not leak to later attacks of multi-attackers, and is cleared right after damage beside `overshieldTurn`.
+  * **★ Rank Up preset:** hidden for Flood / Sentinel (`buildSetupPickers`) and `applyPlayerPreset('rank')` refuses without touching picks for those factions.
+  * **Equip transfer now covers the Flood upgrade paths too:** `tryProtoGravemindSS` and `A Monument to All Your Sins` (`fld_monument`) detach/re-attach through the same helpers (Tribute Summon, Rite of Promotion, Mantle of the Arbiter, Field Commission, RANK UP already did). Fusion materials and Grunt Suicide Charge costs are still consumed normally (not treated as upgrades).
+  * Known accepted limits: the sim does not model ONI Section III (face-down ONI is inert there) or the Luminary reveal UI; the RANK UP / Field Commission pipeline is still duplicated between the two sites.
+
+### Pass 2H — Foil & Shiny Cards + Laser VFX/SFX (done)
+Feedback doc Phase 2 polish pass. **No card, rule or balance changes** — 2G stays intact.
+
+* **Foil tiers (`getCardRarity(d)`):** `boss` = named leaders/bosses (`BOSS_CARD_IDS`: Master Chief, Chief & Cortana, Arbiter, Arbiter RTAS, Scarab, Tartarus, Truth, Regret, Mercy, Gravemind, Proto-Gravemind Keyes, Juggernaut, Guilty Spark 343); `unique` = one-copy cards (`maxCopies === 1`, e.g. Forge Mode) + Halo Array (`UNIQUE_CARD_IDS`); `rare` = Lv 6+ non-token monsters, `subType === "Fusion"`, `rankUp` cards, Vehicle Equips; else `common`. Labels: `RARITY_LABEL` (BOSS / ULTRA RARE / RARE).
+* **Foil look:** `renderCardHTML` adds `foil foil-<rarity>` on card roots (animated sheen + glowing border via `.card.foil::after`, `@keyframes foilSweep`). Hover reader art gets `hp-foil foil-<rarity>` + rarity tag pill. Inspector `#insp-art-box` gets `foil-<rarity> foil-show`, `#insp-foil-glare` overlay and pointer-driven 3D tilt (`bindHoloInspector`, CSS vars `--tilt-x/--tilt-y/--glare-x/--glare-y`, `resetHoloTilt()`). `html[data-foil="0"]` (Settings → Foil & shiny cards OFF) hides sheen/glare/tilt.
+* **Web Audio SFX (`HaloSFX`, `SFX_RECIPES`):** synthesized oscillators/noise only (no files), master gain 0.22, lazy `AudioContext` on first play/pointerdown, silently no-ops when `uiSettings.sound` is false. Recipes: click, set, summon, trap, negate, counter, tick, hit, laser, laserBig, boss, fusion, destroy, banish, heal, win, lose. Hooks: `pushActionCallout` (`CALLOUT_SFX` tag overrides + `CALLOUT_TONE_SFX`), `dealDamage` → hit, `endGame` → win/lose, attack lasers, counter ticks, boss entrance.
+* **Canvas VFX (`HaloVFX`):** `#vfx-canvas` (z 172, pointer-events none) with rAF loop; `beam()` (glow + core + bend + impact ring + sparks), `pulse()` (rings + cross + sparks), `banner()` (`#vfx-banner` title/sub, 1.5 s in/out). `HaloVFX.enabled()` = not Reduced Motion and `animSpeed !== 0`.
+* **Laser hooks:** `getAttackLaserSpec(attacker, side)` = equipped weapon spec from `ATTACK_LASER_EQUIPS` first (Spartan Laser, Fuel Rod, Beam Rifle, Energy Sword, Tucker's Sword, Sniper, SPNKR, Sentinel Beam, Plasma Rifle, Brute Shot, Gravity Hammer, Wraith, Scorpion, Ghost, Banshee, Falcon, Warthog, Elephant, Sheila) → boss (big, `laserBig`) → unique → rare; common unequipped monsters fire nothing. `fireAttackLaserFx` is called inside `declareAttack → resolveDamage` for direct attacks (card → opponent LP box) and monster battles (attacker card → defender card). `fireIgnitionFx` beams monster → opponent LP box on IGNITION (boss adds banner + `laserBig`). Spartan Laser on-equip cut fires a big red beam; `tryFireHaloArray` fires a big cyan beam + `HALO ARRAY FIRED` banner + `laserBig`.
+* **Counters & boss entrances:** `advanceHaloArray` / `tickFamineStandby` / `tickLuminaryStandby` call `pulseCounterEl()` (`.card.counter-pulse`) + counter/tick SFX. `announceNewFieldCards()` (end of `renderAll`, uid-diff per `matchId` via `_bossSeen`) shows the banner + `pulseEl` + boss/fusion SFX when a face-up boss or unique card appears on either field.
+* **Settings:** `uiSettings` defaults `{animSpeed:1, aiSpeed:0, hover:true, sound:true, foil:true, settingsV:2}`; `loadUiSettings` migrates pre-v2 saved settings to sound/foil ON; `syncSettingsUI` / `applySettingsFromUI` / `resetSavedDataConfirm` handle `#set-sound` and `#set-foil` (both enabled, checked); `boot2D1` runs `bindHoloInspector()` and installs a one-time pointerdown unlock for `HaloSFX.ensure()`.
+* **Diagnostics:** 2H block in `runSelfCheck` (rarity tiers, foil classes in `renderCardHTML`, laser spec resolution incl. Equip override, SFX recipe table, silent no-op when sound off, VFX DOM/API, settings toggles/defaults, 2G guardrails: boss stats + 14 premades). Badge `v1.5-2H PASS ✓`. 2G diagnostics unchanged.
+
+* **Browser live check (v1.5-2H, Playwright against local `index.html`):** badge `v1.5-2H PASS ✓`, `lastDiagIssues = []`, error banner hidden. Probes passed: foil classes on board/hand cards (`foil-boss`, `foil-rare`, `foil-unique`; none on common), hover reader `hp-foil` art + rarity pill, inspector `foil-<rarity> foil-show` + rarity meta, pointer tilt (`holo-tilted`, `matrix3d(...)`, glare vars, reset on leave), SFX `play` true/false by sound toggle (AudioContext running), VFX beam/pulse/banner draw (canvas pixels lit), counter pulse add/clear on `advanceHaloArray`, live `declareAttack` (boss direct 8000→5200, canvas lit; Grunt destroyed; plain Marine → only `hit`; sword-equipped Marine → `laser` + `hit`), Wraith mortar ignition (300 burn, `laserBig` +`hit`, beam), Sheila ignition (target destroyed, `laserBig` + `destroy`, beam), 2G Overshield live regression (Brute destroyed vs overshielded Marines, AI −1300, flag cleared), `animSpeed=0` disables VFX, settings migration v1→v2 + v2 OFF persists, foil OFF hides sheen/glare/tilt/shadows and rarity pills, face-down boss silent until flipped, face-up unique Array cue, Forge Mode AI activation unique banner, live AI turn smoke (`endTurn('player')`) with no page errors or stray modals.
+* **2H.1 audit hardening (after independent review of the 2H diff):** `_diagQuiet` flag set by `runSelfCheck` makes `HaloSFX.play`, `HaloVFX` (`enabled/beam/pulse/banner`), `pulseCounterEl` and `announceNewFieldCards` no-ops during diagnostics (no boot banner flash, no queued sounds); AudioContext is only created/resumed from a real gesture (`applySettingsFromUI(true)` on the sound checkbox, `pointerdown`/`keydown` unlock), `resume().catch()` guarded, `play()` returns false unless the context is running; Wraith mortar and Sheila now fire equip-ignition beams (`activateEquipIgnition`) and weapon-equipped Drones fire on a swarm flyover; duplicate SFX removed (`ARRAY` callout owns the counter sound; `DIRECT ATTACK`/`IGNITION` callouts no longer add a second sound); `fireAttackLaserFx` plays its SFX before the DOM-rect check; foil OFF also clears hover/inspector glow and rarity pills.
+* Known accepted limits: the laser rule is "Equip or boss/unique/rare", so a plain low-level monster with a built-in attack effect (not Equip-driven) fires no beam; the 2G sim matrix is not re-run (no card or rule changed in 2H).
+
 ### Phase 2 polish (optional, later)
-1. Layer back Web Audio Tactical SFX, 3D Holographic Foil Inspector, Fullscreen Canvas Combat VFX, IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play one micro-pass at a time.
+1. Remaining Phase 2 polish items: IndexedDB Art Studio + Local Folder Picker, and 9-Up 63×88mm Print-and-Play (Web Audio Tactical SFX, 3D Holographic Foil Inspector and Fullscreen Canvas Combat VFX are done in Pass 2H).
 
 ---
 

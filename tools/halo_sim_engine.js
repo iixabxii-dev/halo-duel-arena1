@@ -257,7 +257,13 @@
       id, uid, owner, faceDown: false, pos: "ATK",
       attacksThisTurn: 0, summonTurn: 0,
       permAtkMod: 0, permDefMod: 0, tempAtkMod: 0, tempDefMod: 0,
-      battleProtectUsedTurn: -1, floodInfested: false,
+      floodInfested: false,
+      // v1.5-2E1/2F state: per-Duel guards (enforcerShieldUsed, battleProtectDuelUsed), per-summon (loneWolfUsed),
+      // per-turn (rangerEvadeUsedTurn, tempBattleProtectTurn, tempTrapImmuneTurn, churchNoDirectTurn, churchControlledTurn)
+      loneWolfUsed: false, enforcerShieldUsed: false, battleProtectDuelUsed: false, rangerEvadeUsedTurn: -1,
+      tempBattleProtectTurn: -1, tempTrapImmuneTurn: -1, churchNoDirectTurn: -1, churchControlledTurn: -1,
+      // v1.5-2G state: RANK UP / battle-trigger disruptions / Overshield doubling / High Ground position lock
+      rankUpUsedTurn: -1, rankUpSickTurn: -1, battleTriggerUsedTurn: -1, overshieldTurn: -1, positionLocked: false,
       equipTargetUid: null
     };
   }
@@ -276,6 +282,8 @@
       field: null, fieldOwner: null, deckSize,
       sheilaUsedThisDuel: false, noAttacksUntilEndPhaseOf: null,
       stalemateIdleTurns: 0, _activityThisTurn: false,
+      biomassShortUsedSides: { player: false, ai: false },
+      objectiveSurvive: { player: -1, ai: -1 },
       log: opts.recordLog ? [] : null,
       telemetry: {
         played: {}, banished: 0, destroyed: 0, tokensSpawned: 0, infestations: 0,
@@ -387,11 +395,24 @@
     const m = state[side].monsters[idx];
     if (!m) return;
     const d = defOf(db, m);
-    // Enforcer / lone wolf style once-per-turn battle protect
-    if (opts && opts.byBattle && (d.enforcerShield || d.loneWolf) && m.battleProtectUsedTurn !== state.turn) {
-      m.battleProtectUsedTurn = state.turn;
-      log(state, `${d.name} battle protect`);
-      return;
+    if (opts && opts.byBattle) {
+      // 2E1: one-shot per-Duel guards — Enforcer frontal shield, Honor Guard, Dutch
+      if (d.enforcerShield && !m.enforcerShieldUsed) { m.enforcerShieldUsed = true; log(state, `${d.name} frontal shield`); return; }
+      if ((d.id === "cov_honorguard" || d.id === "unsc_dutch") && !m.battleProtectDuelUsed) { m.battleProtectDuelUsed = true; log(state, `${d.name} once-per-Duel battle guard`); return; }
+      // 2F: Noble Six LONE WOLF — once while face-up on the field
+      if (d.loneWolf && !m.loneWolfUsed) { m.loneWolfUsed = true; log(state, `${d.name} LONE WOLF`); return; }
+      // 2F: Jiralhanae Rage — cannot be destroyed by battle this turn
+      if (m.tempBattleProtectTurn === state.turn) { log(state, `${d.name} Jiralhanae Rage guard`); return; }
+      // 2F: Objective: Survive — UNSC monsters cannot be destroyed by battle on the opponent's next turn
+      if (state.objectiveSurvive && state.objectiveSurvive[side] === state.turn && hasTag(db, m, "UNSC")) { log(state, `${d.name} Objective: Survive`); return; }
+      // 2E1: Forerunner Hardlight Shield — the first battle destruction is negated, then the shield shatters
+      const shield = equipsFor(state, side, m.uid).find(e => e.st.id === "neu_hardlight");
+      if (shield) {
+        state[shield.side].st[shield.idx] = null;
+        state[shield.side].gy.push(shield.st);
+        log(state, `${d.name} Hardlight Shield shattered`);
+        return;
+      }
     }
     // strip equips
     for (let i = 0; i < 5; i++) {
@@ -402,6 +423,9 @@
       }
     }
     state[side].monsters[idx] = null;
+    // Leaving the field clears per-summon / temporary state (per-Duel guards stay spent)
+    m.tempAtkMod = 0; m.tempDefMod = 0; m.loneWolfUsed = false; m.rangerEvadeUsedTurn = -1;
+    m.tempBattleProtectTurn = -1; m.tempTrapImmuneTurn = -1; m.churchNoDirectTurn = -1; m.churchControlledTurn = -1; m.attacksThisTurn = 0;
     if (opts && opts.banish) {
       state[side].banished = state[side].banished || [];
       state[side].banished.push(m);
@@ -435,6 +459,91 @@
     }
   }
 
+  /** v1.5-2G: Luminary — controller's 3rd Standby destroys it (turnsLeft starts at 3 on play). */
+  function tickLuminary(state, controllerSide) {
+    if (!state || state.gameOver) return;
+    for (let i = 0; i < 5; i++) {
+      const st = state[controllerSide].st[i];
+      if (!st || st.faceDown || st.id !== "neu_luminary") continue;
+      const left = typeof st.luminaryTurnsLeft === "number" ? st.luminaryTurnsLeft : 3;
+      st.luminaryTurnsLeft = left - 1;
+      if (st.luminaryTurnsLeft <= 0) {
+        state[controllerSide].st[i] = null;
+        state[controllerSide].gy.push(st);
+        log(state, "Luminary faded");
+      }
+    }
+  }
+
+  /** v1.5-2G: deterministic discard (removes the last card in hand). */
+  function simDiscard(state, side, n) {
+    let d = 0;
+    for (let k = 0; k < (n || 1); k++) {
+      if (!state[side].hand.length) break;
+      const c = state[side].hand.pop();
+      state[side].gy.push(c);
+      d++;
+    }
+    return d;
+  }
+
+  /** v1.5-2G: RANK UP + battle-trigger disruptions (Headhunter face-down pop, Field Marshal discard) after a battle kill. */
+  function simBattleTriggers(state, db, side, atkMon) {
+    const enh = opp(side);
+    const d = defOf(db, atkMon);
+    if (d.rankUp && atkMon.rankUpUsedTurn !== state.turn) {
+      const myAtk = d.atk || 0;
+      const pool = state[side].deck.filter(c => defOf(db, c).cardType === "Monster" && hasTag(db, c, d.rankUp.tag) && (defOf(db, c).level || 0) <= 6 && (defOf(db, c).atk || 0) > myAtk && !defOf(db, c).isToken)
+        .sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+      const aIdx = state[side].monsters.findIndex(m => m && m.uid === atkMon.uid);
+      if (pool.length && aIdx >= 0) {
+        const picked = pool[0];
+        const di = state[side].deck.findIndex(c => c.uid === picked.uid);
+        const carry = [];
+        for (let i = 0; i < 5; i++) {
+          const st = state[side].st[i];
+          if (st && st.equipTargetUid === atkMon.uid) { st.equipTargetUid = null; carry.push(st); }
+        }
+        state[side].deck.splice(di, 1);
+        destroyMon(state, side, aIdx, db, {});
+        picked.owner = side; picked.pos = "ATK"; picked.faceDown = false; picked.summonTurn = state.turn; picked.rankUpSickTurn = state.turn; picked.attacksThisTurn = 0;
+        state[side].monsters[aIdx] = picked;
+        for (const eq of carry) {
+          const ed = defOf(db, eq);
+          const take = ed.cardType === "Spell" && ed.subType === "Equip" && !(ed.equipToOpponent || ed.curseEquip) && canEquip(state, db, side, eq, picked);
+          if (take) eq.equipTargetUid = picked.uid; else state[side].hand.push(eq);
+        }
+        state.telemetry.played[d.id] = (state.telemetry.played[d.id] || 0) + 1;
+        log(state, `${side} RANK UP ${d.name} → ${defOf(db, picked).name}`);
+        state._activityThisTurn = true;
+        return; // climber was tributed; its own battle triggers do not fire
+      }
+    }
+    if (d.battleTrigger === "backrow" && atkMon.battleTriggerUsedTurn !== state.turn) {
+      const si = state[enh].st.findIndex(st => st && st.faceDown);
+      const mi = state[enh].monsters.findIndex(m => m && m.faceDown);
+      if (si >= 0) {
+        const gone = state[enh].st[si];
+        state[enh].st[si] = null; gone.faceDown = false; state[enh].gy.push(gone);
+        atkMon.battleTriggerUsedTurn = state.turn;
+        state.telemetry.played[d.id] = (state.telemetry.played[d.id] || 0) + 1;
+        log(state, `${side} Headhunter pops a face-down S/T`);
+      } else if (mi >= 0) {
+        destroyMon(state, enh, mi, db, {});
+        atkMon.battleTriggerUsedTurn = state.turn;
+        state.telemetry.played[d.id] = (state.telemetry.played[d.id] || 0) + 1;
+        log(state, `${side} Headhunter pops a face-down monster`);
+      }
+    } else if (d.battleTrigger === "discard" && atkMon.battleTriggerUsedTurn !== state.turn) {
+      atkMon.battleTriggerUsedTurn = state.turn;
+      const n = simDiscard(state, enh, 1);
+      if (n) {
+        state.telemetry.played[d.id] = (state.telemetry.played[d.id] || 0) + 1;
+        log(state, `${side} Field Marshal forces a random discard`);
+      }
+    }
+  }
+
   function equipsFor(state, side, uid) {
     const out = [];
     for (const s of ["player", "ai"]) {
@@ -452,7 +561,8 @@
     let piercing = !!d.piercing;
     const eqs = equipsFor(state, side, mon.uid);
     // simplified auras
-    if (hasTag(db, mon, "Spartan") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "unsc_carter")) { atk += 300; def += 300; }
+    if (hasTag(db, mon, "Spartan") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "unsc_carter")) { atk += 200; def += 200; } // v1.5-2F: Carter aura +200
+    if (hasTag(db, mon, "Flood") && state[side].st.some(st => st && !st.faceDown && st.id === "fld_biomass")) atk += 200; // Flood Biomass Continuous: face-up Flood +200 ATK
     if (hasTag(db, mon, "Elite") && mons(state, side).some(m => m.uid !== mon.uid && m.id === "cov_honorguard")) atk += 300;
     if (d.id === "sen_enforcer" && state.field) def += 400;
     if (equipsFor(state, side, mon.uid).some(e => e.st.id === "sen_lure")) def += 300;
@@ -495,6 +605,8 @@
     if (isAttacking && oppMon && hasTag(db, oppMon, "Flood") && d.banishesFloodByBattle) {
       // flag consumed in battle()
     }
+    // v1.5-2G: Overshield doubles ATK/DEF only while this monster is being attacked
+    if (mon.overshieldTurn === state.turn && !isAttacking) { atk *= 2; def *= 2; }
     return { atk, def, piercing };
   }
 
@@ -562,6 +674,7 @@
     c.faceDown = false;
     c.summonTurn = state.turn;
     c.attacksThisTurn = 0;
+    c.loneWolfUsed = false; c.churchControlledTurn = -1; c.churchNoDirectTurn = -1; // fresh summon
     state[side].monsters[slot] = c;
     state[side].normalSummonUsed = true;
     state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
@@ -762,8 +875,63 @@
       }
       did = true;
     }
-    if (["cov_firebomb", "unsc_frag"].includes(d.id)) {
+    if (d.id === "cov_firebomb") {
       deal(state, opp(side), 500, d.id);
+      did = true;
+    }
+    if (d.id === "unsc_frag") {
+      // 2F: M9 Frag Grenade — destroy 1 face-up opponent monster with DEF <= 1600 (effective DEF)
+      const fragT = mons(state, opp(side)).filter(m => effStats(state, db, m, opp(side), false, null).def <= 1600)
+        .sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+      if (fragT.length) {
+        const idx = state[opp(side)].monsters.findIndex(m => m && m.uid === fragT[0].uid);
+        if (idx >= 0) { destroyMon(state, opp(side), idx, db, {}); did = true; }
+      }
+    }
+    // —— v1.5-2F reworked spells ——
+    if (d.id === "cov_grunt_suicide") {
+      // Tribute 1 face-up Grunt; destroy 1 face-up opponent monster with ATK <= 2500, then 400 BURN
+      const grunts = mons(state, side).filter(m => hasTag(db, m, "Grunt"));
+      const targets = mons(state, opp(side)).filter(m => effStats(state, db, m, opp(side), false, null).atk <= 2500)
+        .sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+      if (grunts.length && targets.length) {
+        const weakest = grunts.slice().sort((a, b) => (defOf(db, a).atk || 0) - (defOf(db, b).atk || 0))[0];
+        const gi = state[side].monsters.findIndex(m => m && m.uid === weakest.uid);
+        const ti = state[opp(side)].monsters.findIndex(m => m && m.uid === targets[0].uid);
+        if (gi >= 0 && ti >= 0) {
+          destroyMon(state, side, gi, db, {});
+          destroyMon(state, opp(side), ti, db, {});
+          deal(state, opp(side), 400, "grunt_suicide");
+          did = true;
+        }
+      }
+    }
+    if (d.id === "cov_pink_mist") {
+      // Destroy 1 face-up opponent monster with DEF <= 1800, then 300 BURN
+      const targets = mons(state, opp(side)).filter(m => effStats(state, db, m, opp(side), false, null).def <= 1800)
+        .sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+      if (targets.length) {
+        const ti = state[opp(side)].monsters.findIndex(m => m && m.uid === targets[0].uid);
+        if (ti >= 0) { destroyMon(state, opp(side), ti, db, {}); deal(state, opp(side), 300, "pink_mist"); did = true; }
+      }
+    }
+    if (d.id === "cov_jiralhanae_rage") {
+      // +400 ATK to a Brute (+800 with another face-up Brute), Trap-immune + battle guard this turn
+      const brutes = mons(state, side).filter(m => hasTag(db, m, "Brute"));
+      if (brutes.length) {
+        const target = brutes.slice().sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0))[0];
+        const other = brutes.some(m => m.uid !== target.uid);
+        target.tempAtkMod += other ? 800 : 400;
+        target.tempTrapImmuneTurn = state.turn;
+        target.tempBattleProtectTurn = state.turn;
+        did = true;
+      }
+    }
+    if (d.id === "unsc_objective_survive") {
+      // UNSC monsters cannot be destroyed by battle during your opponent's next turn; draw 1 if you control a Spartan
+      state.objectiveSurvive = state.objectiveSurvive || { player: -1, ai: -1 };
+      state.objectiveSurvive[side] = state.turn + 1; // played on your own turn -> protects the opponent's next turn
+      if (mons(state, side).some(m => hasTag(db, m, "Spartan"))) draw(state, side, 1, db);
       did = true;
     }
     if (d.id === "unsc_boom_headshot") {
@@ -815,6 +983,112 @@
       state[side].monsters[slot] = sp;
       state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
       log(state, `${side} respawn ${defOf(db, sp).name}`);
+      return true;
+    }
+    // 2F: Church – Alpha Ghost (Normal Spell): take control of 1 face-up opponent monster until the End Phase; it cannot attack directly this turn
+    if (d.id === "neu_rvb_church") {
+      const slot = emptySlot(state[side].monsters);
+      if (slot === -1) return false;
+      const oppMon = mons(state, opp(side)).filter(m => !defOf(db, m).untargetableByEffects)
+        .sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0))[0];
+      if (!oppMon) return false;
+      const oi = state[opp(side)].monsters.findIndex(m => m && m.uid === oppMon.uid);
+      if (oi < 0) return false;
+      state[side].hand.splice(handIdx, 1);
+      state[side].gy.push(c);
+      state[opp(side)].monsters[oi] = null;
+      oppMon.churchControlledTurn = state.turn;
+      oppMon.churchNoDirectTurn = state.turn;
+      oppMon.attacksThisTurn = 0;
+      state[side].monsters[slot] = oppMon;
+      state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+      log(state, `${side} Church – Alpha Ghost takes ${defOf(db, oppMon).name} until End Phase`);
+      return true;
+    }
+    // v1.5-2G: Breach Charge — banish 1 opponent S/T (face-down allowed)
+    if (d.id === "neu_breach_charge") {
+      const stSlots = state[opp(side)].st;
+      let si = stSlots.findIndex(st => st && st.id === "sen_array");
+      if (si < 0) si = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
+      if (si < 0) si = stSlots.findIndex(Boolean);
+      if (si < 0) return false;
+      const gone = stSlots[si];
+      stSlots[si] = null; gone.faceDown = false;
+      state[opp(side)].banished.push(gone);
+      state[side].hand.splice(handIdx, 1);
+      state[side].gy.push(c);
+      state.telemetry.played[d.id] = (state.telemetry.played[d.id] || 0) + 1;
+      log(state, `${side} Breach Charge banishes ${gone.id}`);
+      return true;
+    }
+    // v1.5-2G: Field Commission — Tribute 1 Spartan → higher-ATK Lv≤6 Spartan from Deck (no attack this turn)
+    if (d.id === "unsc_field_commission") {
+      const spartans = mons(state, side).filter(m => !m.faceDown && hasTag(db, m, "Spartan"))
+        .sort((a, b) => (defOf(db, a).atk || 0) - (defOf(db, b).atk || 0));
+      for (const trib of spartans) {
+        const pool = state[side].deck.filter(x => defOf(db, x).cardType === "Monster" && hasTag(db, x, "Spartan") && (defOf(db, x).level || 0) <= 6 && (defOf(db, x).atk || 0) > (defOf(db, trib).atk || 0))
+          .sort((a, b) => (defOf(db, b).atk || 0) - (defOf(db, a).atk || 0));
+        if (!pool.length) continue;
+        const ti = state[side].monsters.findIndex(m => m && m.uid === trib.uid);
+        if (ti < 0) continue;
+        const picked = pool[0];
+        const di = state[side].deck.findIndex(x => x.uid === picked.uid);
+        const carry = [];
+        for (let i = 0; i < 5; i++) {
+          const st = state[side].st[i];
+          if (st && st.equipTargetUid === trib.uid) { st.equipTargetUid = null; carry.push(st); }
+        }
+        state[side].hand.splice(handIdx, 1);
+        state[side].gy.push(c);
+        state[side].deck.splice(di, 1);
+        destroyMon(state, side, ti, db, {});
+        picked.owner = side; picked.pos = "ATK"; picked.faceDown = false; picked.summonTurn = state.turn; picked.rankUpSickTurn = state.turn; picked.attacksThisTurn = 0;
+        state[side].monsters[ti] = picked;
+        for (const eq of carry) {
+          const ed = defOf(db, eq);
+          const take = ed.cardType === "Spell" && ed.subType === "Equip" && !(ed.equipToOpponent || ed.curseEquip) && canEquip(state, db, side, eq, picked);
+          if (take) eq.equipTargetUid = picked.uid; else state[side].hand.push(eq);
+        }
+        state.telemetry.played[d.id] = (state.telemetry.played[d.id] || 0) + 1;
+        log(state, `${side} Field Commission → ${defOf(db, picked).name}`);
+        return true;
+      }
+      return false;
+    }
+    // 2E2: Forge Mode (Ultra, max 1) — any card from either GY: 1500+ ATK monster first, else Spell, else Trap, else best monster
+    if (d.id === "neu_forge_mode") {
+      const all = [
+        ...state[opp(side)].gy.map(x => ({ c: x, from: opp(side) })),
+        ...state[side].gy.map(x => ({ c: x, from: side }))
+      ];
+      const slot = emptySlot(state[side].monsters);
+      const mPool = all.filter(x => defOf(db, x.c).cardType === "Monster" && !defOf(db, x.c).isToken)
+        .sort((a, b) => (defOf(db, b.c).atk || 0) - (defOf(db, a.c).atk || 0));
+      const sPool = all.filter(x => defOf(db, x.c).cardType === "Spell")
+        .sort((a, b) => (defOf(db, a.c).subType === "Equip" ? 1 : 0) - (defOf(db, b.c).subType === "Equip" ? 1 : 0));
+      const tPool = all.filter(x => defOf(db, x.c).cardType === "Trap");
+      let pick = null;
+      if (slot !== -1 && mPool.length && (defOf(db, mPool[0].c).atk || 0) >= 1500) pick = mPool[0];
+      else if (sPool.length) pick = sPool[0];
+      else if (tPool.length) pick = tPool[0];
+      else if (slot !== -1 && mPool.length) pick = mPool[0];
+      if (!pick) return false;
+      const fromGy = state[pick.from].gy;
+      const gi = fromGy.findIndex(x => x.uid === pick.c.uid);
+      if (gi < 0) return false;
+      state[side].hand.splice(handIdx, 1);
+      fromGy.splice(gi, 1);
+      state[side].gy.push(c);
+      const taken = pick.c;
+      if (defOf(db, taken).cardType === "Monster") {
+        taken.pos = "ATK"; taken.faceDown = false; taken.summonTurn = state.turn; taken.attacksThisTurn = 0;
+        taken.loneWolfUsed = false; taken.churchControlledTurn = -1; taken.churchNoDirectTurn = -1;
+        state[side].monsters[slot] = taken;
+      } else {
+        state[side].hand.push(taken);
+      }
+      state.telemetry.played[c.id] = (state.telemetry.played[c.id] || 0) + 1;
+      log(state, `${side} Forge Mode takes ${defOf(db, taken).name} from ${pick.from === side ? "own" : "opponent"} GY`);
       return true;
     }
     // Archive Array accelerators
@@ -915,16 +1189,69 @@
   }
 
   /** Resolve known battle-stall traps only (do not consume unrelated face-downs). */
-  function tryBattleTrap(state, db, defSide, atkMon) {
-    const out = { endBp: false, destroyedAtk: false, atkMul: 1 };
+  function tryBattleTrap(state, db, defSide, atkMon, targetMon) {
+    const out = { endBp: false, destroyedAtk: false, negated: false, atkMul: 1 };
     const slots = state[defSide].st;
+    // 2F/2G: Trap-immune attackers (Jiralhanae Rage, Noble Six in BP, card-level trapImmune like Chief & Cortana / Arbiter & Shipmaster, Jun / Tex in BP) are unaffected by opponent battle Traps — mirrors isUnaffectedByOppTraps + isBattleTrapImmune gates
+    const atkDefGate = defOf(db, atkMon);
+    const bpTrapImmune = state.phase === "BP" && (atkDefGate.trapImmuneInBP || atkMon.id === "neu_rvb_tex" || atkMon.id === "unsc_jun");
+    if (atkMon.tempTrapImmuneTurn === state.turn || (state.phase === "BP" && atkMon.id === "unsc_noble_six") || atkDefGate.trapImmune || bpTrapImmune) return out;
+    // v1.5-2G: Overshield / Snowbound — stat-swing traps (Overshield targets the defending monster; only matters while attacked)
+    if (targetMon && !targetMon.faceDown) {
+      const atkSide0 = opp(defSide);
+      const a0 = effStats(state, db, atkMon, atkSide0, true, targetMon).atk;
+      const b0 = effStats(state, db, targetMon, defSide, false, atkMon);
+      const tPos0 = targetMon.pos || "ATK";
+      const tVal0 = tPos0 === "ATK" ? b0.atk : b0.def;
+      const wouldLose = tPos0 === "ATK" ? a0 >= tVal0 : a0 > tVal0;
+      const oi = slots.findIndex(st => st && st.faceDown && st.id === "neu_overshield" && (st.setTurn == null || st.setTurn < state.turn));
+      if (oi >= 0 && wouldLose && (tPos0 === "ATK" ? a0 < tVal0 * 2 : a0 <= tVal0 * 2)) {
+        const st = slots[oi];
+        slots[oi] = null; st.faceDown = false; state[defSide].gy.push(st);
+        state.telemetry.played.neu_overshield = (state.telemetry.played.neu_overshield || 0) + 1;
+        targetMon.overshieldTurn = state.turn;
+        log(state, `${defSide} Overshield doubles ${targetMon.id}`);
+        return out;
+      }
+      const si = slots.findIndex(st => st && st.faceDown && st.id === "neu_snowbound" && (st.setTurn == null || st.setTurn < state.turn));
+      if (si >= 0 && tPos0 === "ATK" && a0 >= tVal0 && Math.floor(a0 / 2) < tVal0) {
+        const st = slots[si];
+        slots[si] = null; st.faceDown = false; state[defSide].gy.push(st);
+        state.telemetry.played.neu_snowbound = (state.telemetry.played.neu_snowbound || 0) + 1;
+        out.atkMul = 0.5;
+        log(state, `${defSide} Snowbound halves ${atkMon.id}`);
+        return out;
+      }
+    }
+    // 2E1/2F: Needler Supercombine — attack response: negate the attack + 300 BURN; destroy the attacker only if its ATK <= 2500
+    {
+      const atkSide = opp(defSide);
+      const ni = slots.findIndex(st => st && st.faceDown && st.id === "cov_needler" && (st.setTurn == null || st.setTurn < state.turn));
+      if (ni >= 0) {
+        const st = slots[ni];
+        slots[ni] = null;
+        st.faceDown = false;
+        state[defSide].gy.push(st);
+        state.telemetry.played[st.id] = (state.telemetry.played[st.id] || 0) + 1;
+        if (effStats(state, db, atkMon, atkSide, false, null).atk <= 2500) {
+          const aIdx = state[atkSide].monsters.findIndex(m => m && m.uid === atkMon.uid);
+          if (aIdx >= 0) destroyMon(state, atkSide, aIdx, db, {});
+        }
+        deal(state, atkSide, 300, "cov_needler");
+        log(state, `${defSide} trap cov_needler`);
+        out.negated = true; // attack negated (attacker survives when ATK > 2500)
+        return out;
+      }
+    }
     const vsFloodAtk = hasTag(db, atkMon, "Flood") || factionOf(state, opp(defSide)) === "Flood";
     // v1.5-2B2: Why Are We Here? Continuous attack lock; Lockdown jumps ahead vs Flood
+    // v1.5-2G: The Pit / High Ground / Sangheili Bodyguard added as utility attack responses
     const preference = vsFloodAtk
-      ? ["neu_rvb_why_here", "sen_lockdown", "sen_valhalla", "neu_bubble", "sen_sandtrap", "sen_guardian", "neu_armor_lock", "unsc_im_ready", "cov_zanzibar"]
-      : ["neu_rvb_why_here", "sen_valhalla", "neu_bubble", "sen_sandtrap", "sen_lockdown", "sen_guardian", "neu_armor_lock", "unsc_im_ready", "cov_zanzibar"];
+      ? ["neu_rvb_why_here", "neu_the_pit", "unsc_high_ground", "sen_lockdown", "sen_valhalla", "neu_bubble", "sen_sandtrap", "sen_guardian", "cov_bodyguard", "neu_armor_lock", "unsc_im_ready", "cov_zanzibar"]
+      : ["neu_rvb_why_here", "neu_the_pit", "unsc_high_ground", "sen_valhalla", "neu_bubble", "sen_sandtrap", "sen_lockdown", "sen_guardian", "cov_bodyguard", "neu_armor_lock", "unsc_im_ready", "cov_zanzibar"];
     let pick = -1;
     for (const id of preference) {
+      if (id === "cov_bodyguard" && !mons(state, defSide).some(m => !m.faceDown && (!targetMon || m.uid !== targetMon.uid))) continue;
       pick = slots.findIndex(st => st && st.faceDown && st.id === id && (st.setTurn == null || st.setTurn < state.turn));
       if (pick >= 0) break;
     }
@@ -957,6 +1284,24 @@
       draw(state, defSide, 1, db);
       return out;
     }
+    if (st.id === "neu_the_pit") {
+      simDiscard(state, opp(defSide), 1);
+      out.negated = true;
+      return out;
+    }
+    if (st.id === "unsc_high_ground") {
+      const aIdx = state[opp(defSide)].monsters.findIndex(m => m && m.uid === atkMon.uid);
+      if (aIdx >= 0) { atkMon.pos = "DEF"; atkMon.positionLocked = true; }
+      out.negated = true;
+      return out;
+    }
+    if (st.id === "cov_bodyguard") {
+      const alts = mons(state, defSide).filter(m => !m.faceDown && (!targetMon || m.uid !== targetMon.uid))
+        .sort((a, b) => effStats(state, db, b, defSide, false, atkMon).def - effStats(state, db, a, defSide, false, atkMon).def);
+      if (alts.length) out.redirectTo = alts[0].uid;
+      else out.negated = true;
+      return out;
+    }
     return out;
   }
 
@@ -965,10 +1310,14 @@
     if (state.bpEndedTurn === state.turn) return;
     if (state.noAttacksUntilEndPhaseOf) return; // Why Are We Here? global attack lock
     if (atkMon.summonTurn === state.turn && state.turn === 1) return; // no attack T1 handled outside
+    if (atkMon.pos === "DEF") return; // v1.5-2G: Defense Position monsters cannot attack (High Ground position lock)
+    if (atkMon.rankUpSickTurn === state.turn) return; // v1.5-2G: RANK UP / Field Commission promotion cannot attack this turn
+    if (state[opp(side)].st.some(st => st && !st.faceDown && st.id === "neu_luminary" && (st.luminaryTurnsLeft || 0) > 0)) return; // v1.5-2G: Luminary attack lock
     {
       const aDefGate = defOf(db, atkMon);
-      // Elite Ranger: cannot attack the turn it is Normal Summoned (jetpack/EVA settle)
-      if ((aDefGate.noAttackOnSummonTurn || atkMon.id === "cov_elite_ranger") && atkMon.summonTurn === state.turn) return;
+      if (aDefGate.noAttackOnSummonTurn && atkMon.summonTurn === state.turn) return;
+      // 2F: Church – Alpha Ghost possession: the stolen monster cannot attack directly this turn
+      if (!targetMon && atkMon.churchNoDirectTurn === state.turn) return;
       // Church's Sniper Rifle curse
       if (equipsFor(state, side, atkMon.uid).some(e => e.st.id === "neu_rvb_church_rifle")) return;
     }
@@ -977,15 +1326,21 @@
     atkMon.attacksThisTurn++;
     noteActivity(state);
     // Battle traps on declaration (defending side)
-    const trap = tryBattleTrap(state, db, opp(side), atkMon);
+    const trap = tryBattleTrap(state, db, opp(side), atkMon, targetMon);
     if (trap.endBp) {
       state.bpEndedTurn = state.turn;
       return;
     }
+    if (trap.negated) return; // Needler Supercombine / The Pit / High Ground: attack negated
     if (trap.destroyedAtk) {
       const aIdx = state[side].monsters.findIndex(m => m && m.uid === atkMon.uid);
       if (aIdx >= 0) destroyMon(state, side, aIdx, db, {});
       return;
+    }
+    if (trap.redirectTo) {
+      // v1.5-2G: Sangheili Bodyguard redirects the attack to another face-up monster
+      const alt = state[opp(side)].monsters.find(m => m && m.uid === trap.redirectTo);
+      if (alt) targetMon = alt;
     }
     if (!targetMon) {
       let st = effStats(state, db, atkMon, side, true, null);
@@ -999,18 +1354,34 @@
     let a = effStats(state, db, atkMon, side, true, targetMon);
     a = { ...a, atk: Math.floor(a.atk * (trap.atkMul || 1)) };
     const b = effStats(state, db, targetMon, opp(side), false, atkMon);
+    targetMon.overshieldTurn = -1; // v1.5-2G: Overshield doubling lasts only for this battle
     const tPos = targetMon.pos || "ATK";
     const tVal = tPos === "ATK" ? b.atk : b.def;
     if (targetMon.id === "fld_infection_token" || defOf(db, targetMon).fragileBiomass) a = { ...a, piercing: true };
     const aIdx = state[side].monsters.findIndex(m => m && m.uid === atkMon.uid);
     const tIdx = state[opp(side)].monsters.findIndex(m => m && m.uid === targetMon.uid);
     const aDef = defOf(db, atkMon);
+    // 2F: Elite Ranger EVASION (1/TURN) — negates an attack that would destroy it
+    if ((targetMon.id === "cov_elite_ranger" || defOf(db, targetMon).rangerEvade) && targetMon.rangerEvadeUsedTurn !== state.turn) {
+      const wouldDie = tPos === "ATK" ? a.atk >= tVal : a.atk > tVal;
+      if (wouldDie) {
+        targetMon.rangerEvadeUsedTurn = state.turn;
+        log(state, `${defOf(db, targetMon).name} EVASION negated attack from ${aDef.name}`);
+        return;
+      }
+    }
     const flamerBanish = equipsFor(state, side, atkMon.uid).some(e => e.st.id === "unsc_flamer");
     const banishKill = flamerBanish || !!(aDef && aDef.banishesFloodByBattle && hasTag(db, targetMon, "Flood"));
     if (a.atk > tVal) {
+      const victimUid = targetMon.uid;
       destroyMon(state, opp(side), tIdx, db, { byBattle: true, banish: banishKill });
       if (tPos === "ATK") deal(state, opp(side), a.atk - tVal, "battle");
       else if (a.piercing) deal(state, opp(side), a.atk - tVal, "pierce");
+      // v1.5-2G: battle-destroy payoffs (RANK UP, Headhunter face-down pop, Field Marshal discard) if the defender was destroyed
+      if (!state.gameOver && aIdx >= 0 && !state[opp(side)].monsters.some(m => m && m.uid === victimUid)
+          && state[side].monsters.some(m => m && m.uid === atkMon.uid)) {
+        simBattleTriggers(state, db, side, atkMon);
+      }
     } else if (a.atk < tVal && tPos === "ATK") {
       destroyMon(state, side, aIdx, db, { byBattle: true });
       deal(state, side, tVal - a.atk, "battle");
@@ -1364,24 +1735,29 @@
       const stSlots = state[opp(side)].st;
       const oppHasCont = stSlots.some(st => st && !st.faceDown && (st.id === "sen_array" || defOf(db, st).subType === "Continuous"));
       const arr = findArray(state, opp(side));
-      const vsSenHold = factionOf(state, opp(side)) === "Sentinel" && arr && (arr.arrayCounters || 0) < 8;
+      const vsSenHold = factionOf(state, opp(side)) === "Sentinel" && arr && (arr.arrayCounters || 0) < 8; // EMP / Spore / Overload keep the old hold
+      const holdBiomass = factionOf(state, opp(side)) === "Sentinel" && arr && (arr.arrayCounters || 0) < 12; // Biomass (once per Duel) waits longer
       if (oppHasCont && !vsSenHold) {
         for (const id of ["neu_emp", "fld_spore", "neu_plasma_overload"]) {
           const i = state[side].hand.findIndex(c => c.id === id);
           if (i >= 0 && trySimpleSpell(state, db, side, i)) spells++;
         }
-        const bio = state[side].st.find(st => st && !st.faceDown && st.id === "fld_biomass" && st.ignitionUsedTurn !== state.turn);
-        if (bio) {
-          let oi = stSlots.findIndex(st => st && !st.faceDown && st.id === "sen_array");
-          if (oi < 0) oi = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
-          if (oi >= 0) {
-            const gone = stSlots[oi];
-            stSlots[oi] = null;
-            state[opp(side)].gy.push(gone);
-            bio.ignitionUsedTurn = state.turn;
-            state.telemetry.played.fld_biomass = (state.telemetry.played.fld_biomass || 0) + 1;
-            log(state, "Biomass short " + gone.id);
-          }
+      }
+      // 2F: Flood Biomass ignition — once per Duel per side (across all copies); vs Sentinel Array holds until 12 counters
+      const bioUsed = !!(state.biomassShortUsedSides && state.biomassShortUsedSides[side]);
+      const bio = (!bioUsed && !holdBiomass && oppHasCont) ? state[side].st.find(st => st && !st.faceDown && st.id === "fld_biomass") : null;
+      if (bio) {
+        let oi = stSlots.findIndex(st => st && !st.faceDown && st.id === "sen_array");
+        if (oi < 0) oi = stSlots.findIndex(st => st && !st.faceDown && defOf(db, st).subType === "Continuous");
+        if (oi >= 0) {
+          const gone = stSlots[oi];
+          stSlots[oi] = null;
+          state[opp(side)].gy.push(gone);
+          bio.ignitionUsedTurn = state.turn;
+          state.biomassShortUsedSides = state.biomassShortUsedSides || { player: false, ai: false };
+          state.biomassShortUsedSides[side] = true;
+          state.telemetry.played.fld_biomass = (state.telemetry.played.fld_biomass || 0) + 1;
+          log(state, "Biomass short " + gone.id);
         }
       }
     }
@@ -1451,6 +1827,18 @@
             }
           }
         }
+      }
+    }
+    // v1.5-2G: Luminary — play when the opponent has monsters (blocks their attacks for 3 of their turns)
+    {
+      const li = state[side].hand.findIndex(x => x.id === "neu_luminary");
+      const lumSlot = emptySlot(state[side].st);
+      if (li >= 0 && lumSlot >= 0 && mons(state, opp(side)).length > 0) {
+        const lum = state[side].hand.splice(li, 1)[0];
+        lum.faceDown = false; lum.luminaryTurnsLeft = 3;
+        state[side].st[lumSlot] = lum;
+        state.telemetry.played.neu_luminary = (state.telemetry.played.neu_luminary || 0) + 1;
+        log(state, `${side} plays Luminary`);
       }
     }
     // Prefer Flamer / Plasma Rifle vs Flood before other equips
@@ -1535,6 +1923,22 @@
 
   // Also tick Array for the controller at the start of any turn (optional pacing so alt-win can appear in longer games)
 
+  /** 2F: End Phase — return monsters stolen by Church – Alpha Ghost to their owner's field (GY if no zone). */
+  function returnChurchPossessed(state, db) {
+    for (const s of ["player", "ai"]) {
+      for (let i = 0; i < 5; i++) {
+        const m = state[s].monsters[i];
+        if (!m || m.churchControlledTurn !== state.turn) continue;
+        const home = opp(s);
+        const slot = emptySlot(state[home].monsters);
+        state[s].monsters[i] = null;
+        m.churchControlledTurn = -1; m.churchNoDirectTurn = -1; m.attacksThisTurn = 0;
+        if (slot !== -1) state[home].monsters[slot] = m; else state[s].gy.push(m);
+        log(state, `Church possession returns ${defOf(db, m).name}`);
+      }
+    }
+  }
+
   function runGame(data, opts) {
     const db = opts.db || applyPatches(data.CARD_DB, opts.patches);
     const state = createMatch({ ...data, CARD_DB: db }, { ...opts, db });
@@ -1547,6 +1951,8 @@
         tickArrayStandby(state);
         if (state.gameOver) break;
         tickFamine(state, state.active);
+        if (state.gameOver) break;
+        tickLuminary(state, state.active);
         if (state.gameOver) break;
       }
       {
@@ -1568,6 +1974,8 @@
         state.noAttacksUntilEndPhaseOf = null;
         log(state, "why_here faded");
       }
+      // 2F: Church – Alpha Ghost possession ends at the End Phase (monster returns to its owner's field)
+      returnChurchPossessed(state, db);
       // Stalemate: 10 consecutive turns with no draw / attack / LP change → DRAW
       if (!state._activityThisTurn) {
         state.stalemateIdleTurns = (state.stalemateIdleTurns || 0) + 1;
@@ -1790,6 +2198,7 @@
 
   return {
     applyPatches, packTrios, packPicks, packCombos, assemble60, assembleDeck, hypGeom, hypAtLeast, analyzeOpening,
-    guardrailAudit, runGame, runBatch, mulberry32, requiredTributes, packListFor
+    guardrailAudit, runGame, runBatch, mulberry32, requiredTributes, packListFor,
+    _internals: { mkCard, createMatch, sideState, destroyMon, effStats, battle, trySimpleSpell, tryBattleTrap, aiTurn, spawnTokens, returnChurchPossessed, tickLuminary, simBattleTriggers, simDiscard }
   };
 });

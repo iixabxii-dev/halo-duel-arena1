@@ -34,6 +34,7 @@ const REPORTED_ONLY_PATCHES = [
   { id: "cov_scarab", atk: 3000, proposedAtk: 2800, applied: false, reason: "Prior proposal: boss ceiling — KEEP unchanged per Abraham" },
   { id: "cov_scarab_token", atk: 3000, proposedAtk: 2600, applied: false, reason: "Prior proposal — KEEP unchanged" },
   { id: "cov_red_elite", atk: 1950, proposedAtk: 1900, applied: false, reason: "Prior Lv4 1900-cap proposal — report only" },
+  { id: "cov_elite_marshal", atk: 2500, proposedAtk: 2450, applied: false, reason: "2G: 1-tribute band 2100-2450 — KEEP 2500 (Lv6 Elite Field Marshal sits just above Honor Guard as the rank-archetype boss payoff)" },
 ];
 
 /** Optional A/B toggles within archive rules (not applied unless --ab). */
@@ -110,7 +111,7 @@ const out = {
     seed,
     deckSize,
     badge: data.badgeHint,
-    note: "v1.5-2B2: Red vs Blue Neutral pack (UNSC/Cov/Flood); selectable 40/50/60 decks; light Sen/Flood & Cov/Sen AI band fixes (Flood holds EMP/biomass until Array≥6; Sen Lockdown priority vs Flood). No ATK/DEF changes.",
+    note: "v1.5-2G: Pass 2G Tactics & Rank Up mirrored in engine — RANK UP (Spartan-IV Recruit / Red-Elite-Ultra-Zealot), Headhunter face-down pop, Field Marshal random discard, Overshield doubling (defense only), Luminary attack lock + 3-Standby timer, Breach Charge (face-down allowed), Field Commission, Snowbound, The Pit, High Ground position lock, Sangheili Bodyguard redirect, 2 new packs per UNSC/Covenant, sen_fortress seats Luminary. On top of 2F/2E2: Forge Mode, Carter aura +200, one-shot guards, Elite Ranger EVASION, Jiralhanae Rage, Objective: Survive, Church Spell, Frag/Suicide/Needler/Pink Mist thresholds, Biomass ignition once per Duel, Covenant/Flood stat tuning. Sim simplifications: random discards pop the last card in hand; AI plays Luminary only in main phase vs a non-empty opponent board.",
     v13eTargets
   },
   guardrails: guard,

@@ -1,5 +1,5 @@
-/* Halo Duel Arena — offline cache (v1.5-2D1) */
-const CACHE = "halo-duel-2d1-v1";
+/* Halo Duel Arena — offline cache (v1.5-2H) */
+const CACHE = "halo-duel-2h-v1";
 const PRECACHE = [
   "./",
   "./index.html",

@@ -77,7 +77,7 @@
     level: 6, atk: 2350, def: 1900, tags: ["UNSC", "Spartan", "Noble"],
     url: "https://halo.wiki.gallery/images/0/08/HTMCC-HR_Visegrad_Carter_1.png",
     altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. All other face-up Spartan monsters you control gain +300 ATK/DEF. 1/TURN: When another Spartan you control would be destroyed by a card effect, it is not destroyed.",
+    desc: "1 Tribute. All other face-up Spartan monsters you control gain +200 ATK/DEF. Once, while this card is face-up on the field: When another Spartan you control would be destroyed by a card effect, it is not destroyed.",
     quote: "\"Noble Team, we're moving out.\""
   },
   unsc_kat: {
@@ -117,7 +117,7 @@
     level: 6, atk: 2350, def: 1950, tags: ["UNSC", "Spartan", "Noble"], dualWield: true, loneWolf: true,
     url: "https://halo.wiki.gallery/images/b/b7/HTMCC-HR_Visegrad_Six_1.png",
     altUrls: ["https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Slightly below Master Chief in raw power. LONE WOLF: Once per turn, if this card would be destroyed by battle, it is not destroyed. TRAP-IMMUNE during the Battle Phase: unaffected by your opponent's Traps.",
+    desc: "1 Tribute. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Slightly below Master Chief in raw power. LONE WOLF: Once, while this card is face-up on the field, if this card would be destroyed by battle, it is not destroyed. TRAP-IMMUNE during the Battle Phase: unaffected by your opponent's Traps.",
     quote: "\"Lone Wolf, reporting in.\""
   },
   unsc_chief: {
@@ -213,7 +213,7 @@
     id: "unsc_frag", name: "M9 Frag Grenade", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
     url: "https://halo.wiki.gallery/images/b/b0/HCEA_Frag_Grenade.png",
-    desc: "Destroy 1 face-up opponent monster with <=1800 ATK."
+    desc: "Destroy 1 face-up opponent monster with DEF <= 1600."
   },
 
   // --- UNSC & NEUTRAL TRAPS ---
@@ -257,14 +257,14 @@
   },
   cov_grunts: {
     id: "cov_grunts", name: "Grunt Squad", faction: "Covenant", cardType: "Monster", subType: "Covenant / Effect",
-    level: 2, atk: 1000, def: 800, tags: ["Covenant", "Grunt"], scavenger: true,
+    level: 2, atk: 1100, def: 900, tags: ["Covenant", "Grunt"], scavenger: true,
     url: "https://halo.wiki.gallery/images/7/71/Blitz_Grunts.png", crop: "crop-blitz-framed",
     desc: "SCAVENGER: Can pick up dropped WEAPON EQUIPS from fallen allies. When destroyed by battle: Search 1 Lv<=4 Covenant monster from your Deck to hand.",
     quote: "\"Run away! Wait—grab his sword!\""
   },
   cov_jackal: {
     id: "cov_jackal", name: "Jackal Sniper", faction: "Covenant", cardType: "Monster", subType: "Covenant / Effect",
-    level: 4, atk: 1600, def: 900, tags: ["Covenant", "Jackal"],
+    level: 4, atk: 1700, def: 1100, tags: ["Covenant", "Jackal"],
     url: "https://halo.wiki.gallery/images/0/09/H3_Jackal_Sniper.jpg", crop: "crop-portrait",
     desc: "Gains +300 ATK when attacking."
   },
@@ -277,13 +277,13 @@
   },
   cov_red_elite: {
     id: "cov_red_elite", name: "Red Elite", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 1950, def: 1600, tags: ["Covenant", "Elite"], vsFloodBonus: true,
+    level: 4, atk: 1950, def: 1600, tags: ["Covenant", "Elite"], vsFloodBonus: true, rankUp: { tag: "Elite" },
     url: "https://halo.wiki.gallery/images/2/20/RedEliteHale1.jpg", crop: "crop-blitz-framed",
-    desc: "Sangheili Major — slightly stronger than Blue Elite on the Covenant power ladder. +400 ATK when attacking Flood."
+    desc: "Sangheili Major — slightly stronger than Blue Elite on the Covenant power ladder. +400 ATK when attacking Flood. RANK UP (1/TURN): When this card destroys an opponent's monster by battle, you can Tribute it to Special Summon 1 Lv ≤ 6 Elite monster from your Deck with higher ATK (it cannot attack this turn)."
   },
   cov_brute: {
     id: "cov_brute", name: "Brute Captain", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
-    level: 4, atk: 1900, def: 1200, tags: ["Covenant", "Brute"],
+    level: 4, atk: 2000, def: 1300, tags: ["Covenant", "Brute"],
     url: "https://halo.wiki.gallery/images/c/cc/H2A_Brutes_Concept_1.jpg", crop: "crop-watermark-trim",
     desc: "Ferocious Jiralhanae shock commander."
   },
@@ -291,7 +291,7 @@
     id: "cov_honorguard", name: "Honor Guard", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
     level: 6, atk: 2550, def: 2100, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/5/55/Blitz_Honor_Guard.png", crop: "crop-blitz-framed",
-    desc: "1 Tribute. Strongest standard Elite (just below named characters & bosses). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). All other face-up Elite monsters you control gain +300 ATK. 1/TURN: If this card would be destroyed by battle, it is not destroyed. +400 ATK when attacking Flood.",
+    desc: "1 Tribute. Strongest standard Elite (just below named characters & bosses). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). All other face-up Elite monsters you control gain +300 ATK. Once per Duel: The first time this card would be destroyed by battle, it is not destroyed. +400 ATK when attacking Flood.",
     quote: "\"For the High Council!\""
   },
   cov_hunters: {
@@ -303,7 +303,7 @@
   },
   cov_rtas: {
     id: "cov_rtas", name: "Shipmaster Rtas 'Vadum", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 6, atk: 2350, def: 1900, tags: ["Covenant", "Elite"],
+    level: 6, atk: 2350, def: 2100, tags: ["Covenant", "Elite"],
     url: "https://halo.wiki.gallery/images/0/04/H2A_Rtas_Concept.jpg", crop: "crop-watermark-trim",
     desc: "1 Tribute. FUSION material for Arbiter & Shipmaster (Hand or Field only)."
   },
@@ -324,18 +324,18 @@
   // --- PASS 1B-2b: EXPANDED COVENANT RANKS & BRUTES ---
   cov_elite_specops: {
     id: "cov_elite_specops", name: "Elite Spec Ops", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 2100, def: 1650, tags: ["Covenant", "Elite"], dualWield: true, activeCamo: true, vsFloodBonus: true,
+    level: 4, atk: 2100, def: 1650, tags: ["Covenant", "Elite"], dualWield: true, activeCamo: true, activeCamoOncePerSummon: true, vsFloodBonus: true,
     url: "https://halo.wiki.gallery/images/2/2a/H2A_SpecOps_Sangheili.png",
     altUrls: ["https://www.halopedia.org/images/c/c7/HTMCC-HR_SpecOps_Elite_Portrait.png"], crop: "crop-portrait",
-    desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). ACTIVE CAMO: Once per turn, the first opponent's Spell/Trap that would target this card is negated, and that Spell/Trap is destroyed. +400 ATK when attacking Flood.",
+    desc: "DUAL-WIELD (up to 2 Weapons + 1 Vehicle). ACTIVE CAMO: Once, while this card is face-up on the field, the first opponent's Spell/Trap that would target this card is negated, and that Spell/Trap is destroyed. +400 ATK when attacking Flood.",
     quote: "\"Leave no trace of them.\""
   },
   cov_elite_zealot: {
     id: "cov_elite_zealot", name: "Elite Zealot", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 6, atk: 2450, def: 1900, tags: ["Covenant", "Elite"], dualWield: true, piercing: true, vsFloodBonus: true,
+    level: 6, atk: 2450, def: 1900, tags: ["Covenant", "Elite"], dualWield: true, piercing: true, vsFloodBonus: true, rankUp: { tag: "Elite" },
     url: "https://halo.wiki.gallery/images/5/54/HTMCC-HR_Zealot_BXR.png",
     altUrls: ["https://halo.wiki.gallery/images/0/00/HR_Sangheili_Zealot_Screenshot.jpg"], crop: "crop-portrait",
-    desc: "1 Tribute. Mid-ladder Elite above Spec Ops. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage. +400 ATK when attacking Flood.",
+    desc: "1 Tribute. Mid-ladder Elite above Spec Ops. DUAL-WIELD (up to 2 Weapons + 1 Vehicle). Inflicts PIERCING battle damage. +400 ATK when attacking Flood. RANK UP (1/TURN): When this card destroys an opponent's monster by battle, you can Tribute it to Special Summon 1 Lv ≤ 6 Elite monster from your Deck with higher ATK (it cannot attack this turn).",
     quote: "\"For the glory of the Covenant!\""
   },
   cov_jackal_shield: {
@@ -515,7 +515,7 @@
     id: "unsc_dutch", name: "Dutch", faction: "UNSC", cardType: "Monster", subType: "Human / ODST",
     level: 4, atk: 1500, def: 2100, tags: ["UNSC", "Human", "ODST", "AlphaNine"],
     url: "https://halo.wiki.gallery/images/2/2f/Halo3_ODST-Dutch.jpg", crop: "crop-portrait",
-    desc: "Heavy ordnance specialist. 1/TURN: The first time this card would be destroyed by battle each turn, it is not destroyed.",
+    desc: "Heavy ordnance specialist. Once per Duel: The first time this card would be destroyed by battle, it is not destroyed.",
     quote: "\"I got your back, Rook.\""
   },
   unsc_jacob_keyes: {
@@ -567,7 +567,7 @@
     id: "unsc_objective_survive", name: "Objective: Survive", faction: "UNSC", cardType: "Spell", subType: "Normal",
     tags: ["UNSC"],
     url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
-    desc: "Until the End Phase, face-up UNSC monsters you control cannot be destroyed by battle. If you control a Spartan: draw 1 card."
+    desc: "UNSC monsters you control cannot be destroyed by battle during your opponent's next turn. If you control a Spartan: draw 1 card."
   },
   unsc_boom_headshot: {
     id: "unsc_boom_headshot", name: "Boom, Headshot", faction: "UNSC", cardType: "Spell", subType: "Normal",
@@ -640,19 +640,19 @@
     id: "cov_pink_mist", name: "Fear the Pink Mist", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
     url: "https://halo.wiki.gallery/images/0/05/Needle_Kill%21.png",
-    desc: "Destroy 1 face-up opponent monster with DEF ≤ 1500, then deal 300 BURN damage."
+    desc: "Destroy 1 face-up opponent monster with DEF ≤ 1800, then deal 300 BURN damage."
   },
   cov_grunt_suicide: {
     id: "cov_grunt_suicide", name: "Grunt Suicide Charge", faction: "Covenant", cardType: "Spell", subType: "Normal",
     tags: ["Covenant"],
     url: "https://halo.wiki.gallery/images/3/3a/HReach_Suicide_Grunt.jpg",
-    desc: "Tribute 1 face-up Grunt you control; destroy 1 face-up opponent monster with ATK ≤ 2000, then deal 400 BURN damage."
+    desc: "Tribute 1 face-up Grunt you control; destroy 1 face-up opponent monster with ATK ≤ 2500, then deal 400 BURN damage."
   },
   cov_jiralhanae_rage: {
     id: "cov_jiralhanae_rage", name: "Jiralhanae Rage", faction: "Covenant", cardType: "Spell", subType: "Quick-Play",
     tags: ["Covenant"],
     url: "https://halo.wiki.gallery/images/8/8a/H3_Raging_Brute_chieftain.jpg",
-    desc: "QUICK-PLAY: Target 1 face-up Brute you control; it gains +800 ATK this turn."
+    desc: "QUICK-PLAY: Target 1 face-up Brute you control; it gains +400 ATK this turn (+800 instead if you control another face-up Brute), also it is unaffected by your opponent's Traps this turn, and cannot be destroyed by battle this turn."
   },
   cov_swords_sanghelios: {
     id: "cov_swords_sanghelios", name: "Swords of Sanghelios", faction: "Covenant", cardType: "Spell", subType: "Normal",
@@ -670,7 +670,7 @@
     id: "cov_needler", name: "Needler Supercombine", faction: "Covenant", cardType: "Trap", subType: "Normal",
     tags: ["Covenant"],
     url: "https://halo.wiki.gallery/images/0/06/Needler_Halo_3.png",
-    desc: "When an opponent's monster declares an attack: Destroy the attacking monster if its ATK is ≤ 2000, then deal 300 BURN damage."
+    desc: "When an opponent's monster declares an attack: Destroy the attacking monster if its ATK is ≤ 2500, then deal 300 BURN damage."
   },
 
   // --- PASS 1C-2a: ARMORY WEAPONS & MULTIPLAYER CHAOS ---
@@ -702,14 +702,19 @@
     id: "neu_hardlight", name: "Forerunner Hardlight Shield", faction: "Neutral", cardType: "Spell", subType: "Equip",
     tags: ["Neutral", "Equip", "Shield"],
     url: "https://halo.wiki.gallery/images/7/7f/H4_-_Loadout_icon_-_Hardlight_Shield.png",
-    desc: "SHIELD EQUIP: +0 ATK / +800 DEF. 1/TURN: The equipped monster cannot be destroyed by battle."
+    desc: "SHIELD EQUIP: +0 ATK / +800 DEF. The first time the equipped monster would be destroyed by battle, it is not destroyed; then destroy this card (the shield shatters)."
   },
   neu_respawn: {
     id: "neu_respawn", name: "Respawn", faction: "Neutral", cardType: "Spell", subType: "Normal",
     tags: ["Neutral"],
-    maxCopies: 1,
     url: "https://halo.wiki.gallery/images/9/90/HumanSpawn.jpg",
-    desc: "Special Summon 1 monster from your GY that was destroyed this turn (or any monster from your GY). (Max 1 copy per deck — shared spawn beacon.)"
+    desc: "Special Summon 1 monster from your GY (prefer one destroyed this turn). Up to 3 copies per deck."
+  },
+  neu_forge_mode: {
+    id: "neu_forge_mode", name: "Forge Mode", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral", "Ultra"], maxCopies: 1,
+    url: "https://halo.wiki.gallery/images/thumb/f/fd/H4_Forge_Island-1.jpg/1200px-H4_Forge_Island-1.jpg",
+    desc: "ULTRA-RARE (max 1 copy per deck). Choose 1 card from ANY Graveyard — monster, Spell, or Trap. Special Summon a monster to your field, OR add a Spell/Trap to your hand."
   },
   neu_splatter: {
     id: "neu_splatter", name: "Splatter Spree!", faction: "Neutral", cardType: "Spell", subType: "Normal",
@@ -858,25 +863,25 @@
   },
   fld_human_combat: {
     id: "fld_human_combat", name: "Human Combat Form", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
-    level: 4, atk: 1550, def: 1200, tags: ["Flood", "Combat"],
+    level: 4, atk: 1700, def: 1400, tags: ["Flood", "Combat"],
     url: "https://halo.wiki.gallery/images/b/bd/H2_Human_Flood_Combat_Form.png",
     desc: "Infected human host Combat Form."
   },
   fld_elite_combat: {
     id: "fld_elite_combat", name: "Elite Combat Form", faction: "Flood", cardType: "Monster", subType: "Flood / Combat",
-    level: 4, atk: 1600, def: 1400, tags: ["Flood", "Combat", "Elite"],
+    level: 4, atk: 1800, def: 1500, tags: ["Flood", "Combat", "Elite"],
     url: "https://halo.wiki.gallery/images/4/46/H3_-_Sangheili_Major_combat_form.jpg",
     desc: "Infected Sangheili Combat Form."
   },
   fld_carrier: {
     id: "fld_carrier", name: "Flood Carrier Form", faction: "Flood", cardType: "Monster", subType: "Flood / Carrier",
-    level: 3, atk: 1000, def: 1400, tags: ["Flood", "Carrier"],
+    level: 3, atk: 1100, def: 1600, tags: ["Flood", "Carrier"],
     url: "https://halo.wiki.gallery/images/5/5f/Flood_Carrier_Form.png",
     desc: "When destroyed by battle and sent to the GY: Special Summon 2 Infection Form Tokens (0/0) in Defense Position."
   },
   fld_stalker: {
     id: "fld_stalker", name: "Pure Form — Stalker", faction: "Flood", cardType: "Monster", subType: "Flood / Pure",
-    level: 4, atk: 1650, def: 1100, tags: ["Flood", "Pure"], mutate: true,
+    level: 4, atk: 1750, def: 1300, tags: ["Flood", "Pure"], mutate: true,
     url: "https://halo.wiki.gallery/images/d/d0/HTMCC_Avatar_StalkerForm.png",
     desc: "MUTATE (1/TURN): Swap this card with a different Pure Form in your Hand or GY (never Deck)."
   },
@@ -914,7 +919,7 @@
   },
   fld_rocket: {
     id: "fld_rocket", name: "Rocket Flood", faction: "Flood", cardType: "Monster", subType: "Flood / Flip",
-    level: 4, atk: 1600, def: 1200, tags: ["Flood", "Flip"],
+    level: 4, atk: 1700, def: 1300, tags: ["Flood", "Flip"],
     url: "https://halo.wiki.gallery/images/1/1b/H3_FloodCombatForm_Trio.jpg",
     desc: "FLIP: Destroy the opponent's face-up monster with the highest ATK (non-targeting), then destroy this card and both players take 400 damage."
   },
@@ -1002,7 +1007,7 @@
     id: "sen_enforcer", name: "Sentinel Enforcer", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Heavy",
     level: 6, atk: 2300, def: 2400, tags: ["Sentinel", "Forerunner"], enforcerShield: true, spellDestructionImmune: true,
     url: "https://halo.wiki.gallery/images/8/83/HMCC-H2A-Enforcer-Render.jpg",
-    desc: "1 Tribute. +400 DEF while you control a Field Spell. Cannot be destroyed by Spell effects. Frontal shield: 1/TURN first battle destruction negated."
+    desc: "1 Tribute. +400 DEF while you control a Field Spell. Cannot be destroyed by Spell effects. Frontal shield: once per Duel, the first battle destruction is negated."
   },
   sen_constructor: {
     id: "sen_constructor", name: "Constructor Sentinel", faction: "Sentinel", cardType: "Monster", subType: "Forerunner / Support",
@@ -1136,7 +1141,7 @@
     id: "fld_biomass", name: "Flood Biomass", faction: "Flood", cardType: "Spell", subType: "Continuous",
     tags: ["Flood"],
     url: "https://halo.wiki.gallery/images/8/86/Anniversary%2C_flood_outbreak.jpg",
-    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK. Ignition (1/TURN): destroy 1 face-up Continuous Spell your opponent controls (biomass shorts hardlight / Array lattices)."
+    desc: "Continuous: Face-up Flood monsters you control gain +200 ATK. Ignition (Once per Duel): destroy 1 face-up Continuous Spell your opponent controls (biomass shorts Array lattices / Continuous stalls)."
   },
   fld_bloom: {
     id: "fld_bloom", name: "Outbreak Bloom", faction: "Flood", cardType: "Trap", subType: "Normal",
@@ -1281,7 +1286,7 @@
     id: "cov_regret", name: "Prophet of Regret", faction: "Covenant", cardType: "Monster", subType: "Covenant / Prophet",
     level: 7, atk: 2400, def: 2000, tags: ["Covenant", "Prophet", "Boss"],
     url: "https://halo.wiki.gallery/images/6/67/X_prophet_regret_holo.jpg",
-    desc: "1 Tribute. Hierarch. Once per turn: Special Summon 1 Honor Guard or Elite from hand in Defense Position."
+    desc: "1 Tribute. Hierarch. Once per turn (Ignition): Special Summon 1 Honor Guard or Elite from your hand in Defense Position."
   },
   cov_mercy: {
     id: "cov_mercy", name: "Prophet of Mercy", faction: "Covenant", cardType: "Monster", subType: "Covenant / Prophet",
@@ -1291,16 +1296,15 @@
   },
   cov_elite_ranger: {
     id: "cov_elite_ranger", name: "Elite Ranger", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 4, atk: 2050, def: 1600, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
-    noAttackOnSummonTurn: true,
+    level: 4, atk: 1650, def: 1300, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true, rangerEvade: true,
     url: "https://halo.wiki.gallery/images/8/84/H2A-SangheiliRanger.jpg",
-    desc: "Aerial Sangheili Ranger (Lv4 jetpack/EVA). Cannot attack the turn it is Normal Summoned or Set (jetpack deployment / EVA settle). DUAL-WIELD. +400 ATK when attacking Flood. Ignition: destroy 1 face-up Continuous Spell (prefer Array). Below Spec Ops (2100) / Ultra / Zealot on the Elite ladder — ATK under Spec Ops, and the summon-turn attack lock keeps it from outracing Spec Ops/Ultra as a beatstick."
+    desc: "Aerial Sangheili Ranger (Lv4). EVASION (1/TURN): When this card is targeted for an attack, you can negate the attack (jetpack dodge). DUAL-WIELD (up to 2 Weapons + 1 Vehicle). +400 ATK when attacking Flood. Ignition: destroy 1 face-up Continuous Spell (prefer Array)."
   },
   cov_elite_ultra: {
     id: "cov_elite_ultra", name: "Elite Ultra", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
-    level: 5, atk: 2275, def: 1800, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true,
+    level: 5, atk: 2275, def: 1800, tags: ["Covenant", "Elite"], dualWield: true, vsFloodBonus: true, rankUp: { tag: "Elite" },
     url: "https://halo.wiki.gallery/images/7/73/H2A_Sangheili_Ultra_2.png",
-    desc: "1 Tribute. Between Spec Ops and Zealot on the Elite ladder (Blue < Red < Spec Ops < Ultra < Zealot < Honor Guard). DUAL-WIELD. +400 ATK when attacking Flood."
+    desc: "1 Tribute. Between Spec Ops and Zealot on the Elite ladder (Blue < Red < Spec Ops < Ultra < Zealot < Honor Guard). DUAL-WIELD. +400 ATK when attacking Flood. RANK UP (1/TURN): When this card destroys an opponent's monster by battle, you can Tribute it to Special Summon 1 Lv ≤ 6 Elite monster from your Deck with higher ATK (it cannot attack this turn)."
   },
   cov_jump_brute: {
     id: "cov_jump_brute", name: "Jump Pack Brute", faction: "Covenant", cardType: "Monster", subType: "Covenant / Brute",
@@ -1392,11 +1396,10 @@
     desc: "CURSE EQUIP: Equip only to an opponent's face-up monster. It cannot declare attacks. During each of its controller's Standby Phases, they may pay 500 LP to destroy this card."
   },
   neu_rvb_church: {
-    id: "neu_rvb_church", name: "Church – Alpha Ghost", faction: "Neutral", cardType: "Monster", subType: "Simulation / Effect",
-    level: 3, atk: 0, def: 0, tags: ["Neutral", "RvB", "Blue"],
-    cannotDestroyByBattle: true,
-    url: "https://halo.wiki.gallery/images/9/9d/HW2-BlitzODSTs.jpg", crop: "crop-portrait",
-    desc: "Cannot be destroyed by battle. 1/TURN (Main Phase): Target 1 face-up opponent monster; take control of it until the End Phase, then send this card to the GY.",
+    id: "neu_rvb_church", name: "Church – Alpha Ghost", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral", "RvB", "Blue"],
+    url: "https://halo.wiki.gallery/images/9/9d/HW2-BlitzODSTs.jpg",
+    desc: "I AM A GHOST: Target 1 face-up opponent monster; take control of it until the End Phase (needs a free Monster Zone). It cannot attack directly this turn. Negatable like any Spell.",
     quote: "\"I am a motherfucking ghost!\""
   },
   neu_rvb_caboose: {
@@ -1443,6 +1446,80 @@
     quote: "\"Best game since Grifball!\""
   },
 
+  // --- PASS 2G: NEW CARDS — backrow/face-down targeting, utility Traps, Luminary, Overshield, RANK UP, battle-trigger disruption ---
+  unsc_spartan_iv: {
+    id: "unsc_spartan_iv", name: "Spartan-IV Recruit", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
+    level: 4, atk: 1750, def: 1300, tags: ["UNSC", "Human", "Spartan"], rankUp: { tag: "Spartan" },
+    url: "https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg", crop: "crop-portrait",
+    desc: "RANK UP (1/TURN): When this card destroys an opponent's monster by battle, you can Tribute it to Special Summon 1 Lv ≤ 6 Spartan monster from your Deck with higher ATK (it cannot attack this turn)."
+  },
+  unsc_spartan_iii: {
+    id: "unsc_spartan_iii", name: "Spartan-III Headhunter", faction: "UNSC", cardType: "Monster", subType: "Spartan / Effect",
+    level: 5, atk: 2150, def: 1700, tags: ["UNSC", "Human", "Spartan"], battleTrigger: "backrow",
+    url: "https://halo.wiki.gallery/images/b/b7/HTMCC-HR_Visegrad_Six_1.png", crop: "crop-portrait",
+    desc: "1 Tribute. When this card destroys an opponent's monster by battle: destroy 1 face-down card your opponent controls (Set Spell/Trap first)."
+  },
+  unsc_field_commission: {
+    id: "unsc_field_commission", name: "Field Commission", faction: "UNSC", cardType: "Spell", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://halo.wiki.gallery/images/d/d0/McF_-_S3_AA_Spartan.jpg", crop: "crop-portrait",
+    desc: "Tribute 1 face-up Spartan you control; Special Summon 1 Lv ≤ 6 Spartan monster from your Deck with higher ATK than the Tributed monster (it cannot attack this turn)."
+  },
+  unsc_high_ground: {
+    id: "unsc_high_ground", name: "High Ground", faction: "UNSC", cardType: "Trap", subType: "Normal",
+    tags: ["UNSC"],
+    url: "https://halo.wiki.gallery/images/9/9d/HW2-BlitzODSTs.jpg",
+    desc: "When an opponent's monster declares an attack: NEGATE the attack, change that monster to Defense Position, and it cannot change its battle position while face-up on the field."
+  },
+  unsc_oni_counter: {
+    id: "unsc_oni_counter", name: "ONI Section III", faction: "UNSC", cardType: "Trap", subType: "Counter",
+    tags: ["UNSC"],
+    url: "https://halo.wiki.gallery/images/7/75/HW2_Blitz_Sergeant_Johnson.jpg",
+    desc: "COUNTER: When your opponent activates a monster's IGNITION effect: NEGATE that effect."
+  },
+  cov_elite_marshal: {
+    id: "cov_elite_marshal", name: "Elite Field Marshal", faction: "Covenant", cardType: "Monster", subType: "Covenant / Elite",
+    level: 6, atk: 2500, def: 2000, tags: ["Covenant", "Elite"], battleTrigger: "discard", vsFloodBonus: true,
+    url: "https://halo.wiki.gallery/images/5/54/HTMCC-HR_Zealot_BXR.png",
+    desc: "1 Tribute. Halo: Reach Field Marshal. When this card destroys an opponent's monster by battle: your opponent discards 1 random card from their hand."
+  },
+  cov_bodyguard: {
+    id: "cov_bodyguard", name: "Sangheili Bodyguard", faction: "Covenant", cardType: "Trap", subType: "Normal",
+    tags: ["Covenant"],
+    url: "https://halo.wiki.gallery/images/5/55/Blitz_Honor_Guard.png",
+    desc: "When an opponent's monster declares an attack on a face-up monster you control: redirect the attack to another face-up monster you control."
+  },
+  neu_overshield: {
+    id: "neu_overshield", name: "Overshield", faction: "Neutral", cardType: "Trap", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://halo.wiki.gallery/images/3/30/H3-BubbleShield.png",
+    desc: "When an opponent's monster declares an attack on a face-up monster you control: that monster's ATK and DEF are DOUBLED for this battle (only while it is being attacked)."
+  },
+  neu_luminary: {
+    id: "neu_luminary", name: "Luminary", faction: "Neutral", cardType: "Spell", subType: "Continuous",
+    tags: ["Neutral"],
+    url: "https://halo.wiki.gallery/images/c/ce/HTMCC-HCEA-Campaign-Ring.png",
+    desc: "CONTINUOUS SPELL: When activated, reveal all face-down cards on the field until your next turn. While face-up, your opponent cannot declare an attack. Destroy this card at your 3rd Standby Phase after activation."
+  },
+  neu_breach_charge: {
+    id: "neu_breach_charge", name: "Breach Charge", faction: "Neutral", cardType: "Spell", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://halo.wiki.gallery/images/b/b0/HCEA_Frag_Grenade.png",
+    desc: "Target 1 Spell/Trap your opponent controls (face-down allowed); banish it."
+  },
+  neu_snowbound: {
+    id: "neu_snowbound", name: "Snowbound", faction: "Neutral", cardType: "Trap", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://halo.wiki.gallery/images/e/e0/Armor_Lock_Device.jpg",
+    desc: "When an opponent's monster declares an attack: halve the attacking monster's ATK for this battle (the attack still resolves)."
+  },
+  neu_the_pit: {
+    id: "neu_the_pit", name: "The Pit", faction: "Neutral", cardType: "Trap", subType: "Normal",
+    tags: ["Neutral"],
+    url: "https://halo.wiki.gallery/images/e/eb/HINF_Medal_Killtacular.png",
+    desc: "When an opponent's monster declares an attack: NEGATE the attack, then your opponent discards 1 random card from their hand."
+  },
+
 };
   const FACTION_CORES = {
   UNSC: {
@@ -1457,7 +1534,7 @@
       "unsc_chief","unsc_chief",
       "unsc_luck","unsc_pelican",
       "unsc_falcon","unsc_elephant",
-      "unsc_mac","unsc_amber","unsc_autumn","neu_respawn","unsc_warthog","unsc_flamer","unsc_sniper",
+      "unsc_mac","neu_forge_mode","unsc_autumn","neu_respawn","unsc_warthog","unsc_flamer","unsc_sniper",
       "neu_bubble","unsc_bomb","unsc_bloodgulch","unsc_bloodgulch"
     ],
     extra: ["unsc_chief_cortana"],
@@ -1465,7 +1542,7 @@
       "unsc_marines","unsc_marines","unsc_odst","unsc_odst","unsc_rifleman","unsc_army",
       "unsc_johnson","unsc_cortana","unsc_fred","unsc_chief",
       "unsc_luck","unsc_pelican","unsc_mac","neu_respawn","unsc_warthog","unsc_flamer",
-      "neu_bubble","unsc_bomb","unsc_bloodgulch","unsc_bloodgulch"
+      "neu_bubble","unsc_bomb","neu_forge_mode","unsc_bloodgulch"
     ]
   },
   Covenant: {
@@ -1475,7 +1552,7 @@
       "cov_blue_elite","cov_blue_elite","cov_red_elite","cov_red_elite",
       "cov_brute","cov_honorguard","cov_hunters",
       "cov_rtas","cov_rtas","cov_arbiter","cov_scarab",
-      "cov_schism","cov_schism","cov_phantom","cov_phantom",
+      "cov_schism","cov_schism","cov_phantom","neu_forge_mode",
       "cov_highcharity","neu_respawn","cov_sword","cov_carbine",
       "cov_beam_rifle","cov_spiker","cov_brute_shot",
       "cov_lockout","cov_sanghelios","cov_delta_halo","neu_bubble"
@@ -1485,29 +1562,29 @@
       "cov_grunts","cov_grunts","cov_jackal","cov_blue_elite","cov_blue_elite","cov_red_elite",
       "cov_brute","cov_honorguard","cov_rtas","cov_arbiter",
       "cov_schism","cov_phantom","neu_respawn","cov_sword","cov_carbine","cov_beam_rifle",
-      "cov_lockout","cov_delta_halo","cov_sanghelios","neu_bubble"
+      "cov_lockout","cov_delta_halo","neu_forge_mode","neu_bubble"
     ]
   },
   Flood: {
     name: "Flood Infestation", faction: "Flood",
-    main: ["fld_infection", "fld_infection", "fld_infection", "fld_human_combat", "fld_human_combat", "fld_human_combat", "fld_elite_combat", "fld_elite_combat", "fld_elite_combat", "fld_carrier", "fld_carrier", "fld_carrier", "fld_stalker", "fld_stalker", "fld_ranged", "fld_ranged", "fld_tank", "fld_tank", "fld_proto_keyes", "fld_gravemind", "fld_library", "fld_library", "fld_monument", "fld_monument", "fld_floodgate", "neu_respawn", "fld_spore_ambush", "fld_spore_ambush", "neu_bubble", "neu_bubble"],
+    main: ["fld_infection", "fld_infection", "fld_infection", "fld_human_combat", "fld_human_combat", "fld_human_combat", "fld_elite_combat", "fld_elite_combat", "fld_elite_combat", "fld_carrier", "fld_carrier", "fld_carrier", "fld_stalker", "fld_stalker", "fld_ranged", "fld_ranged", "fld_tank", "fld_tank", "fld_proto_keyes", "fld_gravemind", "fld_library", "fld_library", "fld_monument", "fld_monument", "neu_forge_mode", "neu_respawn", "fld_spore_ambush", "fld_spore_ambush", "neu_bubble", "neu_bubble"],
     extra: [],
     quick: [
       "fld_infection","fld_infection","fld_human_combat","fld_human_combat","fld_elite_combat","fld_elite_combat",
       "fld_carrier","fld_carrier","fld_stalker","fld_ranged","fld_tank","fld_gravemind",
-      "fld_library","fld_monument","fld_floodgate","neu_respawn",
+      "fld_library","fld_monument","neu_forge_mode","neu_respawn",
       "fld_spore_ambush","fld_spore_ambush","neu_bubble","neu_bubble"
     ]
   },
   Sentinel: {
     name: "Halo Array (Forerunner)", faction: "Sentinel",
     // v1.5 defense pass: 1 Enforcer / 1 Valhalla in core (pack headroom); Mythic + Respawn (Neutral) fill seats
-    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "sen_monitor_ward", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher", "neu_skull_mythic", "neu_respawn"],
+    main: ["sen_spark", "sen_spark", "sen_spark", "sen_aggressor", "sen_aggressor", "sen_aggressor", "sen_enforcer", "sen_array", "sen_array", "sen_ark", "sen_ark", "sen_index", "sen_index", "sen_quarantine", "sen_quarantine", "sen_maw", "sen_maw", "sen_delta", "sen_delta", "sen_valhalla", "sen_constructor", "sen_protector", "sen_lure", "neu_forge_mode", "neu_bubble", "neu_hardlight", "sen_beam", "sen_watcher", "neu_skull_mythic", "neu_respawn"],
     extra: [],
     quick: [
       "sen_spark","sen_spark","sen_aggressor","sen_aggressor","sen_enforcer",
       "sen_array","sen_array","sen_ark","sen_index","sen_index","sen_quarantine","sen_maw",
-      "sen_delta","sen_valhalla","sen_protector","sen_monitor_ward",
+      "sen_delta","sen_valhalla","sen_protector","neu_forge_mode",
       "neu_bubble","neu_hardlight","sen_beam","neu_respawn"
     ]
   }
@@ -1538,6 +1615,11 @@
       id: "unsc_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
       desc: "MA5B/SPNKR/S2, Spartan Laser, EMP, Tilt/Catch/Famine Skulls, Legendary & LASO",
       cards: ["unsc_ma5b","unsc_spnkr","unsc_s2_sniper","unsc_spartan_laser","neu_emp","neu_legendary","neu_laso","neu_skull_tilt","neu_skull_catch","neu_skull_famine"]
+    },
+    {
+      id: "unsc_spartan_ops", short: "RANK", icon: "🎖", name: "Spartan Ops — Rank Up",
+      desc: "Spartan-IV Recruit & Headhunter (RANK UP), Fred/Kelly/Recon, Field Commission, Breach Charge, High Ground, ONI Section III & Snowbound",
+      cards: ["unsc_spartan_iv","unsc_spartan_iii","unsc_recon","unsc_fred","unsc_kelly","unsc_field_commission","neu_breach_charge","unsc_high_ground","unsc_oni_counter","neu_snowbound"]
     }
   ],
   Covenant: [
@@ -1565,6 +1647,11 @@
       id: "cov_chaos", short: "ARM", icon: "💥", name: "Armory & Chaos",
       desc: "Legendary + LASO, Cowbell/Black Eye/Mythic/Thunderstorm/Grunt Birthday Skulls, EMP, Glassing & Delta Halo",
       cards: ["neu_legendary","neu_laso","neu_skull_cowbell","neu_skull_blackeye","neu_skull_mythic","neu_skull_thunderstorm","neu_skull_grunt_bday","neu_emp","cov_glassing","cov_delta_halo"]
+    },
+    {
+      id: "cov_elite_ascension", short: "RANK", icon: "🎖", name: "Elite Ascension — Rank Up",
+      desc: "Elite ladder (Red/Ultra/Zealot/Honor Guard, RANK UP), Field Marshal (hand discard), Rite of Promotion, Luminary, Sangheili Bodyguard, Overshield & The Pit",
+      cards: ["cov_red_elite","cov_elite_ultra","cov_elite_zealot","cov_honorguard","cov_elite_marshal","cov_rite_promotion","neu_luminary","cov_bodyguard","neu_overshield","neu_the_pit"]
     }
   ],
   Flood: [
@@ -1612,8 +1699,8 @@
     },
     {
       id: "sen_fortress", short: "FRT", icon: "🏰", name: "Fortress Protocols",
-      desc: "Valhalla, Sandtrap, Guardian & Bubble Shield",
-      cards: ["sen_valhalla", "sen_sandtrap", "sen_guardian", "neu_bubble", "sen_protocol", "sen_lockdown", "sen_containment", "sen_pulse", "sen_assembler", "sen_lure"]
+      desc: "Valhalla, Sandtrap, Guardian, Bubble Shield & Luminary (3-turn attack lock + reveal)",
+      cards: ["sen_valhalla", "sen_sandtrap", "sen_guardian", "neu_bubble", "sen_protocol", "sen_lockdown", "sen_containment", "sen_pulse", "sen_assembler", "neu_luminary"]
     },
     {
       id: "sen_patrol", short: "PTR", icon: "🔷", name: "Patrol Network",
@@ -1644,5 +1731,5 @@
     if (faction !== "Sentinel" && !base.some(p => p.id === "neu_rvb")) base.push(RVB_PACK);
     return base;
   }
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, DECK_SIZE_PRESETS, RVB_PACK, getFactionPackList, extractedFrom: 'index.html', badgeHint: 'v1.5-2B2' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, DECK_SIZE_PRESETS, RVB_PACK, getFactionPackList, extractedFrom: 'index.html', badgeHint: 'v1.5-2H' };
 });
