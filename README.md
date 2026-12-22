@@ -18,7 +18,7 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Card browser (iPhone friendly)
 
-Open `cards.html` in a browser to see all 233 cards in a phone-first grid. Search by name, text or tag. Filter by faction or card type. Tap any card for a full-size view with its effect text, stats, tags and quote. Swipe left or right on an open card to move through the list. The game is one tap away with the **Play** button.
+Open `cards.html` in a browser to see all 233 cards in a clean, phone-first grid. Search by name, text or tag, or tap **Filters** for a bottom sheet with faction and card-type filters. Tap any card for a full-size view with its effect text, stats, tags and quote. Swipe left or right on an open card to move through the list. The game is one tap away with the **Play** button.
 
 On an iPhone, open: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html
 
