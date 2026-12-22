@@ -10,6 +10,8 @@ Standalone balance lab for the current 4-faction build. **Does not modify** play
 | `halo_sim_engine.js` | Sync AI-vs-AI engine (Normal-tier approximation of `runAITurn`) |
 | `halo_card_snapshot.js` | Extracted `CARD_DB` / cores / packs from `index.html` |
 | `extract_for_sim.mjs` | Regen snapshot after card DB changes |
+| `cards_page_template.html` | Source template for the iPhone card browser (`cards.html`) |
+| `build_cards_page.mjs` | Builds `cards.html` from the card data in `index.html` + the template |
 | `run_balance_batch.mjs` | Headless Node batch → `balance_results.json` |
 | `sim_selftest.mjs` | Re-runnable engine rule checks (`node tools/sim_selftest.mjs`, 86 checks) for the 2E1/2E2/2F/2G modeling (snapshot badge now `v1.5-2J`; 2H/2I/2J add no card or sim-rule changes) |
 | `balance_results.json` | Last headless run (committed for PR evidence) |
@@ -23,6 +25,14 @@ node tools/run_balance_batch.mjs --games 80 --seed 7 --out tools/balance_results
 ```
 
 Open `tools/halo_simulator.html` via a static server (or raw.githack on the branch).
+
+## Card browser build
+
+`cards.html` (repo root) is the phone-first card viewer for all 233 cards. It reads `CARD_DB`, `ASSETS.emblems`, `KEYWORD_RULES` and the rarity sets from `index.html`. Rebuild it after any card change:
+
+```bash
+node tools/build_cards_page.mjs
+```
 
 ## Caveat
 

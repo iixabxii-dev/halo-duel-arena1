@@ -16,6 +16,14 @@ Until then, open `index.html` locally or use the raw.githack preview: https://ra
 
 Open `index.html` in a browser. Nothing to install and no server required.
 
+## Card browser (iPhone friendly)
+
+Open `cards.html` in a browser to see all 233 cards in a phone-first grid. Search by name, text or tag. Filter by faction or card type. Tap any card for a full-size view with its effect text, stats, tags and quote. Swipe left or right on an open card to move through the list. The game is one tap away with the **Play** button.
+
+On an iPhone, open: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html
+
+`cards.html` is generated from the card data in `index.html`. After a card change, run `node tools/build_cards_page.mjs` (template: `tools/cards_page_template.html`).
+
 ## Version
 
 Current build: **v1.5-2J PASS** (Pass 2J Art Studio with IndexedDB + Local Folder Picker, and 9-Up 63×88mm Print-and-Play — the final Phase 2 polish items — on top of 2I Career Mode + Rewind/Replay + AI tuning, 2H foil/VFX/SFX, 2G/2F/2E1/2D1).
