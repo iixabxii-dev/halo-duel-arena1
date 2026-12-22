@@ -169,7 +169,7 @@ Each pass was one small, verified step. Every pass ends with a green diagnostics
 - **To turn it on (repository admin only):** GitHub → repository **Settings → Pages** → **Source: Deploy from a branch** → **Branch: `main`** → **Folder: `/ (root)`** → **Save**. Wait for a "pages build and deployment" run. The page then shows "Your site is live at ...".
 - **Check once it is live:** the page loads with the title `[Pass 2J]`; badge `v1.5-2J PASS ✓`; card art, manifest and icons load; the service worker registers and controls the page under `/halo-duel-arena1/`; no failed requests or console errors.
 - **Ways to play before Pages is on:** open `index.html` locally; use any static host; or use the raw.githack preview `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/index.html` (cache can lag by a few minutes).
-- **Card browser on a phone:** `https://rawcdn.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html` (raw.githack caches branch links for a while; a commit-pinned `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/<commit>/cards.html` serves that commit right away; once Pages is on, use `https://iixabxii-dev.github.io/halo-duel-arena1/cards.html`).
+- **Card browser on a phone:** `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html` (raw.githack caches branch links for a while; a commit-pinned `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/<commit>/cards.html` serves that commit right away; once Pages is on, use `https://iixabxii-dev.github.io/halo-duel-arena1/cards.html`).
 
 ### 1.9 Known limits
 
@@ -15871,7 +15871,7 @@ Desktop.ini
 
 ### `README.md`
 
-Project intro, play links, version and changelog. 19,454 bytes · SHA-256 `db9355c15d4bfaa940e9a990562c7ba30fda619518faad1379f0c86376dad84a`.
+Project intro, play links, version and changelog. 19,420 bytes · SHA-256 `54d0328da2440544da2730ea713eaf68bed3b3c4899968a7d3e323cbc343eae8`.
 
 `````markdown
 <<<FILE:README.md>>>
@@ -15897,9 +15897,9 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 Open `cards.html` in a browser to see all 233 cards in a clean, phone-first grid. Search by name, text or tag, or tap **Filters** for a bottom sheet with faction and card-type filters. Tap any card for a full-size view with its effect text, stats, tags and quote. Swipe left or right on an open card to move through the list. The browser Back button closes an open card or the filter sheet. The game is one tap away with the **Play** button.
 
-On an iPhone, open: https://rawcdn.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html
+On an iPhone, open: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html
 
-The host caches the `main` link for a while. If the page looks older than this README, open a commit-pinned copy instead: `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/<commit>/cards.html` (use the newest commit from the repo).
+The host caches the `main` link for a while. If the page looks older than this README, open the copy pinned to this version instead: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/0f4fc47/cards.html
 
 `cards.html` is generated from the card data in `index.html`. After a card change, run `node tools/build_cards_page.mjs` (template: `tools/cards_page_template.html`).
 
@@ -23211,7 +23211,7 @@ console.log('  rarity:', JSON.stringify(rar));
 | `icons/apple-touch-icon.png` | 9,587 | `baa52e992895dda23f6a5d804850d7c63bec06d71ed264b3213a96e8cd8619f3` |
 | `.nojekyll` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `.gitignore` | 215 | `d82470f39d9539d2640cd2f1db1f5fcfac6e9d86d1beede86818883004842c1b` |
-| `README.md` | 19,454 | `db9355c15d4bfaa940e9a990562c7ba30fda619518faad1379f0c86376dad84a` |
+| `README.md` | 19,420 | `54d0328da2440544da2730ea713eaf68bed3b3c4899968a7d3e323cbc343eae8` |
 | `cards.html` | 168,368 | `08a1e3cc6bc62165e7a7830bdb5d137283c1a433353c9a61b91607386ce7a787` |
 | `tools/README.md` | 2,593 | `2c42c7ad7b0adba6e90edad8dd5756dc8a3f476648d59279dc4aa2201fb89200` |
 | `tools/build_cards_page.mjs` | 6,442 | `137708036599b636665f764abd30e6f27b71091e75580b939bd0c01803048f3b` |
