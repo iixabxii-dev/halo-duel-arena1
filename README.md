@@ -2,9 +2,15 @@
 
 A Halo-themed, Yu-Gi-Oh style 1v1 card duel in a single HTML file. Play **UNSC Tactical**, **Covenant Armada**, **Flood Infestation**, or **Sentinel Network**: pick a 60-card loadout from a faction core and selectable packs, then fight with monsters, weapon and vehicle equips, fusions, and an AI opponent on four difficulty tiers.
 
+## Master file
+
+[MASTER.md](MASTER.md) is the single master file for this project. It holds the project directions, a full recreation manual (rules, all 233 cards, AI, screens, tools) and a byte-exact copy of the game source, PWA files, icons and balance lab. It is large (about 1.3 MB). GitHub may show a file this large as plain source; use the Raw or Download button to get it, then follow "How to use this file" inside to extract the project.
+
 ## Play online
 
-Play the current build on GitHub Pages: https://iixabxii-dev.github.io/halo-duel-arena1/
+GitHub Pages URL (if it shows 404, enable Pages for `main` → `/ (root)` — see [MASTER.md](MASTER.md) §1.8): https://iixabxii-dev.github.io/halo-duel-arena1/
+
+Until then, open `index.html` locally or use the raw.githack preview: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/index.html
 
 ## Play locally
 
@@ -46,4 +52,4 @@ Current build: **v1.5-2J PASS** (Pass 2J Art Studio with IndexedDB + Local Folde
 
 ## Roadmap
 
-Phase 1 through **1C-2b** and **Phase 2A** (Flood + Sentinel + gap cards) are implemented in this build. All Phase 2 polish items are now done — Audio/VFX (2H), Rewind/Replay, Career Mode and AI tuning (2I), and Art Studio + Print-and-Play (2J). Details and known limits are in [docs/halo_tcg_v15_handoff.md](docs/halo_tcg_v15_handoff.md).
+Phase 1 through **1C-2b** and **Phase 2A** (Flood + Sentinel + gap cards) are implemented in this build. All Phase 2 polish items are now done — Audio/VFX (2H), Rewind/Replay, Career Mode and AI tuning (2I), and Art Studio + Print-and-Play (2J). Details and known limits are in [MASTER.md](MASTER.md); the older pass-by-pass log is [docs/halo_tcg_v15_handoff.md](docs/halo_tcg_v15_handoff.md).
