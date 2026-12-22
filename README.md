@@ -2,13 +2,17 @@
 
 A Halo-themed, Yu-Gi-Oh style 1v1 card duel in a single HTML file. Play **UNSC Tactical**, **Covenant Armada**, **Flood Infestation**, or **Sentinel Network**: pick a 60-card loadout from a faction core and selectable packs, then fight with monsters, weapon and vehicle equips, fusions, and an AI opponent on four difficulty tiers.
 
+## Play online
+
+Play the current build on GitHub Pages: https://iixabxii-dev.github.io/halo-duel-arena1/
+
 ## Play locally
 
 Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Version
 
-Current build: **v1.5-2J PASS** (Pass 2J Art Studio with IndexedDB + Local Folder Picker, and 9-Up 63×88mm Print-and-Play — the final Phase 2 polish items — on top of 2I Career Mode + Rewind/Replay + AI tuning, 2H foil/VFX/SFX, 2G/2F/2E1/2D1). Uncommitted preview branch — do not merge until owner OK.
+Current build: **v1.5-2J PASS** (Pass 2J Art Studio with IndexedDB + Local Folder Picker, and 9-Up 63×88mm Print-and-Play — the final Phase 2 polish items — on top of 2I Career Mode + Rewind/Replay + AI tuning, 2H foil/VFX/SFX, 2G/2F/2E1/2D1).
 
 ## Changelog
 
