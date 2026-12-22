@@ -20,7 +20,6 @@
     color-scheme: dark;
     --bg: #05080f;
     --panel: #0b1322;
-    --panel2: #111c31;
     --line: rgba(148, 163, 184, 0.15);
     --line2: rgba(148, 163, 184, 0.3);
     --text: #f1f5f9;
@@ -321,7 +320,7 @@
     </div>
     <a class="play-btn" href="index.html" aria-label="Play the Halo TCG game"><span aria-hidden="true">▶</span> Play</a>
   </div>
-  <p class="hero-sub">Tap any card for the full card and its effect. Swipe left or right to move through the list.</p>
+  <p class="hero-sub">Tap a card for full size. Swipe to move between cards.</p>
 </header>
 
 <div class="bar" id="bar">
@@ -645,6 +644,7 @@
   /* ---------- Scroll lock, background inert, focus trap ---------- */
   var savedScroll = 0;
   function lockScroll() {
+    if (document.body.classList.contains('lock')) return;
     savedScroll = window.pageYOffset || document.documentElement.scrollTop || 0;
     document.body.style.top = (-savedScroll) + 'px';
     document.body.classList.add('lock');
@@ -674,7 +674,8 @@
 
   /* ---------- Filter sheet ---------- */
   var fsheetOpen = false, fsheetDirty = false;
-  function openFilters() {
+  function openFilters(opts) {
+    opts = opts || {};
     if (fsheetOpen || !sheet.hidden) return;
     fsheetDirty = false;
     lockScroll();
@@ -683,9 +684,11 @@
     setBackgroundInert(fsheet, true);
     filterBtn.setAttribute('aria-expanded', 'true');
     syncOpts();
+    /* Own a history entry so the browser Back button closes the sheet (ignored when re-opened from history, or if pushState is blocked). */
+    if (!opts.fromHistory) { try { history.pushState({ haloFilters: true }, '', location.pathname + location.search); } catch (e) {} }
     try { fsheetClose.focus({ preventScroll: true }); } catch (e) {}
   }
-  function closeFilters() {
+  function hideFilters() {
     if (!fsheetOpen) return;
     fsheet.hidden = true;
     fsheetOpen = false;
@@ -694,6 +697,12 @@
     filterBtn.setAttribute('aria-expanded', 'false');
     try { filterBtn.focus({ preventScroll: true }); } catch (e) {}
     if (fsheetDirty) scrollToResults();
+  }
+  /* Done / Escape / backdrop: step back through history when this entry belongs to the filter sheet, so Back/Forward stay in sync. */
+  function closeFilters() {
+    if (!fsheetOpen) return;
+    if (history.state && history.state.haloFilters) { history.back(); return; }
+    hideFilters();
   }
   function optClick(e) {
     var t = e.target;
@@ -798,6 +807,7 @@
     var c = BY_ID[id];
     if (!c) return;
     if (!sheet.hidden && state.view[state.sheetIdx] && state.view[state.sheetIdx].id === id) return;
+    if (fsheetOpen) hideFilters();
     var inView = false;
     for (var v = 0; v < state.view.length; v++) if (state.view[v].id === id) { inView = true; break; }
     if (!inView) {
@@ -851,12 +861,16 @@
 
   function syncFromLocation() {
     var id = cardIdFromHash();
+    var filterState = !!(history.state && history.state.haloFilters);
     if (id) {
+      if (fsheetOpen) hideFilters();
       var mode = (history.state && history.state.haloCard) ? 'pushed' : 'direct';
       openSheet(id, { mode: mode });
     } else {
       if ((location.hash || '').indexOf('#card/') === 0) clearHash();
       if (!sheet.hidden) hideSheet();
+      if (fsheetOpen && !filterState) hideFilters();
+      else if (!fsheetOpen && filterState && sheet.hidden) openFilters({ fromHistory: true });
     }
   }
 

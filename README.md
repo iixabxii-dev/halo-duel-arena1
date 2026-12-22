@@ -18,9 +18,11 @@ Open `index.html` in a browser. Nothing to install and no server required.
 
 ## Card browser (iPhone friendly)
 
-Open `cards.html` in a browser to see all 233 cards in a clean, phone-first grid. Search by name, text or tag, or tap **Filters** for a bottom sheet with faction and card-type filters. Tap any card for a full-size view with its effect text, stats, tags and quote. Swipe left or right on an open card to move through the list. The game is one tap away with the **Play** button.
+Open `cards.html` in a browser to see all 233 cards in a clean, phone-first grid. Search by name, text or tag, or tap **Filters** for a bottom sheet with faction and card-type filters. Tap any card for a full-size view with its effect text, stats, tags and quote. Swipe left or right on an open card to move through the list. The browser Back button closes an open card or the filter sheet. The game is one tap away with the **Play** button.
 
-On an iPhone, open: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html
+On an iPhone, open: https://rawcdn.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html
+
+The host caches the `main` link for a while. If the page looks older than this README, open a commit-pinned copy instead: `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/<commit>/cards.html` (use the newest commit from the repo).
 
 `cards.html` is generated from the card data in `index.html`. After a card change, run `node tools/build_cards_page.mjs` (template: `tools/cards_page_template.html`).
 

@@ -102,11 +102,15 @@ const cards = Object.values(CARD_DB)
   })
   .map(({ _i, ...c }) => c);
 
+const KNOWN_TYPES = ['Monster', 'Spell', 'Trap'];
 const seen = new Set();
 for (const c of cards) {
   if (seen.has(c.id)) throw new Error('duplicate card id: ' + c.id);
   seen.add(c.id);
   if (!c.name || !c.url) throw new Error('card missing name/url: ' + c.id);
+  // The page template has its own faction and type lists (colours, filter sheet). Fail the build instead of drifting silently.
+  if (!FAC_ORDER.includes(c.faction)) throw new Error('unknown faction "' + c.faction + '" on ' + c.id + ' — add it to FAC_ORDER / FAC_COLOR in tools/cards_page_template.html');
+  if (!KNOWN_TYPES.includes(c.cardType)) throw new Error('unknown card type "' + c.cardType + '" on ' + c.id + ' — update tools/cards_page_template.html');
 }
 
 const data = {
