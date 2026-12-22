@@ -110,10 +110,8 @@ for (const c of cards) {
 }
 
 const data = {
-  badge,
-  source: 'index.html',
   emblems: ASSETS.emblems || {},
-  keywords: KEYWORD_RULES.map((r) => ({ src: r.re.source, flags: r.re.flags, label: r.label || '', cls: r.cls || '' })),
+  keywords: KEYWORD_RULES.map((r) => ({ src: r.re.source, flags: r.re.flags, cls: r.cls || '' })),
   cards
 };
 const json = JSON.stringify(data)
