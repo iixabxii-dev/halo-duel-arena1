@@ -12,6 +12,8 @@ GitHub Pages URL (if it shows 404, enable Pages for `main` → `/ (root)` — se
 
 Until then, open `index.html` locally or use the raw.githack preview: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/index.html
 
+**On an iPhone or iPad:** open https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/index.html — it has the Pass 2K phone layout. raw.githack caches the `main` link for a while. If the phone shows the older cramped layout, open the copy pinned to this version instead: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/a1b079537c8ded522737c16f22e3dda9b10c7c55/index.html
+
 ## Play locally
 
 Open `index.html` in a browser. Nothing to install and no server required.
@@ -22,7 +24,7 @@ Open `cards.html` in a browser to see all 233 cards in a clean, phone-first grid
 
 On an iPhone, open: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html
 
-The host caches the `main` link for a while. If the page looks older than this README, open the copy pinned to this version instead: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/0f4fc47/cards.html
+The host caches the `main` link for a while. If the page looks older than this README, open the copy pinned to this version instead: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/a1b079537c8ded522737c16f22e3dda9b10c7c55/cards.html
 
 `cards.html` is generated from the card data in `index.html`. After a card change, run `node tools/build_cards_page.mjs` (template: `tools/cards_page_template.html`).
 

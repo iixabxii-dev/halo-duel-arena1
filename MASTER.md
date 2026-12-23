@@ -170,8 +170,8 @@ Each pass was one small, verified step. Every pass ends with a green diagnostics
 - **Status at this snapshot (2026-12-23):** the repo is Pages-ready (`.nojekyll`, relative paths for manifest, icons and `./sw.js`), but GitHub reports `has_pages: false` and the URL returns HTTP 404. Branch deploy needs no workflow file.
 - **To turn it on (repository admin only):** GitHub → repository **Settings → Pages** → **Source: Deploy from a branch** → **Branch: `main`** → **Folder: `/ (root)`** → **Save**. Wait for a "pages build and deployment" run. The page then shows "Your site is live at ...".
 - **Check once it is live:** the page loads with the title `[Pass 2K]`; badge `v1.5-2K PASS ✓`; card art, manifest and icons load; the service worker registers and controls the page under `/halo-duel-arena1/`; no failed requests or console errors.
-- **Ways to play before Pages is on:** open `index.html` locally; use any static host; or use the raw.githack preview `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/index.html` (cache can lag by a few minutes).
-- **Card browser on a phone:** `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html` (raw.githack caches branch links for a while; a commit-pinned `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/<commit>/cards.html` serves that commit right away; once Pages is on, use `https://iixabxii-dev.github.io/halo-duel-arena1/cards.html`).
+- **Ways to play before Pages is on:** open `index.html` locally; use any static host; or use the raw.githack preview `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/index.html` (cache can lag by a few minutes; a commit-pinned `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/a1b079537c8ded522737c16f22e3dda9b10c7c55/index.html` serves the Pass 2K build right away).
+- **Card browser on a phone:** `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html` (raw.githack caches branch links for a while; a commit-pinned `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/<commit>/cards.html` serves that commit right away; once Pages is on, use `https://iixabxii-dev.github.io/halo-duel-arena1/cards.html`; the Pass 2K pinned copy is `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/a1b079537c8ded522737c16f22e3dda9b10c7c55/cards.html`).
 
 ### 1.9 Known limits
 
@@ -16238,7 +16238,7 @@ Desktop.ini
 
 ### `README.md`
 
-Project intro, play links, version and changelog. 21,072 bytes · SHA-256 `3c1b0a266d9b044fb0c7e92de51128d72036e38ebbe7b963448098e58772b8a1`.
+Project intro, play links, version and changelog. 21,489 bytes · SHA-256 `a472d3b03f97ff11a447b68809d6f25a9a26321989e8539789faf488889fdbc0`.
 
 `````markdown
 <<<FILE:README.md>>>
@@ -16256,6 +16256,8 @@ GitHub Pages URL (if it shows 404, enable Pages for `main` → `/ (root)` — se
 
 Until then, open `index.html` locally or use the raw.githack preview: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/index.html
 
+**On an iPhone or iPad:** open https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/index.html — it has the Pass 2K phone layout. raw.githack caches the `main` link for a while. If the phone shows the older cramped layout, open the copy pinned to this version instead: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/a1b079537c8ded522737c16f22e3dda9b10c7c55/index.html
+
 ## Play locally
 
 Open `index.html` in a browser. Nothing to install and no server required.
@@ -16266,7 +16268,7 @@ Open `cards.html` in a browser to see all 233 cards in a clean, phone-first grid
 
 On an iPhone, open: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html
 
-The host caches the `main` link for a while. If the page looks older than this README, open the copy pinned to this version instead: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/0f4fc47/cards.html
+The host caches the `main` link for a while. If the page looks older than this README, open the copy pinned to this version instead: https://raw.githack.com/iixabxii-dev/halo-duel-arena1/a1b079537c8ded522737c16f22e3dda9b10c7c55/cards.html
 
 `cards.html` is generated from the card data in `index.html`. After a card change, run `node tools/build_cards_page.mjs` (template: `tools/cards_page_template.html`).
 
@@ -23579,7 +23581,7 @@ console.log('  rarity:', JSON.stringify(rar));
 | `icons/apple-touch-icon.png` | 9,587 | `baa52e992895dda23f6a5d804850d7c63bec06d71ed264b3213a96e8cd8619f3` |
 | `.nojekyll` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `.gitignore` | 215 | `d82470f39d9539d2640cd2f1db1f5fcfac6e9d86d1beede86818883004842c1b` |
-| `README.md` | 21,072 | `3c1b0a266d9b044fb0c7e92de51128d72036e38ebbe7b963448098e58772b8a1` |
+| `README.md` | 21,489 | `a472d3b03f97ff11a447b68809d6f25a9a26321989e8539789faf488889fdbc0` |
 | `cards.html` | 168,368 | `a79d2ee7e68ccbc1fe354ce9d5c330d975e0bfba9664c965f26131d3d48c351a` |
 | `tools/README.md` | 2,600 | `923e3fa248af6c67250c82bb9554c0f2c5b40e75d70746511d9d228e90348be5` |
 | `tools/build_cards_page.mjs` | 6,442 | `137708036599b636665f764abd30e6f27b71091e75580b939bd0c01803048f3b` |
