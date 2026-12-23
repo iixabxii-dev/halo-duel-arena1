@@ -13,9 +13,9 @@ Standalone balance lab for the current 4-faction build. **Does not modify** play
 | `cards_page_template.html` | Source template for the iPhone card browser (`cards.html`) |
 | `build_cards_page.mjs` | Builds `cards.html` from the card data in `index.html` + the template |
 | `run_balance_batch.mjs` | Headless Node batch → `balance_results.json` |
-| `sim_selftest.mjs` | Re-runnable engine rule checks (`node tools/sim_selftest.mjs`, 86 checks) for the 2E1/2E2/2F/2G modeling (snapshot badge now `v1.5-2J`; 2H/2I/2J add no card or sim-rule changes) |
+| `sim_selftest.mjs` | Re-runnable engine rule checks (`node tools/sim_selftest.mjs`, 86 checks) for the 2E1/2E2/2F/2G modeling (snapshot badge now `v1.5-2K`; 2H/2I/2J/2K add no card or sim-rule changes) |
 | `balance_results.json` | Last headless run (committed for PR evidence) |
-| `balance_results_tuned.json` | Latest **v1.5-2G** 60-card matrix (1000 games/matchup, seed 42) — engine/snapshot synced for 2E1/2E2/2F/2G. Passes 2H, 2I and 2J change no cards or rules, so these 2G numbers still apply (the snapshot badge is now `v1.5-2J`) |
+| `balance_results_tuned.json` | Latest **v1.5-2G** 60-card matrix (1000 games/matchup, seed 42) — engine/snapshot synced for 2E1/2E2/2F/2G. Passes 2H, 2I, 2J and 2K change no cards or rules, so these 2G numbers still apply (the snapshot badge is now `v1.5-2K`) |
 
 ## Quick start
 

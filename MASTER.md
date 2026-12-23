@@ -1,6 +1,6 @@
 # HALO TCG — MASTER FILE
 
-**Halo TCG — Battle City Duel Arena · build `v1.5-2J PASS` · master snapshot 2026-12-22**
+**Halo TCG — Battle City Duel Arena · build `v1.5-2K PASS` · master snapshot 2026-12-23**
 
 This is the one file for the whole project. It contains the project directions, a complete recreation manual, and an exact copy of every file that makes the game run and test itself.
 
@@ -46,12 +46,13 @@ The game is single-player only: no local 2-player mode, no online play, no accou
 
 ### 1.2 Current state
 
-- **Build:** `v1.5-2J PASS`. Page title: `Halo TCG v1.5 — Battle City Duel Arena [Pass 2J]`. Diagnostics badge: `v1.5-2J PASS ✓`, `lastDiagIssues` empty, error banner hidden.
+- **Build:** `v1.5-2K PASS`. Page title: `Halo TCG v1.5 — Battle City Duel Arena [Pass 2K]`. Diagnostics badge: `v1.5-2K PASS ✓`, `lastDiagIssues` empty, error banner hidden.
 - **Content:** 233 card entries (230 non-token cards + 3 tokens; 92 Monsters, 111 Spells, 30 Traps), 22 faction packs + the Red vs Blue pack, 14 premade decks, 8 Career missions.
-- **Game file:** `index.html` — 14,117 lines, 814,735 bytes. Exact hashes for every file are in Part 4.
-- **Card browser (iPhone):** `cards.html` — a clean phone-first viewer for all 233 cards with a Halo theme (dark navy space, gold ring crest and buttons, faction-coloured card frames, boss/ultra marks). A slim sticky bar holds the search field and a **Filters** button; filters open in a bottom sheet (faction and card type, live counts, Reset, Show N cards). Tap any card for a full-size card with effect text, stats, tags and quote; swipe left or right to move between cards; the browser Back button closes a card. Generated from the card data in `index.html` by `tools/build_cards_page.mjs` (template `tools/cards_page_template.html`). `index.html` is unchanged.
-- **All Phase 1 and Phase 2 items are done.** Pass 2H (foil cards, SFX, laser VFX), 2I (Career, Rewind/Replay, Heroic/Legendary AI, card footer fix) and 2J (Art Studio, Print & Play) closed the Phase 2 polish list. The project is now in a maintenance-complete state: new work comes from owner requests as a new pass.
-- **Balance lab:** `tools/` holds the simulator, snapshot extractor, batch runner and self-test; `node tools/sim_selftest.mjs` passes 86/86 checks. Last recorded matrix: 2G (see §2.9); 2H, 2I and 2J changed no cards or rules, so those numbers still apply.
+- **Game file:** `index.html` — 14,477 lines, 844,188 bytes. Exact hashes for every file are in Part 4.
+- **Card browser (iPhone):** `cards.html` — a clean phone-first viewer for all 233 cards with a Halo theme (dark navy space, gold ring crest and buttons, faction-coloured card frames, boss/ultra marks). A slim sticky bar holds the search field and a **Filters** button; filters open in a bottom sheet (faction and card type, live counts, Reset, Show N cards). Tap any card for a full-size card with effect text, stats, tags and quote; swipe left or right to move between cards; the browser Back button closes a card. Generated from the card data in `index.html` by `tools/build_cards_page.mjs` (template `tools/cards_page_template.html`). Pass 2K changes only the footer badge text in `cards.html`; the card data is unchanged.
+- **Phone duel layout (Pass 2K):** on screens ≤ 720 px (`#app.phone-ui`) the top HUD is one row: turn chip, field jump buttons (▲ AI / ▼ You) and **Menu** (a bottom sheet with Log, Deck Builder, New Match, AI speed, Settings, Main Menu, Diagnostics). Duelist bars are compact (faction, LP, one swipeable row of zone piles). The center strip holds the field name + phase pills and one row of buttons; the duplicate phone shortcuts for Battle Phase (in MP1) and End Turn (when Next Phase already ends the turn) are hidden. **Settings → Big field (scroll up/down)** (default ON) turns the arena into a tall scrollable field with card-shaped zones (5 × 7), bigger board and hand cards, a scroll to your hand when a match starts and a scroll to the AI field when an attacker is picked; OFF fits the whole duel on one screen. On touch screens (`hover: none` / `pointer: coarse`) any card tap opens the **tap card pop-up** (`showCardPreviewSheet`, `.cp-*`): a large card preview (art, name, type, level, live ATK/DEF, slots, keywords, equips, effect text, quote) in the bottom sheet, with the card's actions below it; hidden AI cards show "AI Set Card — Hidden". Zone drawers and Career pack cards open the same pop-up; iPad-width tablets keep the desktop layout but get the tap pop-up.
+- **All Phase 1 and Phase 2 items are done.** Pass 2H (foil cards, SFX, laser VFX), 2I (Career, Rewind/Replay, Heroic/Legendary AI, card footer fix) and 2J (Art Studio, Print & Play) closed the Phase 2 polish list. Pass 2K (owner request) reworks the phone duel layout: big scrollable field, slim HUD and tap card pop-ups. The project is now in a maintenance-complete state: new work comes from owner requests as a new pass.
+- **Balance lab:** `tools/` holds the simulator, snapshot extractor, batch runner and self-test; `node tools/sim_selftest.mjs` passes 86/86 checks. Last recorded matrix: 2G (see §2.9); 2H, 2I, 2J and 2K changed no cards or rules, so those numbers still apply. The snapshot badge is now `v1.5-2K`.
 - **Hosting:** the repo is ready for GitHub Pages (`main`, `/ (root)`, `.nojekyll`, relative asset paths). **At this snapshot, GitHub Pages is not enabled on the repository** (`has_pages: false`; the Pages URL returns HTTP 404). See §1.8. The game runs today by opening `index.html` or from any static host.
 
 ### 1.3 Project rules (do not break)
@@ -68,7 +69,7 @@ The game is single-player only: no local 2-player mode, no online play, no accou
 10. **If a card or rule changes, sync the lab.** Re-run `node tools/extract_for_sim.mjs` (snapshot), mirror the rule in `tools/halo_sim_engine.js`, update `tools/sim_selftest.mjs`, run the self-test and a balance batch, and record the results. If no card or rule changed, say so and do not re-run the matrix.
 11. **The sim is a model, not proof.** The balance lab approximates Normal-tier AI and some effects. Confirm every rules change in the real arena.
 12. **Saved data stays clean.** Storage keys are listed in §2.8. "Reset saved data" must clear all of them (localStorage and IndexedDB art). While `_diagQuiet` is true, settings, decks and Career progress must not be written.
-13. **Phone first.** The game must fit a 432 × 900 phone with no horizontal overflow. `#app.phone-ui` handles ≤ 720 px; touch targets are about 44 px; safe-area insets are respected. VFX must respect Reduced Motion and Animation speed = Instant.
+13. **Phone first.** The game must fit a 432 × 900 phone with no horizontal overflow. `#app.phone-ui` handles ≤ 720 px: a slim one-row HUD with a Menu sheet, compact bars and center strip, and the **Big field (scroll up/down)** setting (ON by default — a tall scrolling field with card-shaped zones; OFF fits one screen). On touch screens a tap opens the big card pop-up with the card's actions (no hover on iPhone/iPad). Touch targets are about 44 px; safe-area insets are respected. VFX must respect Reduced Motion and Animation speed = Instant.
 14. **Keep the docs true.** Each pass updates `README.md` (Version + Changelog) and the build notes. Refresh `MASTER.md` after a pass (see §1.7) or state that it is behind.
 
 ### 1.4 How to play, run and check
@@ -81,9 +82,9 @@ The game is single-player only: no local 2-player mode, no online play, no accou
 
 **Check after any change**
 
-1. Load the page. The badge reads `v1.5-2J PASS ✓`; `lastDiagIssues` is `[]`; `#error-banner` is hidden; the console has no errors.
-2. Click the badge: the modal reads "All v1.5-2J self-diagnostic checks passed!".
-3. Play one turn at 1440 × 900 and at 432 × 900: summon, set, attack, end turn. Check for clipped text and horizontal overflow.
+1. Load the page. The badge reads `v1.5-2K PASS ✓`; `lastDiagIssues` is `[]`; `#error-banner` is hidden; the console has no errors.
+2. Click the badge: the modal reads "All v1.5-2K self-diagnostic checks passed!".
+3. Play one turn at 1440 × 900 and at 432 × 900: summon, set, attack, end turn. On a phone, also tap cards for the big pop-up and scroll or jump between the two sides of the field. Check for clipped text and horizontal overflow.
 4. For card or rule changes: `node tools/sim_selftest.mjs` passes every check; run a batch if balance is affected.
 
 **Balance lab quick start**
@@ -103,7 +104,7 @@ Open `tools/halo_simulator.html` through a static server for the interactive mat
 | `index.html` | **The whole game**: HTML, CSS and JavaScript in one file. Source of truth for rules, cards, UI and diagnostics. |
 | `cards.html` | iPhone-friendly card browser for all 233 cards (generated by `tools/build_cards_page.mjs`; do not hand-edit). |
 | `manifest.webmanifest` | PWA manifest (name, `start_url: "./index.html"`, `scope: "./"`, standalone portrait, theme colours, 3 icons). |
-| `sw.js` | Service worker. Cache `halo-duel-2j-v1`; precaches `./`, `./index.html`, manifest and icons; cache-first with background refresh on same-origin GET requests. |
+| `sw.js` | Service worker. Cache `halo-duel-2k-v1`; precaches `./`, `./index.html`, manifest and icons; cache-first with background refresh on same-origin GET requests. |
 | `icons/` | `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`. |
 | `.nojekyll` | Empty file. Tells GitHub Pages to serve the branch as static files (no Jekyll). |
 | `MASTER.md` | This file: directions, recreation manual, exact source kit and manifest. |
@@ -148,6 +149,7 @@ Each pass was one small, verified step. Every pass ends with a green diagnostics
 | 2H | Foil tiers (boss / unique / rare), synthesized Web Audio SFX, canvas laser VFX, boss banners, counter pulses, Sound and Foil settings. |
 | 2I | Card footer fix (LV chip + ATK/DEF chip), Last-Move Rewind and Replay (40 snapshots), Career Mode (8 missions, booster packs, collection), Heroic/Legendary AI planner and Legendary scaling. |
 | 2J | Art Studio (IndexedDB uploads, URL overrides, folder import, validation) and 9-Up 63 × 88 mm Print-and-Play with A4 sheets, preview and print root. |
+| 2K | Phone big field: **Big field (scroll up/down)** setting (card-shaped zones, ▲ AI / ▼ You jumps, auto-scroll), slim one-row HUD + Menu sheet, compact bars and center strip, and big tap card pop-ups with actions on touch screens (iPhone/iPad). No card or rule changes. |
 | After 2J | GitHub Pages prep (`.nojekyll`, README play link) and this `MASTER.md`. |
 
 ### 1.7 How to make a change
@@ -165,9 +167,9 @@ Each pass was one small, verified step. Every pass ends with a green diagnostics
 
 - **Repository:** `https://github.com/iixabxii-dev/halo-duel-arena1` (public, default branch `main`).
 - **Intended URL:** `https://iixabxii-dev.github.io/halo-duel-arena1/`.
-- **Status at this snapshot (2026-12-22):** the repo is Pages-ready (`.nojekyll`, relative paths for manifest, icons and `./sw.js`), but GitHub reports `has_pages: false` and the URL returns HTTP 404. Branch deploy needs no workflow file.
+- **Status at this snapshot (2026-12-23):** the repo is Pages-ready (`.nojekyll`, relative paths for manifest, icons and `./sw.js`), but GitHub reports `has_pages: false` and the URL returns HTTP 404. Branch deploy needs no workflow file.
 - **To turn it on (repository admin only):** GitHub → repository **Settings → Pages** → **Source: Deploy from a branch** → **Branch: `main`** → **Folder: `/ (root)`** → **Save**. Wait for a "pages build and deployment" run. The page then shows "Your site is live at ...".
-- **Check once it is live:** the page loads with the title `[Pass 2J]`; badge `v1.5-2J PASS ✓`; card art, manifest and icons load; the service worker registers and controls the page under `/halo-duel-arena1/`; no failed requests or console errors.
+- **Check once it is live:** the page loads with the title `[Pass 2K]`; badge `v1.5-2K PASS ✓`; card art, manifest and icons load; the service worker registers and controls the page under `/halo-duel-arena1/`; no failed requests or console errors.
 - **Ways to play before Pages is on:** open `index.html` locally; use any static host; or use the raw.githack preview `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/index.html` (cache can lag by a few minutes).
 - **Card browser on a phone:** `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/main/cards.html` (raw.githack caches branch links for a while; a commit-pinned `https://raw.githack.com/iixabxii-dev/halo-duel-arena1/<commit>/cards.html` serves that commit right away; once Pages is on, use `https://iixabxii-dev.github.io/halo-duel-arena1/cards.html`).
 
@@ -177,7 +179,8 @@ Each pass was one small, verified step. Every pass ends with a green diagnostics
 - **Folder import matches by file name only.** One image per card. Names shared by two cards (for example `Delta Halo.png`, `Pure Form.png`) are skipped and reported, not guessed. Files in nested folders match by base name.
 - **Uploaded art is local.** Art Studio images live in this browser's IndexedDB; they do not sync between devices and are cleared by Reset saved data.
 - **PDF size.** Printed sheets embed full-resolution card art (remote or uploaded images are not downscaled), so exported PDFs are large: about 70 MB for 3 sheets (25 Sentinel cards) and about 107 MB for 8 sheets (64 Covenant cards) once all art has loaded. Printing before all images load gives a smaller PDF with vector fallback art.
-- **Browser coverage.** Desktop Chromium plus iPhone-sized emulation was tested. Safari, Firefox and real phones were not verified for the newest 2G–2J features.
+- **Browser coverage.** Desktop Chromium plus iPhone- and iPad-sized emulation (touch, no hover) was tested. Safari, Firefox and real phones/tablets were not verified for the newest 2G–2K features (including the 2K phone big-field scrolling and tap card pop-ups on real iOS Safari).
+- **Phone layout width.** The phone layout (slim HUD, Big field setting, field jumps) applies at ≤ 720 px. Wider touch tablets (iPad portrait or landscape) keep the desktop layout with the sidebar; on them the tap card pop-up replaces hover. The phone layout was checked at 320 × 568, 375 × 667, 402 × 660, 402 × 874 and 432 × 900.
 - **Rewind and Replay.** Rewind steps back only to the previous stable player decision point. It cannot step inside an AI turn or a resolved chain, holds 40 snapshots, and is disabled once the duel is over. Replay can still view a finished duel.
 - **No deck editing inside Career.** Career missions play with your current legal 60-card Deck Chest deck (premade or custom) and put the player first; they fall back to a 60-card premade of your selected faction when no valid 60-card deck is selected.
 - **Sim limits.** The sim engine is a Normal-tier approximation. It does not model ONI Section III or the Luminary reveal UI; its random discards are deterministic (last card in hand); the Heroic/Legendary planner is not mirrored; several ignition and trap timings are simplified. Confirm in the real arena.
@@ -199,7 +202,7 @@ Halo TCG is a 1v1 turn-based card duel. Both players start at **8000 LP** (Legen
 2. **Rules engine** — one global `state` object; helpers for summoning, spells, traps, ignition effects, equips, combat, destruction, Halo Array counters, win checks.
 3. **AI** — `runAITurn(matchId)` and the four difficulty profiles, including `aiPlanLethal` and response-window choices.
 4. **UI** — main menu, setup (pack picker / deck chest), duel arena, modals, side inspector, log, callouts, hover reader, zone drawers, Deck Builder.
-5. **Extras** — settings and PWA, foil/SFX/VFX (2H), Rewind/Replay, Career (2I), Art Studio and Print & Play (2J).
+5. **Extras** — settings and PWA, foil/SFX/VFX (2H), Rewind/Replay, Career (2I), Art Studio and Print & Play (2J), phone big field + tap card pop-ups (2K).
 6. **Self-diagnostics** — `runSelfCheck()` at the end of the script, plus the global error guard.
 
 ### 2.2 Core rules
@@ -667,11 +670,13 @@ Every card in `CARD_DB`, grouped by faction. Format: **Name** (`id`) — type an
 **Duel arena** (`#arena` inside `#app`):
 - **Top HUD:** brand and pass tag, both LP boxes (click the opponent's LP box for a direct attack when legal), phase button (`Next Phase` / `⚔ Battle Phase` / `End Turn (T1)`), center strip with `⏪ Rewind` and `▶ Replay`, Hover toggle, AI speed toggle, Log button, main-menu button, diagnostics badge.
 - **Board:** AI hand (face-down), AI Spell/Trap row, AI monster row, Field Spell strip, your monster row, your Spell/Trap row, your hand; arena backdrop changes with the active Field Spell. Cards show art (image over SVG fallback), Live ATK/DEF, LV chip + ATK/DEF footer (`LV 3` + `800/1400` with no ambiguity), keyword pills, equip slot meter, counters, and foil sheen by rarity.
-- **Card actions:** click a hand card for its popover (Summon ATK, Set DEF, Activate Spell / Equip, Set Quick-Play, Set Trap, special actions); click a field monster for attack, position switch or IGNITION; click a Set Quick-Play Spell (or a Set card with its own activation window) to open its popover. On phones a long-press inspects and an action sheet replaces the popover.
-- **Hover reader** (`#hover-popout`, Hover: ON/OFF): enlarged card with keywords, rarity pill, live stats and effect.
+- **Card actions:** click a hand card for its popover (Summon ATK, Set DEF, Activate Spell / Equip, Set Quick-Play, Set Trap, special actions); click a field monster for attack, position switch or IGNITION; click a Set Quick-Play Spell (or a Set card with its own activation window) to open its popover. On touch screens a tap opens the big tap card pop-up with the card's actions (no long-press needed); on phones an action sheet also replaces the popover.
+- **Hover reader** (`#hover-popout`, Hover: ON/OFF): enlarged card with keywords, rarity pill, live stats and effect. Needs a mouse; touch screens use the tap card pop-up.
 - **Inspector** (sidebar): big card view with 3D holographic tilt and glare for foil cards, plus art tools (apply URL / reset art) where enabled.
 - **Combat log:** plain-English entries grouped by turn, with All / Key Moves filters and a log drawer on phones; mid-screen **Action Callout** pills announce key moves; toasts report quick errors.
-- **Zone drawers:** GY (newest first, click to inspect), Banished, Extra Deck and MIA Queue open in modals.
+- **Zone drawers:** GY (newest first, click to inspect; on touch screens a tap opens the tap card pop-up over the drawer), Banished, Extra Deck and MIA Queue open in modals.
+- **Phone layout (≤ 720 px, `#app.phone-ui`):** slim one-row HUD (turn chip, ▲ AI / ▼ You field jumps when the field scrolls, Menu); the **Menu** bottom sheet holds Log, Deck Builder, New Match, AI Speed, Settings, Main Menu and Diagnostics. Duelist bars show faction, LP and one swipeable row of zone piles (Hand, Deck, GY, Banish, Extra, MIA). Center strip: field name + phase pills on row 1, Rewind / Replay / Next Phase (End Turn) on row 2. Settings → **Big field (scroll up/down)** (ON by default, saved in `halo_tcg_v15_settings_v1`): the arena scrolls, zones are card-shaped 5 × 7 slots, hand cards are 78 × 108 px, a match starts scrolled to your hand, picking an attacker scrolls to the AI field, and ▲ AI / ▼ You jump between the sides; OFF fits the duel on one screen.
+- **Tap card pop-up (touch screens):** `cardSheetsOn()` is true when the phone layout is active or the device reports `hover: none` / `pointer: coarse`. A card tap opens the bottom sheet with `buildCardPreviewHtml` (`.cp-card`, `.cp-hdr`, `.cp-art`, `.cp-bar`, `.cp-body`): faction border, foil class, name, emblem, level, live ATK/DEF, slots, keyword pills, equips, effect text and quote. Face-down cards show "AI Set Card — Hidden" (no name, art or text). Card actions sit below the preview as sheet buttons; a card with no actions shows the preview with a Close button. Desktop hover and popovers are unchanged.
 - **Rewind and Replay:** up to 40 snapshots in `duelHistory`. `⏪ Rewind` restores the previous stable player decision point (undo your last move, or the whole AI turn once it ends); `▶ Replay` shows `⏮ ◀ ⏸/▶ ▶ ⏭ ✕ Live` with `Step n/N • Turn • YOU/AI • Phase — move` info and auto-plays; `✕ Live` restores the live duel (and the end modal if the duel is over). Both buttons are disabled during the AI turn; Rewind is disabled after game over.
 - **End modal:** VICTORY / DEFEAT / DRAW with reason, Career result block (if in a mission), Play Again, Career, Main Menu.
 
@@ -708,7 +713,7 @@ Every card in `CARD_DB`, grouped by faction. Format: **Name** (`id`) — type an
 
 **Settings** (`#settings-modal`): Animation speed (Instant / Normal / Cinematic), AI speed (Normal / Slow / Fast), Hover card reader (on/off), Sound effects (on/off), Foil & shiny cards (on/off), shortcuts to Art Studio and Print & Play, and **Reset saved data…** (clears decks, drafts, custom art and URL overrides, settings and Career progress). Saved in `halo_tcg_v15_settings_v1`; old v1 settings migrate to sound and foil ON.
 
-**PWA:** `manifest.webmanifest` (name "Halo Duel Arena", short name "Halo Duel", `start_url: "./index.html"`, `scope: "./"`, standalone, portrait, theme `#0a1018`) and `sw.js` (cache `halo-duel-2j-v1`, precache `./`, `./index.html`, manifest and the 3 icons, cache-first with background refresh for same-origin GET, `skipWaiting` + `clients.claim`). Registration: `navigator.serviceWorker.register("./sw.js")` guarded, silently skipped when unavailable.
+**PWA:** `manifest.webmanifest` (name "Halo Duel Arena", short name "Halo Duel", `start_url: "./index.html"`, `scope: "./"`, standalone, portrait, theme `#0a1018`) and `sw.js` (cache `halo-duel-2k-v1`, precache `./`, `./index.html`, manifest and the 3 icons, cache-first with background refresh for same-origin GET, `skipWaiting` + `clients.claim`). Registration: `navigator.serviceWorker.register("./sw.js")` guarded, silently skipped when unavailable.
 
 ### 2.8 Data, storage and persistence
 
@@ -746,7 +751,7 @@ card instance (mkCard) = {
 | `halo_tcg_art_overrides_v15` | URL art overrides: `{ cardId: url }`. |
 | `halo_tcg_v15_custom_decks_v1` | Saved custom decks array. |
 | `halo_tcg_v15_deck_builder_draft_v1` | Unsaved Deck Builder draft. |
-| `halo_tcg_v15_settings_v1` | `{animSpeed, aiSpeed, hover, sound, foil, settingsV}`. |
+| `halo_tcg_v15_settings_v1` | `{animSpeed, aiSpeed, hover, sound, foil, fieldScroll, settingsV}`. |
 | `halo_tcg_v15_career_v1` | `{v, packs:{UNSC,Covenant,Flood,Sentinel}, cards, special, completed, wins, losses, opened, lastPack}`. |
 
 **IndexedDB:** database `halo_tcg_art_studio`, object store `art` (keyPath `cardId`) — uploaded card art blobs. **Reset saved data** removes every localStorage key above and wipes the IndexedDB store (plus the blob URL cache).
@@ -764,6 +769,7 @@ card instance (mkCard) = {
 - **2H:** rarity tiers, foil classes, laser specs, SFX table, VFX API, settings toggles.
 - **2I:** card footer markup and computed styles, Rewind/Replay DOM and helpers, Career missions/rewards/pack odds, AI tiers and `aiPlanLethal` synthetic test, Rewind disabled after game over.
 - **2J:** Art Studio helpers and DOM, blob/URL/default priority, folder name matching, image validation helper, print geometry, pagination and source counts, card markup, CSSOM `@page` and print rules.
+- **2K:** tap card pop-up helpers and DOM (close button, preview slot, actions, cancel), big preview markup (faction border, name, art, bar, effect text), hidden-AI redaction, phone Menu sheet contents, Big field CSS (`.big-field` slots 5 × 7, scrollable arena, jump buttons), field jump visibility, `fieldScroll` setting default/persist/apply, hidden duplicate shortcuts, touch-sheet policy.
 
 **Global error guard:** uncaught errors and unhandled promise rejections show `#error-banner` with **Dismiss** and **Safe Reset** (`safeReset`). Safe Reset dismisses the banner, closes open overlays and returns to the main menu; it does not reload the page and does not clear saved data.
 
@@ -773,12 +779,12 @@ card instance (mkCard) = {
 |---|---|
 | `halo_simulator.html` | Browser UI: win-rate matrix, telemetry, hypergeometric math, guardrails, A/B patch toggles, match logs. |
 | `halo_sim_engine.js` | Sync AI-vs-AI engine (Normal-tier approximation of `runAITurn`). |
-| `halo_card_snapshot.js` | Auto-extracted `CARD_DB`, cores, packs, AI tiers, deck presets (badge hint `v1.5-2J`, 233 cards). Regen: `node tools/extract_for_sim.mjs`. |
+| `halo_card_snapshot.js` | Auto-extracted `CARD_DB`, cores, packs, AI tiers, deck presets (badge hint `v1.5-2K`, 233 cards). Regen: `node tools/extract_for_sim.mjs`. |
 | `run_balance_batch.mjs` | Headless Node batch → JSON (`--games`, `--seed`, `--out`). |
 | `sim_selftest.mjs` | Re-runnable engine rule checks — currently **86/86 pass**. |
 | `balance_results*.json` | Stored outputs (generated; not embedded here). |
 
-**What the sim models:** summon/field/equip, most simple spells, battle, Halo Array counters, Flood Carrier tokens, 2E1/2E2/2F rules (Carter +200 aura, one-shot guards, Ranger EVASION, Jiralhanae Rage, Objective: Survive, Church – Alpha Ghost, Forge Mode, M9 Frag, Grunt Suicide Charge, Pink Mist, Needler, Flood Biomass), and 2G rules (RANK UP, Headhunter, Field Marshal, Overshield, Snowbound, The Pit, High Ground, Bodyguard redirect, Luminary lock and 3-Standby timer, Breach Charge, Field Commission). **Not modeled:** ONI Section III (face-down ONI is inert), the Luminary reveal UI, some ignition/trap timings; random discards remove the last card in hand; the Heroic/Legendary planner; 2H–2J features. Always confirm in the real arena.
+**What the sim models:** summon/field/equip, most simple spells, battle, Halo Array counters, Flood Carrier tokens, 2E1/2E2/2F rules (Carter +200 aura, one-shot guards, Ranger EVASION, Jiralhanae Rage, Objective: Survive, Church – Alpha Ghost, Forge Mode, M9 Frag, Grunt Suicide Charge, Pink Mist, Needler, Flood Biomass), and 2G rules (RANK UP, Headhunter, Field Marshal, Overshield, Snowbound, The Pit, High Ground, Bodyguard redirect, Luminary lock and 3-Standby timer, Breach Charge, Field Commission). **Not modeled:** ONI Section III (face-down ONI is inert), the Luminary reveal UI, some ignition/trap timings; random discards remove the last card in hand; the Heroic/Legendary planner; 2H–2K features. Always confirm in the real arena.
 
 **Latest recorded matrix — 2G.1, 1000 games per pair, seed 42, 60-card decks (16,000 games):** win rate of the row faction against the column faction.
 
@@ -789,7 +795,7 @@ card instance (mkCard) = {
 | **Flood** | 55.7 | 42.5 | 52.3 | 54.0 |
 | **Sentinel** | 53.7 | 55.8 | 43.6 | 51.8 |
 
-Halo Array alt-win 24.9% (average fire turn 12.8, earliest turn 7); first-player win rate 53.6%; deck-out 0%; stalemate 0%; RvB pick 45%. Passes 2H, 2I and 2J changed no cards or rules, so these numbers still describe the current card set.
+Halo Array alt-win 24.9% (average fire turn 12.8, earliest turn 7); first-player win rate 53.6%; deck-out 0%; stalemate 0%; RvB pick 45%. Passes 2H, 2I, 2J and 2K changed no cards or rules, so these numbers still describe the current card set.
 
 ### 2.10 Art, audio, VFX and PWA details
 
@@ -808,11 +814,11 @@ If you ever rebuild the game without the source kit, build in this order and kee
 3. **Equips and Fusion:** 1 Weapon + 1 Vehicle slots, DUAL-WIELD, BAIL OUT, SCAVENGER, Equip stat hooks, hand/field Fusion, Extra Deck.
 4. **Card pool and factions:** 4 factions, cores, packs, RvB, 40/50/60 deck sizes, premades, setup (Pack Picker + Deck Chest), legality.
 5. **AI:** four tiers, response windows, later the Heroic/Legendary planner.
-6. **Arena UX:** hover reader, inspector, log, callouts, zone drawers, card popovers, mobile layout.
+6. **Arena UX:** hover reader, inspector, log, callouts, zone drawers, card popovers, mobile layout, phone big field and tap card pop-ups.
 7. **Deck Builder, Career, Rewind/Replay, Art Studio, Print & Play, settings and PWA.**
 8. **Presentation:** foil tiers, SFX, VFX.
 9. **Diagnostics and lab:** add a `runSelfCheck()` block per pass, plus the sim snapshot, engine, batch runner and self-test.
-10. **Acceptance:** badge `v1.5-2J PASS ✓`, `lastDiagIssues` empty, no console errors, no overflow at 432 × 900 or 1440 × 900, selftest 86/86. Or simply extract the kit in Part 3 and get the exact original.
+10. **Acceptance:** badge `v1.5-2K PASS ✓`, `lastDiagIssues` empty, no console errors, no overflow at 432 × 900 or 1440 × 900, selftest 86/86. Or simply extract the kit in Part 3 and get the exact original.
 
 ---
 
@@ -858,7 +864,7 @@ What you get: a complete, runnable project — `index.html` (the whole game), th
 
 ### `index.html`
 
-The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes · SHA-256 `8bc9e7de0107d03620e6ee2562dd587baa386ead24ccb8034de1583f9c24f5b7`.
+The whole game — HTML, CSS and JavaScript in one file (v1.5-2K). 844,188 bytes · SHA-256 `66b488aad13ece556e6c9cf21be26e4ba737758a566bca1296e9ec7955989353`.
 
 `````html
 <<<FILE:index.html>>>
@@ -876,7 +882,7 @@ The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2J]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2K]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -2462,6 +2468,140 @@ The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes
     #pnp-print-root .pnp-page:last-child { break-after: auto; page-break-after: auto; }
     #pnp-print-root, #pnp-print-root * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   }
+
+  /* ===== PASS 2K: PHONE BIG FIELD (SCROLL), COMPACT HUD, TAP CARD POP-UP ===== */
+  #set-field-scroll-row { display: none !important; }
+  #field-jump { display: none; }
+  #settings-modal .settings-row small { display: block; font-size: 11px; line-height: 1.35; color: #94a3b8; font-weight: 500; margin-top: 2px; max-width: 300px; }
+  #settings-modal .settings-row input[type="checkbox"] { width: 22px; height: 22px; flex-shrink: 0; accent-color: #38bdf8; }
+  /* Tap card pop-up: bottom sheet with a large card preview and its actions */
+  #mobile-action-sheet .mas-panel { position: relative; max-height: 88vh; max-height: 88dvh; display: flex; flex-direction: column; }
+  #mobile-action-sheet .mas-close { position: absolute; top: 8px; right: 8px; z-index: 4; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.3); background: rgba(15,23,42,0.92); color: #e2e8f0; font-size: 15px; font-weight: 900; cursor: pointer; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  #mobile-action-sheet .mas-head { flex-shrink: 0; padding-right: 44px; }
+  #mobile-action-sheet .mas-card { display: none; flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; margin: 0 0 10px; scrollbar-width: none; }
+  #mobile-action-sheet .mas-card::-webkit-scrollbar, #mobile-action-sheet .mas-actions::-webkit-scrollbar { display: none; }
+  #mobile-action-sheet .mas-actions { scrollbar-width: none; }
+  #mobile-action-sheet.has-card .mas-card { display: block; }
+  #mobile-action-sheet.has-card .mas-head { display: none; }
+  #mobile-action-sheet .mas-actions { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; }
+  #mobile-action-sheet.has-card .mas-actions { flex: 0 0 auto; max-height: 42dvh; }
+  #mobile-action-sheet .mas-actions:empty { display: none; }
+  #mobile-action-sheet .mas-cancel { width: 100%; margin-top: 8px; min-height: 44px; justify-content: center; flex-shrink: 0; }
+  .cp-card { border: 1.5px solid rgba(148,163,184,0.34); border-radius: 14px; background: linear-gradient(180deg, rgba(15,23,42,0.97), rgba(8,12,22,0.97)); overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,0.45); }
+  .cp-card.faction-UNSC { border-color: #84cc16; }
+  .cp-card.faction-Covenant { border-color: #c084fc; }
+  .cp-card.faction-Neutral { border-color: #f5c542; }
+  .cp-card.faction-Flood { border-color: #86efac; }
+  .cp-card.faction-Sentinel { border-color: #67e8f9; }
+  .cp-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: rgba(4,8,16,0.92); }
+  .cp-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 900; color: #f8fafc; line-height: 1.2; }
+  .cp-emblem { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+  .cp-art { position: relative; width: 100%; height: clamp(130px, 24dvh, 200px); overflow: hidden; background: #0c1424; }
+  .cp-art .card-svg-layer, .cp-art .card-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cp-set { position: absolute; left: 8px; top: 8px; z-index: 8; font-size: 9.5px; font-weight: 900; letter-spacing: 0.4px; padding: 3px 7px; border-radius: 6px; background: rgba(234,179,8,0.22); border: 1px solid #facc15; color: #fef08a; }
+  .cp-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; background: rgba(4,8,16,0.94); }
+  .cp-lv { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 5px; background: #fde047; color: #111827; font-weight: 900; font-size: 11px; letter-spacing: 0.3px; }
+  .cp-kind { font-size: 12px; font-weight: 800; color: #fde047; }
+  .cp-stats { margin-left: auto; font-size: 13.5px; font-weight: 900; color: #fde047; text-align: right; }
+  .cp-body { display: flex; flex-direction: column; gap: 6px; padding: 9px 10px 11px; }
+  .cp-meta { font-size: 11.5px; font-weight: 700; color: #7dd3fc; line-height: 1.35; }
+  .cp-misc { display: flex; flex-direction: column; gap: 5px; }
+  .cp-misc:empty { display: none; }
+  .cp-misc .kw-row { margin: 0; }
+  .cp-desc { font-size: 13.5px; line-height: 1.46; }
+  .cp-hidden { display: flex; align-items: center; gap: 12px; padding: 16px; }
+  .cp-hidden img { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
+  .cp-hidden strong { display: block; font-size: 14px; font-weight: 900; color: #f8fafc; }
+  .cp-hidden span { font-size: 12px; color: #94a3b8; }
+
+  @media (max-width: 720px) {
+    #set-field-scroll-row { display: flex !important; }
+    /* Slim top bar: turn chip + field jump + Menu (other controls live in the Menu sheet) */
+    #app.phone-ui #top-hud { flex-wrap: nowrap; gap: 6px; padding: 5px 8px; min-height: 48px; }
+    #app.phone-ui .hud-brand { display: none; }
+    #app.phone-ui .hud-controls { flex-wrap: nowrap; gap: 6px; width: 100%; align-items: center; }
+    #app.phone-ui .hud-controls .btn-sm { min-height: 38px; padding: 6px 10px; font-size: 12.5px; }
+    #app.phone-ui #btn-open-log, #app.phone-ui #btn-ai-speed, #app.phone-ui #diag-badge, #app.phone-ui #btn-hud-deck-builder, #app.phone-ui #btn-hud-new-match, #app.phone-ui #btn-hover { display: none !important; }
+    #app.phone-ui #turn-info { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; justify-content: flex-start; padding: 6px 10px; font-size: 12px; }
+    #app.phone-ui #btn-main-menu { flex-shrink: 0; }
+    #app.phone-ui #field-jump { display: none; gap: 4px; flex-shrink: 0; }
+    #app.phone-ui.big-field #field-jump.can-scroll { display: flex; }
+    #app.phone-ui #field-jump .btn { min-height: 38px; padding: 0 9px; font-size: 12px; gap: 3px; }
+    /* Compact duelist bars: faction + LP on row 1, zone piles on one swipeable row */
+    #app.phone-ui .duelist-bar { padding: 4px 8px; gap: 4px; }
+    #app.phone-ui .duelist-left { flex-wrap: nowrap; gap: 5px; width: 100%; min-width: 0; }
+    #app.phone-ui .duelist-left .pack-hud-tag, #app.phone-ui #ai-status { display: none; }
+    #app.phone-ui .faction-pill { min-width: 0; padding: 2px 8px; font-size: 11.5px; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #app.phone-ui .faction-emblem { width: 16px; height: 16px; }
+    #app.phone-ui .diff-hud-tag, #app.phone-ui .array-hud-pill { flex-shrink: 0; padding: 2px 6px; font-size: 9.5px; }
+    #app.phone-ui .lp-box { margin-left: auto; flex-shrink: 0; padding: 3px 8px; font-size: 13px; }
+    #app.phone-ui .zone-pills { flex-wrap: nowrap; width: 100%; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    #app.phone-ui .zone-pills::-webkit-scrollbar { display: none; }
+    #app.phone-ui .zone-btn { flex: 0 0 auto; min-height: 36px; padding: 4px 8px; font-size: 11.5px; white-space: nowrap; }
+    /* Compact center strip: field + phases on row 1; buttons on row 2 */
+    #app.phone-ui #center-strip { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; margin: 2px auto; }
+    #app.phone-ui #field-pill { flex: 1 1 100px; min-width: 0; overflow: hidden; white-space: nowrap; padding: 4px 8px; }
+    #app.phone-ui #field-pill #field-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #app.phone-ui #center-strip .phase-pills { flex-shrink: 0; }
+    #app.phone-ui #center-strip > div:last-child { flex: 1 1 100%; flex-wrap: wrap; gap: 6px; }
+    #app.phone-ui #btn-next-phase { flex: 1 1 auto; width: auto; min-height: 44px; padding: 8px 10px; font-size: 15px; white-space: nowrap; }
+    #app.phone-ui #btn-end-turn, #app.phone-ui #btn-mp1-battle { min-height: 44px; padding: 8px 10px; white-space: nowrap; }
+    #app.phone-ui #btn-rewind, #app.phone-ui #btn-replay { min-height: 44px; padding: 6px 8px; font-size: 12px; white-space: nowrap; }
+    /* The arena is always the phone scroll area, so short screens scroll instead of overlapping */
+    #app.phone-ui #arena { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; }
+    #app.phone-ui #arena::-webkit-scrollbar, #app.phone-ui #hand-row::-webkit-scrollbar { display: none; }
+    #app.phone-ui #hand-row { scrollbar-width: none; }
+    #app.phone-ui #board-core { flex: 1 0 auto; justify-content: center; gap: 6px; padding: 6px 8px; }
+    /* Redundant phone shortcuts: Next Phase already enters Battle / ends the turn */
+    #app.phone-ui #btn-mp1-battle { display: none !important; }
+    /* Fit mode (Big field off): roomier default cards */
+    #app.phone-ui .slot { height: 70px; border-radius: 9px; }
+    #app.phone-ui .card { width: 62px; height: 70px; }
+    /* ===== Big field (setting on): tall card-shaped slots you scroll between the two sides ===== */
+    #app.phone-ui.big-field #arena { display: block; background: #070b12; }
+    #app.phone-ui.big-field #arena .arena-backdrop, #app.phone-ui.big-field #arena-scrim { position: fixed; }
+    #app.phone-ui.big-field #board-core { flex: 0 0 auto; justify-content: flex-start; gap: 6px; padding: 6px 6px 8px; }
+    #app.phone-ui.big-field .board-row { gap: 4px; max-width: 100%; }
+    #app.phone-ui.big-field .slot { height: auto; aspect-ratio: 5 / 7; border-radius: 10px; }
+    #app.phone-ui.big-field .slot > .card { width: 100%; height: 100%; border-radius: 8px; }
+    #app.phone-ui.big-field .slot-label { font-size: 11px; }
+    #app.phone-ui.big-field .card-hdr { padding: 3px 4px; }
+    #app.phone-ui.big-field .card-name { font-size: 9.5px; }
+    #app.phone-ui.big-field .card-emblem { width: 13px; height: 13px; }
+    #app.phone-ui.big-field .card-ftr { gap: 2px; padding: 2px 3px; font-size: 7px; }
+    #app.phone-ui.big-field .card-ftr .card-lv { padding: 0 3px; font-size: 7px; }
+    #app.phone-ui.big-field .card-ftr.ftr-mon { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 2px 3px 3px; }
+    #app.phone-ui.big-field .card-ftr.ftr-mon .card-stat { margin-left: 0; font-size: 8.5px; }
+    #app.phone-ui.big-field .card-ftr.ftr-other { gap: 2px; padding: 2px 3px; font-size: 7px; }
+    #app.phone-ui.big-field .card-ftr.ftr-other .card-stat { font-size: 7.5px; }
+    #app.phone-ui.big-field #hand-row { min-height: 124px; padding: 8px 10px calc(10px + var(--safe-bottom)); }
+    #app.phone-ui.big-field #hand-row .card { width: 78px; height: 108px; min-width: 78px; }
+    #app.phone-ui.big-field #hand-row .card .card-hdr { padding: 3px 4px; }
+    #app.phone-ui.big-field #hand-row .card .card-name { font-size: 10px; }
+    #app.phone-ui.big-field #hand-row .card .card-emblem { width: 13px; height: 13px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr { gap: 3px; padding: 2px 4px 3px; font-size: 8px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr .card-lv { padding: 0 3px; font-size: 7.5px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr.ftr-mon { flex-direction: column; gap: 1px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr.ftr-mon .card-stat { margin-left: 0; font-size: 10px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr.ftr-other { font-size: 7.5px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr.ftr-other .card-stat { font-size: 8px; }
+    #app.phone-ui.big-field #player-bar { padding-bottom: calc(6px + var(--safe-bottom)); }
+    #app.phone-ui.big-field #toast-pill, #app.phone-ui.big-field #toast-log { bottom: calc(84px + var(--safe-bottom)); }
+  }
+  @media (max-width: 720px) and (max-height: 740px) {
+    #app.phone-ui:not(.big-field) .slot { height: 58px; }
+    #app.phone-ui:not(.big-field) .card { width: 54px; height: 58px; }
+    #app.phone-ui:not(.big-field) #hand-row { min-height: 100px; padding-top: 6px; padding-bottom: calc(6px + var(--safe-bottom)); }
+    #app.phone-ui:not(.big-field) #hand-row .card { width: 68px; height: 90px; min-width: 68px; }
+  }
+  @media (max-width: 360px) {
+    #app.phone-ui #btn-jump-ai .jump-lbl, #app.phone-ui #btn-jump-player .jump-lbl { display: none; }
+    #app.phone-ui #center-strip { gap: 5px; padding: 5px 7px; }
+    #app.phone-ui #center-strip .phase-pill { font-size: 9.5px; padding: 3px 5px; }
+    #app.phone-ui #btn-rewind, #app.phone-ui #btn-replay { min-height: 42px; padding: 6px 6px; font-size: 11px; }
+    #app.phone-ui #btn-next-phase { min-height: 42px; padding: 7px 8px; font-size: 14px; }
+    #app.phone-ui #btn-end-turn { min-height: 42px; padding: 7px 8px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -2469,15 +2609,15 @@ The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 2J • ART STUDIO + PRINT &amp; PLAY</span>
+      <span class="tag">PASS 2K • BIG FIELD + TAP CARDS</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2J CHECK...</span>
-      <button class="btn btn-sm btn-primary" onclick="openDeckBuilder()">Deck Builder</button>
-      <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2K CHECK...</span>
+      <button id="btn-hud-deck-builder" class="btn btn-sm btn-primary" onclick="openDeckBuilder()">Deck Builder</button>
+      <button id="btn-hud-new-match" class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
 
@@ -2580,8 +2720,8 @@ The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes
           <img id="insp-img" class="card-img" referrerpolicy="no-referrer" loading="lazy" alt="">
           <div id="insp-foil-glare" aria-hidden="true"></div>
         </div>
-        <div id="insp-name">Hover or click any card</div>
-        <div id="insp-meta">Halo TCG v1.5 — Pass 2J Art Studio + Print &amp; Play</div>
+        <div id="insp-name">Hover or tap any card</div>
+        <div id="insp-meta">Halo TCG v1.5 — Pass 2K Big Field + Tap Cards</div>
         <div id="insp-art-tools" class="art-tools" hidden>
           <div class="art-tools-label">Card Art Override</div>
           <div class="art-tools-row">
@@ -2655,7 +2795,7 @@ The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes
 <!-- PASS 2J: ART STUDIO (IndexedDB art + local folder import) -->
 <div id="art-studio" role="dialog" aria-label="Art Studio">
   <div class="db2-top">
-    <h1>ART STUDIO <span class="tag">v1.5-2J</span><span class="as-top-sub">Custom card art — saved on this device</span></h1>
+    <h1>ART STUDIO <span class="tag">v1.5-2K</span><span class="as-top-sub">Custom card art — saved on this device</span></h1>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button class="btn" id="as-folder-btn" onclick="artStudioPickFolder()" title="Pick a folder of images named after cards (card ID or card name)">📁 Import Folder</button>
       <button class="btn" onclick="artStudioResetAll()" title="Remove every uploaded image and URL override">⟲ Clear All</button>
@@ -2687,7 +2827,7 @@ The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes
 <!-- PASS 2J: PRINT-AND-PLAY (9-Up 63×88mm on A4) -->
 <div id="print-studio" role="dialog" aria-label="Print and Play">
   <div class="db2-top">
-    <h1>PRINT-AND-PLAY <span class="tag">v1.5-2J</span><span class="as-top-sub">9-Up • 63 × 88 mm cards • A4 sheets</span></h1>
+    <h1>PRINT-AND-PLAY <span class="tag">v1.5-2K</span><span class="as-top-sub">9-Up • 63 × 88 mm cards • A4 sheets</span></h1>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button class="btn" onclick="pnpRefreshSources()" title="Reload premade and saved decks">↻ Refresh decks</button>
       <button class="btn" onclick="pnpClose()">Close</button>
@@ -2764,6 +2904,10 @@ The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes
         <span>Hover card reader</span>
         <input id="set-hover" type="checkbox" checked onchange="applySettingsFromUI()">
       </div>
+      <div class="settings-row" id="set-field-scroll-row">
+        <span>Big field (scroll up/down)<small>Phone layout: bigger cards. Scroll the field to see both sides. Off: fit the duel on one screen.</small></span>
+        <input id="set-field-scroll" type="checkbox" checked onchange="applySettingsFromUI()">
+      </div>
       <div class="settings-row">
         <span>Sound effects</span>
         <input id="set-sound" type="checkbox" checked onchange="applySettingsFromUI(true)">
@@ -2787,13 +2931,17 @@ The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes
   </div>
 </div>
 
-<!-- PASS 2D1: MOBILE ACTION SHEET -->
+<!-- PASS 2D1: MOBILE ACTION SHEET (PASS 2K: also shows a large tap card preview) -->
 <div id="mobile-action-sheet" onclick="if(event.target===this)hideMobileSheet()">
   <div class="mas-panel" role="dialog" aria-modal="true">
-    <div class="mas-title" id="mas-title">Card</div>
-    <div class="mas-sub" id="mas-sub"></div>
+    <button type="button" class="mas-close" id="mas-close" aria-label="Close" onclick="hideMobileSheet()">✕</button>
+    <div class="mas-head">
+      <div class="mas-title" id="mas-title">Card</div>
+      <div class="mas-sub" id="mas-sub"></div>
+    </div>
+    <div class="mas-card" id="mas-card" aria-live="polite"></div>
     <div class="mas-actions" id="mas-actions"></div>
-    <button class="btn btn-ghost" style="width:100%;margin-top:8px;min-height:44px;justify-content:center;" onclick="hideMobileSheet()">Cancel</button>
+    <button class="btn btn-ghost mas-cancel" id="mas-cancel" onclick="hideMobileSheet()">Close</button>
   </div>
 </div>
 
@@ -2812,7 +2960,7 @@ The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes
 <!-- PASS 2C2: DECK BUILDER (guided flow) -->
 <div id="deck-builder">
   <div class="db2-top">
-    <h1>DECK BUILDER <span class="tag">v1.5-2J</span></h1>
+    <h1>DECK BUILDER <span class="tag">v1.5-2K</span></h1>
     <div style="display:flex;gap:8px;align-items:center;">
       <button class="btn" id="db2-back-btn" onclick="db2Back()">← Back</button>
       <button class="btn" onclick="closeDeckBuilder()">Close</button>
@@ -2908,7 +3056,7 @@ The whole game — HTML, CSS and JavaScript in one file (v1.5-2J). 814,735 bytes
 <div id="setup-modal" class="modal-backdrop">
   <div class="modal-box setup-wide">
     <div class="modal-head">
-      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2J]</h3>
+      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2K]</h3>
       <button class="modal-close" onclick="closeSetupModal()">✕</button>
     </div>
     <div class="modal-body">
@@ -8980,7 +9128,7 @@ function openEquipIgnitionPopover(e, st) {
   if (!state || state.gameOver || state.active !== "player" || state.phase === "BP") return;
   if (!canActivateEquipIgnition("player", st)) return;
   const label = st.id === "neu_rvb_sheila" ? "★ Sheila: Once-Per-Duel Destroy" : "★ Wraith Mortar: 300 Burn";
-  showPopover(e, getCardDef(st).name, [{ label, fn: () => activateEquipIgnition("player", st.uid) }]);
+  showPopover(e, getCardDef(st).name, [{ label, fn: () => activateEquipIgnition("player", st.uid) }], { inst: st, side: "player" });
 }
 
 function tryNegateOpponentSpell(activatorSide, card) {
@@ -11471,10 +11619,13 @@ function inspectCard(inst, side) {
 function inspectFieldCard() {
   if (!state || !state.field) return;
   inspectCard(state.field, state.fieldOwner);
-  if (state.active !== "player" || state.fieldOwner !== "player" || state.phase === "BP" || state.gameOver) return;
   const btns = [];
-  if (state.field.id === "fld_library") btns.push({ label: "Pay 500 → Infection Token", fn: () => { tryLibraryToken("player"); renderAll(); } });
-  if (state.field.id === "sen_ark") btns.push({ label: "Ark: Search or Deploy Token", fn: () => { tryArkSearchOrToken("player"); renderAll(); } });
+  if (state.active === "player" && state.fieldOwner === "player" && state.phase !== "BP" && !state.gameOver) {
+    if (state.field.id === "fld_library") btns.push({ label: "Pay 500 → Infection Token", fn: () => { tryLibraryToken("player"); renderAll(); } });
+    if (state.field.id === "sen_ark") btns.push({ label: "Ark: Search or Deploy Token", fn: () => { tryArkSearchOrToken("player"); renderAll(); } });
+  }
+  // PASS 2K: touch screens open the big card pop-up (with any field actions)
+  if (cardSheetsOn()) { showPopover({ clientX: window.innerWidth / 2, clientY: 120, stopPropagation(){} }, state.field.name || "Field", btns, { inst: state.field, side: state.fieldOwner }); return; }
   if (btns.length) showPopover({ clientX: window.innerWidth / 2, clientY: 120, stopPropagation(){} }, state.field.name || "Field", btns);
 }
 
@@ -11580,6 +11731,17 @@ function renderBoardRow(containerId, slots, side, label) {
       if (side === "ai" && label === "MON" && state.active === "player" && state.phase === "BP" && state.selectedAttackerUid) {
         declareAttack("player", state.selectedAttackerUid, inst.uid); return;
       }
+      // PASS 2K: touch screens have no hover. A tap opens the big card pop-up with any actions.
+      // If no action sheet opened for this card, show the card itself so every tap gives a readable card.
+      if (cardSheetsOn()) {
+        const tick = sheetOpenTick;
+        if (side === "player" && label === "MON") openFieldMonPopover(e, inst);
+        else if (side === "player" && label === "S/T" && inst.faceDown) openSetSpellPopover(e, inst);
+        else if (side === "player" && label === "S/T" && inst.id === "cov_wraith") openEquipIgnitionPopover(e, inst);
+        else if (side === "player" && label === "S/T" && !inst.faceDown && inst.id === "fld_biomass") openBiomassIgnitionPopover(e, inst);
+        if (sheetOpenTick === tick) showCardPreviewSheet(inst, side);
+        return;
+      }
       if (side === "player" && label === "MON") openFieldMonPopover(e, inst);
       if (side === "player" && label === "S/T" && inst.faceDown) openSetSpellPopover(e, inst);
       else if (side === "player" && label === "S/T" && inst.id === "cov_wraith") openEquipIgnitionPopover(e, inst);
@@ -11618,7 +11780,7 @@ function activateBiomassIgnition(side, stUid) {
 
 function openBiomassIgnitionPopover(e, st) {
   if (!canActivateBiomassIgnition("player", st)) return;
-  showPopover(e, "Flood Biomass", [{ label: "★ Biomass: Pop Continuous (Once per Duel)", fn: () => activateBiomassIgnition("player", st.uid) }]);
+  showPopover(e, "Flood Biomass", [{ label: "★ Biomass: Pop Continuous (Once per Duel)", fn: () => activateBiomassIgnition("player", st.uid) }], { inst: st, side: "player" });
 }
 
 function showPopover(e, title, buttons) {
@@ -11636,9 +11798,10 @@ function hidePopover() { const p = document.getElementById("action-popover"); if
 document.addEventListener("click", hidePopover);
 
 function openHandPopover(e, card) {
-  if (!state || state.gameOver || state.active !== "player") return;
   const d = getCardDef(card), btns = [];
-  if (state.phase === "BP" && !(d.cardType === "Spell" && d.subType === "Quick-Play")) return;
+  // PASS 2K: always reach showPopover so touch screens open the big card pop-up even with no actions
+  const canAct = !!(state && !state.gameOver && state.active === "player" && !(state.phase === "BP" && !(d.cardType === "Spell" && d.subType === "Quick-Play")));
+  if (canAct) {
   if (d.cardType === "Monster") {
     if (!state.player.normalSummonUsed) {
       const cost = requiredTributes(d.level || 4);
@@ -11657,7 +11820,8 @@ function openHandPopover(e, card) {
   } else if (d.cardType === "Trap") {
     btns.push({ label: "Set Trap", fn: () => setSTFromHand("player", card.uid) });
   }
-  showPopover(e, d.name, btns);
+  }
+  showPopover(e, d.name, btns, { inst: card, side: "player" });
 }
 
 function openFieldMonPopover(e, mon) {
@@ -11681,7 +11845,7 @@ function openFieldMonPopover(e, mon) {
       btns.push({ label: IGNITION_LABELS[mon.id], fn: () => activateMonsterIgnition("player", mon.uid) });
     }
   }
-  showPopover(e, d.name, btns);
+  showPopover(e, d.name, btns, { inst: mon, side: "player" });
 }
 
 function openSetSpellPopover(e, st) {
@@ -11690,15 +11854,15 @@ function openSetSpellPopover(e, st) {
   if (d.cardType === "Spell" && d.subType === "Quick-Play") {
     // True Quick-Play timing: own Main Phase AND Battle Phase (including on attack declarations / opponent's turn)
     if (state.active === "player") {
-      showPopover(e, d.name, [{ label: "⚡ Activate Quick-Play", fn: () => activateSpell("player", st.uid, "st") }]);
+      showPopover(e, d.name, [{ label: "⚡ Activate Quick-Play", fn: () => activateSpell("player", st.uid, "st") }], { inst: st, side: "player" });
     } else if (st.setTurn < state.turn && !document.getElementById("ui-modal").classList.contains("show")) {
-      showPopover(e, d.name, [{ label: "⚡ Activate Quick-Play (opponent turn)", fn: () => activateSpell("player", st.uid, "st") }]);
+      showPopover(e, d.name, [{ label: "⚡ Activate Quick-Play (opponent turn)", fn: () => activateSpell("player", st.uid, "st") }], { inst: st, side: "player" });
     }
     return;
   }
   if (state.active !== "player" || state.phase === "BP") return;
   if (d.cardType === "Trap" && ["fld_spore_ambush", "fld_jenkins"].includes(st.id) && st.setTurn < state.turn) {
-    showPopover(e, d.name, [{ label: "Activate Trap", fn: () => activateFloodTrap("player", st.uid) }]);
+    showPopover(e, d.name, [{ label: "Activate Trap", fn: () => activateFloodTrap("player", st.uid) }], { inst: st, side: "player" });
   }
 }
 
@@ -11731,7 +11895,7 @@ async function activateFloodTrap(side, stUid) {
   }
 }
 
-function openUiModal(title, html, mandatory = false) {
+function openUiModal(title, html, mandatory = false, opts = {}) {
   hideHoverPopout(); modalMandatory = mandatory;
   document.getElementById("ui-modal-title").textContent = title;
   const body = document.getElementById("ui-modal-body");
@@ -11742,6 +11906,8 @@ function openUiModal(title, html, mandatory = false) {
     el.onmouseenter = (e) => showHoverPopout(e, inst, "player");
     el.onmousemove = (e) => positionHoverPopout(e);
     el.onmouseleave = () => hideHoverPopout();
+    // PASS 2K: touch screens have no hover — in browse-only drawers a tap opens the big card pop-up
+    if (opts && opts.tapPreview) el.addEventListener("click", () => { if (cardSheetsOn()) showCardPreviewSheet(inst, opts.side || "player"); });
   });
   document.getElementById("ui-modal-close").style.display = mandatory ? "none" : "inline-block";
   document.getElementById("ui-modal").classList.add("show");
@@ -11793,11 +11959,11 @@ function openZoneDrawer(side, zone) {
       return `<div class="card-pick-item" data-hover-id="${c.id}" onclick="inspectCard({id:'${c.id}',uid:'modal_${c.uid}'},'${side}')"><strong>${escapeHtml(d.name)}</strong><span style="font-size:10px;color:#94a3b8;">${d.cardType} • ${d.subType}</span></div>`;
     }).join("")}</div>`;
   }
-  openUiModal(title, html, false);
+  openUiModal(title, html, false, { tapPreview: true, side });
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2J PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2K PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -12954,26 +13120,73 @@ function runSelfCheck() {
     }
   }
 
+  // ===== PASS 2K: phone big field (scroll), slim HUD and tap card pop-ups =====
+  try {
+    ["cardSheetsOn", "buildCardPreviewHtml", "showCardPreviewSheet", "openPhoneMenu", "fieldScrollOn", "applyFieldScrollUi", "scrollFieldTo", "updateFieldJump", "enhanceStartMatchForPhone"].forEach(fn => { if (typeof window[fn] !== "function") issues.push("2K: missing helper " + fn); });
+    ["top-hud", "arena", "field-jump", "btn-jump-ai", "btn-jump-player", "btn-main-menu", "btn-hud-deck-builder", "btn-hud-new-match", "set-field-scroll", "set-field-scroll-row", "mas-card", "mas-close", "mas-cancel"].forEach(id => { if (!document.getElementById(id)) issues.push("2K: missing DOM #" + id); });
+    if (typeof uiSettings.fieldScroll !== "boolean") issues.push("2K: fieldScroll setting missing from uiSettings");
+    const prevInst2K = { id: "unsc_chief", uid: "modal_diag2k", faceDown: false };
+    const prevHtml2K = buildCardPreviewHtml(prevInst2K, "player");
+    ["cp-card faction-UNSC", "cp-name", "Master Chief", "cp-art", "card-svg-layer", "cp-bar", "cp-desc", "effect-text"].forEach(tok => { if (prevHtml2K.indexOf(tok) < 0) issues.push("2K: card preview missing " + tok); });
+    const hidHtml2K = buildCardPreviewHtml({ id: "unsc_chief", uid: "diag_hidden", faceDown: true }, "ai");
+    if (hidHtml2K.indexOf("Hidden") < 0 || hidHtml2K.indexOf("Master Chief") >= 0 || hidHtml2K.indexOf("cp-hidden") < 0) issues.push("2K: hidden AI card preview must not reveal the card");
+    const spellHtml2K = buildCardPreviewHtml({ id: "unsc_luck", uid: "modal_diag_spell", faceDown: false }, "player");
+    if (spellHtml2K.indexOf("Quick-Play") < 0 || spellHtml2K.indexOf("cp-kind") < 0) issues.push("2K: spell preview missing its sub-type footer");
+    const setHtml2K = buildCardPreviewHtml({ id: "unsc_luck", uid: "modal_diag_set", faceDown: true }, "player");
+    if (setHtml2K.indexOf("SET FACE-DOWN") < 0) issues.push("2K: face-down player preview missing the set tag");
+    let foundArenaScroll2K = false, foundBigBlock2K = false, foundBigSlot2K = false, foundSlimHud2K = false, foundSetShow2K = false;
+    const walk2K = (rules) => { for (const r of rules) {
+      const sel = r.selectorText || "", css = (r.style && r.style.cssText) || "";
+      if (/#arena/.test(sel) && /overflow/.test(css) && /auto/.test(css)) foundArenaScroll2K = true;
+      if (/\.big-field\s+#arena/.test(sel) && /display\s*:\s*block/i.test(css)) foundBigBlock2K = true;
+      if (/\.big-field\s+\.slot/.test(sel) && /aspect-ratio/i.test(css)) foundBigSlot2K = true;
+      if (/#set-field-scroll-row/.test(sel) && /display\s*:\s*flex/i.test(css)) foundSetShow2K = true;
+      if (/#btn-hud-deck-builder/.test(sel) && /display\s*:\s*none/i.test(css)) foundSlimHud2K = true;
+      if (r.cssRules && r.cssRules.length) walk2K(r.cssRules);
+    } };
+    try { for (const sh of Array.from(document.styleSheets)) { try { walk2K(sh.cssRules); } catch (_) {} } } catch (_) {}
+    if (!foundArenaScroll2K) issues.push("2K: phone #arena scroll CSS missing");
+    if (!foundBigBlock2K) issues.push("2K: big-field arena block CSS missing");
+    if (!foundBigSlot2K) issues.push("2K: big-field slot aspect-ratio CSS missing");
+    if (!foundSlimHud2K) issues.push("2K: slim phone HUD CSS missing");
+    if (!foundSetShow2K) issues.push("2K: Big field setting row CSS missing");
+    const savedFS2K = uiSettings.fieldScroll;
+    uiSettings.fieldScroll = true; applyFieldScrollUi();
+    if (!document.getElementById("app").classList.contains("big-field")) issues.push("2K: big-field class not applied");
+    uiSettings.fieldScroll = false; applyFieldScrollUi();
+    if (document.getElementById("app").classList.contains("big-field")) issues.push("2K: big-field class not removed");
+    uiSettings.fieldScroll = savedFS2K; applyFieldScrollUi();
+    const sheetEl2K = document.getElementById("mobile-action-sheet"), cardEl2K = document.getElementById("mas-card");
+    const tickBefore2K = sheetOpenTick;
+    showMobileSheet("Master Chief", "", [{ label: "OK", primary: true, fn: () => {} }], { inst: prevInst2K, side: "player" });
+    if (!sheetEl2K.classList.contains("show") || !sheetEl2K.classList.contains("has-card") || cardEl2K.innerHTML.indexOf("cp-card") < 0) issues.push("2K: mobile sheet did not show the card preview");
+    if (sheetOpenTick !== tickBefore2K + 1) issues.push("2K: sheet open counter did not advance");
+    hideMobileSheet();
+    if (sheetEl2K.classList.contains("show") || sheetEl2K.classList.contains("has-card") || cardEl2K.innerHTML !== "") issues.push("2K: mobile sheet did not clear after hide");
+  } catch (err) {
+    issues.push("2K unit test error: " + (err && err.message ? err.message : String(err)));
+  }
+
   _diagQuiet = false;
   lastDiagIssues = issues;
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2J PASS ✓";
-    badge.title = "Pass 2J: Art Studio + Print & Play — Art Studio with IndexedDB image storage (blob URLs take priority over URL overrides and default art), local folder picker matching images by card ID or card name, single-image upload, URL overrides, per-card reset and Clear All; 9-Up 63×88 mm Print-and-Play on A4 sheets (3 × 3, 9 cards per page) with custom decks, 14 premade decks and 5 faction sets, all copies or one of each, optional Extra Deck, cut guides, live preview and a print-only root with auto-fitting effect text; all 2I, 2H, 2G and earlier diagnostics retained.";
+    badge.textContent = "v1.5-2K PASS ✓";
+    badge.title = "Pass 2K: Phone big field + tap cards — slim one-row phone HUD with a Menu sheet (Log, Deck Builder, New Match, AI speed, Settings, Main Menu, Diagnostics), compact duelist bars and center strip, a Big field (scroll up/down) phone setting (on by default) with taller card-shaped zones and ▲ AI / ▼ You jumps, plus tap-to-open card pop-ups (large art, stats, keywords, full effect text) with actions on touch screens instead of hover; all 2J, 2I, 2H, 2G and earlier diagnostics retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2J WARN";
+    badge.textContent = "v1.5-2K WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2J self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2J: Art Studio + Print & Play — Art Studio stores uploaded card art on this device in IndexedDB (blob cache takes priority in getCardArtUrl over URL overrides and default art), Import Folder matches images by card ID or card name (unsc_chief.png, Master Chief.jpg, copy suffixes), per-card Upload / Use URL / Use Default plus Clear All, Reset Saved Data also wipes stored art; Print-and-Play lays out 9-Up 63 × 88 mm cards (3 × 3) on A4 sheets from custom decks, 14 premade decks or 5 faction sets, with all copies or one of each, optional Extra Deck, cut guides, preview, auto-fitting effect text and a print-only root with an @page A4 portrait rule<br>• v1.5-2I: Career Mode + Rewind/Replay + AI — card footer split (LV chip + ATK/DEF chip, so Cortana no longer reads as 3800), Last-Move Rewind (steps back to earlier player decision points) + Replay viewer (step / play / pause / back to live), Career Mode with 8 missions (Easy → Legendary), Booster Packs, rare/special card unlocks, saved Collection, Heroic AI battle planner (lethal lines, weakest-first attacks, threat targeting, smart DEF summons) and Legendary AI (same planner + 6-card hand + 9000 LP + extra first-turn draw)<br>• v1.5-2H: Foil & Shiny Cards + Laser VFX/SFX — boss / unique / rare foil tiers (animated sheen on cards + hover reader, rarity tag, 3D holographic tilt + glare inspector), synthesized Web Audio SFX (hit, laser, laserBig, counter, negate, trap, fusion, boss, destroy, banish, heal, win, lose), canvas laser beams on attacks from boss / unique / rare cards and weapon-equipped monsters (Spartan Laser, Fuel Rod, Beam Rifle, Energy Sword, Sniper, SPNKR, Sentinel Beam, Plasma Rifle, Brute Shot, Gravity Hammer, Wraith, Scorpion, Ghost, Banshee, Falcon, Warthog, Elephant, Sheila), IGNITION beams + boss entrance banner, Halo Array firing beam, counter pulses (Array / Famine / Luminary), Spartan Laser equip cut beam, Sound effects + Foil & shiny cards settings toggles (migrated ON)<br>• v1.5-2G: Tactics & Rank Up — RANK UP keyword (Spartan-IV Recruit; Red Elite / Elite Ultra / Elite Zealot), Field Commission, Elite Field Marshal (battle → random discard), Spartan-III Headhunter (battle → destroy opponent's face-down card), Overshield (Trap: double ATK/DEF only while attacked), Luminary (Continuous Spell: reveal all face-down until your next turn + opponent cannot attack for 3 turns), Breach Charge (banish 1 opponent S/T, face-down allowed), Snowbound (halve attacker ATK), The Pit (negate attack + random discard), High Ground (negate + Defense Position lock), Sangheili Bodyguard (redirect attack), ONI Section III (Counter Trap vs monster IGNITION), Equips transfer on Tribute/Upgrade (else return to hand), 2 new packs (unsc_spartan_ops, cov_elite_ascension) + 2 rank archetype premade decks (14 premades)<br>• v1.5-2F: Forge Mode takes ANY card from either GY (monster → Special Summon; Spell/Trap → hand; max 1 per deck) + balance reworks: Carter aura +200 & cover once while face-up, Noble Six & Spec Ops once per summon, Elite Ranger Lv4 1650/1300 with EVASION, Jiralhanae Rage Brute payoff (+400/+800, Trap-immune, battle guard), Objective: Survive protects on the opponent's next turn, Church – Alpha Ghost is a Normal Spell, M9 Frag checks DEF ≤1600, Grunt Suicide & Needler ≤2500, Pink Mist DEF ≤1800, Flood Biomass ignition Once per Duel, Covenant/Flood stat tuning<br>• v1.5-2E1: Rules fixes — one-shot protections (Hardlight/Dutch/Honor Guard/Enforcer), Prophet of Regret Ignition, Quick-Play fast-effect timing, Were It So Easy callouts, Fragile Biomass callout; Respawn ×3 + Forge Mode (ultra-rare, any GY)<br>• v1.5-2D1: Design-system UI polish + main menu/settings + iPhone layout + PWA (manifest/SW)<br>• v1.5-2C2: Deck Builder UX (My Decks → faction/size → art-grid editor)<br>• v1.5-2C1: Legality/save/export unchanged<br>• Prior 2B3: Array fire hardening<br>• Prior 2B2: RvB / deck sizes / band<br>• Prior 2B1: Famine / stalemate / Respawn / GY viewer<br>• Array Continuous both-Standby; win at 20; never before turn 7</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2K self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2K: Phone big field + tap card pop-ups — slim one-row phone HUD (turn chip, ▲ AI / ▼ You field jump, Menu sheet with Log, Deck Builder, New Match, AI speed, Settings, Main Menu and Diagnostics), compact duelist bars and center strip, a "Big field (scroll up/down)" setting (on by default) that lets the phone field scroll between the AI side and your side with bigger card-shaped zones, and tap-to-open card pop-ups (large art, stats, keywords, full effect text) with actions on touch screens instead of hover<br>• v1.5-2J: Art Studio + Print & Play — Art Studio stores uploaded card art on this device in IndexedDB (blob cache takes priority in getCardArtUrl over URL overrides and default art), Import Folder matches images by card ID or card name (unsc_chief.png, Master Chief.jpg, copy suffixes), per-card Upload / Use URL / Use Default plus Clear All, Reset Saved Data also wipes stored art; Print-and-Play lays out 9-Up 63 × 88 mm cards (3 × 3) on A4 sheets from custom decks, 14 premade decks or 5 faction sets, with all copies or one of each, optional Extra Deck, cut guides, preview, auto-fitting effect text and a print-only root with an @page A4 portrait rule<br>• v1.5-2I: Career Mode + Rewind/Replay + AI — card footer split (LV chip + ATK/DEF chip, so Cortana no longer reads as 3800), Last-Move Rewind (steps back to earlier player decision points) + Replay viewer (step / play / pause / back to live), Career Mode with 8 missions (Easy → Legendary), Booster Packs, rare/special card unlocks, saved Collection, Heroic AI battle planner (lethal lines, weakest-first attacks, threat targeting, smart DEF summons) and Legendary AI (same planner + 6-card hand + 9000 LP + extra first-turn draw)<br>• v1.5-2H: Foil & Shiny Cards + Laser VFX/SFX — boss / unique / rare foil tiers (animated sheen on cards + hover reader, rarity tag, 3D holographic tilt + glare inspector), synthesized Web Audio SFX (hit, laser, laserBig, counter, negate, trap, fusion, boss, destroy, banish, heal, win, lose), canvas laser beams on attacks from boss / unique / rare cards and weapon-equipped monsters (Spartan Laser, Fuel Rod, Beam Rifle, Energy Sword, Sniper, SPNKR, Sentinel Beam, Plasma Rifle, Brute Shot, Gravity Hammer, Wraith, Scorpion, Ghost, Banshee, Falcon, Warthog, Elephant, Sheila), IGNITION beams + boss entrance banner, Halo Array firing beam, counter pulses (Array / Famine / Luminary), Spartan Laser equip cut beam, Sound effects + Foil & shiny cards settings toggles (migrated ON)<br>• v1.5-2G: Tactics & Rank Up — RANK UP keyword (Spartan-IV Recruit; Red Elite / Elite Ultra / Elite Zealot), Field Commission, Elite Field Marshal (battle → random discard), Spartan-III Headhunter (battle → destroy opponent's face-down card), Overshield (Trap: double ATK/DEF only while attacked), Luminary (Continuous Spell: reveal all face-down until your next turn + opponent cannot attack for 3 turns), Breach Charge (banish 1 opponent S/T, face-down allowed), Snowbound (halve attacker ATK), The Pit (negate attack + random discard), High Ground (negate + Defense Position lock), Sangheili Bodyguard (redirect attack), ONI Section III (Counter Trap vs monster IGNITION), Equips transfer on Tribute/Upgrade (else return to hand), 2 new packs (unsc_spartan_ops, cov_elite_ascension) + 2 rank archetype premade decks (14 premades)<br>• v1.5-2F: Forge Mode takes ANY card from either GY (monster → Special Summon; Spell/Trap → hand; max 1 per deck) + balance reworks: Carter aura +200 & cover once while face-up, Noble Six & Spec Ops once per summon, Elite Ranger Lv4 1650/1300 with EVASION, Jiralhanae Rage Brute payoff (+400/+800, Trap-immune, battle guard), Objective: Survive protects on the opponent's next turn, Church – Alpha Ghost is a Normal Spell, M9 Frag checks DEF ≤1600, Grunt Suicide & Needler ≤2500, Pink Mist DEF ≤1800, Flood Biomass ignition Once per Duel, Covenant/Flood stat tuning<br>• v1.5-2E1: Rules fixes — one-shot protections (Hardlight/Dutch/Honor Guard/Enforcer), Prophet of Regret Ignition, Quick-Play fast-effect timing, Were It So Easy callouts, Fragile Biomass callout; Respawn ×3 + Forge Mode (ultra-rare, any GY)<br>• v1.5-2D1: Design-system UI polish + main menu/settings + iPhone layout + PWA (manifest/SW)<br>• v1.5-2C2: Deck Builder UX (My Decks → faction/size → art-grid editor)<br>• v1.5-2C1: Legality/save/export unchanged<br>• Prior 2B3: Array fire hardening<br>• Prior 2B2: RvB / deck sizes / band<br>• Prior 2B1: Famine / stalemate / Respawn / GY viewer<br>• Array Continuous both-Standby; win at 20; never before turn 7</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2J System Diagnostics", html, false);
+  openUiModal("v1.5-2K System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
@@ -12986,10 +13199,12 @@ window.addEventListener("unhandledrejection", (e) => showErrorBanner((e.reason &
    PASS 2D1 — UI polish, main menu, settings, mobile sheet, PWA
    ============================================================================ */
 const SETTINGS_KEY = "halo_tcg_v15_settings_v1";
-let uiSettings = { animSpeed: 1, aiSpeed: 0, hover: true, sound: true, foil: true, settingsV: 2 };
+let uiSettings = { animSpeed: 1, aiSpeed: 0, hover: true, sound: true, foil: true, fieldScroll: true, settingsV: 2 };
 let phoneUi = false;
 let toastLogTimer = null;
 let lastLp = { player: 8000, ai: 8000 };
+let sheetOpenTick = 0; // PASS 2K: counts mobile sheet openings so a tap can fall back to the card pop-up
+let _lastSelAttacker = null; // PASS 2K: auto-scroll to the AI field when an attacker is picked
 
 function loadUiSettings() {
   try {
@@ -13002,6 +13217,7 @@ function loadUiSettings() {
     }
   } catch (_) {}
   uiSettings.settingsV = 2;
+  if (typeof uiSettings.fieldScroll !== "boolean") uiSettings.fieldScroll = true; // PASS 2K: big-field phone layout defaults ON
   document.documentElement.dataset.foil = uiSettings.foil === false ? "0" : "1";
   aiSpeedIdx = Math.max(0, Math.min(AI_SPEEDS.length - 1, uiSettings.aiSpeed | 0));
   hoverEnabled = !!uiSettings.hover;
@@ -13047,6 +13263,10 @@ function applySettingsFromUI(fromUser) {
     document.documentElement.dataset.foil = uiSettings.foil ? "1" : "0";
     if (!uiSettings.foil) resetHoloTilt();
   }
+  // PASS 2K: phone big-field layout (scroll up/down to see both sides of the field)
+  const fScroll = document.getElementById("set-field-scroll");
+  if (fScroll) uiSettings.fieldScroll = !!fScroll.checked;
+  applyFieldScrollUi();
   uiSettings.settingsV = 2;
   document.documentElement.dataset.anim = String(uiSettings.animSpeed);
   saveUiSettings();
@@ -13063,6 +13283,8 @@ function syncSettingsUI() {
   if (hover) hover.checked = !!uiSettings.hover;
   if (sound) sound.checked = uiSettings.sound !== false;
   if (foil) foil.checked = uiSettings.foil !== false;
+  const fScroll = document.getElementById("set-field-scroll");
+  if (fScroll) fScroll.checked = uiSettings.fieldScroll !== false;
 }
 
 function getAnimMs(base) {
@@ -13874,6 +14096,7 @@ function careerPeekCard(id, el) {
   if (!CARD_DB[id]) return;
   const inst = { id, uid: "career_peek_" + id };
   inspectCard(inst, "player");
+  if (cardSheetsOn()) { showCardPreviewSheet(inst, "player"); return; } // PASS 2K: touch screens get the big pop-up
   const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : { left: window.innerWidth / 2 - 60, top: 80, width: 120, height: 40 };
   const wasHover = hoverEnabled;
   hoverEnabled = true; // a click is an explicit request, even when Hover is off
@@ -14643,6 +14866,7 @@ function detectPhoneUi() {
   phoneUi = window.innerWidth <= 720;
   const app = document.getElementById("app");
   if (app) app.classList.toggle("phone-ui", phoneUi);
+  updateFieldJump(); // PASS 2K
   return phoneUi;
 }
 
@@ -14683,7 +14907,7 @@ function mmHowToPlay() {
       <p><strong>Goal:</strong> Reduce the opponent to 0 LP, or fire the Halo Array (Sentinel Continuous) at 20 counters on turn 7+.</p>
       <p style="margin-top:8px;"><strong>Turns:</strong> Draw → Main 1 → Battle → Main 2 → End. Tribute summon high-level monsters. Equip weapons/vehicles in the S/T row.</p>
       <p style="margin-top:8px;"><strong>Decks:</strong> Build 40 / 50 / 60 card faction decks in Deck Builder, then pick them from the Deck Chest at loadout.</p>
-      <p style="margin-top:8px;"><strong>Phone:</strong> Tap a card for actions. Long-press to inspect. Use Next Phase to advance.</p>
+      <p style="margin-top:8px;"><strong>Phone:</strong> Tap any card to open it big, with its actions. In the big-field layout, scroll the field or use ▲ AI / ▼ You to jump between the two sides. Use Next Phase to advance.</p>
     </div>`, false);
 }
 
@@ -14709,7 +14933,7 @@ function resetSavedDataConfirm() {
   } catch (_) {}
   if (typeof artStudioWipeLocal === "function") artStudioWipeLocal(); // PASS 2J: clears uploaded Art Studio art (IndexedDB + blob cache)
   career = null; // PASS 2I: Career progress cleared
-  uiSettings = { animSpeed: 1, aiSpeed: 1, hover: true, sound: true, foil: true, settingsV: 2 };
+  uiSettings = { animSpeed: 1, aiSpeed: 1, hover: true, sound: true, foil: true, fieldScroll: true, settingsV: 2 };
   document.documentElement.dataset.foil = "1";
   aiSpeedIdx = 1;
   hoverEnabled = !(window.matchMedia && window.matchMedia("(hover: none)").matches);
@@ -14721,20 +14945,87 @@ function resetSavedDataConfirm() {
 
 function hideMobileSheet() {
   const el = document.getElementById("mobile-action-sheet");
-  if (el) el.classList.remove("show");
+  if (el) el.classList.remove("show", "has-card");
+  const cardEl = document.getElementById("mas-card");
+  if (cardEl) cardEl.innerHTML = "";
+  const actEl = document.getElementById("mas-actions");
+  if (actEl) actEl.innerHTML = "";
 }
 
-function showMobileSheet(title, sub, buttons) {
+/* ===== PASS 2K: tap card pop-up — touch screens have no hover, so a tap opens the card big ===== */
+function cardSheetsOn() {
+  if (typeof phoneUi !== "undefined" && phoneUi) return true;
+  try {
+    return !!(window.matchMedia && (window.matchMedia("(hover: none)").matches || window.matchMedia("(pointer: coarse)").matches));
+  } catch (_) { return false; }
+}
+
+function buildCardPreviewHtml(inst, side) {
+  side = side || "player";
+  if (!inst) return "";
+  const hiddenAi = inst.faceDown && side === "ai" && !isFaceDownRevealed(inst);
+  if (hiddenAi) {
+    return `<div class="cp-card faction-Neutral cp-hidden">
+      <img src="${ASSETS.reclaimerSeal}" alt="" referrerpolicy="no-referrer" loading="lazy">
+      <div><strong>AI Set Card — Hidden</strong><span>Face-down card controlled by AI.</span></div>
+    </div>`;
+  }
+  const d = getCardDef(inst);
+  if (!d) return "";
+  const artUrl = getCardArtUrl(d);
+  const alts = hasArtOverride(d.id) ? "" : (d.altUrls || []).join("|");
+  const rarity = getCardRarity(d);
+  const kws = extractKeywords(d);
+  const setTag = inst.faceDown ? (side === "player" ? "SET FACE-DOWN · ONLY YOU CAN SEE" : "REVEALED BY LUMINARY") : "";
+  const meta = `${escapeHtml(d.faction)} • ${escapeHtml(d.cardType)} (${escapeHtml(d.subType || d.cardType)})${d.level ? " • Lv " + d.level : ""}${RARITY_LABEL[rarity] ? ` • <span class="rarity-tag rar-${rarity}">✦ ${RARITY_LABEL[rarity]}</span>` : ""}`;
+  const footer = d.cardType === "Monster"
+    ? `<span class="cp-lv">LV ${d.level || 4}</span><span class="cp-stats">${buildLiveStatsHtml(inst, side)}</span>`
+    : `<span class="cp-kind">${escapeHtml(d.subType || d.cardType)}</span><span class="cp-stats">${escapeHtml(d.cardType)}</span>`;
+  const misc = `${buildSlotMeterHtml(inst, side)}${kws.length ? `<div class="kw-row">${kws.map(k => `<span class="kw-badge ${k.cls}">${k.label}</span>`).join("")}</div>` : ""}${buildEquipListHtml(inst, side)}`;
+  const quoteHtml = d.quote ? `<div class="quote-box">${escapeHtml(d.quote)}</div>` : "";
+  return `<div class="cp-card faction-${d.faction}">
+    <div class="cp-hdr"><span class="cp-name">${escapeHtml(inst.displayNameOverride || d.name)}</span><img class="cp-emblem" src="${ASSETS.emblems[d.faction] || ASSETS.emblems.Neutral}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" alt=""></div>
+    <div class="cp-art${rarity !== "common" ? ` hp-foil foil-${rarity}` : ""}">
+      <div class="card-svg-layer">${generateCardSVG(d, "cp_" + inst.uid)}</div>
+      ${artUrl ? `<img class="card-img ${d.crop || ""}" src="${escapeHtml(artUrl)}" data-alts="${escapeHtml(alts)}" referrerpolicy="no-referrer" loading="lazy" onerror="cycleAltImg(this)" alt="">` : ""}
+      ${setTag ? `<div class="cp-set">${escapeHtml(setTag)}</div>` : ""}
+    </div>
+    <div class="cp-bar">${footer}</div>
+    <div class="cp-body">
+      <div class="cp-meta">${meta}</div>
+      ${misc ? `<div class="cp-misc">${misc}</div>` : ""}
+      <div class="effect-text cp-desc">${formatEffectHtml(d.desc || "")}</div>
+      ${quoteHtml}
+    </div>
+  </div>`;
+}
+
+function showMobileSheet(title, sub, buttons, cardRef) {
   const el = document.getElementById("mobile-action-sheet");
   if (!el) return showPopoverFallback(title, buttons);
+  const list = buttons || [];
+  const cardEl = document.getElementById("mas-card");
+  const hasCard = !!(cardRef && cardRef.inst && cardEl);
+  if (cardEl) cardEl.innerHTML = hasCard ? buildCardPreviewHtml(cardRef.inst, cardRef.side || "player") : "";
+  el.classList.toggle("has-card", hasCard);
   document.getElementById("mas-title").textContent = title || "Actions";
   document.getElementById("mas-sub").textContent = sub || "";
   const wrap = document.getElementById("mas-actions");
-  wrap.innerHTML = (buttons || []).map((b, i) =>
-    `<button type="button" class="btn ${i === 0 ? "btn-primary" : "btn-secondary"}" onclick="window._masAct(${i})">${escapeHtml(b.label)}</button>`
-  ).join("") || `<div style="color:#94a3b8;font-size:14px;">No actions available.</div>`;
-  window._masAct = (i) => { hideMobileSheet(); buttons[i].fn(); };
+  wrap.innerHTML = list.map((b, i) =>
+    `<button type="button" class="btn ${(b.primary === true || (i === 0 && b.primary !== false)) ? "btn-primary" : "btn-secondary"}" onclick="window._masAct(${i})">${escapeHtml(b.label)}</button>`
+  ).join("") || (hasCard ? "" : `<div style="color:#94a3b8;font-size:14px;">No actions available.</div>`);
+  const cancelBtn = document.getElementById("mas-cancel");
+  if (cancelBtn) cancelBtn.textContent = list.length ? "Cancel" : "Close";
+  window._masAct = (i) => { hideMobileSheet(); list[i].fn(); };
   el.classList.add("show");
+  el.scrollTop = 0;
+  sheetOpenTick++;
+}
+
+function showCardPreviewSheet(inst, side, actions, title) {
+  const d = inst ? getCardDef(inst) : null;
+  const hiddenAi = !!(inst && inst.faceDown && side === "ai" && !isFaceDownRevealed(inst));
+  showMobileSheet(title || (hiddenAi ? "Hidden card" : (d ? d.name : "Card")), "", actions || [], inst ? { inst, side: side || "player" } : null);
 }
 
 function showPopoverFallback(title, buttons) {
@@ -14833,9 +15124,9 @@ function registerPwa() {
 
 function patchShowPopoverForMobile() {
   const orig = showPopover;
-  window.showPopover = function (e, title, buttons) {
-    if (detectPhoneUi()) {
-      showMobileSheet(title, "", buttons || []);
+  window.showPopover = function (e, title, buttons, cardRef) {
+    if (cardSheetsOn()) {
+      showMobileSheet(title, "", buttons || [], cardRef || null);
       return;
     }
     return orig(e, title, buttons);
@@ -14870,6 +15161,14 @@ function enhanceRenderAllMobile() {
     if (state.active === "player" && state.phase === "BP" && state.selectedAttackerUid) {
       document.querySelectorAll("#ai-mon-row .card").forEach(el => el.classList.add("legal-target"));
     }
+    // PASS 2K: End Turn is redundant when Next Phase ends the turn (Turn 1 Main 1 and Main 2)
+    const endBtn = document.getElementById("btn-end-turn");
+    if (endBtn) endBtn.style.display = (phoneUi && (state.phase === "MP2" || (state.phase === "MP1" && state.turn === 1))) ? "none" : "";
+    // PASS 2K: keep the ▲ AI / ▼ You jump buttons in sync; after picking an attacker, show the AI field
+    updateFieldJump();
+    const selNow = state.selectedAttackerUid || null;
+    if (selNow && selNow !== _lastSelAttacker && fieldScrollOn() && !_diagQuiet && !document.body.classList.contains("replay-on")) scrollFieldTo("ai");
+    _lastSelAttacker = selNow;
   };
 }
 
@@ -14916,6 +15215,47 @@ function enhanceEndGameButtons() {
   };
 }
 
+/* ===== PASS 2K: phone big-field scrolling + Menu sheet ===== */
+function fieldScrollOn() { return !!(phoneUi && uiSettings.fieldScroll !== false); }
+
+function applyFieldScrollUi() {
+  const app = document.getElementById("app");
+  if (app) app.classList.toggle("big-field", uiSettings.fieldScroll !== false);
+  updateFieldJump();
+}
+
+function scrollFieldTo(where) {
+  const arena = document.getElementById("arena");
+  if (!arena || !fieldScrollOn()) return;
+  const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const top = where === "ai" ? 0 : arena.scrollHeight;
+  if (arena.scrollTo) arena.scrollTo({ top, behavior: reduce ? "auto" : "smooth" }); else arena.scrollTop = top;
+}
+
+function updateFieldJump() {
+  const arena = document.getElementById("arena");
+  const jump = document.getElementById("field-jump");
+  if (!arena || !jump) return;
+  const canScroll = fieldScrollOn() && arena.scrollHeight > arena.clientHeight + 4;
+  jump.classList.toggle("can-scroll", canScroll);
+  ["btn-jump-ai", "btn-jump-player"].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = !canScroll; });
+}
+
+function openPhoneMenu() {
+  const badge = document.getElementById("diag-badge");
+  const diagTxt = "Diagnostics: " + (badge ? badge.textContent.replace(/\s+/g, " ").trim() : "check");
+  const speed = ((typeof AI_SPEEDS !== "undefined" && AI_SPEEDS[aiSpeedIdx]) ? AI_SPEEDS[aiSpeedIdx].label : "Normal").replace(/^AI:\s*/i, "");
+  showMobileSheet("Menu", "Halo TCG duel controls", [
+    { label: "Log", primary: false, fn: openLogDrawer },
+    { label: "Deck Builder", primary: false, fn: () => openDeckBuilder() },
+    { label: "New Match", primary: false, fn: () => openSetupModal() },
+    { label: "AI Speed: " + speed, primary: false, fn: () => { cycleAISpeed(); openPhoneMenu(); } },
+    { label: "Settings", primary: false, fn: () => openSettings() },
+    { label: "Main Menu", primary: false, fn: () => { if (state && !state.gameOver && !confirm("Leave duel and return to menu?")) return; state = null; showMainMenu(); } },
+    { label: diagTxt, primary: false, fn: () => showDiagDetails() }
+  ]);
+}
+
 function installPhoneChrome() {
   // Add Log button to HUD on phone
   const controls = document.querySelector("#top-hud .hud-controls");
@@ -14934,12 +15274,38 @@ function installPhoneChrome() {
     m.className = "btn btn-sm";
     m.textContent = "Menu";
     m.onclick = () => {
+      if (phoneUi) { openPhoneMenu(); return; } // PASS 2K: on phones Menu opens the compact control sheet
       if (state && !state.gameOver && !confirm("Leave duel and return to menu?")) return;
       state = null;
       showMainMenu();
     };
     controls.appendChild(m);
   }
+  // PASS 2K: ▲ AI / ▼ You jump buttons (shown only when the big-field layout can scroll)
+  if (controls && !document.getElementById("field-jump")) {
+    const j = document.createElement("div");
+    j.id = "field-jump";
+    j.innerHTML = `<button type="button" class="btn btn-sm" id="btn-jump-ai" title="Scroll up to the AI field" aria-label="Scroll up to the AI field" onclick="scrollFieldTo('ai')">▲<span class="jump-lbl"> AI</span></button><button type="button" class="btn btn-sm" id="btn-jump-player" title="Scroll down to your field and hand" aria-label="Scroll down to your field and hand" onclick="scrollFieldTo('player')">▼<span class="jump-lbl"> You</span></button>`;
+    controls.insertBefore(j, document.getElementById("btn-main-menu") || null);
+  }
+}
+
+function enhanceStartMatchForPhone() {
+  const orig = window.startMatch;
+  if (typeof orig !== "function" || orig._phone2k) return;
+  window.startMatch = function () {
+    _lastSelAttacker = null;
+    const r = orig.apply(this, arguments);
+    const jumpToPlayer = () => {
+      const arena = document.getElementById("arena");
+      if (arena) arena.scrollTop = fieldScrollOn() ? arena.scrollHeight : 0; // start on your hand and field
+      updateFieldJump();
+    };
+    setTimeout(jumpToPlayer, 80);
+    setTimeout(jumpToPlayer, 450); // after card art and fonts settle
+    return r;
+  };
+  window.startMatch._phone2k = true;
 }
 
 function boot2D1() {
@@ -14960,6 +15326,7 @@ function boot2D1() {
   enhanceOpenSetupModal();
   enhanceCloseDeckBuilder();
   installPhoneChrome();
+  enhanceStartMatchForPhone();
   registerPwa();
   // Start on main menu; setup modal should not show initially
   const setup = document.getElementById("setup-modal");
@@ -15010,12 +15377,12 @@ PWA manifest. 609 bytes · SHA-256 `0848e418616b567dfaa8bc3d46ce9e9c290c03e628d5
 
 ### `sw.js`
 
-Service worker (offline cache v1.5-2J). 1,203 bytes · SHA-256 `34a0198d30e3ae7c98b07584315b56cd1296454ba914a7db2e184c901725ec0a`.
+Service worker (offline cache v1.5-2K). 1,203 bytes · SHA-256 `943c46df2692c8c2d661cf95ea5c0b0f501df29bbd62bd30f351e927c49c78dc`.
 
 `````js
 <<<FILE:sw.js>>>
-/* Halo Duel Arena — offline cache (v1.5-2J) */
-const CACHE = "halo-duel-2j-v1";
+/* Halo Duel Arena — offline cache (v1.5-2K) */
+const CACHE = "halo-duel-2k-v1";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -15871,7 +16238,7 @@ Desktop.ini
 
 ### `README.md`
 
-Project intro, play links, version and changelog. 19,420 bytes · SHA-256 `54d0328da2440544da2730ea713eaf68bed3b3c4899968a7d3e323cbc343eae8`.
+Project intro, play links, version and changelog. 21,072 bytes · SHA-256 `3c1b0a266d9b044fb0c7e92de51128d72036e38ebbe7b963448098e58772b8a1`.
 
 `````markdown
 <<<FILE:README.md>>>
@@ -15905,10 +16272,11 @@ The host caches the `main` link for a while. If the page looks older than this R
 
 ## Version
 
-Current build: **v1.5-2J PASS** (Pass 2J Art Studio with IndexedDB + Local Folder Picker, and 9-Up 63×88mm Print-and-Play — the final Phase 2 polish items — on top of 2I Career Mode + Rewind/Replay + AI tuning, 2H foil/VFX/SFX, 2G/2F/2E1/2D1).
+Current build: **v1.5-2K PASS** (Pass 2K phone layout: slim one-row HUD with a Menu sheet, compact duelist bars, a **Big field (scroll up/down)** setting with card-shaped zones and ▲ AI / ▼ You jumps, and big tap card pop-ups with actions on touch screens — on top of 2J Art Studio + Print-and-Play, 2I Career Mode + Rewind/Replay + AI tuning, 2H foil/VFX/SFX, 2G/2F/2E1/2D1).
 
 ## Changelog
 
+- **v1.5-2K** — Phone big field + tap card pop-ups (no card, rule or balance changes; 2G balance intact): **Big field (scroll up/down)** — a new setting (Settings, phone layout, ON by default) turns the phone duel field into a tall scrolling board: zones are card-shaped (5 × 7), board and hand cards are bigger, and the top bar gets **▲ AI** / **▼ You** buttons that jump straight to either side of the field. The game scrolls to your hand when a match starts and to the AI field when you pick an attacker. Turn the setting off to fit the whole duel on one screen. **Slim phone HUD** — one row with the turn chip, field jump buttons and **Menu**; Log, Deck Builder, New Match, AI speed, Settings, Main Menu and Diagnostics moved into the Menu sheet. Duelist bars show faction, LP and one swipeable row of zone piles; the center strip holds the field name + phases and one row of buttons; phone-only shortcuts that duplicated Next Phase / End Turn are hidden. **Tap card pop-ups** — on touch screens (iPhone, iPad) a tap opens any card big in the bottom sheet: art, name, type, level, live ATK/DEF, slots, keywords, equips, full effect text and quote, together with its actions (Summon, Set, Activate, attack, IGNITION and so on). Face-down AI cards stay hidden, zone drawers and Career pack cards open the same pop-up, and hand cards always open the sheet so you can read them. Desktop keeps the hover reader. Diagnostics `v1.5-2K PASS ✓`.
 - **v1.5-2J** — Art Studio + Print-and-Play (feedback doc Phase 2 polish, final items; no card-stat or rule changes, 2G balance intact): **Art Studio** (main menu → Art Studio, or Settings → 🎨 Art Studio) — full-screen card browser with search, faction and art-status filters, and a per-card editor with a live card preview. Upload an image (PNG, JPG, WebP, GIF, AVIF, SVG; max 8 MB) per card, paste an image URL, or **Import Folder** a directory of images named after cards (`unsc_chief.png`, `Master Chief.jpg`, `cov_scarab_2.webp`, `Giving the Covenant Back Their Bomb.png`) — files are matched to cards by card ID or card name, unmatched files are skipped and listed. Uploaded art is saved on this device in IndexedDB (`halo_tcg_art_studio`) and takes priority over URL overrides and default art everywhere: arena hand/board, hover reader, inspector, deck lists and printed sheets. Per-card **Use Default** / **Clear All**, and Reset Saved Data clears stored art too. **Print-and-Play** (main menu → Print & Play, or Settings → 🖨 Print & Play) — 9-Up layout of 63 × 88 mm cards (3 × 3, 9 per A4 sheet, cut guides optional) from your saved custom decks, the 14 premade decks or 5 faction sets (one of each card), every copy or one of each different card, optional Extra Deck. Live scaled A4 preview, then **Print / Save as PDF** for real-size cards that fit standard 9-pocket binder pages (effect text auto-shrinks to fit; page-number footer; print-only root with `@page` A4 portrait; PDFs embed full card art, so files are large — tens of MB). Uploaded images are decoded and checked before saving, and folder import never guesses between two cards that share a name. Diagnostics `v1.5-2J PASS ✓`.
 - **v1.5-2I** — Career Mode, Rewind/Replay, AI difficulty tuning, card footer fix (feedback doc §4; no card-stat changes, 2G balance intact): **Card footer** — the level now sits in its own gold chip (`LV 3`) with the ATK/DEF (`800/1400`) as a separate right-aligned stat using tabular numbers, so "Lv 3" + "800 ATK" no longer reads as "3800"; on phones monster footers stack (level chip above ATK/DEF) so 4-digit stats never clip on 58–72 px cards. **Rewind & Replay** — the arena records up to 40 board states; the HUD gains `⏪ Rewind` (steps back to the previous stable player decision point — undoes your last move, or the whole AI turn after it ends) and `▶ Replay` (replay bar `⏮ ◀ ⏸/▶ ▶ ⏭ ✕ Live` auto-plays the duel's recent history with a `Step n/N • Turn • YOU/AI • Phase — move` label; `✕ Live` restores the live game, including the end modal if the duel is over). Both buttons are disabled while the AI resolves. **Career Mode** (main menu → Career) — 8 sequential missions across all four AI factions and difficulties (Boot Camp · Elite Vanguard · Flood Quarantine · Ring Custodians · Spartan Ops · Sangheili Ascension · The Grave Mind · Installation Finale). First clear awards 1 booster pack (2 for the finale) for that faction plus a special card unlock (Master Chief, Arbiter, Juggernaut, 343 Guilty Spark, Chief & Cortana, Arbiter & Rtas, Gravemind, Halo Array); replays pay 1 pack. Boosters open 5 cards (slot 1 rare-or-better with a 22% boss/ultra-rare chance; other slots 6% boss/ultra-rare, 26% rare) from that faction's pool into a persistent collection with inspect; progress is saved in `localStorage` (`halo_tcg_v15_career_v1`) and cleared by Reset Saved Data. **AI difficulty tiers** — Heroic and Legendary now get `tier` flags: a lethal plan (weakest winning attacker clears each blocker, the rest go direct, only when total ≥ opponent LP), ascending-ATK attack order with threat scoring, better summon order, and Legendary ambush targeting vs face-down defenders; Heroic AI gets spell cap 7; Legendary keeps its 6-card start and now also has **9000 LP** and **+1 extra draw on its first turn** (`Legendary AI Resolve`). Diagnostics `v1.5-2I PASS ✓` (footer chip markup + computed-style/gap/overlap/clipping checks, helper/DOM presence, career mission integrity, win/lock/pack logic, AI fields, `aiPlanLethal` lethal + face-down threshold tests, Rewind-terminal-at-game-over check). **2I.1 audit hardening:** the stacked monster footer now also applies at ≤960 px (66 px board cards on tablets/narrow windows no longer clip stats); Rewind is locked once the duel ends (Replay stays available) so a finished Career result cannot be rewound to farm packs; the lethal planner's face-down ambush threshold matches the battle loop (1500 Legendary / 1400 Heroic) and planned attacks on face-down walls must clear it; clicking a Career pack/collection tile peeks the full card in a popout above the modal; cleared mission rows show the actual replay payout (1 Booster).
 - **v1.5-2H** — Foil & Shiny Cards + Laser VFX/SFX (feedback doc Phase 2 polish, no rule or balance changes): **Foil tiers** — boss cards (named leaders: Master Chief, Chief & Cortana, Arbiter, Arbiter RTAS, Scarab, Tartarus, Truth, Regret, Mercy, Gravemind, Proto-Gravemind Keyes, Juggernaut, Guilty Spark 343), unique cards (Halo Array + one-copy cards such as Forge Mode) and rare cards (Lv 6+ monsters, Fusions, RANK UP cards, Vehicle Equips) get an animated holographic sheen + rarity border on board/hand cards, the hover reader (with a rarity tag pill) and a **3D holographic inspector** (pointer tilt + rainbow glare on the inspected card art). **Web Audio SFX** (synthesized, no external files): deploy/set/summon, hit, laser + heavy laser, counter tick + counter pulse, trap, negate, fusion, destroy, banish, heal, boss fanfare, victory/defeat stings, callout sounds. **Canvas laser VFX**: bosses, unique and rare monsters and weapon-equipped monsters (Spartan Laser, Fuel Rod, Beam Rifle, Energy Sword, Tucker's Sword, Sniper, SPNKR, Sentinel Beam, Plasma Rifle, Brute Shot, Gravity Hammer, Wraith, Scorpion, Ghost, Banshee, Falcon, Warthog, Elephant, Sheila) fire a faction/weapon-coloured beam with impact ring + sparks when they attack or on IGNITION; the Spartan Laser equip cut and the Halo Array firing sequence (big beam + banner) get their own effect. Counter pulses on Array Cipher / Famine / Luminary ticks, and a boss/unique entrance banner + burst + sting when a boss or unique card reaches the field. **Settings:** `Sound effects` and `Foil & shiny cards` toggles (both ON by default; old v1 settings migrate to ON); VFX respect Reduced Motion and Animation Speed = Off. All 2G rules, balance and 2G diagnostics retained (diag now `v1.5-2H PASS ✓`).
@@ -15939,14 +16307,14 @@ Current build: **v1.5-2J PASS** (Pass 2J Art Studio with IndexedDB + Local Folde
 
 ## Roadmap
 
-Phase 1 through **1C-2b** and **Phase 2A** (Flood + Sentinel + gap cards) are implemented in this build. All Phase 2 polish items are now done — Audio/VFX (2H), Rewind/Replay, Career Mode and AI tuning (2I), and Art Studio + Print-and-Play (2J). Details and known limits are in [MASTER.md](MASTER.md); the older pass-by-pass log is [docs/halo_tcg_v15_handoff.md](docs/halo_tcg_v15_handoff.md).
+Phase 1 through **1C-2b** and **Phase 2A** (Flood + Sentinel + gap cards) are implemented in this build. All Phase 2 polish items are now done — Audio/VFX (2H), Rewind/Replay, Career Mode and AI tuning (2I), and Art Studio + Print-and-Play (2J). Pass 2K adds the phone big-field layout and tap card pop-ups. Details and known limits are in [MASTER.md](MASTER.md); the older pass-by-pass log is [docs/halo_tcg_v15_handoff.md](docs/halo_tcg_v15_handoff.md).
 
 <<<END_OF_FILE>>>
 `````
 
 ### `tools/README.md`
 
-Balance lab guide and caveats. 2,593 bytes · SHA-256 `2c42c7ad7b0adba6e90edad8dd5756dc8a3f476648d59279dc4aa2201fb89200`.
+Balance lab guide and caveats. 2,600 bytes · SHA-256 `923e3fa248af6c67250c82bb9554c0f2c5b40e75d70746511d9d228e90348be5`.
 
 `````markdown
 <<<FILE:tools/README.md>>>
@@ -15965,9 +16333,9 @@ Standalone balance lab for the current 4-faction build. **Does not modify** play
 | `cards_page_template.html` | Source template for the iPhone card browser (`cards.html`) |
 | `build_cards_page.mjs` | Builds `cards.html` from the card data in `index.html` + the template |
 | `run_balance_batch.mjs` | Headless Node batch → `balance_results.json` |
-| `sim_selftest.mjs` | Re-runnable engine rule checks (`node tools/sim_selftest.mjs`, 86 checks) for the 2E1/2E2/2F/2G modeling (snapshot badge now `v1.5-2J`; 2H/2I/2J add no card or sim-rule changes) |
+| `sim_selftest.mjs` | Re-runnable engine rule checks (`node tools/sim_selftest.mjs`, 86 checks) for the 2E1/2E2/2F/2G modeling (snapshot badge now `v1.5-2K`; 2H/2I/2J/2K add no card or sim-rule changes) |
 | `balance_results.json` | Last headless run (committed for PR evidence) |
-| `balance_results_tuned.json` | Latest **v1.5-2G** 60-card matrix (1000 games/matchup, seed 42) — engine/snapshot synced for 2E1/2E2/2F/2G. Passes 2H, 2I and 2J change no cards or rules, so these 2G numbers still apply (the snapshot badge is now `v1.5-2J`) |
+| `balance_results_tuned.json` | Latest **v1.5-2G** 60-card matrix (1000 games/matchup, seed 42) — engine/snapshot synced for 2E1/2E2/2F/2G. Passes 2H, 2I, 2J and 2K change no cards or rules, so these 2G numbers still apply (the snapshot badge is now `v1.5-2K`) |
 
 ## Quick start
 
@@ -16067,7 +16435,7 @@ console.log('Wrote tools/halo_card_snapshot.js', out.length, 'bytes', badge);
 
 ### `tools/halo_card_snapshot.js`
 
-Auto-extracted card database, cores, packs, AI tiers and deck presets. 115,287 bytes · SHA-256 `fea539353795a75fa2989f06ec1937d26da83318d3c4a3c9a872a16471c79c23`.
+Auto-extracted card database, cores, packs, AI tiers and deck presets. 115,287 bytes · SHA-256 `233ab961e1f0cf1b51c905fc837930975cae82f47ab96ae79dcab21fc979c696`.
 
 `````js
 <<<FILE:tools/halo_card_snapshot.js>>>
@@ -17804,7 +18172,7 @@ Auto-extracted card database, cores, packs, AI tiers and deck presets. 115,287 b
     if (faction !== "Sentinel" && !base.some(p => p.id === "neu_rvb")) base.push(RVB_PACK);
     return base;
   }
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, DECK_SIZE_PRESETS, RVB_PACK, getFactionPackList, extractedFrom: 'index.html', badgeHint: 'v1.5-2J' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, DECK_SIZE_PRESETS, RVB_PACK, getFactionPackList, extractedFrom: 'index.html', badgeHint: 'v1.5-2K' };
 });
 
 <<<END_OF_FILE>>>
@@ -20190,7 +20558,7 @@ if (baseline.arrayPlanSamples?.length) {
 
 ### `tools/sim_selftest.mjs`
 
-86 re-runnable rule checks for the sim engine. 33,783 bytes · SHA-256 `dc88d58afa40a089bf765926a8d66b8d00959d36374ff09453668de3bab222c0`.
+86 re-runnable rule checks for the sim engine. 33,783 bytes · SHA-256 `7a5381b4b654530ab07501615809b9ead7ac674f988948cda8cb9abfb76e3d6c`.
 
 `````js
 <<<FILE:tools/sim_selftest.mjs>>>
@@ -20221,7 +20589,7 @@ const put = (arr, idx, card) => { arr[idx] = card; return card; };
 const contSpell = Object.values(db).find(d => d.cardType === "Spell" && d.subType === "Continuous" && !["sen_array", "fld_biomass"].includes(d.id)).id;
 
 // 0) Snapshot reflects 2F stats / flags
-check("snapshot badge 2J", data.badgeHint === "v1.5-2J", data.badgeHint);
+check("snapshot badge 2K", data.badgeHint === "v1.5-2K", data.badgeHint);
 check("cov_grunts 1100/900", db.cov_grunts.atk === 1100 && db.cov_grunts.def === 900);
 check("cov_brute 2000/1300", db.cov_brute.atk === 2000 && db.cov_brute.def === 1300);
 check("cov_rtas 2350/2100", db.cov_rtas.atk === 2350 && db.cov_rtas.def === 2100);
@@ -21056,7 +21424,7 @@ boot();
 
 ### `cards.html`
 
-iPhone-friendly card browser for all 233 cards. Generated by tools/build_cards_page.mjs — do not hand-edit. 168,368 bytes · SHA-256 `08a1e3cc6bc62165e7a7830bdb5d137283c1a433353c9a61b91607386ce7a787`.
+iPhone-friendly card browser for all 233 cards. Generated by tools/build_cards_page.mjs — do not hand-edit. 168,368 bytes · SHA-256 `a79d2ee7e68ccbc1fe354ce9d5c330d975e0bfba9664c965f26131d3d48c351a`.
 
 `````html
 <<<FILE:cards.html>>>
@@ -21417,7 +21785,7 @@ iPhone-friendly card browser for all 233 cards. Generated by tools/build_cards_p
 </noscript>
 
 <footer class="foot">
-  <p><strong>Halo TCG Card Browser</strong> · <span id="foot-badge">v1.5-2J</span> · card data read from <code>index.html</code></p>
+  <p><strong>Halo TCG Card Browser</strong> · <span id="foot-badge">v1.5-2K</span> · card data read from <code>index.html</code></p>
   <p>Card art loads from halo.wiki.gallery and halopedia.org. If an image cannot load, a generated placeholder shows instead.</p>
 </footer>
 
@@ -23203,24 +23571,24 @@ console.log('  rarity:', JSON.stringify(rar));
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `index.html` | 814,735 | `8bc9e7de0107d03620e6ee2562dd587baa386ead24ccb8034de1583f9c24f5b7` |
+| `index.html` | 844,188 | `66b488aad13ece556e6c9cf21be26e4ba737758a566bca1296e9ec7955989353` |
 | `manifest.webmanifest` | 609 | `0848e418616b567dfaa8bc3d46ce9e9c290c03e628d52a607dd359a32bf5fe87` |
-| `sw.js` | 1,203 | `34a0198d30e3ae7c98b07584315b56cd1296454ba914a7db2e184c901725ec0a` |
+| `sw.js` | 1,203 | `943c46df2692c8c2d661cf95ea5c0b0f501df29bbd62bd30f351e927c49c78dc` |
 | `icons/icon-192.png` | 10,569 | `bdeedff3860e8684c69bdf222da02d433d22cc88122e8750d31119262c50eb07` |
 | `icons/icon-512.png` | 21,756 | `43c583a520c53b34993e45a806693c8c4a8eb9278d783a1e3dece229ac1a93d7` |
 | `icons/apple-touch-icon.png` | 9,587 | `baa52e992895dda23f6a5d804850d7c63bec06d71ed264b3213a96e8cd8619f3` |
 | `.nojekyll` | 0 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
 | `.gitignore` | 215 | `d82470f39d9539d2640cd2f1db1f5fcfac6e9d86d1beede86818883004842c1b` |
-| `README.md` | 19,420 | `54d0328da2440544da2730ea713eaf68bed3b3c4899968a7d3e323cbc343eae8` |
-| `cards.html` | 168,368 | `08a1e3cc6bc62165e7a7830bdb5d137283c1a433353c9a61b91607386ce7a787` |
-| `tools/README.md` | 2,593 | `2c42c7ad7b0adba6e90edad8dd5756dc8a3f476648d59279dc4aa2201fb89200` |
+| `README.md` | 21,072 | `3c1b0a266d9b044fb0c7e92de51128d72036e38ebbe7b963448098e58772b8a1` |
+| `cards.html` | 168,368 | `a79d2ee7e68ccbc1fe354ce9d5c330d975e0bfba9664c965f26131d3d48c351a` |
+| `tools/README.md` | 2,600 | `923e3fa248af6c67250c82bb9554c0f2c5b40e75d70746511d9d228e90348be5` |
 | `tools/build_cards_page.mjs` | 6,442 | `137708036599b636665f764abd30e6f27b71091e75580b939bd0c01803048f3b` |
 | `tools/cards_page_template.html` | 59,605 | `977384f6ee35aae3aca8bd7b74ba0f0e75fefa8e02419692cfb53795117eeab7` |
 | `tools/extract_for_sim.mjs` | 2,691 | `f886fbd69fa42d4e7871ab5fe14148aafb0538bbdf016cb2c5d2679f85ec717c` |
-| `tools/halo_card_snapshot.js` | 115,287 | `fea539353795a75fa2989f06ec1937d26da83318d3c4a3c9a872a16471c79c23` |
+| `tools/halo_card_snapshot.js` | 115,287 | `233ab961e1f0cf1b51c905fc837930975cae82f47ab96ae79dcab21fc979c696` |
 | `tools/halo_sim_engine.js` | 108,057 | `0a4816d6ed88a8026c3f9bce280876dc16b4f092755bf37f8a545796c31aad7f` |
 | `tools/run_balance_batch.mjs` | 8,156 | `902f0983e1382cba33b709bc49747b5bd1d505e0a9d67d200746e12b12f6e002` |
-| `tools/sim_selftest.mjs` | 33,783 | `dc88d58afa40a089bf765926a8d66b8d00959d36374ff09453668de3bab222c0` |
+| `tools/sim_selftest.mjs` | 33,783 | `7a5381b4b654530ab07501615809b9ead7ac674f988948cda8cb9abfb76e3d6c` |
 | `tools/halo_simulator.html` | 16,848 | `355f6dfd29e20af1b7e8cce741dd5d57e6c667f97b4a7c6e658e7a0270dd3a06` |
 
 ### 4.2 Not embedded
@@ -23236,11 +23604,12 @@ console.log('  rarity:', JSON.stringify(rar));
 
 `MASTER.md` itself is this file and has no entry. For any embedded file, the SHA-256 of the extracted copy must equal the value above.
 
-### 4.3 Verification log for this snapshot (2026-12-22)
+### 4.3 Verification log for this snapshot (2026-12-23)
 
 - Extracted every embedded file (19 files: 16 text + 3 icons) from this `MASTER.md` in an empty folder with the §3.1 command; every file matched the SHA-256 values in §4.1.
-- Loaded the extracted `index.html` in a browser test (requests routed from the extracted folder to the GitHub Pages path): page title `Halo TCG v1.5 — Battle City Duel Arena [Pass 2J]`, badge `v1.5-2J PASS ✓`, `lastDiagIssues` = `[]`, error banner hidden, main menu with 7 buttons, no failed requests.
-- `node tools/extract_for_sim.mjs` in the extracted folder rewrote `tools/halo_card_snapshot.js` with no diff (snapshot is in sync with the game).
+- Loaded the extracted `index.html` in a browser test (requests routed from the extracted folder to the GitHub Pages path): page title `Halo TCG v1.5 — Battle City Duel Arena [Pass 2K]`, badge `v1.5-2K PASS ✓`, `lastDiagIssues` = `[]`, error banner hidden, main menu with 7 buttons, no failed requests.
+- Pass 2K checks in the working copy (Chromium; emulated phones 402 × 874, 402 × 660, 375 × 667, 320 × 568 and 432 × 900 with touch and `hover: none` / `pointer: coarse`; iPad 768 × 1024 touch; desktop 1280 × 800 and 1440 × 900): slim one-row top HUD (49 px at 402 wide), Menu sheet (Log, Deck Builder, New Match, AI speed cycles and reopens, Settings, Main Menu, Diagnostics), compact bars and center strip, document width = viewport width at every size. Big field ON: board rows 105 px, slots 75 × 105, hand cards 78 × 108 at 402 wide; arena scrolls (862 px content in 851 px at 432 × 900; 828 px in 611 px at 402 × 660), ▲ AI / ▼ You jump buttons show only when the field scrolls and jump to the AI / your side, a new match starts scrolled to your hand, picking an attacker scrolls to the AI field. Big field OFF: rows 58–70 px and the duel fits one screen (825/825 at 402 × 874, 611/613 at 402 × 660); the setting persists in `halo_tcg_v15_settings_v1` after reload. Tap flows: hand tap → big preview sheet → Summon ATK and Set DEF work; board monster tap → preview with live stats and actions; hidden AI set card sheet leaks nothing; GY drawer opens and a tap on an item opens the preview sheet over it; a non-quick-play hand card in Battle Phase shows a preview with Close; Next Phase → AI turn → Battle Phase → attack resolution ran with no page or console errors. Desktop 1440 × 900: hover reader and click popover work, the sheet never opens, sidebar visible. iPad 768 × 1024 touch: the tap sheet opens while the desktop layout stays.
+- `node tools/extract_for_sim.mjs` rewrote `tools/halo_card_snapshot.js` with only `badgeHint: 'v1.5-2K'` changed (in sync with the game); `node tools/build_cards_page.mjs` wrote `cards.html` 168,368 bytes · 233 cards · v1.5-2K (only the footer badge line differs).
 - `node tools/sim_selftest.mjs` in the extracted folder: 86/86 checks passed.
 - Loaded the extracted `cards.html` in an emulated iPhone 16 Pro viewport (402 × 874, touch): 233 cards in a 2-column grid, no horizontal overflow, all 233 art images loaded. Hero 96 px + sticky search + **Filters** bar 57 px (first tile at y=195); filters open in a bottom sheet (UNSC 76, UNSC + Spells 31, Reset, Clear; fits without scrolling at 568 px tall and up). Browser Back closes the filter sheet, Forward re-opens it, and Done steps back through history; a `#card/…` hash arriving while the filter sheet is open closes the sheet and opens the card with scroll restored. Search "chief" 12 hits, empty state, tap-to-open card sheet with focus trap and inert background, next/previous, swipe (6/233 → 7/233), Back-button scroll restore, invalid `#card/…` hash cleared, deep link `#card/…` (35/233, 6 keyword highlights), landscape split view and desktop keyboard controls all worked with no console errors. Checked at 320 × 568, 375 × 812, 402 × 874, 874 × 402 and 1280 × 800: 0 clamped tile names, 0 footer overflows; the filter sheet fits at 568 px tall and up. The build now fails on an unknown faction or card type.
-- Balance matrix: last recorded 2G.1 run (2H–2J changed no cards or rules).
+- Balance matrix: last recorded 2G.1 run (2H–2K changed no cards or rules).

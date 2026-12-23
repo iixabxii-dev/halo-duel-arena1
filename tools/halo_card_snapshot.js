@@ -1731,5 +1731,5 @@
     if (faction !== "Sentinel" && !base.some(p => p.id === "neu_rvb")) base.push(RVB_PACK);
     return base;
   }
-  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, DECK_SIZE_PRESETS, RVB_PACK, getFactionPackList, extractedFrom: 'index.html', badgeHint: 'v1.5-2J' };
+  return { CARD_DB, FACTION_CORES, FACTION_PACKS, AI_DIFFICULTIES, DECK_SIZE_PRESETS, RVB_PACK, getFactionPackList, extractedFrom: 'index.html', badgeHint: 'v1.5-2K' };
 });

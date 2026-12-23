@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2J]</title>
+<title>Halo TCG v1.5 — Battle City Duel Arena [Pass 2K]</title>
 <style>
   :root {
     --bg-deep: #06090f;
@@ -1598,6 +1598,140 @@
     #pnp-print-root .pnp-page:last-child { break-after: auto; page-break-after: auto; }
     #pnp-print-root, #pnp-print-root * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   }
+
+  /* ===== PASS 2K: PHONE BIG FIELD (SCROLL), COMPACT HUD, TAP CARD POP-UP ===== */
+  #set-field-scroll-row { display: none !important; }
+  #field-jump { display: none; }
+  #settings-modal .settings-row small { display: block; font-size: 11px; line-height: 1.35; color: #94a3b8; font-weight: 500; margin-top: 2px; max-width: 300px; }
+  #settings-modal .settings-row input[type="checkbox"] { width: 22px; height: 22px; flex-shrink: 0; accent-color: #38bdf8; }
+  /* Tap card pop-up: bottom sheet with a large card preview and its actions */
+  #mobile-action-sheet .mas-panel { position: relative; max-height: 88vh; max-height: 88dvh; display: flex; flex-direction: column; }
+  #mobile-action-sheet .mas-close { position: absolute; top: 8px; right: 8px; z-index: 4; width: 38px; height: 38px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.3); background: rgba(15,23,42,0.92); color: #e2e8f0; font-size: 15px; font-weight: 900; cursor: pointer; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  #mobile-action-sheet .mas-head { flex-shrink: 0; padding-right: 44px; }
+  #mobile-action-sheet .mas-card { display: none; flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; margin: 0 0 10px; scrollbar-width: none; }
+  #mobile-action-sheet .mas-card::-webkit-scrollbar, #mobile-action-sheet .mas-actions::-webkit-scrollbar { display: none; }
+  #mobile-action-sheet .mas-actions { scrollbar-width: none; }
+  #mobile-action-sheet.has-card .mas-card { display: block; }
+  #mobile-action-sheet.has-card .mas-head { display: none; }
+  #mobile-action-sheet .mas-actions { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; }
+  #mobile-action-sheet.has-card .mas-actions { flex: 0 0 auto; max-height: 42dvh; }
+  #mobile-action-sheet .mas-actions:empty { display: none; }
+  #mobile-action-sheet .mas-cancel { width: 100%; margin-top: 8px; min-height: 44px; justify-content: center; flex-shrink: 0; }
+  .cp-card { border: 1.5px solid rgba(148,163,184,0.34); border-radius: 14px; background: linear-gradient(180deg, rgba(15,23,42,0.97), rgba(8,12,22,0.97)); overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,0.45); }
+  .cp-card.faction-UNSC { border-color: #84cc16; }
+  .cp-card.faction-Covenant { border-color: #c084fc; }
+  .cp-card.faction-Neutral { border-color: #f5c542; }
+  .cp-card.faction-Flood { border-color: #86efac; }
+  .cp-card.faction-Sentinel { border-color: #67e8f9; }
+  .cp-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: rgba(4,8,16,0.92); }
+  .cp-name { flex: 1; min-width: 0; font-size: 16px; font-weight: 900; color: #f8fafc; line-height: 1.2; }
+  .cp-emblem { width: 20px; height: 20px; object-fit: contain; flex-shrink: 0; }
+  .cp-art { position: relative; width: 100%; height: clamp(130px, 24dvh, 200px); overflow: hidden; background: #0c1424; }
+  .cp-art .card-svg-layer, .cp-art .card-img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cp-set { position: absolute; left: 8px; top: 8px; z-index: 8; font-size: 9.5px; font-weight: 900; letter-spacing: 0.4px; padding: 3px 7px; border-radius: 6px; background: rgba(234,179,8,0.22); border: 1px solid #facc15; color: #fef08a; }
+  .cp-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; background: rgba(4,8,16,0.94); }
+  .cp-lv { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 5px; background: #fde047; color: #111827; font-weight: 900; font-size: 11px; letter-spacing: 0.3px; }
+  .cp-kind { font-size: 12px; font-weight: 800; color: #fde047; }
+  .cp-stats { margin-left: auto; font-size: 13.5px; font-weight: 900; color: #fde047; text-align: right; }
+  .cp-body { display: flex; flex-direction: column; gap: 6px; padding: 9px 10px 11px; }
+  .cp-meta { font-size: 11.5px; font-weight: 700; color: #7dd3fc; line-height: 1.35; }
+  .cp-misc { display: flex; flex-direction: column; gap: 5px; }
+  .cp-misc:empty { display: none; }
+  .cp-misc .kw-row { margin: 0; }
+  .cp-desc { font-size: 13.5px; line-height: 1.46; }
+  .cp-hidden { display: flex; align-items: center; gap: 12px; padding: 16px; }
+  .cp-hidden img { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
+  .cp-hidden strong { display: block; font-size: 14px; font-weight: 900; color: #f8fafc; }
+  .cp-hidden span { font-size: 12px; color: #94a3b8; }
+
+  @media (max-width: 720px) {
+    #set-field-scroll-row { display: flex !important; }
+    /* Slim top bar: turn chip + field jump + Menu (other controls live in the Menu sheet) */
+    #app.phone-ui #top-hud { flex-wrap: nowrap; gap: 6px; padding: 5px 8px; min-height: 48px; }
+    #app.phone-ui .hud-brand { display: none; }
+    #app.phone-ui .hud-controls { flex-wrap: nowrap; gap: 6px; width: 100%; align-items: center; }
+    #app.phone-ui .hud-controls .btn-sm { min-height: 38px; padding: 6px 10px; font-size: 12.5px; }
+    #app.phone-ui #btn-open-log, #app.phone-ui #btn-ai-speed, #app.phone-ui #diag-badge, #app.phone-ui #btn-hud-deck-builder, #app.phone-ui #btn-hud-new-match, #app.phone-ui #btn-hover { display: none !important; }
+    #app.phone-ui #turn-info { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; justify-content: flex-start; padding: 6px 10px; font-size: 12px; }
+    #app.phone-ui #btn-main-menu { flex-shrink: 0; }
+    #app.phone-ui #field-jump { display: none; gap: 4px; flex-shrink: 0; }
+    #app.phone-ui.big-field #field-jump.can-scroll { display: flex; }
+    #app.phone-ui #field-jump .btn { min-height: 38px; padding: 0 9px; font-size: 12px; gap: 3px; }
+    /* Compact duelist bars: faction + LP on row 1, zone piles on one swipeable row */
+    #app.phone-ui .duelist-bar { padding: 4px 8px; gap: 4px; }
+    #app.phone-ui .duelist-left { flex-wrap: nowrap; gap: 5px; width: 100%; min-width: 0; }
+    #app.phone-ui .duelist-left .pack-hud-tag, #app.phone-ui #ai-status { display: none; }
+    #app.phone-ui .faction-pill { min-width: 0; padding: 2px 8px; font-size: 11.5px; gap: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #app.phone-ui .faction-emblem { width: 16px; height: 16px; }
+    #app.phone-ui .diff-hud-tag, #app.phone-ui .array-hud-pill { flex-shrink: 0; padding: 2px 6px; font-size: 9.5px; }
+    #app.phone-ui .lp-box { margin-left: auto; flex-shrink: 0; padding: 3px 8px; font-size: 13px; }
+    #app.phone-ui .zone-pills { flex-wrap: nowrap; width: 100%; gap: 4px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    #app.phone-ui .zone-pills::-webkit-scrollbar { display: none; }
+    #app.phone-ui .zone-btn { flex: 0 0 auto; min-height: 36px; padding: 4px 8px; font-size: 11.5px; white-space: nowrap; }
+    /* Compact center strip: field + phases on row 1; buttons on row 2 */
+    #app.phone-ui #center-strip { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; margin: 2px auto; }
+    #app.phone-ui #field-pill { flex: 1 1 100px; min-width: 0; overflow: hidden; white-space: nowrap; padding: 4px 8px; }
+    #app.phone-ui #field-pill #field-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #app.phone-ui #center-strip .phase-pills { flex-shrink: 0; }
+    #app.phone-ui #center-strip > div:last-child { flex: 1 1 100%; flex-wrap: wrap; gap: 6px; }
+    #app.phone-ui #btn-next-phase { flex: 1 1 auto; width: auto; min-height: 44px; padding: 8px 10px; font-size: 15px; white-space: nowrap; }
+    #app.phone-ui #btn-end-turn, #app.phone-ui #btn-mp1-battle { min-height: 44px; padding: 8px 10px; white-space: nowrap; }
+    #app.phone-ui #btn-rewind, #app.phone-ui #btn-replay { min-height: 44px; padding: 6px 8px; font-size: 12px; white-space: nowrap; }
+    /* The arena is always the phone scroll area, so short screens scroll instead of overlapping */
+    #app.phone-ui #arena { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; }
+    #app.phone-ui #arena::-webkit-scrollbar, #app.phone-ui #hand-row::-webkit-scrollbar { display: none; }
+    #app.phone-ui #hand-row { scrollbar-width: none; }
+    #app.phone-ui #board-core { flex: 1 0 auto; justify-content: center; gap: 6px; padding: 6px 8px; }
+    /* Redundant phone shortcuts: Next Phase already enters Battle / ends the turn */
+    #app.phone-ui #btn-mp1-battle { display: none !important; }
+    /* Fit mode (Big field off): roomier default cards */
+    #app.phone-ui .slot { height: 70px; border-radius: 9px; }
+    #app.phone-ui .card { width: 62px; height: 70px; }
+    /* ===== Big field (setting on): tall card-shaped slots you scroll between the two sides ===== */
+    #app.phone-ui.big-field #arena { display: block; background: #070b12; }
+    #app.phone-ui.big-field #arena .arena-backdrop, #app.phone-ui.big-field #arena-scrim { position: fixed; }
+    #app.phone-ui.big-field #board-core { flex: 0 0 auto; justify-content: flex-start; gap: 6px; padding: 6px 6px 8px; }
+    #app.phone-ui.big-field .board-row { gap: 4px; max-width: 100%; }
+    #app.phone-ui.big-field .slot { height: auto; aspect-ratio: 5 / 7; border-radius: 10px; }
+    #app.phone-ui.big-field .slot > .card { width: 100%; height: 100%; border-radius: 8px; }
+    #app.phone-ui.big-field .slot-label { font-size: 11px; }
+    #app.phone-ui.big-field .card-hdr { padding: 3px 4px; }
+    #app.phone-ui.big-field .card-name { font-size: 9.5px; }
+    #app.phone-ui.big-field .card-emblem { width: 13px; height: 13px; }
+    #app.phone-ui.big-field .card-ftr { gap: 2px; padding: 2px 3px; font-size: 7px; }
+    #app.phone-ui.big-field .card-ftr .card-lv { padding: 0 3px; font-size: 7px; }
+    #app.phone-ui.big-field .card-ftr.ftr-mon { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; padding: 2px 3px 3px; }
+    #app.phone-ui.big-field .card-ftr.ftr-mon .card-stat { margin-left: 0; font-size: 8.5px; }
+    #app.phone-ui.big-field .card-ftr.ftr-other { gap: 2px; padding: 2px 3px; font-size: 7px; }
+    #app.phone-ui.big-field .card-ftr.ftr-other .card-stat { font-size: 7.5px; }
+    #app.phone-ui.big-field #hand-row { min-height: 124px; padding: 8px 10px calc(10px + var(--safe-bottom)); }
+    #app.phone-ui.big-field #hand-row .card { width: 78px; height: 108px; min-width: 78px; }
+    #app.phone-ui.big-field #hand-row .card .card-hdr { padding: 3px 4px; }
+    #app.phone-ui.big-field #hand-row .card .card-name { font-size: 10px; }
+    #app.phone-ui.big-field #hand-row .card .card-emblem { width: 13px; height: 13px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr { gap: 3px; padding: 2px 4px 3px; font-size: 8px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr .card-lv { padding: 0 3px; font-size: 7.5px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr.ftr-mon { flex-direction: column; gap: 1px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr.ftr-mon .card-stat { margin-left: 0; font-size: 10px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr.ftr-other { font-size: 7.5px; }
+    #app.phone-ui.big-field #hand-row .card .card-ftr.ftr-other .card-stat { font-size: 8px; }
+    #app.phone-ui.big-field #player-bar { padding-bottom: calc(6px + var(--safe-bottom)); }
+    #app.phone-ui.big-field #toast-pill, #app.phone-ui.big-field #toast-log { bottom: calc(84px + var(--safe-bottom)); }
+  }
+  @media (max-width: 720px) and (max-height: 740px) {
+    #app.phone-ui:not(.big-field) .slot { height: 58px; }
+    #app.phone-ui:not(.big-field) .card { width: 54px; height: 58px; }
+    #app.phone-ui:not(.big-field) #hand-row { min-height: 100px; padding-top: 6px; padding-bottom: calc(6px + var(--safe-bottom)); }
+    #app.phone-ui:not(.big-field) #hand-row .card { width: 68px; height: 90px; min-width: 68px; }
+  }
+  @media (max-width: 360px) {
+    #app.phone-ui #btn-jump-ai .jump-lbl, #app.phone-ui #btn-jump-player .jump-lbl { display: none; }
+    #app.phone-ui #center-strip { gap: 5px; padding: 5px 7px; }
+    #app.phone-ui #center-strip .phase-pill { font-size: 9.5px; padding: 3px 5px; }
+    #app.phone-ui #btn-rewind, #app.phone-ui #btn-replay { min-height: 42px; padding: 6px 6px; font-size: 11px; }
+    #app.phone-ui #btn-next-phase { min-height: 42px; padding: 7px 8px; font-size: 14px; }
+    #app.phone-ui #btn-end-turn { min-height: 42px; padding: 7px 8px; font-size: 12px; }
+  }
 </style>
 </head>
 <body>
@@ -1605,15 +1739,15 @@
   <header id="top-hud">
     <div class="hud-brand">
       <span>HALO TCG v1.5 — BATTLE CITY DUEL ARENA</span>
-      <span class="tag">PASS 2J • ART STUDIO + PRINT &amp; PLAY</span>
+      <span class="tag">PASS 2K • BIG FIELD + TAP CARDS</span>
     </div>
     <div class="hud-controls">
       <span id="turn-info" style="font-size:12px;font-weight:800;color:#fde047;">Turn 1 — Setup</span>
       <button id="btn-hover" class="btn btn-sm btn-toggle-on" onclick="toggleHoverPopout()">Hover: ON</button>
       <button id="btn-ai-speed" class="btn btn-sm" onclick="cycleAISpeed()">AI: Normal</button>
-      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2J CHECK...</span>
-      <button class="btn btn-sm btn-primary" onclick="openDeckBuilder()">Deck Builder</button>
-      <button class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
+      <span id="diag-badge" class="warn" onclick="showDiagDetails()">v1.5-2K CHECK...</span>
+      <button id="btn-hud-deck-builder" class="btn btn-sm btn-primary" onclick="openDeckBuilder()">Deck Builder</button>
+      <button id="btn-hud-new-match" class="btn btn-danger btn-sm" onclick="openSetupModal()">New Match</button>
     </div>
   </header>
 
@@ -1716,8 +1850,8 @@
           <img id="insp-img" class="card-img" referrerpolicy="no-referrer" loading="lazy" alt="">
           <div id="insp-foil-glare" aria-hidden="true"></div>
         </div>
-        <div id="insp-name">Hover or click any card</div>
-        <div id="insp-meta">Halo TCG v1.5 — Pass 2J Art Studio + Print &amp; Play</div>
+        <div id="insp-name">Hover or tap any card</div>
+        <div id="insp-meta">Halo TCG v1.5 — Pass 2K Big Field + Tap Cards</div>
         <div id="insp-art-tools" class="art-tools" hidden>
           <div class="art-tools-label">Card Art Override</div>
           <div class="art-tools-row">
@@ -1791,7 +1925,7 @@
 <!-- PASS 2J: ART STUDIO (IndexedDB art + local folder import) -->
 <div id="art-studio" role="dialog" aria-label="Art Studio">
   <div class="db2-top">
-    <h1>ART STUDIO <span class="tag">v1.5-2J</span><span class="as-top-sub">Custom card art — saved on this device</span></h1>
+    <h1>ART STUDIO <span class="tag">v1.5-2K</span><span class="as-top-sub">Custom card art — saved on this device</span></h1>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button class="btn" id="as-folder-btn" onclick="artStudioPickFolder()" title="Pick a folder of images named after cards (card ID or card name)">📁 Import Folder</button>
       <button class="btn" onclick="artStudioResetAll()" title="Remove every uploaded image and URL override">⟲ Clear All</button>
@@ -1823,7 +1957,7 @@
 <!-- PASS 2J: PRINT-AND-PLAY (9-Up 63×88mm on A4) -->
 <div id="print-studio" role="dialog" aria-label="Print and Play">
   <div class="db2-top">
-    <h1>PRINT-AND-PLAY <span class="tag">v1.5-2J</span><span class="as-top-sub">9-Up • 63 × 88 mm cards • A4 sheets</span></h1>
+    <h1>PRINT-AND-PLAY <span class="tag">v1.5-2K</span><span class="as-top-sub">9-Up • 63 × 88 mm cards • A4 sheets</span></h1>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       <button class="btn" onclick="pnpRefreshSources()" title="Reload premade and saved decks">↻ Refresh decks</button>
       <button class="btn" onclick="pnpClose()">Close</button>
@@ -1900,6 +2034,10 @@
         <span>Hover card reader</span>
         <input id="set-hover" type="checkbox" checked onchange="applySettingsFromUI()">
       </div>
+      <div class="settings-row" id="set-field-scroll-row">
+        <span>Big field (scroll up/down)<small>Phone layout: bigger cards. Scroll the field to see both sides. Off: fit the duel on one screen.</small></span>
+        <input id="set-field-scroll" type="checkbox" checked onchange="applySettingsFromUI()">
+      </div>
       <div class="settings-row">
         <span>Sound effects</span>
         <input id="set-sound" type="checkbox" checked onchange="applySettingsFromUI(true)">
@@ -1923,13 +2061,17 @@
   </div>
 </div>
 
-<!-- PASS 2D1: MOBILE ACTION SHEET -->
+<!-- PASS 2D1: MOBILE ACTION SHEET (PASS 2K: also shows a large tap card preview) -->
 <div id="mobile-action-sheet" onclick="if(event.target===this)hideMobileSheet()">
   <div class="mas-panel" role="dialog" aria-modal="true">
-    <div class="mas-title" id="mas-title">Card</div>
-    <div class="mas-sub" id="mas-sub"></div>
+    <button type="button" class="mas-close" id="mas-close" aria-label="Close" onclick="hideMobileSheet()">✕</button>
+    <div class="mas-head">
+      <div class="mas-title" id="mas-title">Card</div>
+      <div class="mas-sub" id="mas-sub"></div>
+    </div>
+    <div class="mas-card" id="mas-card" aria-live="polite"></div>
     <div class="mas-actions" id="mas-actions"></div>
-    <button class="btn btn-ghost" style="width:100%;margin-top:8px;min-height:44px;justify-content:center;" onclick="hideMobileSheet()">Cancel</button>
+    <button class="btn btn-ghost mas-cancel" id="mas-cancel" onclick="hideMobileSheet()">Close</button>
   </div>
 </div>
 
@@ -1948,7 +2090,7 @@
 <!-- PASS 2C2: DECK BUILDER (guided flow) -->
 <div id="deck-builder">
   <div class="db2-top">
-    <h1>DECK BUILDER <span class="tag">v1.5-2J</span></h1>
+    <h1>DECK BUILDER <span class="tag">v1.5-2K</span></h1>
     <div style="display:flex;gap:8px;align-items:center;">
       <button class="btn" id="db2-back-btn" onclick="db2Back()">← Back</button>
       <button class="btn" onclick="closeDeckBuilder()">Close</button>
@@ -2044,7 +2186,7 @@
 <div id="setup-modal" class="modal-backdrop">
   <div class="modal-box setup-wide">
     <div class="modal-head">
-      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2J]</h3>
+      <h3>HALO TCG v1.5 — LOADOUT &amp; DECK CHEST [PASS 2K]</h3>
       <button class="modal-close" onclick="closeSetupModal()">✕</button>
     </div>
     <div class="modal-body">
@@ -8116,7 +8258,7 @@ function openEquipIgnitionPopover(e, st) {
   if (!state || state.gameOver || state.active !== "player" || state.phase === "BP") return;
   if (!canActivateEquipIgnition("player", st)) return;
   const label = st.id === "neu_rvb_sheila" ? "★ Sheila: Once-Per-Duel Destroy" : "★ Wraith Mortar: 300 Burn";
-  showPopover(e, getCardDef(st).name, [{ label, fn: () => activateEquipIgnition("player", st.uid) }]);
+  showPopover(e, getCardDef(st).name, [{ label, fn: () => activateEquipIgnition("player", st.uid) }], { inst: st, side: "player" });
 }
 
 function tryNegateOpponentSpell(activatorSide, card) {
@@ -10607,10 +10749,13 @@ function inspectCard(inst, side) {
 function inspectFieldCard() {
   if (!state || !state.field) return;
   inspectCard(state.field, state.fieldOwner);
-  if (state.active !== "player" || state.fieldOwner !== "player" || state.phase === "BP" || state.gameOver) return;
   const btns = [];
-  if (state.field.id === "fld_library") btns.push({ label: "Pay 500 → Infection Token", fn: () => { tryLibraryToken("player"); renderAll(); } });
-  if (state.field.id === "sen_ark") btns.push({ label: "Ark: Search or Deploy Token", fn: () => { tryArkSearchOrToken("player"); renderAll(); } });
+  if (state.active === "player" && state.fieldOwner === "player" && state.phase !== "BP" && !state.gameOver) {
+    if (state.field.id === "fld_library") btns.push({ label: "Pay 500 → Infection Token", fn: () => { tryLibraryToken("player"); renderAll(); } });
+    if (state.field.id === "sen_ark") btns.push({ label: "Ark: Search or Deploy Token", fn: () => { tryArkSearchOrToken("player"); renderAll(); } });
+  }
+  // PASS 2K: touch screens open the big card pop-up (with any field actions)
+  if (cardSheetsOn()) { showPopover({ clientX: window.innerWidth / 2, clientY: 120, stopPropagation(){} }, state.field.name || "Field", btns, { inst: state.field, side: state.fieldOwner }); return; }
   if (btns.length) showPopover({ clientX: window.innerWidth / 2, clientY: 120, stopPropagation(){} }, state.field.name || "Field", btns);
 }
 
@@ -10716,6 +10861,17 @@ function renderBoardRow(containerId, slots, side, label) {
       if (side === "ai" && label === "MON" && state.active === "player" && state.phase === "BP" && state.selectedAttackerUid) {
         declareAttack("player", state.selectedAttackerUid, inst.uid); return;
       }
+      // PASS 2K: touch screens have no hover. A tap opens the big card pop-up with any actions.
+      // If no action sheet opened for this card, show the card itself so every tap gives a readable card.
+      if (cardSheetsOn()) {
+        const tick = sheetOpenTick;
+        if (side === "player" && label === "MON") openFieldMonPopover(e, inst);
+        else if (side === "player" && label === "S/T" && inst.faceDown) openSetSpellPopover(e, inst);
+        else if (side === "player" && label === "S/T" && inst.id === "cov_wraith") openEquipIgnitionPopover(e, inst);
+        else if (side === "player" && label === "S/T" && !inst.faceDown && inst.id === "fld_biomass") openBiomassIgnitionPopover(e, inst);
+        if (sheetOpenTick === tick) showCardPreviewSheet(inst, side);
+        return;
+      }
       if (side === "player" && label === "MON") openFieldMonPopover(e, inst);
       if (side === "player" && label === "S/T" && inst.faceDown) openSetSpellPopover(e, inst);
       else if (side === "player" && label === "S/T" && inst.id === "cov_wraith") openEquipIgnitionPopover(e, inst);
@@ -10754,7 +10910,7 @@ function activateBiomassIgnition(side, stUid) {
 
 function openBiomassIgnitionPopover(e, st) {
   if (!canActivateBiomassIgnition("player", st)) return;
-  showPopover(e, "Flood Biomass", [{ label: "★ Biomass: Pop Continuous (Once per Duel)", fn: () => activateBiomassIgnition("player", st.uid) }]);
+  showPopover(e, "Flood Biomass", [{ label: "★ Biomass: Pop Continuous (Once per Duel)", fn: () => activateBiomassIgnition("player", st.uid) }], { inst: st, side: "player" });
 }
 
 function showPopover(e, title, buttons) {
@@ -10772,9 +10928,10 @@ function hidePopover() { const p = document.getElementById("action-popover"); if
 document.addEventListener("click", hidePopover);
 
 function openHandPopover(e, card) {
-  if (!state || state.gameOver || state.active !== "player") return;
   const d = getCardDef(card), btns = [];
-  if (state.phase === "BP" && !(d.cardType === "Spell" && d.subType === "Quick-Play")) return;
+  // PASS 2K: always reach showPopover so touch screens open the big card pop-up even with no actions
+  const canAct = !!(state && !state.gameOver && state.active === "player" && !(state.phase === "BP" && !(d.cardType === "Spell" && d.subType === "Quick-Play")));
+  if (canAct) {
   if (d.cardType === "Monster") {
     if (!state.player.normalSummonUsed) {
       const cost = requiredTributes(d.level || 4);
@@ -10793,7 +10950,8 @@ function openHandPopover(e, card) {
   } else if (d.cardType === "Trap") {
     btns.push({ label: "Set Trap", fn: () => setSTFromHand("player", card.uid) });
   }
-  showPopover(e, d.name, btns);
+  }
+  showPopover(e, d.name, btns, { inst: card, side: "player" });
 }
 
 function openFieldMonPopover(e, mon) {
@@ -10817,7 +10975,7 @@ function openFieldMonPopover(e, mon) {
       btns.push({ label: IGNITION_LABELS[mon.id], fn: () => activateMonsterIgnition("player", mon.uid) });
     }
   }
-  showPopover(e, d.name, btns);
+  showPopover(e, d.name, btns, { inst: mon, side: "player" });
 }
 
 function openSetSpellPopover(e, st) {
@@ -10826,15 +10984,15 @@ function openSetSpellPopover(e, st) {
   if (d.cardType === "Spell" && d.subType === "Quick-Play") {
     // True Quick-Play timing: own Main Phase AND Battle Phase (including on attack declarations / opponent's turn)
     if (state.active === "player") {
-      showPopover(e, d.name, [{ label: "⚡ Activate Quick-Play", fn: () => activateSpell("player", st.uid, "st") }]);
+      showPopover(e, d.name, [{ label: "⚡ Activate Quick-Play", fn: () => activateSpell("player", st.uid, "st") }], { inst: st, side: "player" });
     } else if (st.setTurn < state.turn && !document.getElementById("ui-modal").classList.contains("show")) {
-      showPopover(e, d.name, [{ label: "⚡ Activate Quick-Play (opponent turn)", fn: () => activateSpell("player", st.uid, "st") }]);
+      showPopover(e, d.name, [{ label: "⚡ Activate Quick-Play (opponent turn)", fn: () => activateSpell("player", st.uid, "st") }], { inst: st, side: "player" });
     }
     return;
   }
   if (state.active !== "player" || state.phase === "BP") return;
   if (d.cardType === "Trap" && ["fld_spore_ambush", "fld_jenkins"].includes(st.id) && st.setTurn < state.turn) {
-    showPopover(e, d.name, [{ label: "Activate Trap", fn: () => activateFloodTrap("player", st.uid) }]);
+    showPopover(e, d.name, [{ label: "Activate Trap", fn: () => activateFloodTrap("player", st.uid) }], { inst: st, side: "player" });
   }
 }
 
@@ -10867,7 +11025,7 @@ async function activateFloodTrap(side, stUid) {
   }
 }
 
-function openUiModal(title, html, mandatory = false) {
+function openUiModal(title, html, mandatory = false, opts = {}) {
   hideHoverPopout(); modalMandatory = mandatory;
   document.getElementById("ui-modal-title").textContent = title;
   const body = document.getElementById("ui-modal-body");
@@ -10878,6 +11036,8 @@ function openUiModal(title, html, mandatory = false) {
     el.onmouseenter = (e) => showHoverPopout(e, inst, "player");
     el.onmousemove = (e) => positionHoverPopout(e);
     el.onmouseleave = () => hideHoverPopout();
+    // PASS 2K: touch screens have no hover — in browse-only drawers a tap opens the big card pop-up
+    if (opts && opts.tapPreview) el.addEventListener("click", () => { if (cardSheetsOn()) showCardPreviewSheet(inst, opts.side || "player"); });
   });
   document.getElementById("ui-modal-close").style.display = mandatory ? "none" : "inline-block";
   document.getElementById("ui-modal").classList.add("show");
@@ -10929,11 +11089,11 @@ function openZoneDrawer(side, zone) {
       return `<div class="card-pick-item" data-hover-id="${c.id}" onclick="inspectCard({id:'${c.id}',uid:'modal_${c.uid}'},'${side}')"><strong>${escapeHtml(d.name)}</strong><span style="font-size:10px;color:#94a3b8;">${d.cardType} • ${d.subType}</span></div>`;
     }).join("")}</div>`;
   }
-  openUiModal(title, html, false);
+  openUiModal(title, html, false, { tapPreview: true, side });
 }
 
 /* ============================================================================
-   9. SELF-DIAGNOSTICS (v1.5-2J PASS ✓) & GLOBAL ERROR GUARD
+   9. SELF-DIAGNOSTICS (v1.5-2K PASS ✓) & GLOBAL ERROR GUARD
    ============================================================================ */
 function runSelfCheck() {
   const issues = [];
@@ -12090,26 +12250,73 @@ function runSelfCheck() {
     }
   }
 
+  // ===== PASS 2K: phone big field (scroll), slim HUD and tap card pop-ups =====
+  try {
+    ["cardSheetsOn", "buildCardPreviewHtml", "showCardPreviewSheet", "openPhoneMenu", "fieldScrollOn", "applyFieldScrollUi", "scrollFieldTo", "updateFieldJump", "enhanceStartMatchForPhone"].forEach(fn => { if (typeof window[fn] !== "function") issues.push("2K: missing helper " + fn); });
+    ["top-hud", "arena", "field-jump", "btn-jump-ai", "btn-jump-player", "btn-main-menu", "btn-hud-deck-builder", "btn-hud-new-match", "set-field-scroll", "set-field-scroll-row", "mas-card", "mas-close", "mas-cancel"].forEach(id => { if (!document.getElementById(id)) issues.push("2K: missing DOM #" + id); });
+    if (typeof uiSettings.fieldScroll !== "boolean") issues.push("2K: fieldScroll setting missing from uiSettings");
+    const prevInst2K = { id: "unsc_chief", uid: "modal_diag2k", faceDown: false };
+    const prevHtml2K = buildCardPreviewHtml(prevInst2K, "player");
+    ["cp-card faction-UNSC", "cp-name", "Master Chief", "cp-art", "card-svg-layer", "cp-bar", "cp-desc", "effect-text"].forEach(tok => { if (prevHtml2K.indexOf(tok) < 0) issues.push("2K: card preview missing " + tok); });
+    const hidHtml2K = buildCardPreviewHtml({ id: "unsc_chief", uid: "diag_hidden", faceDown: true }, "ai");
+    if (hidHtml2K.indexOf("Hidden") < 0 || hidHtml2K.indexOf("Master Chief") >= 0 || hidHtml2K.indexOf("cp-hidden") < 0) issues.push("2K: hidden AI card preview must not reveal the card");
+    const spellHtml2K = buildCardPreviewHtml({ id: "unsc_luck", uid: "modal_diag_spell", faceDown: false }, "player");
+    if (spellHtml2K.indexOf("Quick-Play") < 0 || spellHtml2K.indexOf("cp-kind") < 0) issues.push("2K: spell preview missing its sub-type footer");
+    const setHtml2K = buildCardPreviewHtml({ id: "unsc_luck", uid: "modal_diag_set", faceDown: true }, "player");
+    if (setHtml2K.indexOf("SET FACE-DOWN") < 0) issues.push("2K: face-down player preview missing the set tag");
+    let foundArenaScroll2K = false, foundBigBlock2K = false, foundBigSlot2K = false, foundSlimHud2K = false, foundSetShow2K = false;
+    const walk2K = (rules) => { for (const r of rules) {
+      const sel = r.selectorText || "", css = (r.style && r.style.cssText) || "";
+      if (/#arena/.test(sel) && /overflow/.test(css) && /auto/.test(css)) foundArenaScroll2K = true;
+      if (/\.big-field\s+#arena/.test(sel) && /display\s*:\s*block/i.test(css)) foundBigBlock2K = true;
+      if (/\.big-field\s+\.slot/.test(sel) && /aspect-ratio/i.test(css)) foundBigSlot2K = true;
+      if (/#set-field-scroll-row/.test(sel) && /display\s*:\s*flex/i.test(css)) foundSetShow2K = true;
+      if (/#btn-hud-deck-builder/.test(sel) && /display\s*:\s*none/i.test(css)) foundSlimHud2K = true;
+      if (r.cssRules && r.cssRules.length) walk2K(r.cssRules);
+    } };
+    try { for (const sh of Array.from(document.styleSheets)) { try { walk2K(sh.cssRules); } catch (_) {} } } catch (_) {}
+    if (!foundArenaScroll2K) issues.push("2K: phone #arena scroll CSS missing");
+    if (!foundBigBlock2K) issues.push("2K: big-field arena block CSS missing");
+    if (!foundBigSlot2K) issues.push("2K: big-field slot aspect-ratio CSS missing");
+    if (!foundSlimHud2K) issues.push("2K: slim phone HUD CSS missing");
+    if (!foundSetShow2K) issues.push("2K: Big field setting row CSS missing");
+    const savedFS2K = uiSettings.fieldScroll;
+    uiSettings.fieldScroll = true; applyFieldScrollUi();
+    if (!document.getElementById("app").classList.contains("big-field")) issues.push("2K: big-field class not applied");
+    uiSettings.fieldScroll = false; applyFieldScrollUi();
+    if (document.getElementById("app").classList.contains("big-field")) issues.push("2K: big-field class not removed");
+    uiSettings.fieldScroll = savedFS2K; applyFieldScrollUi();
+    const sheetEl2K = document.getElementById("mobile-action-sheet"), cardEl2K = document.getElementById("mas-card");
+    const tickBefore2K = sheetOpenTick;
+    showMobileSheet("Master Chief", "", [{ label: "OK", primary: true, fn: () => {} }], { inst: prevInst2K, side: "player" });
+    if (!sheetEl2K.classList.contains("show") || !sheetEl2K.classList.contains("has-card") || cardEl2K.innerHTML.indexOf("cp-card") < 0) issues.push("2K: mobile sheet did not show the card preview");
+    if (sheetOpenTick !== tickBefore2K + 1) issues.push("2K: sheet open counter did not advance");
+    hideMobileSheet();
+    if (sheetEl2K.classList.contains("show") || sheetEl2K.classList.contains("has-card") || cardEl2K.innerHTML !== "") issues.push("2K: mobile sheet did not clear after hide");
+  } catch (err) {
+    issues.push("2K unit test error: " + (err && err.message ? err.message : String(err)));
+  }
+
   _diagQuiet = false;
   lastDiagIssues = issues;
   const badge = document.getElementById("diag-badge");
   if (issues.length === 0) {
     badge.className = "pass";
-    badge.textContent = "v1.5-2J PASS ✓";
-    badge.title = "Pass 2J: Art Studio + Print & Play — Art Studio with IndexedDB image storage (blob URLs take priority over URL overrides and default art), local folder picker matching images by card ID or card name, single-image upload, URL overrides, per-card reset and Clear All; 9-Up 63×88 mm Print-and-Play on A4 sheets (3 × 3, 9 cards per page) with custom decks, 14 premade decks and 5 faction sets, all copies or one of each, optional Extra Deck, cut guides, live preview and a print-only root with auto-fitting effect text; all 2I, 2H, 2G and earlier diagnostics retained.";
+    badge.textContent = "v1.5-2K PASS ✓";
+    badge.title = "Pass 2K: Phone big field + tap cards — slim one-row phone HUD with a Menu sheet (Log, Deck Builder, New Match, AI speed, Settings, Main Menu, Diagnostics), compact duelist bars and center strip, a Big field (scroll up/down) phone setting (on by default) with taller card-shaped zones and ▲ AI / ▼ You jumps, plus tap-to-open card pop-ups (large art, stats, keywords, full effect text) with actions on touch screens instead of hover; all 2J, 2I, 2H, 2G and earlier diagnostics retained.";
   } else {
     badge.className = "warn";
-    badge.textContent = "v1.5-2J WARN";
+    badge.textContent = "v1.5-2K WARN";
     badge.title = issues.join(" | ");
   }
 }
 
 function showDiagDetails() {
   const html = lastDiagIssues.length === 0
-    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2J self-diagnostic checks passed!</div>
-       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2J: Art Studio + Print & Play — Art Studio stores uploaded card art on this device in IndexedDB (blob cache takes priority in getCardArtUrl over URL overrides and default art), Import Folder matches images by card ID or card name (unsc_chief.png, Master Chief.jpg, copy suffixes), per-card Upload / Use URL / Use Default plus Clear All, Reset Saved Data also wipes stored art; Print-and-Play lays out 9-Up 63 × 88 mm cards (3 × 3) on A4 sheets from custom decks, 14 premade decks or 5 faction sets, with all copies or one of each, optional Extra Deck, cut guides, preview, auto-fitting effect text and a print-only root with an @page A4 portrait rule<br>• v1.5-2I: Career Mode + Rewind/Replay + AI — card footer split (LV chip + ATK/DEF chip, so Cortana no longer reads as 3800), Last-Move Rewind (steps back to earlier player decision points) + Replay viewer (step / play / pause / back to live), Career Mode with 8 missions (Easy → Legendary), Booster Packs, rare/special card unlocks, saved Collection, Heroic AI battle planner (lethal lines, weakest-first attacks, threat targeting, smart DEF summons) and Legendary AI (same planner + 6-card hand + 9000 LP + extra first-turn draw)<br>• v1.5-2H: Foil & Shiny Cards + Laser VFX/SFX — boss / unique / rare foil tiers (animated sheen on cards + hover reader, rarity tag, 3D holographic tilt + glare inspector), synthesized Web Audio SFX (hit, laser, laserBig, counter, negate, trap, fusion, boss, destroy, banish, heal, win, lose), canvas laser beams on attacks from boss / unique / rare cards and weapon-equipped monsters (Spartan Laser, Fuel Rod, Beam Rifle, Energy Sword, Sniper, SPNKR, Sentinel Beam, Plasma Rifle, Brute Shot, Gravity Hammer, Wraith, Scorpion, Ghost, Banshee, Falcon, Warthog, Elephant, Sheila), IGNITION beams + boss entrance banner, Halo Array firing beam, counter pulses (Array / Famine / Luminary), Spartan Laser equip cut beam, Sound effects + Foil & shiny cards settings toggles (migrated ON)<br>• v1.5-2G: Tactics & Rank Up — RANK UP keyword (Spartan-IV Recruit; Red Elite / Elite Ultra / Elite Zealot), Field Commission, Elite Field Marshal (battle → random discard), Spartan-III Headhunter (battle → destroy opponent's face-down card), Overshield (Trap: double ATK/DEF only while attacked), Luminary (Continuous Spell: reveal all face-down until your next turn + opponent cannot attack for 3 turns), Breach Charge (banish 1 opponent S/T, face-down allowed), Snowbound (halve attacker ATK), The Pit (negate attack + random discard), High Ground (negate + Defense Position lock), Sangheili Bodyguard (redirect attack), ONI Section III (Counter Trap vs monster IGNITION), Equips transfer on Tribute/Upgrade (else return to hand), 2 new packs (unsc_spartan_ops, cov_elite_ascension) + 2 rank archetype premade decks (14 premades)<br>• v1.5-2F: Forge Mode takes ANY card from either GY (monster → Special Summon; Spell/Trap → hand; max 1 per deck) + balance reworks: Carter aura +200 & cover once while face-up, Noble Six & Spec Ops once per summon, Elite Ranger Lv4 1650/1300 with EVASION, Jiralhanae Rage Brute payoff (+400/+800, Trap-immune, battle guard), Objective: Survive protects on the opponent's next turn, Church – Alpha Ghost is a Normal Spell, M9 Frag checks DEF ≤1600, Grunt Suicide & Needler ≤2500, Pink Mist DEF ≤1800, Flood Biomass ignition Once per Duel, Covenant/Flood stat tuning<br>• v1.5-2E1: Rules fixes — one-shot protections (Hardlight/Dutch/Honor Guard/Enforcer), Prophet of Regret Ignition, Quick-Play fast-effect timing, Were It So Easy callouts, Fragile Biomass callout; Respawn ×3 + Forge Mode (ultra-rare, any GY)<br>• v1.5-2D1: Design-system UI polish + main menu/settings + iPhone layout + PWA (manifest/SW)<br>• v1.5-2C2: Deck Builder UX (My Decks → faction/size → art-grid editor)<br>• v1.5-2C1: Legality/save/export unchanged<br>• Prior 2B3: Array fire hardening<br>• Prior 2B2: RvB / deck sizes / band<br>• Prior 2B1: Famine / stalemate / Respawn / GY viewer<br>• Array Continuous both-Standby; win at 20; never before turn 7</div>`
+    ? `<div style="color:#86efac;font-size:13px;font-weight:700;">✓ All v1.5-2K self-diagnostic checks passed!</div>
+       <div style="font-size:12px;color:#cbd5e1;">• v1.5-2K: Phone big field + tap card pop-ups — slim one-row phone HUD (turn chip, ▲ AI / ▼ You field jump, Menu sheet with Log, Deck Builder, New Match, AI speed, Settings, Main Menu and Diagnostics), compact duelist bars and center strip, a "Big field (scroll up/down)" setting (on by default) that lets the phone field scroll between the AI side and your side with bigger card-shaped zones, and tap-to-open card pop-ups (large art, stats, keywords, full effect text) with actions on touch screens instead of hover<br>• v1.5-2J: Art Studio + Print & Play — Art Studio stores uploaded card art on this device in IndexedDB (blob cache takes priority in getCardArtUrl over URL overrides and default art), Import Folder matches images by card ID or card name (unsc_chief.png, Master Chief.jpg, copy suffixes), per-card Upload / Use URL / Use Default plus Clear All, Reset Saved Data also wipes stored art; Print-and-Play lays out 9-Up 63 × 88 mm cards (3 × 3) on A4 sheets from custom decks, 14 premade decks or 5 faction sets, with all copies or one of each, optional Extra Deck, cut guides, preview, auto-fitting effect text and a print-only root with an @page A4 portrait rule<br>• v1.5-2I: Career Mode + Rewind/Replay + AI — card footer split (LV chip + ATK/DEF chip, so Cortana no longer reads as 3800), Last-Move Rewind (steps back to earlier player decision points) + Replay viewer (step / play / pause / back to live), Career Mode with 8 missions (Easy → Legendary), Booster Packs, rare/special card unlocks, saved Collection, Heroic AI battle planner (lethal lines, weakest-first attacks, threat targeting, smart DEF summons) and Legendary AI (same planner + 6-card hand + 9000 LP + extra first-turn draw)<br>• v1.5-2H: Foil & Shiny Cards + Laser VFX/SFX — boss / unique / rare foil tiers (animated sheen on cards + hover reader, rarity tag, 3D holographic tilt + glare inspector), synthesized Web Audio SFX (hit, laser, laserBig, counter, negate, trap, fusion, boss, destroy, banish, heal, win, lose), canvas laser beams on attacks from boss / unique / rare cards and weapon-equipped monsters (Spartan Laser, Fuel Rod, Beam Rifle, Energy Sword, Sniper, SPNKR, Sentinel Beam, Plasma Rifle, Brute Shot, Gravity Hammer, Wraith, Scorpion, Ghost, Banshee, Falcon, Warthog, Elephant, Sheila), IGNITION beams + boss entrance banner, Halo Array firing beam, counter pulses (Array / Famine / Luminary), Spartan Laser equip cut beam, Sound effects + Foil & shiny cards settings toggles (migrated ON)<br>• v1.5-2G: Tactics & Rank Up — RANK UP keyword (Spartan-IV Recruit; Red Elite / Elite Ultra / Elite Zealot), Field Commission, Elite Field Marshal (battle → random discard), Spartan-III Headhunter (battle → destroy opponent's face-down card), Overshield (Trap: double ATK/DEF only while attacked), Luminary (Continuous Spell: reveal all face-down until your next turn + opponent cannot attack for 3 turns), Breach Charge (banish 1 opponent S/T, face-down allowed), Snowbound (halve attacker ATK), The Pit (negate attack + random discard), High Ground (negate + Defense Position lock), Sangheili Bodyguard (redirect attack), ONI Section III (Counter Trap vs monster IGNITION), Equips transfer on Tribute/Upgrade (else return to hand), 2 new packs (unsc_spartan_ops, cov_elite_ascension) + 2 rank archetype premade decks (14 premades)<br>• v1.5-2F: Forge Mode takes ANY card from either GY (monster → Special Summon; Spell/Trap → hand; max 1 per deck) + balance reworks: Carter aura +200 & cover once while face-up, Noble Six & Spec Ops once per summon, Elite Ranger Lv4 1650/1300 with EVASION, Jiralhanae Rage Brute payoff (+400/+800, Trap-immune, battle guard), Objective: Survive protects on the opponent's next turn, Church – Alpha Ghost is a Normal Spell, M9 Frag checks DEF ≤1600, Grunt Suicide & Needler ≤2500, Pink Mist DEF ≤1800, Flood Biomass ignition Once per Duel, Covenant/Flood stat tuning<br>• v1.5-2E1: Rules fixes — one-shot protections (Hardlight/Dutch/Honor Guard/Enforcer), Prophet of Regret Ignition, Quick-Play fast-effect timing, Were It So Easy callouts, Fragile Biomass callout; Respawn ×3 + Forge Mode (ultra-rare, any GY)<br>• v1.5-2D1: Design-system UI polish + main menu/settings + iPhone layout + PWA (manifest/SW)<br>• v1.5-2C2: Deck Builder UX (My Decks → faction/size → art-grid editor)<br>• v1.5-2C1: Legality/save/export unchanged<br>• Prior 2B3: Array fire hardening<br>• Prior 2B2: RvB / deck sizes / band<br>• Prior 2B1: Famine / stalemate / Respawn / GY viewer<br>• Array Continuous both-Standby; win at 20; never before turn 7</div>`
     : `<div style="color:#fca5a5;font-size:13px;font-weight:700;">Diagnostics Warnings:</div><ul style="font-size:12px;color:#fecaca;padding-left:18px;">${lastDiagIssues.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`;
-  openUiModal("v1.5-2J System Diagnostics", html, false);
+  openUiModal("v1.5-2K System Diagnostics", html, false);
 }
 
 function showErrorBanner(msg) { document.getElementById("error-text").textContent = "Error: " + msg; document.getElementById("error-banner").classList.add("show"); }
@@ -12122,10 +12329,12 @@ window.addEventListener("unhandledrejection", (e) => showErrorBanner((e.reason &
    PASS 2D1 — UI polish, main menu, settings, mobile sheet, PWA
    ============================================================================ */
 const SETTINGS_KEY = "halo_tcg_v15_settings_v1";
-let uiSettings = { animSpeed: 1, aiSpeed: 0, hover: true, sound: true, foil: true, settingsV: 2 };
+let uiSettings = { animSpeed: 1, aiSpeed: 0, hover: true, sound: true, foil: true, fieldScroll: true, settingsV: 2 };
 let phoneUi = false;
 let toastLogTimer = null;
 let lastLp = { player: 8000, ai: 8000 };
+let sheetOpenTick = 0; // PASS 2K: counts mobile sheet openings so a tap can fall back to the card pop-up
+let _lastSelAttacker = null; // PASS 2K: auto-scroll to the AI field when an attacker is picked
 
 function loadUiSettings() {
   try {
@@ -12138,6 +12347,7 @@ function loadUiSettings() {
     }
   } catch (_) {}
   uiSettings.settingsV = 2;
+  if (typeof uiSettings.fieldScroll !== "boolean") uiSettings.fieldScroll = true; // PASS 2K: big-field phone layout defaults ON
   document.documentElement.dataset.foil = uiSettings.foil === false ? "0" : "1";
   aiSpeedIdx = Math.max(0, Math.min(AI_SPEEDS.length - 1, uiSettings.aiSpeed | 0));
   hoverEnabled = !!uiSettings.hover;
@@ -12183,6 +12393,10 @@ function applySettingsFromUI(fromUser) {
     document.documentElement.dataset.foil = uiSettings.foil ? "1" : "0";
     if (!uiSettings.foil) resetHoloTilt();
   }
+  // PASS 2K: phone big-field layout (scroll up/down to see both sides of the field)
+  const fScroll = document.getElementById("set-field-scroll");
+  if (fScroll) uiSettings.fieldScroll = !!fScroll.checked;
+  applyFieldScrollUi();
   uiSettings.settingsV = 2;
   document.documentElement.dataset.anim = String(uiSettings.animSpeed);
   saveUiSettings();
@@ -12199,6 +12413,8 @@ function syncSettingsUI() {
   if (hover) hover.checked = !!uiSettings.hover;
   if (sound) sound.checked = uiSettings.sound !== false;
   if (foil) foil.checked = uiSettings.foil !== false;
+  const fScroll = document.getElementById("set-field-scroll");
+  if (fScroll) fScroll.checked = uiSettings.fieldScroll !== false;
 }
 
 function getAnimMs(base) {
@@ -13010,6 +13226,7 @@ function careerPeekCard(id, el) {
   if (!CARD_DB[id]) return;
   const inst = { id, uid: "career_peek_" + id };
   inspectCard(inst, "player");
+  if (cardSheetsOn()) { showCardPreviewSheet(inst, "player"); return; } // PASS 2K: touch screens get the big pop-up
   const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : { left: window.innerWidth / 2 - 60, top: 80, width: 120, height: 40 };
   const wasHover = hoverEnabled;
   hoverEnabled = true; // a click is an explicit request, even when Hover is off
@@ -13779,6 +13996,7 @@ function detectPhoneUi() {
   phoneUi = window.innerWidth <= 720;
   const app = document.getElementById("app");
   if (app) app.classList.toggle("phone-ui", phoneUi);
+  updateFieldJump(); // PASS 2K
   return phoneUi;
 }
 
@@ -13819,7 +14037,7 @@ function mmHowToPlay() {
       <p><strong>Goal:</strong> Reduce the opponent to 0 LP, or fire the Halo Array (Sentinel Continuous) at 20 counters on turn 7+.</p>
       <p style="margin-top:8px;"><strong>Turns:</strong> Draw → Main 1 → Battle → Main 2 → End. Tribute summon high-level monsters. Equip weapons/vehicles in the S/T row.</p>
       <p style="margin-top:8px;"><strong>Decks:</strong> Build 40 / 50 / 60 card faction decks in Deck Builder, then pick them from the Deck Chest at loadout.</p>
-      <p style="margin-top:8px;"><strong>Phone:</strong> Tap a card for actions. Long-press to inspect. Use Next Phase to advance.</p>
+      <p style="margin-top:8px;"><strong>Phone:</strong> Tap any card to open it big, with its actions. In the big-field layout, scroll the field or use ▲ AI / ▼ You to jump between the two sides. Use Next Phase to advance.</p>
     </div>`, false);
 }
 
@@ -13845,7 +14063,7 @@ function resetSavedDataConfirm() {
   } catch (_) {}
   if (typeof artStudioWipeLocal === "function") artStudioWipeLocal(); // PASS 2J: clears uploaded Art Studio art (IndexedDB + blob cache)
   career = null; // PASS 2I: Career progress cleared
-  uiSettings = { animSpeed: 1, aiSpeed: 1, hover: true, sound: true, foil: true, settingsV: 2 };
+  uiSettings = { animSpeed: 1, aiSpeed: 1, hover: true, sound: true, foil: true, fieldScroll: true, settingsV: 2 };
   document.documentElement.dataset.foil = "1";
   aiSpeedIdx = 1;
   hoverEnabled = !(window.matchMedia && window.matchMedia("(hover: none)").matches);
@@ -13857,20 +14075,87 @@ function resetSavedDataConfirm() {
 
 function hideMobileSheet() {
   const el = document.getElementById("mobile-action-sheet");
-  if (el) el.classList.remove("show");
+  if (el) el.classList.remove("show", "has-card");
+  const cardEl = document.getElementById("mas-card");
+  if (cardEl) cardEl.innerHTML = "";
+  const actEl = document.getElementById("mas-actions");
+  if (actEl) actEl.innerHTML = "";
 }
 
-function showMobileSheet(title, sub, buttons) {
+/* ===== PASS 2K: tap card pop-up — touch screens have no hover, so a tap opens the card big ===== */
+function cardSheetsOn() {
+  if (typeof phoneUi !== "undefined" && phoneUi) return true;
+  try {
+    return !!(window.matchMedia && (window.matchMedia("(hover: none)").matches || window.matchMedia("(pointer: coarse)").matches));
+  } catch (_) { return false; }
+}
+
+function buildCardPreviewHtml(inst, side) {
+  side = side || "player";
+  if (!inst) return "";
+  const hiddenAi = inst.faceDown && side === "ai" && !isFaceDownRevealed(inst);
+  if (hiddenAi) {
+    return `<div class="cp-card faction-Neutral cp-hidden">
+      <img src="${ASSETS.reclaimerSeal}" alt="" referrerpolicy="no-referrer" loading="lazy">
+      <div><strong>AI Set Card — Hidden</strong><span>Face-down card controlled by AI.</span></div>
+    </div>`;
+  }
+  const d = getCardDef(inst);
+  if (!d) return "";
+  const artUrl = getCardArtUrl(d);
+  const alts = hasArtOverride(d.id) ? "" : (d.altUrls || []).join("|");
+  const rarity = getCardRarity(d);
+  const kws = extractKeywords(d);
+  const setTag = inst.faceDown ? (side === "player" ? "SET FACE-DOWN · ONLY YOU CAN SEE" : "REVEALED BY LUMINARY") : "";
+  const meta = `${escapeHtml(d.faction)} • ${escapeHtml(d.cardType)} (${escapeHtml(d.subType || d.cardType)})${d.level ? " • Lv " + d.level : ""}${RARITY_LABEL[rarity] ? ` • <span class="rarity-tag rar-${rarity}">✦ ${RARITY_LABEL[rarity]}</span>` : ""}`;
+  const footer = d.cardType === "Monster"
+    ? `<span class="cp-lv">LV ${d.level || 4}</span><span class="cp-stats">${buildLiveStatsHtml(inst, side)}</span>`
+    : `<span class="cp-kind">${escapeHtml(d.subType || d.cardType)}</span><span class="cp-stats">${escapeHtml(d.cardType)}</span>`;
+  const misc = `${buildSlotMeterHtml(inst, side)}${kws.length ? `<div class="kw-row">${kws.map(k => `<span class="kw-badge ${k.cls}">${k.label}</span>`).join("")}</div>` : ""}${buildEquipListHtml(inst, side)}`;
+  const quoteHtml = d.quote ? `<div class="quote-box">${escapeHtml(d.quote)}</div>` : "";
+  return `<div class="cp-card faction-${d.faction}">
+    <div class="cp-hdr"><span class="cp-name">${escapeHtml(inst.displayNameOverride || d.name)}</span><img class="cp-emblem" src="${ASSETS.emblems[d.faction] || ASSETS.emblems.Neutral}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.display='none'" alt=""></div>
+    <div class="cp-art${rarity !== "common" ? ` hp-foil foil-${rarity}` : ""}">
+      <div class="card-svg-layer">${generateCardSVG(d, "cp_" + inst.uid)}</div>
+      ${artUrl ? `<img class="card-img ${d.crop || ""}" src="${escapeHtml(artUrl)}" data-alts="${escapeHtml(alts)}" referrerpolicy="no-referrer" loading="lazy" onerror="cycleAltImg(this)" alt="">` : ""}
+      ${setTag ? `<div class="cp-set">${escapeHtml(setTag)}</div>` : ""}
+    </div>
+    <div class="cp-bar">${footer}</div>
+    <div class="cp-body">
+      <div class="cp-meta">${meta}</div>
+      ${misc ? `<div class="cp-misc">${misc}</div>` : ""}
+      <div class="effect-text cp-desc">${formatEffectHtml(d.desc || "")}</div>
+      ${quoteHtml}
+    </div>
+  </div>`;
+}
+
+function showMobileSheet(title, sub, buttons, cardRef) {
   const el = document.getElementById("mobile-action-sheet");
   if (!el) return showPopoverFallback(title, buttons);
+  const list = buttons || [];
+  const cardEl = document.getElementById("mas-card");
+  const hasCard = !!(cardRef && cardRef.inst && cardEl);
+  if (cardEl) cardEl.innerHTML = hasCard ? buildCardPreviewHtml(cardRef.inst, cardRef.side || "player") : "";
+  el.classList.toggle("has-card", hasCard);
   document.getElementById("mas-title").textContent = title || "Actions";
   document.getElementById("mas-sub").textContent = sub || "";
   const wrap = document.getElementById("mas-actions");
-  wrap.innerHTML = (buttons || []).map((b, i) =>
-    `<button type="button" class="btn ${i === 0 ? "btn-primary" : "btn-secondary"}" onclick="window._masAct(${i})">${escapeHtml(b.label)}</button>`
-  ).join("") || `<div style="color:#94a3b8;font-size:14px;">No actions available.</div>`;
-  window._masAct = (i) => { hideMobileSheet(); buttons[i].fn(); };
+  wrap.innerHTML = list.map((b, i) =>
+    `<button type="button" class="btn ${(b.primary === true || (i === 0 && b.primary !== false)) ? "btn-primary" : "btn-secondary"}" onclick="window._masAct(${i})">${escapeHtml(b.label)}</button>`
+  ).join("") || (hasCard ? "" : `<div style="color:#94a3b8;font-size:14px;">No actions available.</div>`);
+  const cancelBtn = document.getElementById("mas-cancel");
+  if (cancelBtn) cancelBtn.textContent = list.length ? "Cancel" : "Close";
+  window._masAct = (i) => { hideMobileSheet(); list[i].fn(); };
   el.classList.add("show");
+  el.scrollTop = 0;
+  sheetOpenTick++;
+}
+
+function showCardPreviewSheet(inst, side, actions, title) {
+  const d = inst ? getCardDef(inst) : null;
+  const hiddenAi = !!(inst && inst.faceDown && side === "ai" && !isFaceDownRevealed(inst));
+  showMobileSheet(title || (hiddenAi ? "Hidden card" : (d ? d.name : "Card")), "", actions || [], inst ? { inst, side: side || "player" } : null);
 }
 
 function showPopoverFallback(title, buttons) {
@@ -13969,9 +14254,9 @@ function registerPwa() {
 
 function patchShowPopoverForMobile() {
   const orig = showPopover;
-  window.showPopover = function (e, title, buttons) {
-    if (detectPhoneUi()) {
-      showMobileSheet(title, "", buttons || []);
+  window.showPopover = function (e, title, buttons, cardRef) {
+    if (cardSheetsOn()) {
+      showMobileSheet(title, "", buttons || [], cardRef || null);
       return;
     }
     return orig(e, title, buttons);
@@ -14006,6 +14291,14 @@ function enhanceRenderAllMobile() {
     if (state.active === "player" && state.phase === "BP" && state.selectedAttackerUid) {
       document.querySelectorAll("#ai-mon-row .card").forEach(el => el.classList.add("legal-target"));
     }
+    // PASS 2K: End Turn is redundant when Next Phase ends the turn (Turn 1 Main 1 and Main 2)
+    const endBtn = document.getElementById("btn-end-turn");
+    if (endBtn) endBtn.style.display = (phoneUi && (state.phase === "MP2" || (state.phase === "MP1" && state.turn === 1))) ? "none" : "";
+    // PASS 2K: keep the ▲ AI / ▼ You jump buttons in sync; after picking an attacker, show the AI field
+    updateFieldJump();
+    const selNow = state.selectedAttackerUid || null;
+    if (selNow && selNow !== _lastSelAttacker && fieldScrollOn() && !_diagQuiet && !document.body.classList.contains("replay-on")) scrollFieldTo("ai");
+    _lastSelAttacker = selNow;
   };
 }
 
@@ -14052,6 +14345,47 @@ function enhanceEndGameButtons() {
   };
 }
 
+/* ===== PASS 2K: phone big-field scrolling + Menu sheet ===== */
+function fieldScrollOn() { return !!(phoneUi && uiSettings.fieldScroll !== false); }
+
+function applyFieldScrollUi() {
+  const app = document.getElementById("app");
+  if (app) app.classList.toggle("big-field", uiSettings.fieldScroll !== false);
+  updateFieldJump();
+}
+
+function scrollFieldTo(where) {
+  const arena = document.getElementById("arena");
+  if (!arena || !fieldScrollOn()) return;
+  const reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const top = where === "ai" ? 0 : arena.scrollHeight;
+  if (arena.scrollTo) arena.scrollTo({ top, behavior: reduce ? "auto" : "smooth" }); else arena.scrollTop = top;
+}
+
+function updateFieldJump() {
+  const arena = document.getElementById("arena");
+  const jump = document.getElementById("field-jump");
+  if (!arena || !jump) return;
+  const canScroll = fieldScrollOn() && arena.scrollHeight > arena.clientHeight + 4;
+  jump.classList.toggle("can-scroll", canScroll);
+  ["btn-jump-ai", "btn-jump-player"].forEach(id => { const b = document.getElementById(id); if (b) b.disabled = !canScroll; });
+}
+
+function openPhoneMenu() {
+  const badge = document.getElementById("diag-badge");
+  const diagTxt = "Diagnostics: " + (badge ? badge.textContent.replace(/\s+/g, " ").trim() : "check");
+  const speed = ((typeof AI_SPEEDS !== "undefined" && AI_SPEEDS[aiSpeedIdx]) ? AI_SPEEDS[aiSpeedIdx].label : "Normal").replace(/^AI:\s*/i, "");
+  showMobileSheet("Menu", "Halo TCG duel controls", [
+    { label: "Log", primary: false, fn: openLogDrawer },
+    { label: "Deck Builder", primary: false, fn: () => openDeckBuilder() },
+    { label: "New Match", primary: false, fn: () => openSetupModal() },
+    { label: "AI Speed: " + speed, primary: false, fn: () => { cycleAISpeed(); openPhoneMenu(); } },
+    { label: "Settings", primary: false, fn: () => openSettings() },
+    { label: "Main Menu", primary: false, fn: () => { if (state && !state.gameOver && !confirm("Leave duel and return to menu?")) return; state = null; showMainMenu(); } },
+    { label: diagTxt, primary: false, fn: () => showDiagDetails() }
+  ]);
+}
+
 function installPhoneChrome() {
   // Add Log button to HUD on phone
   const controls = document.querySelector("#top-hud .hud-controls");
@@ -14070,12 +14404,38 @@ function installPhoneChrome() {
     m.className = "btn btn-sm";
     m.textContent = "Menu";
     m.onclick = () => {
+      if (phoneUi) { openPhoneMenu(); return; } // PASS 2K: on phones Menu opens the compact control sheet
       if (state && !state.gameOver && !confirm("Leave duel and return to menu?")) return;
       state = null;
       showMainMenu();
     };
     controls.appendChild(m);
   }
+  // PASS 2K: ▲ AI / ▼ You jump buttons (shown only when the big-field layout can scroll)
+  if (controls && !document.getElementById("field-jump")) {
+    const j = document.createElement("div");
+    j.id = "field-jump";
+    j.innerHTML = `<button type="button" class="btn btn-sm" id="btn-jump-ai" title="Scroll up to the AI field" aria-label="Scroll up to the AI field" onclick="scrollFieldTo('ai')">▲<span class="jump-lbl"> AI</span></button><button type="button" class="btn btn-sm" id="btn-jump-player" title="Scroll down to your field and hand" aria-label="Scroll down to your field and hand" onclick="scrollFieldTo('player')">▼<span class="jump-lbl"> You</span></button>`;
+    controls.insertBefore(j, document.getElementById("btn-main-menu") || null);
+  }
+}
+
+function enhanceStartMatchForPhone() {
+  const orig = window.startMatch;
+  if (typeof orig !== "function" || orig._phone2k) return;
+  window.startMatch = function () {
+    _lastSelAttacker = null;
+    const r = orig.apply(this, arguments);
+    const jumpToPlayer = () => {
+      const arena = document.getElementById("arena");
+      if (arena) arena.scrollTop = fieldScrollOn() ? arena.scrollHeight : 0; // start on your hand and field
+      updateFieldJump();
+    };
+    setTimeout(jumpToPlayer, 80);
+    setTimeout(jumpToPlayer, 450); // after card art and fonts settle
+    return r;
+  };
+  window.startMatch._phone2k = true;
 }
 
 function boot2D1() {
@@ -14096,6 +14456,7 @@ function boot2D1() {
   enhanceOpenSetupModal();
   enhanceCloseDeckBuilder();
   installPhoneChrome();
+  enhanceStartMatchForPhone();
   registerPwa();
   // Start on main menu; setup modal should not show initially
   const setup = document.getElementById("setup-modal");
